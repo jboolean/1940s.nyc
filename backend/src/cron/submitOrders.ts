@@ -1,4 +1,4 @@
-import { In } from 'typeorm';
+import { In, IsNull, LessThan, Or } from 'typeorm';
 import * as MerchOrderService from '../business/merch/MerchOrderService';
 import getFulfillmentProvider, {
   getProvidersWithoutReview,
@@ -9,17 +9,27 @@ import MerchOrder from '../entities/MerchOrder';
 import MerchOrderFulfillmentState from '../enum/MerchOrderFulfillmentState';
 import MerchOrderState from '../enum/MerchOrderState';
 
-const LIMIT = 5;
+// The merch cron shares one 300s Lambda timeout across its steps, and rendering can take
+// 2 items x 90s = 180s. One order at WHCC's 20s budget brings that to 200s, leaving about 100s for
+// the status sync, startup and printers without a submit budget. The next order waits for the
+// next run five minutes later.
+const LIMIT = 1;
+const MAX_SUBMIT_ATTEMPTS = 5;
 
-// No provider submits without review today, so this finds nothing to do. It exists for a provider
-// given requiresReview: false. A submission that fails stays pending_submission and is retried
-// on the next run.
+// Sends reviewed orders, and those of any provider that needs no review, to the printer. A failed
+// submission returns to waiting and is retried on later runs until MAX_SUBMIT_ATTEMPTS, after
+// which it is left for a person; the admin exceptions page raises it from the first failure.
 export async function submitPendingOrders(): Promise<void> {
+  const underLimit = Or(IsNull(), LessThan(MAX_SUBMIT_ATTEMPTS));
   const orders = await AppDataSource.getRepository(MerchOrder).find({
-    where: {
-      provider: In(getProvidersWithoutReview()),
-      state: MerchOrderState.PENDING_SUBMISSION,
-    },
+    where: [
+      { state: MerchOrderState.APPROVED, submitAttempts: underLimit },
+      {
+        provider: In(getProvidersWithoutReview()),
+        state: MerchOrderState.PENDING_SUBMISSION,
+        submitAttempts: underLimit,
+      },
+    ],
     order: { updatedAt: 'ASC' },
     take: LIMIT,
   });

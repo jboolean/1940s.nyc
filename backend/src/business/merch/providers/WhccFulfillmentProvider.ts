@@ -16,8 +16,9 @@ import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
 
-// Approving an order runs in a request with a 20 second limit.
-const SUBMIT_BUDGET_MS = 15_000;
+// Submission runs in the five-minute merch cron, which has to fit this alongside rendering inside
+// its Lambda timeout. Submits take up to about 14s.
+const SUBMIT_BUDGET_MS = 20_000;
 
 // WHCC has no draft orders. Nothing is created until submit.
 const WhccFulfillmentProvider: FulfillmentProvider = {

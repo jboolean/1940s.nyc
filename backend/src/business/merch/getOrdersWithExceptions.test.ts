@@ -97,4 +97,10 @@ describe('merch order exceptions query', () => {
     const position = Number(/"submitted_at" < \$(\d+)/.exec(sql)?.[1]);
     expect(params[position - 1]).toBe(PENDING_BEFORE);
   });
+
+  it('raises an approved order once a submission fails or nothing picks it up', async () => {
+    const [sql, params] = await readQuery([]);
+    expect(params).toContain(MerchOrderState.APPROVED);
+    expect(sql).toMatch(/"submit_attempts" > 0/);
+  });
 });

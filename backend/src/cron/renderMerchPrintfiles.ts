@@ -23,8 +23,9 @@ import MerchItemState from '../enum/MerchItemState';
 import MerchOrderState from '../enum/MerchOrderState';
 
 // Small enough that a run keeps inside the Lambda's 300s timeout even when every item is slow, with
-// the rest left for the next run a few minutes later.
-const LIMIT = 3;
+// the rest left for the next run a few minutes later. 2 items x 90s = 180s leaves the other merch
+// steps room to run in the same Lambda.
+const LIMIT = 2;
 // A tote can take up to ~65s before puppeteer's own timeouts give up, and a cold Chromium start
 // comes on top of that, so this leaves room for a slow render that is still working and only
 // catches one that has hung.

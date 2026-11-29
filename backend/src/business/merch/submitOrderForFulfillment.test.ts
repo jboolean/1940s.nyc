@@ -21,6 +21,7 @@ const cancelSubmittedOrderOnProvider = jest.fn();
 jest.mock('./providers/getFulfillmentProvider', () => ({
   __esModule: true,
   default: () => ({
+    requiresReview: true,
     submitOrderForFulfillment: submitOrderForFulfillmentToProvider,
     cancelSubmittedOrder: cancelSubmittedOrderOnProvider,
   }),
@@ -139,8 +140,17 @@ it('does not reach the printer for an order that is already submitted', async ()
   expect(order.state).toBe(MerchOrderState.SUBMITTED_FOR_FULFILLMENT);
 });
 
-it('submits a pending order and records the printer id', async () => {
+it('does not reach the printer for an order still awaiting review', async () => {
   const order = addOrder(MerchOrderState.PENDING_SUBMISSION);
+
+  await submitOrderForFulfillment(order.id);
+
+  expect(submitOrderForFulfillmentToProvider).not.toHaveBeenCalled();
+  expect(order.state).toBe(MerchOrderState.PENDING_SUBMISSION);
+});
+
+it('submits an approved order and records the printer id', async () => {
+  const order = addOrder(MerchOrderState.APPROVED);
 
   await submitOrderForFulfillment(order.id);
 
@@ -150,7 +160,7 @@ it('submits a pending order and records the printer id', async () => {
 });
 
 it('calls the printer once when two submitters race for the same order', async () => {
-  const order = addOrder(MerchOrderState.PENDING_SUBMISSION);
+  const order = addOrder(MerchOrderState.APPROVED);
   let release: () => void = () => undefined;
   submitOrderForFulfillmentToProvider.mockImplementation(
     () =>
@@ -170,7 +180,7 @@ it('calls the printer once when two submitters race for the same order', async (
 });
 
 it('releases the claim so a failed submission is retried', async () => {
-  const order = addOrder(MerchOrderState.PENDING_SUBMISSION);
+  const order = addOrder(MerchOrderState.APPROVED);
   submitOrderForFulfillmentToProvider.mockRejectedValueOnce(
     new Error('prodigi is down')
   );
@@ -178,7 +188,7 @@ it('releases the claim so a failed submission is retried', async () => {
   await expect(submitOrderForFulfillment(order.id)).rejects.toThrow(
     'prodigi is down'
   );
-  expect(order.state).toBe(MerchOrderState.PENDING_SUBMISSION);
+  expect(order.state).toBe(MerchOrderState.APPROVED);
 
   await submitOrderForFulfillment(order.id);
   expect(submitOrderForFulfillmentToProvider).toHaveBeenCalledTimes(2);
@@ -186,7 +196,7 @@ it('releases the claim so a failed submission is retried', async () => {
 });
 
 it('cancels at the printer when the order is canceled mid-submission', async () => {
-  const order = addOrder(MerchOrderState.PENDING_SUBMISSION);
+  const order = addOrder(MerchOrderState.APPROVED);
   const error = jest
     .spyOn(console, 'error')
     .mockImplementation(() => undefined);
@@ -204,7 +214,7 @@ it('cancels at the printer when the order is canceled mid-submission', async () 
 });
 
 it('raises when the printer cannot cancel an order canceled mid-submission', async () => {
-  const order = addOrder(MerchOrderState.PENDING_SUBMISSION);
+  const order = addOrder(MerchOrderState.APPROVED);
   const error = jest
     .spyOn(console, 'error')
     .mockImplementation(() => undefined);

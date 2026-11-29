@@ -16,7 +16,7 @@ interface State {
 }
 
 interface Actions {
-  fulfillOrder(orderId: number): void;
+  approveOrder(orderId: number): void;
   cancelOrder(orderId: number): void;
   loadOrders(): void;
   loadOrdersNeedingAttention(): void;
@@ -64,12 +64,8 @@ const useReviewMerchStore = create(
         state.ordersNeedingAttention = orders;
       });
     },
-    fulfillOrder: async (orderId: number) => {
-      await updatePendingOrder(
-        set,
-        orderId,
-        MerchOrderState.SUBMITTED_FOR_FULFILLMENT
-      );
+    approveOrder: async (orderId: number) => {
+      await updatePendingOrder(set, orderId, MerchOrderState.APPROVED);
     },
     cancelOrder: async (orderId: number) => {
       await updatePendingOrder(set, orderId, MerchOrderState.CANCELED);
