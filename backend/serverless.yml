@@ -184,3 +184,16 @@ custom:
     addLayers: true
     exclude:
       - merchCron
+  # The Datadog log forwarder. merchCron is excluded from the plugin above, so its logs reach Datadog
+  # only through the subscription filter below.
+  datadogForwarderArn: arn:aws:lambda:${aws:region}:${aws:accountId}:function:datadog-forwarder-Forwarder-MbOFaF82ALpZ
+
+resources:
+  Resources:
+    MerchCronLogSubscriptionFilter:
+      Type: AWS::Logs::SubscriptionFilter
+      DependsOn: MerchCronLogGroup
+      Properties:
+        LogGroupName: !Ref MerchCronLogGroup
+        FilterPattern: ""
+        DestinationArn: ${self:custom.datadogForwarderArn}
