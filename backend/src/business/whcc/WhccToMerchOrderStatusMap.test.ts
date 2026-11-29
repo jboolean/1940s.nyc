@@ -28,6 +28,6 @@ it('combines the status of every WHCC order in a placed submission', () => {
     MerchOrderFulfillmentState.PARTIAL
   );
   expect(map('order_received')).toBe(MerchOrderFulfillmentState.IN_PROGRESS);
-  expect(map('order_placed')).toBe(MerchOrderFulfillmentState.PENDING);
+  expect(map('order_placed')).toBe(MerchOrderFulfillmentState.IN_PROGRESS);
   expect(map('order_canceled')).toBe(MerchOrderFulfillmentState.CANCELED);
 });

@@ -35,8 +35,6 @@ export default function whccSubmissionToFulfillmentState(
   if (shipped > 0) {
     return MerchOrderFulfillmentState.PARTIAL;
   }
-  if (orders.every((o) => o.status === 'order_placed')) {
-    return MerchOrderFulfillmentState.PENDING;
-  }
+  // Placed orders count as in progress, so pending means WHCC has not placed the order yet.
   return MerchOrderFulfillmentState.IN_PROGRESS;
 }

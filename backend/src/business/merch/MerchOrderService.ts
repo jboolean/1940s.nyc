@@ -239,7 +239,10 @@ export async function submitOrderForFulfillment(
   const { affected: submitted } = await orderRepository
     .createQueryBuilder()
     .update(MerchOrder)
-    .set({ state: MerchOrderState.SUBMITTED_FOR_FULFILLMENT })
+    .set({
+      state: MerchOrderState.SUBMITTED_FOR_FULFILLMENT,
+      submittedAt: new Date(),
+    })
     .where({ id: orderId, state: MerchOrderState.SUBMITTING })
     .execute();
   if (!submitted) {
@@ -348,6 +351,7 @@ export async function onPrinterStatusChanged(
       } else if (newFulfillmentState !== MerchOrderFulfillmentState.DRAFT) {
         // Any state besides draft means it was submitted for fulfillment
         order.state = MerchOrderState.SUBMITTED_FOR_FULFILLMENT;
+        order.submittedAt = new Date();
       }
     }
     await orderRepository.save(order);
@@ -449,11 +453,17 @@ export async function getOrdersForReview(): Promise<MerchOrder[]> {
     .getMany();
 }
 
+// Orders that have waited since before these times are raised.
+interface ExceptionCutoffs {
+  stuckBefore: Date;
+  pendingAtPrinterBefore: Date;
+}
+
 // Exported so a test can build it against real metadata and read the SQL, which is the only way to
 // catch the empty provider list: written as "in ()" it is a Postgres error, and the branches would
 // otherwise look right.
 export function exceptionClause(
-  stuckBefore: Date,
+  { stuckBefore, pendingAtPrinterBefore }: ExceptionCutoffs,
   noReview: MerchProvider[]
 ): Brackets {
   return new Brackets((qb) =>
@@ -468,6 +478,21 @@ export function exceptionClause(
                 MerchOrderFulfillmentState.FAILED,
                 MerchOrderFulfillmentState.ON_HOLD,
               ],
+            })
+        )
+      )
+      // Taken by the printer but never placed into production
+      .orWhere(
+        new Brackets((q) =>
+          q
+            .where('order.state = :submitted', {
+              submitted: MerchOrderState.SUBMITTED_FOR_FULFILLMENT,
+            })
+            .andWhere('order.fulfillmentState = :pending', {
+              pending: MerchOrderFulfillmentState.PENDING,
+            })
+            .andWhere('order.submittedAt < :pendingAtPrinterBefore', {
+              pendingAtPrinterBefore,
             })
         )
       )
@@ -505,9 +530,18 @@ export function exceptionClause(
   );
 }
 
+// How long an order may wait in one step of submission before it is raised as stuck.
+const STUCK_AFTER_MS = 60 * 60 * 1000;
+// Printers can legitimately hold an order in pending for a few hours before accepting it.
+const PENDING_AT_PRINTER_AFTER_MS = 6 * 60 * 60 * 1000;
+
 export async function getOrdersWithExceptions(): Promise<MerchOrder[]> {
   const repository = AppDataSource.getRepository(MerchOrder);
-  const stuckBefore = new Date(Date.now() - 60 * 60 * 1000);
+  const now = Date.now();
+  const cutoffs: ExceptionCutoffs = {
+    stuckBefore: new Date(now - STUCK_AFTER_MS),
+    pendingAtPrinterBefore: new Date(now - PENDING_AT_PRINTER_AFTER_MS),
+  };
 
   // Find the orders first, so the returned orders include all of their items.
   const matches = await repository
@@ -515,7 +549,7 @@ export async function getOrdersWithExceptions(): Promise<MerchOrder[]> {
     .leftJoin('order.items', 'items')
     .select('order.id')
     .where('order.state != :canceled', { canceled: MerchOrderState.CANCELED })
-    .andWhere(exceptionClause(stuckBefore, getProvidersWithoutReview()))
+    .andWhere(exceptionClause(cutoffs, getProvidersWithoutReview()))
     .getMany();
   if (matches.length === 0) {
     return [];
