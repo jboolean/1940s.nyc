@@ -80,4 +80,11 @@ describe('merch order exceptions query', () => {
     // The stuck-before date is bound, so a submitter that died leaves its order raised.
     expect(params.some((p) => p instanceof Date)).toBe(true);
   });
+
+  it('raises a submitted order still pending at the printer, timed from submission', async () => {
+    const [sql, params] = await readQuery([]);
+    expect(params).toContain(MerchOrderFulfillmentState.PENDING);
+    // The status sync touches updatedAt on every pass, so the age comes from submittedAt.
+    expect(sql).toMatch(/"submitted_at" < /);
+  });
 });

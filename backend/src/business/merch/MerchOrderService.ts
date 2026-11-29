@@ -239,7 +239,10 @@ export async function submitOrderForFulfillment(
   const { affected: submitted } = await orderRepository
     .createQueryBuilder()
     .update(MerchOrder)
-    .set({ state: MerchOrderState.SUBMITTED_FOR_FULFILLMENT })
+    .set({
+      state: MerchOrderState.SUBMITTED_FOR_FULFILLMENT,
+      submittedAt: new Date(),
+    })
     .where({ id: orderId, state: MerchOrderState.SUBMITTING })
     .execute();
   if (!submitted) {
@@ -348,6 +351,7 @@ export async function onPrinterStatusChanged(
       } else if (newFulfillmentState !== MerchOrderFulfillmentState.DRAFT) {
         // Any state besides draft means it was submitted for fulfillment
         order.state = MerchOrderState.SUBMITTED_FOR_FULFILLMENT;
+        order.submittedAt = new Date();
       }
     }
     await orderRepository.save(order);
@@ -469,6 +473,19 @@ export function exceptionClause(
                 MerchOrderFulfillmentState.ON_HOLD,
               ],
             })
+        )
+      )
+      // Taken by the printer but never placed into production
+      .orWhere(
+        new Brackets((q) =>
+          q
+            .where('order.state = :submitted', {
+              submitted: MerchOrderState.SUBMITTED_FOR_FULFILLMENT,
+            })
+            .andWhere('order.fulfillmentState = :pending', {
+              pending: MerchOrderFulfillmentState.PENDING,
+            })
+            .andWhere('order.submittedAt < :stuckBefore', { stuckBefore })
         )
       )
       // A print file that could not be created
