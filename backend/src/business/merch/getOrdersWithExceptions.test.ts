@@ -26,6 +26,9 @@ jest.mock('../whcc/whccApi', () => ({}));
 // "in ()", which is a Postgres error rather than an empty match. Building the clause against real
 // metadata and reading the parameters is what catches that; the branches read correctly either way.
 // The parameters are expanded, as they are when the query runs, so the empty list is visible.
+const STUCK_BEFORE = new Date('2026-01-01T05:00:00Z');
+const PENDING_BEFORE = new Date('2026-01-01T00:00:00Z');
+
 async function readQuery(
   noReview: MerchProvider[]
 ): Promise<[sql: string, params: unknown[]]> {
@@ -44,7 +47,12 @@ async function readQuery(
     .where('order.state != :canceled', {
       canceled: MerchOrderState.CANCELED,
     })
-    .andWhere(exceptionClause(new Date(0), noReview))
+    .andWhere(
+      exceptionClause(
+        { stuckBefore: STUCK_BEFORE, pendingAtPrinterBefore: PENDING_BEFORE },
+        noReview
+      )
+    )
     .getQueryAndParameters();
   // Never initialized, so there is no connection to close.
   return [sql, params];
@@ -84,7 +92,9 @@ describe('merch order exceptions query', () => {
   it('raises a submitted order still pending at the printer, timed from submission', async () => {
     const [sql, params] = await readQuery([]);
     expect(params).toContain(MerchOrderFulfillmentState.PENDING);
-    // The status sync touches updatedAt on every pass, so the age comes from submittedAt.
-    expect(sql).toMatch(/"submitted_at" < /);
+    // The status sync touches updatedAt on every pass, so the age comes from submittedAt, and a
+    // printer may hold an order in pending for longer than the other steps are given.
+    const position = Number(/"submitted_at" < \$(\d+)/.exec(sql)?.[1]);
+    expect(params[position - 1]).toBe(PENDING_BEFORE);
   });
 });

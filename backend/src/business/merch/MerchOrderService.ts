@@ -453,11 +453,17 @@ export async function getOrdersForReview(): Promise<MerchOrder[]> {
     .getMany();
 }
 
+// Orders that have waited since before these times are raised.
+interface ExceptionCutoffs {
+  stuckBefore: Date;
+  pendingAtPrinterBefore: Date;
+}
+
 // Exported so a test can build it against real metadata and read the SQL, which is the only way to
 // catch the empty provider list: written as "in ()" it is a Postgres error, and the branches would
 // otherwise look right.
 export function exceptionClause(
-  stuckBefore: Date,
+  { stuckBefore, pendingAtPrinterBefore }: ExceptionCutoffs,
   noReview: MerchProvider[]
 ): Brackets {
   return new Brackets((qb) =>
@@ -485,7 +491,9 @@ export function exceptionClause(
             .andWhere('order.fulfillmentState = :pending', {
               pending: MerchOrderFulfillmentState.PENDING,
             })
-            .andWhere('order.submittedAt < :stuckBefore', { stuckBefore })
+            .andWhere('order.submittedAt < :pendingAtPrinterBefore', {
+              pendingAtPrinterBefore,
+            })
         )
       )
       // A print file that could not be created
@@ -524,10 +532,16 @@ export function exceptionClause(
 
 // How long an order may wait in one step of submission before it is raised as stuck.
 const STUCK_AFTER_MS = 60 * 60 * 1000;
+// Printers can legitimately hold an order in pending for a few hours before accepting it.
+const PENDING_AT_PRINTER_AFTER_MS = 6 * 60 * 60 * 1000;
 
 export async function getOrdersWithExceptions(): Promise<MerchOrder[]> {
   const repository = AppDataSource.getRepository(MerchOrder);
-  const stuckBefore = new Date(Date.now() - STUCK_AFTER_MS);
+  const now = Date.now();
+  const cutoffs: ExceptionCutoffs = {
+    stuckBefore: new Date(now - STUCK_AFTER_MS),
+    pendingAtPrinterBefore: new Date(now - PENDING_AT_PRINTER_AFTER_MS),
+  };
 
   // Find the orders first, so the returned orders include all of their items.
   const matches = await repository
@@ -535,7 +549,7 @@ export async function getOrdersWithExceptions(): Promise<MerchOrder[]> {
     .leftJoin('order.items', 'items')
     .select('order.id')
     .where('order.state != :canceled', { canceled: MerchOrderState.CANCELED })
-    .andWhere(exceptionClause(stuckBefore, getProvidersWithoutReview()))
+    .andWhere(exceptionClause(cutoffs, getProvidersWithoutReview()))
     .getMany();
   if (matches.length === 0) {
     return [];
