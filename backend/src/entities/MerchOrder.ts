@@ -39,6 +39,11 @@ export default class MerchOrder {
   @Column({ type: 'timestamp', nullable: true })
   submittedAt?: Date | null;
 
+  // Counted when a submitter claims the order, so an order still waiting with any attempts has
+  // had a submission fail.
+  @Column({ type: 'integer', nullable: true })
+  submitAttempts?: number | null;
+
   @OneToMany(() => MerchOrderItem, (item) => item.order, { eager: true })
   items: MerchOrderItem[];
 

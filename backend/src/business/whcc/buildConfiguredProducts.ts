@@ -1,28 +1,29 @@
 import { setTimeout } from 'node:timers/promises';
+import type TimeRemaining from '../utils/TimeRemaining';
 import * as WhccClient from './whccApi';
 
 const POLL_START_MS = 1_000;
 const POLL_MAX_MS = 3_000;
 
-// Builds the products and waits until each is ready. Throws at the deadline (epoch milliseconds).
+// Builds the products and waits until each is ready. Throws once there is no time remaining.
 // Results follow the order WHCC returns them in, which can differ from the input order.
 export async function buildConfiguredProducts(
   products: WhccClient.ConfiguredProductRequest[],
-  deadline: number
+  time: TimeRemaining
 ): Promise<WhccClient.ConfiguredProduct[]> {
-  const created = await WhccClient.createConfiguredProducts(products, deadline);
+  const created = await WhccClient.createConfiguredProducts(products, time);
   const ids = created.items.map((i) => i.configuredProductId);
   let items = created.items;
   let delay = POLL_START_MS;
   let pollUrl = created.pollUrl;
 
   while (items.some((i) => i.status === 'processing')) {
-    if (!pollUrl || Date.now() + delay > deadline) {
+    if (!pollUrl || !time.hasTimeFor(delay)) {
       throw new Error(`WHCC did not finish building ${ids.join(',')} in time`);
     }
     await setTimeout(delay);
     delay = Math.min(delay * 2, POLL_MAX_MS);
-    const polled = await WhccClient.pollConfiguredProducts(pollUrl, deadline);
+    const polled = await WhccClient.pollConfiguredProducts(pollUrl, time);
     items = polled.items;
     pollUrl = polled.pollUrl ?? pollUrl;
   }
@@ -51,11 +52,11 @@ export async function buildConfiguredProducts(
 // gets its own create call.
 export function buildConfiguredProductsInOrder(
   products: WhccClient.ConfiguredProductRequest[],
-  deadline: number
+  time: TimeRemaining
 ): Promise<WhccClient.ConfiguredProduct[]> {
   return Promise.all(
     products.map(async (product) => {
-      const built = await buildConfiguredProducts([product], deadline);
+      const built = await buildConfiguredProducts([product], time);
       if (built.length !== 1) {
         throw new Error(
           `WHCC returned ${built.length} products for one request`

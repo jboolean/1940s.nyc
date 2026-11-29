@@ -132,13 +132,14 @@ export class MerchController extends Controller {
     let order = await orderRepository.findOneByOrFail({ id: orderId });
 
     switch (newState) {
-      // Submit for fulfillment
-      case MerchOrderState.SUBMITTED_FOR_FULFILLMENT:
+      // Approve for the submit job to send to the printer
+      case MerchOrderState.APPROVED:
         switch (order.state) {
           case MerchOrderState.PENDING_SUBMISSION:
-            await MerchOrderService.submitOrderForFulfillment(orderId);
+            await MerchOrderService.approveOrder(orderId);
             break;
           case MerchOrderState.BUILDING:
+          case MerchOrderState.APPROVED:
           case MerchOrderState.SUBMITTING:
           case MerchOrderState.SUBMITTED_FOR_FULFILLMENT:
           case MerchOrderState.CANCELED:

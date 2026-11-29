@@ -31,6 +31,7 @@ import type {
   CreateEventSubscriptionData,
   ListOrdersResponses,
 } from '../../third-party/whcc/fulfillmentClient/types.gen';
+import type TimeRemaining from '../utils/TimeRemaining';
 
 const REQUEST_TIMEOUT_MS = 4_000;
 
@@ -132,14 +133,14 @@ export class WhccApiError extends Error {
   }
 }
 
-// `deadline` is epoch milliseconds for the caller's whole operation.
+// `time` is what the caller's whole operation has left.
 async function call<T extends { data: unknown }>(
-  deadline: number | undefined,
+  time: TimeRemaining | undefined,
   send: (options: { throwOnError: true; timeout: number }) => Promise<T>
 ): Promise<T['data']> {
-  const remaining = deadline === undefined ? Infinity : deadline - Date.now();
+  const remaining = time?.remainingMs() ?? Infinity;
   if (remaining <= 0) {
-    throw new Error('The time budget ran out before calling WHCC');
+    throw new Error('No time remained to call WHCC');
   }
   try {
     const { data } = await send({
@@ -180,10 +181,10 @@ function toConfiguredProducts(data: {
 // Not retried: every call builds new configured products.
 export async function createConfiguredProducts(
   configuredProducts: ConfiguredProductRequest[],
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<ConfiguredProducts> {
   return toConfiguredProducts(
-    await call(deadline, (o) =>
+    await call(time, (o) =>
       postV1CommerceConfiguredproducts({
         ...o,
         headers: AUTHORIZED,
@@ -196,10 +197,10 @@ export async function createConfiguredProducts(
 // Follows the create response's actions.poll link.
 export async function pollConfiguredProducts(
   pollUrl: string,
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<ConfiguredProducts> {
   return toConfiguredProducts(
-    await call(deadline, (o) =>
+    await call(time, (o) =>
       client.get<GetV1CommerceConfiguredproductsResponses, unknown, true>({
         ...o,
         url: linkPath(pollUrl, ...COMMERCE_LINKS),
@@ -211,9 +212,9 @@ export async function pollConfiguredProducts(
 // Unlike submit, calculate takes no idempotency key.
 export async function calculate(
   body: CalculateRequest,
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<Calculation> {
-  return (await call(deadline, (o) =>
+  return (await call(time, (o) =>
     postV1CommerceSubmissionsCalculate({ ...o, headers: AUTHORIZED, body })
   )) as unknown as Calculation;
 }
@@ -222,9 +223,9 @@ export async function calculate(
 export async function submit(
   body: SubmissionRequest,
   idempotencyKey: string,
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<Submission> {
-  return (await call(deadline, (o) =>
+  return (await call(time, (o) =>
     postV1CommerceSubmissions({
       ...o,
       headers: { ...AUTHORIZED, 'idempotency-key': idempotencyKey },
@@ -235,9 +236,9 @@ export async function submit(
 
 export async function getSubmission(
   submissionId: string,
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<Submission> {
-  return (await call(deadline, (o) =>
+  return (await call(time, (o) =>
     getV1CommerceSubmissionsSubmissionid({
       ...o,
       headers: AUTHORIZED,
@@ -249,11 +250,11 @@ export async function getSubmission(
 // Filters match exactly. No match gives an empty page, not a 404.
 export async function listSubmissions(
   filter: { reference: string } | { confirmationId: string },
-  deadline?: number
+  time?: TimeRemaining
 ): Promise<{
   submissions: (Pick<Submission, 'id'> & { reference?: string })[];
 }> {
-  return (await call(deadline, (o) =>
+  return (await call(time, (o) =>
     getV1CommerceSubmissions({ ...o, headers: AUTHORIZED, query: filter })
   )) as unknown as {
     submissions: (Pick<Submission, 'id'> & { reference?: string })[];

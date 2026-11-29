@@ -7,6 +7,7 @@ import toCents from '../utils/toCents';
 import { buildConfiguredProductsInOrder } from './buildConfiguredProducts';
 import { buildWhccConfiguredProduct } from './buildWhccSubmission';
 import * as WhccClient from './whccApi';
+import TimeRemaining from '../utils/TimeRemaining';
 
 export const WHCC_SHIPPING_METHOD_METADATA_KEY = 'whcc-shipping-priority';
 
@@ -18,7 +19,7 @@ const WHCC_QUOTE_ADDRESS = { state: 'NY', country: 'US' };
 const MAX_SHIPPING_OPTIONS = 5;
 
 // Checkout creation runs in a request with a 20 second limit.
-const WHCC_QUOTE_BUDGET_MS = 12_000;
+const WHCC_QUOTE_TIME_MS = 12_000;
 
 export function buildWhccShippingOptions(
   calculation: WhccClient.Calculation
@@ -73,10 +74,10 @@ export async function quoteWhccShipping(
       quantity: line.quantity,
     };
   });
-  const deadline = Date.now() + WHCC_QUOTE_BUDGET_MS;
+  const time = TimeRemaining.of(WHCC_QUOTE_TIME_MS);
   const built = await buildConfiguredProductsInOrder(
     lines.map((l) => l.request),
-    deadline
+    time
   );
   const options = buildWhccShippingOptions(
     await WhccClient.calculate(
@@ -87,7 +88,7 @@ export async function quoteWhccShipping(
         })),
         shipping: { type: 'dropship', address: WHCC_QUOTE_ADDRESS },
       },
-      deadline
+      time
     )
   );
   if (!options.length) {

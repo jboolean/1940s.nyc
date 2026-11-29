@@ -113,11 +113,11 @@ export default function ReviewMerch(): React.JSX.Element {
 
                 <div className={stylesheet.buttons}>
                   <Button
-                    onClick={() => reviewMerchStore.fulfillOrder(order.id)}
+                    onClick={() => reviewMerchStore.approveOrder(order.id)}
                     disabled={isPending}
                     buttonStyle={'primary'}
                   >
-                    Fulfill
+                    Approve
                   </Button>
                   <Button
                     onClick={() => reviewMerchStore.cancelOrder(order.id)}

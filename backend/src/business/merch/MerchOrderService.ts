@@ -17,6 +17,7 @@ import { OrderTemplateData } from '../email/templates/OrderEmailTemplateData';
 import OrderShippedTemplate from '../email/templates/OrderShippedTemplate';
 import * as UserService from '../users/UserService';
 import isProduction from '../utils/isProduction';
+import type TimeRemaining from '../utils/TimeRemaining';
 import { summarizeItems } from './orderSummary';
 import type { CreatedProviderOrder } from './providers/FulfillmentProvider';
 import getFulfillmentProvider, {
@@ -189,10 +190,34 @@ export async function createOrderItems(
   return await itemRepository.save(items);
 }
 
+// The state an order waits in until the submit job sends it to the printer.
+function getReadyToSubmitState(provider: MerchProvider): MerchOrderState {
+  return getFulfillmentProvider(provider).requiresReview
+    ? MerchOrderState.APPROVED
+    : MerchOrderState.PENDING_SUBMISSION;
+}
+
+// Conditional, so an order canceled while the reviewer was looking at it stays canceled.
+export async function approveOrder(orderId: number): Promise<void> {
+  const { affected } = await AppDataSource.getRepository(MerchOrder)
+    .createQueryBuilder()
+    .update(MerchOrder)
+    .set({ state: MerchOrderState.APPROVED })
+    .where({ id: orderId, state: MerchOrderState.PENDING_SUBMISSION })
+    .execute();
+  if (!affected) {
+    throw new BadRequest('Only an order awaiting review can be approved');
+  }
+}
+
 export async function submitOrderForFulfillment(
-  orderId: number
+  orderId: number,
+  time: TimeRemaining
 ): Promise<void> {
   const orderRepository = AppDataSource.getRepository(MerchOrder);
+  const readyState = getReadyToSubmitState(
+    (await orderRepository.findOneByOrFail({ id: orderId })).provider
+  );
 
   // Claim the order before the printer is called, so a cancel that lands first wins and no order
   // the customer was told is canceled gets printed. Only one submitter can hold the claim.
@@ -201,8 +226,11 @@ export async function submitOrderForFulfillment(
   const { affected: claimed } = await orderRepository
     .createQueryBuilder()
     .update(MerchOrder)
-    .set({ state: MerchOrderState.SUBMITTING })
-    .where({ id: orderId, state: MerchOrderState.PENDING_SUBMISSION })
+    .set({
+      state: MerchOrderState.SUBMITTING,
+      submitAttempts: () => 'coalesce(submit_attempts, 0) + 1',
+    })
+    .where({ id: orderId, state: readyState })
     .execute();
   if (!claimed) {
     console.log('Order was claimed or canceled before submission', orderId);
@@ -215,13 +243,13 @@ export async function submitOrderForFulfillment(
   try {
     providerOrder = await getFulfillmentProvider(
       order.provider
-    ).submitOrderForFulfillment(order);
+    ).submitOrderForFulfillment(order, time);
   } catch (e) {
     // Nothing was sent, so release the claim and leave the order to be retried.
     await orderRepository
       .createQueryBuilder()
       .update(MerchOrder)
-      .set({ state: MerchOrderState.PENDING_SUBMISSION })
+      .set({ state: readyState })
       .where({ id: orderId, state: MerchOrderState.SUBMITTING })
       .execute();
     throw e;
@@ -343,6 +371,7 @@ export async function onPrinterStatusChanged(
       [
         MerchOrderState.BUILDING,
         MerchOrderState.PENDING_SUBMISSION,
+        MerchOrderState.APPROVED,
         MerchOrderState.SUBMITTING,
       ].includes(order.state)
     ) {
@@ -501,15 +530,35 @@ export function exceptionClause(
         printfileFailed: MerchItemState.PRINTFILE_FAILED,
       })
       // A submitter that died after claiming an order leaves it in submitting, for any provider,
-      // so that is raised whoever printed it. An order that should have submitted itself and did
-      // not can only be a provider that submits without review; the rest wait for a person.
+      // so that is raised whoever printed it. An order waiting for the submit job is raised once
+      // an attempt has failed, or when nothing has picked it up. pending_submission is raised only
+      // for providers that submit without review; for the rest it means awaiting review.
       // A provider list rendered empty would become "in ()", which Postgres rejects, so the
       // pending_submission half is left out entirely when no provider submits on its own.
       .orWhere(
         new Brackets((q) => {
-          q.where('order.state = :submitting', {
-            submitting: MerchOrderState.SUBMITTING,
-          }).andWhere('order.updatedAt < :stuckBefore', { stuckBefore });
+          const failedOrUnclaimed = new Brackets((waiting) =>
+            waiting
+              .where('order.updatedAt < :stuckBefore', { stuckBefore })
+              .orWhere('order.submitAttempts > 0')
+          );
+          q.where(
+            new Brackets((submitting) =>
+              submitting
+                .where('order.state = :submitting', {
+                  submitting: MerchOrderState.SUBMITTING,
+                })
+                .andWhere('order.updatedAt < :stuckBefore', { stuckBefore })
+            )
+          ).orWhere(
+            new Brackets((approved) =>
+              approved
+                .where('order.state = :approved', {
+                  approved: MerchOrderState.APPROVED,
+                })
+                .andWhere(failedOrUnclaimed)
+            )
+          );
           if (noReview.length) {
             q.orWhere(
               new Brackets((pending) =>
@@ -518,9 +567,7 @@ export function exceptionClause(
                   .andWhere('order.state = :pendingSubmission', {
                     pendingSubmission: MerchOrderState.PENDING_SUBMISSION,
                   })
-                  .andWhere('order.updatedAt < :stuckBefore', {
-                    stuckBefore,
-                  })
+                  .andWhere(failedOrUnclaimed)
               )
             );
           }

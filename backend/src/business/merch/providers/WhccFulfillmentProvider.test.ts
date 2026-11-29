@@ -1,6 +1,7 @@
 import type MerchOrder from '../../../entities/MerchOrder';
 import { buildConfiguredProducts } from '../../whcc/buildConfiguredProducts';
 import * as WhccApi from '../../whcc/whccApi';
+import TimeRemaining from '../../utils/TimeRemaining';
 import WhccFulfillmentProvider from './WhccFulfillmentProvider';
 
 jest.mock('../../whcc/whccApi');
@@ -18,12 +19,15 @@ it('finds a submission again by its reference after a lost response, without res
     .mockResolvedValue({ submissions: [{ id: 'sub_1' }] });
 
   await expect(
-    WhccFulfillmentProvider.submitOrderForFulfillment({ id: 7 } as MerchOrder)
+    WhccFulfillmentProvider.submitOrderForFulfillment(
+      { id: 7 } as MerchOrder,
+      TimeRemaining.unlimited()
+    )
   ).resolves.toEqual({ providerOrderId: 'sub_1' });
 
   expect(WhccApi.listSubmissions).toHaveBeenCalledWith(
     { reference: 'dev-merch-order-7' },
-    expect.any(Number)
+    expect.any(TimeRemaining)
   );
   expect(WhccApi.createConfiguredProducts).not.toHaveBeenCalled();
   expect(WhccApi.submit).not.toHaveBeenCalled();
@@ -62,7 +66,10 @@ describe('in production', () => {
       >);
 
     await expect(
-      WhccFulfillmentProvider.submitOrderForFulfillment({ id: 7 } as MerchOrder)
+      WhccFulfillmentProvider.submitOrderForFulfillment(
+        { id: 7 } as MerchOrder,
+        TimeRemaining.unlimited()
+      )
     ).resolves.toEqual({ providerOrderId: 'sub_9' });
     expect(WhccApi.submit).toHaveBeenCalledTimes(1);
   });

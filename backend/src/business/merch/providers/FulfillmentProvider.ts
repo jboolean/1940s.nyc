@@ -4,6 +4,7 @@ import MerchOrderItem from '../../../entities/MerchOrderItem';
 import ShippingAddress from '../../../entities/ShippingAddress';
 import MerchInternalVariant from '../../../enum/MerchInternalVariant';
 import MerchOrderFulfillmentState from '../../../enum/MerchOrderFulfillmentState';
+import type TimeRemaining from '../../utils/TimeRemaining';
 
 export interface CreatedProviderOrder {
   // Undefined when the provider has no order to reference until submission.
@@ -38,7 +39,10 @@ interface FulfillmentProvider {
 
   addItemToOrder(item: MerchOrderItem): Promise<void>;
 
-  submitOrderForFulfillment(order: MerchOrder): Promise<CreatedProviderOrder>;
+  submitOrderForFulfillment(
+    order: MerchOrder,
+    time: TimeRemaining
+  ): Promise<CreatedProviderOrder>;
 
   // For providers that report status by callback. The sync cron covers missed callbacks.
   syncSubmittedOrder?(providerOrderId: string): Promise<void>;

@@ -3,6 +3,7 @@ import {
   buildConfiguredProductsInOrder,
 } from './buildConfiguredProducts';
 import * as WhccApi from './whccApi';
+import TimeRemaining from '../utils/TimeRemaining';
 
 jest.mock('./whccApi');
 
@@ -40,7 +41,7 @@ it('polls the returned link until every product is ready', async () => {
     })
     .mockResolvedValueOnce({ items: [item('ready')] });
 
-  const result = buildConfiguredProducts([], Date.now() + 60_000);
+  const result = buildConfiguredProducts([], TimeRemaining.of(60_000));
   await jest.advanceTimersByTimeAsync(10_000);
 
   await expect(result).resolves.toEqual([item('ready')]);
@@ -48,14 +49,14 @@ it('polls the returned link until every product is ready', async () => {
   expect(pollConfiguredProducts).toHaveBeenCalledTimes(2);
 });
 
-it('gives up when the next wait would pass the deadline', async () => {
+it('gives up when the next wait does not fit the time remaining', async () => {
   createConfiguredProducts.mockResolvedValue({
     items: [item('processing')],
     pollUrl: 'https://poll',
   });
-  await expect(buildConfiguredProducts([], Date.now() + 500)).rejects.toThrow(
-    'did not finish building'
-  );
+  await expect(
+    buildConfiguredProducts([], TimeRemaining.of(500))
+  ).rejects.toThrow('did not finish building');
   expect(pollConfiguredProducts).not.toHaveBeenCalled();
 });
 
@@ -70,7 +71,7 @@ describe('buildConfiguredProductsInOrder', () => {
 
     const result = buildConfiguredProductsInOrder(
       [request('4x6'), request('8x12'), request('5x7')],
-      Date.now() + 60_000
+      TimeRemaining.of(60_000)
     );
     await jest.advanceTimersByTimeAsync(1_000);
 
@@ -87,7 +88,7 @@ describe('buildConfiguredProductsInOrder', () => {
       items: [item('ready', 'CF_a'), item('ready', 'CF_b')],
     });
     await expect(
-      buildConfiguredProductsInOrder([request('4x6')], Date.now() + 60_000)
+      buildConfiguredProductsInOrder([request('4x6')], TimeRemaining.of(60_000))
     ).rejects.toThrow('2 products for one request');
   });
 });
