@@ -1,6 +1,7 @@
 import express from 'express';
 import { parseCallbackEvent } from 'prodigi-print-api';
 import * as ProdigiCallbackService from '../business/prodigi/ProdigiCallbackService';
+import TimeRemaining from '../business/utils/TimeRemaining';
 
 const router = express.Router();
 
@@ -21,7 +22,8 @@ router.post('/', async (req, res) => {
   try {
     const ok = await ProdigiCallbackService.handleOrderCallback(
       event.order.id,
-      event.kind === 'order.shipments.shipment'
+      event.kind === 'order.shipments.shipment',
+      TimeRemaining.unlimited()
     );
     res.status(ok ? 200 : 503).send();
   } catch (e) {

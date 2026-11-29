@@ -28,6 +28,11 @@ export default class TimeRemaining {
     return new TimeRemaining(Infinity);
   }
 
+  // The same time, less what is held back for work that comes after.
+  reserving(ms: number): TimeRemaining {
+    return new TimeRemaining(this.endsAt - ms);
+  }
+
   remainingMs(): number {
     return this.endsAt - Date.now();
   }

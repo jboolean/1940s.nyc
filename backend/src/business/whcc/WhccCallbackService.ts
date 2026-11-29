@@ -1,13 +1,18 @@
 import MerchProvider from '../../enum/MerchProvider';
 import * as MerchOrderService from '../merch/MerchOrderService';
+import TimeRemaining from '../utils/TimeRemaining';
 import * as WhccClient from './whccApi';
+import whccSubmissionToCosts from './whccSubmissionToCosts';
 import whccSubmissionToFulfillmentState from './WhccToMerchOrderStatusMap';
 
 // Re-reads the submission from WHCC and applies its status.
-export async function syncSubmission(submissionId: string): Promise<void> {
+export async function syncSubmission(
+  submissionId: string,
+  time: TimeRemaining
+): Promise<void> {
   const submission = await WhccClient.getSubmission(submissionId);
 
-  await MerchOrderService.onPrinterStatusChanged(
+  const order = await MerchOrderService.onPrinterStatusChanged(
     MerchProvider.WHCC,
     submissionId,
     whccSubmissionToFulfillmentState(submission)
@@ -25,6 +30,12 @@ export async function syncSubmission(submissionId: string): Promise<void> {
       submissionId,
       trackingUrl
     );
+  }
+
+  // Sales tax is settled only after the order is placed, so the costs are recorded again here.
+  const costs = whccSubmissionToCosts(submission);
+  if (order && costs) {
+    await MerchOrderService.onFulfillmentCostsReported(order, costs, time);
   }
 }
 
@@ -51,6 +62,6 @@ export async function handleEvent(event: {
     return;
   }
   for (const { id } of submissions) {
-    await syncSubmission(id);
+    await syncSubmission(id, TimeRemaining.unlimited());
   }
 }

@@ -1,6 +1,7 @@
 import express from 'express';
 import type { AddressInfo } from 'node:net';
 import * as ProdigiCallbackService from '../business/prodigi/ProdigiCallbackService';
+import TimeRemaining from '../business/utils/TimeRemaining';
 import router from './ProdigiWebhooksResource';
 
 jest.mock('../business/prodigi/ProdigiCallbackService', () => ({
@@ -45,7 +46,11 @@ it('answers 400 for a body it cannot parse, so Prodigi does not retry it', async
 it('answers 200 when the callback is handled', async () => {
   handleOrderCallback.mockResolvedValue(true);
   await expect(post(event)).resolves.toBe(200);
-  expect(handleOrderCallback).toHaveBeenCalledWith('ord_1', false);
+  expect(handleOrderCallback).toHaveBeenCalledWith(
+    'ord_1',
+    false,
+    expect.any(TimeRemaining)
+  );
 });
 
 it('answers 503 when handling fails, so Prodigi retries it', async () => {

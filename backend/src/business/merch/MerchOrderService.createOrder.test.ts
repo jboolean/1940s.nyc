@@ -15,6 +15,7 @@ const repo = {
   findOneBy: jest.fn(() => Promise.resolve(null)),
 };
 
+jest.mock('../../third-party/stripe', () => ({}));
 jest.mock('../../createConnection', () => ({
   AppDataSource: {
     getRepository: () => repo,

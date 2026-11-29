@@ -20,6 +20,7 @@ jest.mock('../users/UserService', () => ({
   getUser: jest.fn(),
 }));
 jest.mock('../utils/printfulApi', () => ({}));
+jest.mock('../../third-party/stripe', () => ({}));
 jest.mock('../whcc/whccApi', () => ({}));
 
 // The clause puts a provider list into raw SQL, and an empty list written that way renders

@@ -10,6 +10,7 @@ import MerchItemState from '../../enum/MerchItemState';
 import MerchOrderFulfillmentState from '../../enum/MerchOrderFulfillmentState';
 import MerchOrderState from '../../enum/MerchOrderState';
 import MerchProvider from '../../enum/MerchProvider';
+import stripe from '../../third-party/stripe';
 import EmailService from '../email/EmailService';
 import OrderConfirmationTemplate from '../email/templates/OrderConfirmationTemplate';
 import OrderCustomizeTemplate from '../email/templates/OrderCustomizeTemplate';
@@ -19,7 +20,10 @@ import * as UserService from '../users/UserService';
 import isProduction from '../utils/isProduction';
 import type TimeRemaining from '../utils/TimeRemaining';
 import { summarizeItems } from './orderSummary';
-import type { CreatedProviderOrder } from './providers/FulfillmentProvider';
+import type {
+  CreatedProviderOrder,
+  FulfillmentCosts,
+} from './providers/FulfillmentProvider';
 import getFulfillmentProvider, {
   getProvidersNeedingReview,
   getProvidersWithoutReview,
@@ -190,6 +194,69 @@ export async function createOrderItems(
   return await itemRepository.save(items);
 }
 
+const FULFILLMENT_COST_METADATA_KEYS: Record<keyof FulfillmentCosts, string> = {
+  currency: 'fulfillment-currency',
+  product: 'fulfillment-product-cost',
+  shipping: 'fulfillment-shipping-cost',
+  tax: 'fulfillment-tax',
+};
+
+// Stripe's defaults of 80 seconds and two retries could use up a scheduled run.
+const STRIPE_REQUEST_OPTIONS = { timeout: 10_000, maxNetworkRetries: 0 };
+// A session read and a payment intent update.
+const RECORD_COSTS_WORST_CASE_MS = 2 * STRIPE_REQUEST_OPTIONS.timeout;
+
+// Records what the printer charges on the order's payment intent, writing only values that
+// changed, since the status sync reports costs on every pass.
+async function writeFulfillmentCosts(
+  order: MerchOrder,
+  costs: FulfillmentCosts
+): Promise<void> {
+  const session = await stripe.checkout.sessions.retrieve(
+    order.stripeCheckoutSessionId,
+    { expand: ['payment_intent'] },
+    STRIPE_REQUEST_OPTIONS
+  );
+  const paymentIntent = session.payment_intent;
+  if (!paymentIntent || typeof paymentIntent === 'string') {
+    throw new Error('The checkout session has no payment intent');
+  }
+  const metadata: Record<string, string> = {};
+  for (const [field, key] of Object.entries(FULFILLMENT_COST_METADATA_KEYS)) {
+    const value = costs[field as keyof FulfillmentCosts];
+    if (value !== undefined && paymentIntent.metadata[key] !== value) {
+      metadata[key] = value;
+    }
+  }
+  if (Object.keys(metadata).length) {
+    await stripe.paymentIntents.update(
+      paymentIntent.id,
+      { metadata },
+      STRIPE_REQUEST_OPTIONS
+    );
+  }
+}
+
+// Called by the status sync and printer callbacks, which report costs again on later passes, so a
+// failure or a run without time for it is left for the next one. Never throws.
+export async function onFulfillmentCostsReported(
+  order: MerchOrder,
+  costs: FulfillmentCosts,
+  time: TimeRemaining
+): Promise<void> {
+  if (!time.hasTimeFor(RECORD_COSTS_WORST_CASE_MS)) {
+    return;
+  }
+  try {
+    await writeFulfillmentCosts(order, costs);
+  } catch (e) {
+    console.warn(
+      `[merch] Could not record the printer's costs for order ${order.id} on Stripe`,
+      e
+    );
+  }
+}
+
 // The state an order waits in until the submit job sends it to the printer.
 function getReadyToSubmitState(provider: MerchProvider): MerchOrderState {
   return getFulfillmentProvider(provider).requiresReview
@@ -243,7 +310,10 @@ export async function submitOrderForFulfillment(
   try {
     providerOrder = await getFulfillmentProvider(
       order.provider
-    ).submitOrderForFulfillment(order, time);
+    ).submitOrderForFulfillment(
+      order,
+      time.reserving(RECORD_COSTS_WORST_CASE_MS)
+    );
   } catch (e) {
     // Nothing was sent, so release the claim and leave the order to be retried.
     await orderRepository
@@ -304,6 +374,22 @@ export async function submitOrderForFulfillment(
         `[merch-alert] order ${orderId} was ${settled.state} while the printer was creating it; order ${providerOrder.providerOrderId} was created at the printer and needs attention`
       );
     }
+    if (settled.state !== MerchOrderState.SUBMITTED_FOR_FULFILLMENT) {
+      return;
+    }
+  }
+
+  // Never thrown from here: the order is already at the printer, and failing could get it
+  // submitted again. Printful reports costs only now, so a failure needs a person.
+  if (providerOrder.costs) {
+    try {
+      await writeFulfillmentCosts(order, providerOrder.costs);
+    } catch (e) {
+      console.error(
+        `[merch-alert] could not record the printer's costs for order ${orderId} on Stripe`,
+        e
+      );
+    }
   }
 }
 
@@ -344,7 +430,7 @@ export async function onPrinterStatusChanged(
   provider: MerchProvider,
   providerOrderId: string,
   newFulfillmentState: MerchOrderFulfillmentState
-): Promise<void> {
+): Promise<MerchOrder | undefined> {
   const orderRepository = AppDataSource.getRepository(MerchOrder);
   const order = await orderRepository.findOneBy({
     provider,
@@ -353,7 +439,7 @@ export async function onPrinterStatusChanged(
 
   if (!order) {
     console.warn(`Order with providerOrderId ${providerOrderId} not found`);
-    return;
+    return undefined;
   }
 
   if (newFulfillmentState !== order.fulfillmentState) {

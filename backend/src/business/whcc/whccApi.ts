@@ -100,6 +100,19 @@ export interface Submission {
     status: string;
     actions?: { fulfillment?: { url?: string } };
   })[];
+  totalPrice?: WhccTotalPrice;
+}
+
+interface WhccMoney {
+  value: string;
+  code: string;
+}
+
+// value includes tax and total.value does not. subtotals is an open map; only the keys read here
+// are declared.
+export interface WhccTotalPrice extends WhccMoney {
+  total?: WhccMoney;
+  subtotals?: { shipping?: WhccMoney; salesTax?: WhccMoney };
 }
 
 export interface Calculation {

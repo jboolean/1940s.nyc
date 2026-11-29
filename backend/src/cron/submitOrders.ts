@@ -10,8 +10,9 @@ import MerchOrder from '../entities/MerchOrder';
 import MerchOrderFulfillmentState from '../enum/MerchOrderFulfillmentState';
 import MerchOrderState from '../enum/MerchOrderState';
 
-// An allowance, not a measured maximum: WHCC stops itself when the time remaining runs out, but the
-// Prodigi and Printful clients have no request timeout.
+// An allowance for a submission and recording its costs on Stripe, not a measured maximum: WHCC
+// stops itself when the time remaining runs out, but the Prodigi and Printful clients have no
+// request timeout.
 const SUBMIT_WORST_CASE_MS = 60_000;
 // One status read from the printer.
 const SYNC_WORST_CASE_MS = 15_000;
@@ -79,7 +80,8 @@ export async function syncSubmittedOrders(time: TimeRemaining): Promise<void> {
     const providerOrderId = order.providerOrderId as string;
     try {
       await getFulfillmentProvider(order.provider).syncSubmittedOrder?.(
-        providerOrderId
+        providerOrderId,
+        time
       );
       // Touch the row so orders are visited in turn.
       await repository.update(order.id, { updatedAt: new Date() });

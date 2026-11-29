@@ -18,6 +18,24 @@ jest.mock('../users/UserService', () => ({
 
 jest.mock('../utils/printfulApi', () => ({}));
 
+const retrieveCheckoutSession = jest.fn();
+const updatePaymentIntent = jest.fn();
+
+jest.mock('../../third-party/stripe', () => ({
+  __esModule: true,
+  default: {
+    checkout: {
+      sessions: {
+        retrieve: (...args: unknown[]): unknown =>
+          retrieveCheckoutSession(...args),
+      },
+    },
+    paymentIntents: {
+      update: (...args: unknown[]): unknown => updatePaymentIntent(...args),
+    },
+  },
+}));
+
 const submitOrderForFulfillmentToProvider = jest.fn();
 const cancelSubmittedOrderOnProvider = jest.fn();
 
@@ -33,6 +51,7 @@ jest.mock('./providers/getFulfillmentProvider', () => ({
 
 interface FakeOrder {
   id: number;
+  stripeCheckoutSessionId: string;
   provider: MerchProvider;
   state: MerchOrderState;
   providerOrderId: string | null;
@@ -104,6 +123,7 @@ const rows = (AppDataSource as unknown as { __rows: FakeOrder[] }).__rows;
 function addOrder(state: MerchOrderState): FakeOrder {
   const row: FakeOrder = {
     id: rows.length + 1,
+    stripeCheckoutSessionId: 'cs_1',
     provider: MerchProvider.PRODIGI,
     state,
     providerOrderId: null,
@@ -119,6 +139,11 @@ beforeEach(() => {
     providerOrderId: 'prodigi_1',
   });
   cancelSubmittedOrderOnProvider.mockReset();
+  retrieveCheckoutSession.mockReset();
+  retrieveCheckoutSession.mockResolvedValue({
+    payment_intent: { id: 'pi_1', metadata: { 'fulfillment-currency': 'USD' } },
+  });
+  updatePaymentIntent.mockReset();
   cancelSubmittedOrderOnProvider.mockResolvedValue(undefined);
   jest.spyOn(console, 'log').mockImplementation(() => undefined);
   jest.spyOn(console, 'error').mockImplementation(() => undefined);
@@ -236,5 +261,62 @@ it('raises when the printer cannot cancel an order canceled mid-submission', asy
   expect(order.providerOrderId).toBe('prodigi_1');
   expect(error).toHaveBeenCalledWith(
     expect.stringContaining('order 1 was canceled')
+  );
+});
+
+const costs = {
+  currency: 'USD',
+  product: '11.00',
+  shipping: '6.85',
+  tax: '0.00',
+};
+
+it.each([
+  ['once the order is submitted', false],
+  ['when a printer callback marked it submitted first', true],
+])(
+  "records the printer's costs on the payment intent %s",
+  async (_name, callbackFirst) => {
+    const order = addOrder(MerchOrderState.APPROVED);
+    submitOrderForFulfillmentToProvider.mockImplementation(() => {
+      if (callbackFirst) {
+        order.state = MerchOrderState.SUBMITTED_FOR_FULFILLMENT;
+      }
+      return Promise.resolve({ providerOrderId: 'prodigi_1', costs });
+    });
+
+    await submitOrderForFulfillment(order.id, time);
+
+    expect(updatePaymentIntent).toHaveBeenCalledWith(
+      'pi_1',
+      {
+        metadata: {
+          'fulfillment-product-cost': '11.00',
+          'fulfillment-shipping-cost': '6.85',
+          'fulfillment-tax': '0.00',
+        },
+      },
+      expect.anything()
+    );
+  }
+);
+
+it('keeps the order submitted when Stripe fails', async () => {
+  const order = addOrder(MerchOrderState.APPROVED);
+  const error = jest
+    .spyOn(console, 'error')
+    .mockImplementation(() => undefined);
+  submitOrderForFulfillmentToProvider.mockResolvedValue({
+    providerOrderId: 'prodigi_1',
+    costs,
+  });
+  retrieveCheckoutSession.mockRejectedValue(new Error('stripe is down'));
+
+  await submitOrderForFulfillment(order.id, time);
+
+  expect(order.state).toBe(MerchOrderState.SUBMITTED_FOR_FULFILLMENT);
+  expect(error).toHaveBeenCalledWith(
+    expect.stringContaining('[merch-alert]'),
+    expect.any(Error)
   );
 });
