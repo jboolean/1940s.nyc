@@ -13,7 +13,7 @@ import {
 import { syncSubmission } from '../../whcc/WhccCallbackService';
 import whccSubmissionToCosts from '../../whcc/whccSubmissionToCosts';
 import required from '../../utils/required';
-import type TimeRemaining from '../../utils/TimeRemaining';
+import TimeRemaining from '../../utils/TimeRemaining';
 import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
@@ -81,7 +81,8 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
 
   async cancelSubmittedOrder(order: MerchOrder): Promise<void> {
     const submission = await WhccClient.getSubmission(
-      required(order.providerOrderId, 'providerOrderId')
+      required(order.providerOrderId, 'providerOrderId'),
+      TimeRemaining.unlimited()
     );
     for (const whccOrder of submission.orders ?? []) {
       const url = whccOrder.actions?.fulfillment?.url;

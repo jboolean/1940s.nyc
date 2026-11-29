@@ -31,7 +31,7 @@ import type {
   CreateEventSubscriptionData,
   ListOrdersResponses,
 } from '../../third-party/whcc/fulfillmentClient/types.gen';
-import type TimeRemaining from '../utils/TimeRemaining';
+import TimeRemaining from '../utils/TimeRemaining';
 
 const REQUEST_TIMEOUT_MS = 4_000;
 
@@ -148,10 +148,10 @@ export class WhccApiError extends Error {
 
 // `time` is what the caller's whole operation has left.
 async function call<T extends { data: unknown }>(
-  time: TimeRemaining | undefined,
+  time: TimeRemaining,
   send: (options: { throwOnError: true; timeout: number }) => Promise<T>
 ): Promise<T['data']> {
-  const remaining = time?.remainingMs() ?? Infinity;
+  const remaining = time.remainingMs();
   if (remaining <= 0) {
     throw new Error('No time remained to call WHCC');
   }
@@ -194,7 +194,7 @@ function toConfiguredProducts(data: {
 // Not retried: every call builds new configured products.
 export async function createConfiguredProducts(
   configuredProducts: ConfiguredProductRequest[],
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<ConfiguredProducts> {
   return toConfiguredProducts(
     await call(time, (o) =>
@@ -210,7 +210,7 @@ export async function createConfiguredProducts(
 // Follows the create response's actions.poll link.
 export async function pollConfiguredProducts(
   pollUrl: string,
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<ConfiguredProducts> {
   return toConfiguredProducts(
     await call(time, (o) =>
@@ -225,7 +225,7 @@ export async function pollConfiguredProducts(
 // Unlike submit, calculate takes no idempotency key.
 export async function calculate(
   body: CalculateRequest,
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<Calculation> {
   return (await call(time, (o) =>
     postV1CommerceSubmissionsCalculate({ ...o, headers: AUTHORIZED, body })
@@ -236,7 +236,7 @@ export async function calculate(
 export async function submit(
   body: SubmissionRequest,
   idempotencyKey: string,
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<Submission> {
   return (await call(time, (o) =>
     postV1CommerceSubmissions({
@@ -249,7 +249,7 @@ export async function submit(
 
 export async function getSubmission(
   submissionId: string,
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<Submission> {
   return (await call(time, (o) =>
     getV1CommerceSubmissionsSubmissionid({
@@ -263,7 +263,7 @@ export async function getSubmission(
 // Filters match exactly. No match gives an empty page, not a 404.
 export async function listSubmissions(
   filter: { reference: string } | { confirmationId: string },
-  time?: TimeRemaining
+  time: TimeRemaining
 ): Promise<{
   submissions: (Pick<Submission, 'id'> & { reference?: string })[];
 }> {
@@ -278,7 +278,7 @@ export async function listSubmissions(
 export function listFulfillmentOrders(
   fulfillmentUrl: string
 ): Promise<ListOrdersResponses[200]> {
-  return call(undefined, (o) =>
+  return call(TimeRemaining.unlimited(), (o) =>
     fulfillmentClient.get<ListOrdersResponses, unknown, true>({
       ...o,
       url: linkPath(fulfillmentUrl, ...FULFILLMENT_LINKS),
@@ -288,10 +288,10 @@ export function listFulfillmentOrders(
 
 // Cancel is irreversible and takes two calls. The first returns the token for the second.
 export async function cancelFulfillmentOrder(id: string): Promise<void> {
-  const { token } = await call(undefined, (o) =>
+  const { token } = await call(TimeRemaining.unlimited(), (o) =>
     mintOrderCancelActions({ ...o, path: { id } })
   );
-  await call(undefined, (o) =>
+  await call(TimeRemaining.unlimited(), (o) =>
     requestOrderCancellation({
       ...o,
       path: { id },
@@ -303,7 +303,9 @@ export async function cancelFulfillmentOrder(id: string): Promise<void> {
 export function listEventSubscriptions(): ReturnType<
   typeof call<Awaited<ReturnType<typeof listEventSubscriptionsRequest<true>>>>
 > {
-  return call(undefined, (o) => listEventSubscriptionsRequest(o));
+  return call(TimeRemaining.unlimited(), (o) =>
+    listEventSubscriptionsRequest(o)
+  );
 }
 
 export function createEventSubscription(
@@ -312,7 +314,7 @@ export function createEventSubscription(
 ): ReturnType<
   typeof call<Awaited<ReturnType<typeof createEventSubscriptionRequest<true>>>>
 > {
-  return call(undefined, (o) =>
+  return call(TimeRemaining.unlimited(), (o) =>
     createEventSubscriptionRequest({
       ...o,
       headers: { 'idempotency-key': idempotencyKey },
@@ -322,7 +324,7 @@ export function createEventSubscription(
 }
 
 export async function enableEventSubscription(id: string): Promise<void> {
-  await call(undefined, (o) =>
+  await call(TimeRemaining.unlimited(), (o) =>
     enableEventSubscriptionRequest({ ...o, path: { id } })
   );
 }

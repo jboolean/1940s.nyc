@@ -10,7 +10,7 @@ export async function syncSubmission(
   submissionId: string,
   time: TimeRemaining
 ): Promise<void> {
-  const submission = await WhccClient.getSubmission(submissionId);
+  const submission = await WhccClient.getSubmission(submissionId, time);
 
   const order = await MerchOrderService.onPrinterStatusChanged(
     MerchProvider.WHCC,
@@ -45,9 +45,10 @@ export async function handleEvent(event: {
   confirmationId: string;
   sequenceNumber: string;
 }): Promise<void> {
-  const { submissions } = await WhccClient.listSubmissions({
-    confirmationId: event.confirmationId,
-  });
+  const { submissions } = await WhccClient.listSubmissions(
+    { confirmationId: event.confirmationId },
+    TimeRemaining.unlimited()
+  );
   console.log(
     `WHCC event ${event.eventType} ${event.confirmationId} ${event.sequenceNumber} ->`,
     submissions.length
