@@ -11,8 +11,8 @@ import { immer } from 'zustand/middleware/immer';
 interface State {
   orders: Order[];
   ordersNeedingAttention: Order[];
-  // Orders whose approve or cancel request is in flight.
-  pendingOrderIds: number[];
+  // The state each order is being moved to while its request is in flight.
+  pendingOrderStates: Record<number, MerchOrderState>;
 }
 
 interface Actions {
@@ -31,7 +31,7 @@ async function updatePendingOrder(
   newState: MerchOrderState
 ): Promise<void> {
   set((state) => {
-    state.pendingOrderIds.push(orderId);
+    state.pendingOrderStates[orderId] = newState;
   });
   try {
     await updateOrderState(orderId, newState);
@@ -40,9 +40,7 @@ async function updatePendingOrder(
     });
   } finally {
     set((state) => {
-      state.pendingOrderIds = state.pendingOrderIds.filter(
-        (id) => id !== orderId
-      );
+      delete state.pendingOrderStates[orderId];
     });
   }
 }
@@ -51,7 +49,7 @@ const useReviewMerchStore = create(
   immer<State & Actions>((set) => ({
     orders: [],
     ordersNeedingAttention: [],
-    pendingOrderIds: [],
+    pendingOrderStates: {},
     loadOrders: async () => {
       const orders = await getOrdersForReview();
       set((state) => {

@@ -3,6 +3,7 @@ import Button from 'shared/components/Button';
 import TextButton from 'shared/components/TextButton';
 import {
   isPrintOptions,
+  MerchOrderState,
   isToteOptions,
   MerchItemState,
   MerchProvider,
@@ -105,7 +106,7 @@ export default function ReviewMerch(): React.JSX.Element {
 
       <div className={stylesheet.orders}>
         {reviewMerchStore.orders.map((order) => {
-          const isPending = reviewMerchStore.pendingOrderIds.includes(order.id);
+          const pendingState = reviewMerchStore.pendingOrderStates[order.id];
           return (
             <div key={order.id} className={stylesheet.order}>
               <div className={stylesheet.orderHeader}>
@@ -114,19 +115,22 @@ export default function ReviewMerch(): React.JSX.Element {
                 <div className={stylesheet.buttons}>
                   <Button
                     onClick={() => reviewMerchStore.approveOrder(order.id)}
-                    disabled={isPending}
+                    disabled={pendingState !== undefined}
                     buttonStyle={'primary'}
                   >
-                    Approve
+                    {pendingState === MerchOrderState.APPROVED
+                      ? 'Approving…'
+                      : 'Approve'}
                   </Button>
                   <Button
                     onClick={() => reviewMerchStore.cancelOrder(order.id)}
-                    disabled={isPending}
+                    disabled={pendingState !== undefined}
                     buttonStyle={'secondary'}
                   >
-                    Cancel
+                    {pendingState === MerchOrderState.CANCELED
+                      ? 'Canceling…'
+                      : 'Cancel'}
                   </Button>
-                  {isPending ? <p>Loading&hellip;</p> : null}
                 </div>
               </div>
 
