@@ -6,14 +6,14 @@ import MerchInternalVariant from '../../../enum/MerchInternalVariant';
 import MerchOrderFulfillmentState from '../../../enum/MerchOrderFulfillmentState';
 import type TimeRemaining from '../../utils/TimeRemaining';
 
-// What the printer charges for an order, as decimal strings in the printer's currency.
+// What the printer charges for an order, in the currency's smallest unit, as Stripe amounts are.
 export interface FulfillmentCosts {
   currency: string;
   // Everything other than shipping and tax.
-  product: string;
-  shipping: string;
+  product: number;
+  shipping: number;
   // Undefined until the printer has settled it.
-  tax?: string;
+  tax?: number;
 }
 
 export interface CreatedProviderOrder {

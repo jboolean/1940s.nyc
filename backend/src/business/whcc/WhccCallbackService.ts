@@ -35,7 +35,7 @@ export async function syncSubmission(
   // Sales tax is settled only after the order is placed, so the costs are recorded again here.
   const costs = whccSubmissionToCosts(submission);
   if (order && costs) {
-    await MerchOrderService.onFulfillmentCostsReported(order, costs, time);
+    await MerchOrderService.onFulfillmentCostsReported(order, costs);
   }
 }
 

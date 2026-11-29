@@ -266,9 +266,9 @@ it('raises when the printer cannot cancel an order canceled mid-submission', asy
 
 const costs = {
   currency: 'USD',
-  product: '11.00',
-  shipping: '6.85',
-  tax: '0.00',
+  product: 1100,
+  shipping: 685,
+  tax: 0,
 };
 
 it.each([
@@ -291,9 +291,9 @@ it.each([
       'pi_1',
       {
         metadata: {
-          'fulfillment-product-cost': '11.00',
-          'fulfillment-shipping-cost': '6.85',
-          'fulfillment-tax': '0.00',
+          'fulfillment-product-cost': '1100',
+          'fulfillment-shipping-cost': '685',
+          'fulfillment-tax': '0',
         },
       },
       expect.anything()

@@ -1,5 +1,4 @@
 import type { Order } from '../utils/printfulApi';
-import fromCents from '../utils/fromCents';
 import toCents from '../utils/toCents';
 import type { FulfillmentCosts } from './providers/FulfillmentProvider';
 
@@ -16,8 +15,8 @@ export default function printfulOrderToCosts(
   const tax = toCents(costs.tax ?? '0') + toCents(costs.vat ?? '0');
   return {
     currency: costs.currency,
-    product: fromCents(toCents(costs.total) - shipping - tax),
-    shipping: fromCents(shipping),
-    tax: fromCents(tax),
+    product: toCents(costs.total) - shipping - tax,
+    shipping,
+    tax,
   };
 }

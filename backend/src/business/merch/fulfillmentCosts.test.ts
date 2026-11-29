@@ -51,17 +51,17 @@ it.each([
   [
     'WHCC',
     whccSubmissionToCosts(whcc('2.88')),
-    { currency: 'USD', product: '18.00', shipping: '14.50', tax: '2.88' },
+    { currency: 'USD', product: 1800, shipping: 1450, tax: 288 },
   ],
   [
     'WHCC before sales tax is final',
     whccSubmissionToCosts(whcc('TBD')),
-    { currency: 'USD', product: '18.00', shipping: '14.50', tax: undefined },
+    { currency: 'USD', product: 1800, shipping: 1450, tax: undefined },
   ],
   [
     'Prodigi',
     prodigiOrderToCosts(prodigi),
-    { currency: 'USD', product: '11.00', shipping: '6.85', tax: '0.00' },
+    { currency: 'USD', product: 1100, shipping: 685, tax: 0 },
   ],
   [
     'Prodigi before it adds charges',
@@ -71,7 +71,7 @@ it.each([
   [
     'Printful',
     printfulOrderToCosts(printful),
-    { currency: 'USD', product: '20.00', shipping: '4.99', tax: '1.50' },
+    { currency: 'USD', product: 2000, shipping: 499, tax: 150 },
   ],
 ])('reads what %s charges', (_name, costs, expected) => {
   expect(costs).toEqual(expected);

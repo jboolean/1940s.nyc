@@ -3,7 +3,6 @@ import { AppDataSource } from '../../createConnection';
 import MerchOrder from '../../entities/MerchOrder';
 import MerchProvider from '../../enum/MerchProvider';
 import * as MerchOrderService from '../merch/MerchOrderService';
-import type TimeRemaining from '../utils/TimeRemaining';
 import prodigiOrderToCosts from './prodigiOrderToCosts';
 import * as ProdigiService from './ProdigiService';
 import prodigiOrderToFulfillmentState from './ProdigiToMerchOrderStatusMap';
@@ -24,8 +23,7 @@ export async function updateStatus(
 // Returns false if Prodigi should retry the callback later.
 export async function handleOrderCallback(
   prodigiOrderId: string,
-  isShipmentEvent: boolean,
-  time: TimeRemaining
+  isShipmentEvent: boolean
 ): Promise<boolean> {
   const merchOrder = await AppDataSource.getRepository(MerchOrder).findOneBy({
     provider: MerchProvider.PRODIGI,
@@ -69,7 +67,7 @@ export async function handleOrderCallback(
   // Charges usually appear only after the order is created, so they are recorded from here.
   const costs = prodigiOrderToCosts(prodigiOrder);
   if (costs) {
-    await MerchOrderService.onFulfillmentCostsReported(merchOrder, costs, time);
+    await MerchOrderService.onFulfillmentCostsReported(merchOrder, costs);
   }
   return true;
 }

@@ -1,5 +1,4 @@
 import type { FulfillmentCosts } from '../merch/providers/FulfillmentProvider';
-import fromCents from '../utils/fromCents';
 import toCents from '../utils/toCents';
 import type { Submission } from './whccApi';
 
@@ -17,8 +16,8 @@ export default function whccSubmissionToCosts(
   const tax = submission.totalPrice?.subtotals?.salesTax?.value;
   return {
     currency: preTax.code,
-    product: fromCents(toCents(preTax.value) - toCents(shipping.value)),
-    shipping: fromCents(toCents(shipping.value)),
-    tax: tax && tax !== TAX_NOT_FINAL ? fromCents(toCents(tax)) : undefined,
+    product: toCents(preTax.value) - toCents(shipping.value),
+    shipping: toCents(shipping.value),
+    tax: tax && tax !== TAX_NOT_FINAL ? toCents(tax) : undefined,
   };
 }

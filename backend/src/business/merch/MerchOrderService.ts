@@ -204,7 +204,7 @@ const FULFILLMENT_COST_METADATA_KEYS: Record<keyof FulfillmentCosts, string> = {
 // Stripe's defaults of 80 seconds and two retries could use up a scheduled run.
 const STRIPE_REQUEST_OPTIONS = { timeout: 10_000, maxNetworkRetries: 0 };
 // A session read and a payment intent update.
-const RECORD_COSTS_WORST_CASE_MS = 2 * STRIPE_REQUEST_OPTIONS.timeout;
+export const RECORD_COSTS_WORST_CASE_MS = 2 * STRIPE_REQUEST_OPTIONS.timeout;
 
 // Records what the printer charges on the order's payment intent, writing only values that
 // changed, since the status sync reports costs on every pass.
@@ -223,7 +223,8 @@ async function writeFulfillmentCosts(
   }
   const metadata: Record<string, string> = {};
   for (const [field, key] of Object.entries(FULFILLMENT_COST_METADATA_KEYS)) {
-    const value = costs[field as keyof FulfillmentCosts];
+    const amount = costs[field as keyof FulfillmentCosts];
+    const value = amount === undefined ? undefined : String(amount);
     if (value !== undefined && paymentIntent.metadata[key] !== value) {
       metadata[key] = value;
     }
@@ -238,15 +239,11 @@ async function writeFulfillmentCosts(
 }
 
 // Called by the status sync and printer callbacks, which report costs again on later passes, so a
-// failure or a run without time for it is left for the next one. Never throws.
+// failure is left for the next one. Never throws.
 export async function onFulfillmentCostsReported(
   order: MerchOrder,
-  costs: FulfillmentCosts,
-  time: TimeRemaining
+  costs: FulfillmentCosts
 ): Promise<void> {
-  if (!time.hasTimeFor(RECORD_COSTS_WORST_CASE_MS)) {
-    return;
-  }
   try {
     await writeFulfillmentCosts(order, costs);
   } catch (e) {
@@ -471,6 +468,7 @@ export async function onPrinterStatusChanged(
     }
     await orderRepository.save(order);
   }
+  return order;
 }
 
 export async function onShipmentSent(

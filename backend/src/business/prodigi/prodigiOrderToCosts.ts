@@ -1,6 +1,5 @@
 import type { Order } from 'prodigi-print-api';
 import type { FulfillmentCosts } from '../merch/providers/FulfillmentProvider';
-import fromCents from '../utils/fromCents';
 import toCents from '../utils/toCents';
 
 interface Cost {
@@ -35,10 +34,10 @@ export default function prodigiOrderToCosts(
     item.chargeType === SHIPPING_CHARGE;
   return {
     currency,
-    product: fromCents(
-      sum(items.filter((item) => !isShipping(item)).map((item) => item.cost))
+    product: sum(
+      items.filter((item) => !isShipping(item)).map((item) => item.cost)
     ),
-    shipping: fromCents(sum(items.filter(isShipping).map((item) => item.cost))),
-    tax: fromCents(sum(charges.map((charge) => charge.totalTax))),
+    shipping: sum(items.filter(isShipping).map((item) => item.cost)),
+    tax: sum(charges.map((charge) => charge.totalTax)),
   };
 }

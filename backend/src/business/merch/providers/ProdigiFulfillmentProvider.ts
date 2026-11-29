@@ -9,7 +9,6 @@ import {
 import * as ProdigiService from '../../prodigi/ProdigiService';
 import * as UserService from '../../users/UserService';
 import required from '../../utils/required';
-import type TimeRemaining from '../../utils/TimeRemaining';
 import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
@@ -47,11 +46,8 @@ const ProdigiFulfillmentProvider: FulfillmentProvider = {
     };
   },
 
-  async syncSubmittedOrder(
-    providerOrderId: string,
-    time: TimeRemaining
-  ): Promise<void> {
-    await handleOrderCallback(providerOrderId, true, time);
+  async syncSubmittedOrder(providerOrderId: string): Promise<void> {
+    await handleOrderCallback(providerOrderId, true);
   },
 
   async cancelSubmittedOrder(order: MerchOrder): Promise<void> {
