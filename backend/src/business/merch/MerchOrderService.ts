@@ -522,9 +522,12 @@ export function exceptionClause(
   );
 }
 
+// How long an order may wait in one step of submission before it is raised as stuck.
+const STUCK_AFTER_MS = 60 * 60 * 1000;
+
 export async function getOrdersWithExceptions(): Promise<MerchOrder[]> {
   const repository = AppDataSource.getRepository(MerchOrder);
-  const stuckBefore = new Date(Date.now() - 60 * 60 * 1000);
+  const stuckBefore = new Date(Date.now() - STUCK_AFTER_MS);
 
   // Find the orders first, so the returned orders include all of their items.
   const matches = await repository

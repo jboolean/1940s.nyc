@@ -36,7 +36,7 @@ export default class MerchOrder {
 
   // When the order reached submitted_for_fulfillment. updatedAt cannot stand in for it, since the
   // status sync touches every submitted order on each pass.
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'timestamp', nullable: true })
   submittedAt?: Date | null;
 
   @OneToMany(() => MerchOrderItem, (item) => item.order, { eager: true })
