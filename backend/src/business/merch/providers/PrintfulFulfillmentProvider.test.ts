@@ -1,5 +1,6 @@
 import MerchOrder from '../../../entities/MerchOrder';
 import MerchOrderFulfillmentState from '../../../enum/MerchOrderFulfillmentState';
+import TimeRemaining from '../../utils/TimeRemaining';
 import PrintfulFulfillmentProvider from './PrintfulFulfillmentProvider';
 import * as PrintfulService from '../PrintfulService';
 
@@ -20,7 +21,10 @@ describe('PrintfulFulfillmentProvider', () => {
 
   it('submits using a numeric Printful order id', async () => {
     const order = { providerOrderId: '123' } as MerchOrder;
-    await PrintfulFulfillmentProvider.submitOrderForFulfillment(order);
+    await PrintfulFulfillmentProvider.submitOrderForFulfillment(
+      order,
+      TimeRemaining.unlimited()
+    );
     expect(printful.submitOrderForFulfillment).toHaveBeenCalledWith(123);
   });
 });

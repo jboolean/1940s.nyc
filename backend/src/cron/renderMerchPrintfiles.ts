@@ -13,6 +13,7 @@ import {
   uploadPrintfile,
 } from '../business/utils/printfileUtils';
 import { logCountMetric } from '../business/utils/metrics';
+import type TimeRemaining from '../business/utils/TimeRemaining';
 import MerchOrderItem from '../entities/MerchOrderItem';
 import MerchCustomizationOptions, {
   PrintCustomizationOptions,
@@ -22,10 +23,6 @@ import MerchInternalVariant from '../enum/MerchInternalVariant';
 import MerchItemState from '../enum/MerchItemState';
 import MerchOrderState from '../enum/MerchOrderState';
 
-// Small enough that a run keeps inside the Lambda's 300s timeout even when every item is slow, with
-// the rest left for the next run a few minutes later. 2 items x 90s = 180s leaves the other merch
-// steps room to run in the same Lambda.
-const LIMIT = 2;
 // A tote can take up to ~65s before puppeteer's own timeouts give up, and a cold Chromium start
 // comes on top of that, so this leaves room for a slow render that is still working and only
 // catches one that has hung.
@@ -40,7 +37,8 @@ interface RenderedPrintfile {
 }
 
 // The work behind the timeout is not cancelled, so a render that is still running when its slot ends
-// keeps running in the background. It is bounded by the batch size and the invocation ends with it.
+// keeps running in the background. No item starts without time for its own timeout, and the
+// invocation ends with it.
 export async function withTimeout<T>(
   ms: number,
   what: string,
@@ -163,7 +161,9 @@ function render(
 
 // Each item is handled on its own so one failure does not block others. Failures are retried; after
 // MAX_PRINTFILE_ATTEMPTS the item moves to printfile_failed.
-export default async function renderMerchPrintfiles(): Promise<void> {
+export default async function renderMerchPrintfiles(
+  time: TimeRemaining
+): Promise<void> {
   const repository = AppDataSource.getRepository(MerchOrderItem);
   const itemsToRender = await repository
     .createQueryBuilder('item')
@@ -173,10 +173,12 @@ export default async function renderMerchPrintfiles(): Promise<void> {
       canceled: MerchOrderState.CANCELED,
     })
     .orderBy('item.updatedAt', 'ASC')
-    .limit(LIMIT)
     .getMany();
 
   for (const item of itemsToRender) {
+    if (!time.hasTimeFor(RENDER_TIMEOUT_MS)) {
+      break;
+    }
     const label = getMerchLabel(item.internalVariant);
     const options = item.customizationOptions;
     const giveUp = async (reason: string): Promise<void> => {

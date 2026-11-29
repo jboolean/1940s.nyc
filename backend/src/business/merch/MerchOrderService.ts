@@ -17,6 +17,7 @@ import { OrderTemplateData } from '../email/templates/OrderEmailTemplateData';
 import OrderShippedTemplate from '../email/templates/OrderShippedTemplate';
 import * as UserService from '../users/UserService';
 import isProduction from '../utils/isProduction';
+import type TimeRemaining from '../utils/TimeRemaining';
 import { summarizeItems } from './orderSummary';
 import type { CreatedProviderOrder } from './providers/FulfillmentProvider';
 import getFulfillmentProvider, {
@@ -210,7 +211,8 @@ export async function approveOrder(orderId: number): Promise<void> {
 }
 
 export async function submitOrderForFulfillment(
-  orderId: number
+  orderId: number,
+  time: TimeRemaining
 ): Promise<void> {
   const orderRepository = AppDataSource.getRepository(MerchOrder);
   const readyState = getReadyToSubmitState(
@@ -241,7 +243,7 @@ export async function submitOrderForFulfillment(
   try {
     providerOrder = await getFulfillmentProvider(
       order.provider
-    ).submitOrderForFulfillment(order);
+    ).submitOrderForFulfillment(order, time);
   } catch (e) {
     // Nothing was sent, so release the claim and leave the order to be retried.
     await orderRepository

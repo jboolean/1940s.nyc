@@ -12,13 +12,10 @@ import {
 } from '../../whcc/whccShipping';
 import { syncSubmission } from '../../whcc/WhccCallbackService';
 import required from '../../utils/required';
+import type TimeRemaining from '../../utils/TimeRemaining';
 import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
-
-// Submission runs in the five-minute merch cron, which has to fit this alongside rendering inside
-// its Lambda timeout. Submits take up to about 14s.
-const SUBMIT_BUDGET_MS = 20_000;
 
 // WHCC has no draft orders. Nothing is created until submit.
 const WhccFulfillmentProvider: FulfillmentProvider = {
@@ -37,7 +34,8 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
   },
 
   async submitOrderForFulfillment(
-    order: MerchOrder
+    order: MerchOrder,
+    time: TimeRemaining
   ): Promise<CreatedProviderOrder> {
     if (order.providerOrderId) {
       return {};
@@ -45,10 +43,9 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
 
     // A retry has a different body, so the idempotency key does not match. Look up the earlier
     // submission by reference instead.
-    const deadline = Date.now() + SUBMIT_BUDGET_MS;
     const { submissions } = await WhccClient.listSubmissions(
       { reference: getWhccReference(order.id) },
-      deadline
+      time
     );
     if (submissions.length) {
       return { providerOrderId: submissions[0].id };
@@ -56,14 +53,14 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
 
     const built = await buildConfiguredProducts(
       buildWhccConfiguredProducts(order),
-      deadline
+      time
     );
     const submission = buildWhccSubmission(
       order,
       built.map((b) => b.configuredProductId)
     );
 
-    const calculation = await WhccClient.calculate(submission, deadline);
+    const calculation = await WhccClient.calculate(submission, time);
     if (!calculation.validation.isValidForSubmit) {
       throw new Error(`WHCC says order ${order.id} is not valid to submit`);
     }
@@ -71,7 +68,7 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
     const { id } = await WhccClient.submit(
       submission,
       getWhccReference(order.id),
-      deadline
+      time
     );
     return { providerOrderId: id };
   },

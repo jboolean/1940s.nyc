@@ -3,6 +3,7 @@ import MerchItemState from '../enum/MerchItemState';
 import MerchOrderState from '../enum/MerchOrderState';
 import { colorizePhotoAtFullResolution } from '../business/color/ColorService';
 import renderToteBag from '../business/merch/renderToteBag';
+import TimeRemaining from '../business/utils/TimeRemaining';
 import renderMerchPrintfiles, {
   MAX_PRINTFILE_ATTEMPTS,
   withTimeout,
@@ -118,7 +119,7 @@ describe('renderMerchPrintfiles', () => {
       .mocked(colorizePhotoAtFullResolution)
       .mockResolvedValue(Buffer.from('jpg'));
 
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(update).toHaveBeenCalledWith(1, {
       state: MerchItemState.PRINTFILE_FAILED,
@@ -137,7 +138,7 @@ describe('renderMerchPrintfiles', () => {
     };
     getMany.mockResolvedValue([unknown]);
 
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(renderToteBag).not.toHaveBeenCalled();
     expect(update).toHaveBeenCalledWith(5, {
@@ -173,7 +174,7 @@ describe('renderMerchPrintfiles', () => {
 
   it('renders a tote and a print, uploading each with its own extension', async () => {
     getMany.mockResolvedValue([toteItem(1), printItem(2, false)]);
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(renderToteBag).toHaveBeenCalledTimes(1);
     expect(uploadPrintfile).toHaveBeenCalledWith(1, 'png', expect.any(Buffer));
@@ -192,7 +193,7 @@ describe('renderMerchPrintfiles', () => {
     jest
       .mocked(colorizePhotoAtFullResolution)
       .mockResolvedValue(Buffer.from('jpg'));
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(uploadPrintfile).toHaveBeenCalledWith(3, 'jpg', expect.any(Buffer));
   });
@@ -202,7 +203,7 @@ describe('renderMerchPrintfiles', () => {
     jest
       .mocked(colorizePhotoAtFullResolution)
       .mockRejectedValue(new Error('palette down'));
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     const firstUpdate = update.mock.calls[0] as [number, object];
     expect(firstUpdate[0]).toBe(1);
@@ -217,7 +218,7 @@ describe('renderMerchPrintfiles', () => {
 
   it('moves an item to printfile_failed once its attempts are used up', async () => {
     getMany.mockResolvedValue([printItem(1, true, MAX_PRINTFILE_ATTEMPTS)]);
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
     expect(colorizePhotoAtFullResolution).not.toHaveBeenCalled();
     expect(update).toHaveBeenCalledWith(1, {
       state: MerchItemState.PRINTFILE_FAILED,
@@ -232,7 +233,7 @@ describe('renderMerchPrintfiles', () => {
     delete unprintable.customizationOptions;
     getMany.mockResolvedValue([unprintable]);
 
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(update).toHaveBeenCalledWith(3, {
       state: MerchItemState.PRINTFILE_FAILED,
@@ -251,7 +252,7 @@ describe('renderMerchPrintfiles', () => {
     };
     getMany.mockResolvedValue([mismatched]);
 
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(renderToteBag).not.toHaveBeenCalled();
     expect(update).toHaveBeenCalledWith(4, {
@@ -270,16 +271,27 @@ describe('renderMerchPrintfiles', () => {
     };
     getMany.mockResolvedValue([mismatched]);
 
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
 
     expect(update).toHaveBeenCalledWith(6, {
       printfileError: 'Error: Print item does not carry print options',
     });
   });
 
+  it('leaves an item for the next run when the time remaining does not fit its render', async () => {
+    getMany.mockResolvedValue([toteItem(1)]);
+
+    await renderMerchPrintfiles(
+      TimeRemaining.forLambda({ getRemainingTimeInMillis: () => 1_000 })
+    );
+
+    expect(renderToteBag).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it('queries only customized items from orders that are not canceled', async () => {
     getMany.mockResolvedValue([]);
-    await renderMerchPrintfiles();
+    await renderMerchPrintfiles(TimeRemaining.unlimited());
     expect(qb.where).toHaveBeenCalledWith({ state: MerchItemState.CUSTOMIZED });
     expect(qb.andWhere).toHaveBeenCalledWith('order.state != :canceled', {
       canceled: MerchOrderState.CANCELED,

@@ -27,10 +27,12 @@ async function setup(): Promise<void> {
   });
 }
 
-const withSetup = (impl: () => Promise<void>): (() => Promise<void>) => {
-  return async () => {
+const withSetup = <Args extends unknown[]>(
+  impl: (...args: Args) => Promise<void>
+): ((...args: Args) => Promise<void>) => {
+  return async (...args) => {
     await setup();
-    await impl();
+    await impl(...args);
   };
 };
 

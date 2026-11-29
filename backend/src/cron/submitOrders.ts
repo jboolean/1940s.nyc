@@ -4,22 +4,25 @@ import getFulfillmentProvider, {
   getProvidersWithoutReview,
   getProvidersWithStatusSync,
 } from '../business/merch/providers/getFulfillmentProvider';
+import type TimeRemaining from '../business/utils/TimeRemaining';
 import { AppDataSource } from '../createConnection';
 import MerchOrder from '../entities/MerchOrder';
 import MerchOrderFulfillmentState from '../enum/MerchOrderFulfillmentState';
 import MerchOrderState from '../enum/MerchOrderState';
 
-// The merch cron shares one 300s Lambda timeout across its steps, and rendering can take
-// 2 items x 90s = 180s. One order at WHCC's 20s budget brings that to 200s, leaving about 100s for
-// the status sync, startup and printers without a submit budget. The next order waits for the
-// next run five minutes later.
-const LIMIT = 1;
+// An allowance, not a measured maximum: WHCC stops itself when the time remaining runs out, but the
+// Prodigi and Printful clients have no request timeout.
+const SUBMIT_WORST_CASE_MS = 60_000;
+// One status read from the printer.
+const SYNC_WORST_CASE_MS = 15_000;
+// Bounds how many printer status reads one run makes, rather than how long it takes.
+const SYNC_BATCH_SIZE = 20;
 const MAX_SUBMIT_ATTEMPTS = 5;
 
 // Sends reviewed orders, and those of any provider that needs no review, to the printer. A failed
 // submission returns to waiting and is retried on later runs until MAX_SUBMIT_ATTEMPTS, after
 // which it is left for a person; the admin exceptions page raises it from the first failure.
-export async function submitPendingOrders(): Promise<void> {
+export async function submitPendingOrders(time: TimeRemaining): Promise<void> {
   const underLimit = Or(IsNull(), LessThan(MAX_SUBMIT_ATTEMPTS));
   const orders = await AppDataSource.getRepository(MerchOrder).find({
     where: [
@@ -31,13 +34,15 @@ export async function submitPendingOrders(): Promise<void> {
       },
     ],
     order: { updatedAt: 'ASC' },
-    take: LIMIT,
   });
 
   for (const order of orders) {
+    if (!time.hasTimeFor(SUBMIT_WORST_CASE_MS)) {
+      break;
+    }
     try {
       console.log('[merch] Submitting order', order.id);
-      await MerchOrderService.submitOrderForFulfillment(order.id);
+      await MerchOrderService.submitOrderForFulfillment(order.id, time);
     } catch (e) {
       console.error(`[merch-alert] failed to submit order ${order.id}`, e);
     }
@@ -45,7 +50,7 @@ export async function submitPendingOrders(): Promise<void> {
 }
 
 // Catches missed callbacks. Also the only status update when the printer cannot reach us (local dev).
-export async function syncSubmittedOrders(): Promise<void> {
+export async function syncSubmittedOrders(time: TimeRemaining): Promise<void> {
   const repository = AppDataSource.getRepository(MerchOrder);
   const orders = await repository
     .createQueryBuilder('order')
@@ -64,10 +69,13 @@ export async function syncSubmittedOrders(): Promise<void> {
       }
     )
     .orderBy('order.updatedAt', 'ASC')
-    .limit(20)
+    .limit(SYNC_BATCH_SIZE)
     .getMany();
 
   for (const order of orders) {
+    if (!time.hasTimeFor(SYNC_WORST_CASE_MS)) {
+      break;
+    }
     const providerOrderId = order.providerOrderId as string;
     try {
       await getFulfillmentProvider(order.provider).syncSubmittedOrder?.(
