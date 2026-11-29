@@ -131,8 +131,8 @@ functions:
     events:
       - schedule: rate(1 minute)
     timeout: 900
-  renderMerchPrintfiles:
-    handler: renderMerchPrintfiles.handler
+  merchCron:
+    handler: merchCron.handler
     events:
       - schedule: rate(5 minutes)
     timeout: 300
@@ -183,4 +183,4 @@ custom:
     uploadGitMetadata: false
     addLayers: true
     exclude:
-      - renderMerchPrintfiles
+      - merchCron
