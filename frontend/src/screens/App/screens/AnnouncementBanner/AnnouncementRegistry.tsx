@@ -7,6 +7,15 @@ import Announcment from './Announcement';
 
 const ANNOUNCEMENTS_REGISTRY: Announcment[] = [
   {
+    id: 'prints-holiday-2026',
+    expiresAt: new Date('2026-12-18'),
+    render: () => (
+      <>
+        Gift idea: Click <i>Order Print</i> on your favorite photo
+      </>
+    ),
+  },
+  {
     id: 'tote-2026-08',
     expiresAt: new Date('2026-12-01'),
     render: () => (
