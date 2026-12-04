@@ -103,7 +103,7 @@ export interface Submission {
   totalPrice?: WhccTotalPrice;
 }
 
-interface WhccMoney {
+export interface WhccMoney {
   value: string;
   code: string;
 }
