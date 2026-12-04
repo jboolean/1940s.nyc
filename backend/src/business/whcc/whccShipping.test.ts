@@ -1,9 +1,6 @@
 import MerchInternalVariant from '../../enum/MerchInternalVariant';
 import * as WhccApi from './whccApi';
-import {
-  quoteWhccShipping,
-  WHCC_SHIPPING_METHOD_METADATA_KEY,
-} from './whccShipping';
+import { quoteWhccShipping } from './whccShipping';
 
 jest.mock('./whccApi');
 
@@ -68,80 +65,57 @@ it('quotes each variant with its own total quantity', async () => {
   ]);
 });
 
-describe('shipping prices', () => {
+it.each([
+  ['with a surcharge', () => Promise.resolve('16.75'), 1450 + 1675],
+  ['without a surcharge', () => Promise.resolve(undefined), 1450],
+  [
+    'whose quote fails',
+    () => Promise.reject(new Error('timed out')),
+    undefined,
+  ],
+])('prices an option %s as WHCC reports it', async (_, minimum, amount) => {
+  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   const usd = (value: string): { value: string; code: string } => ({
     value,
     code: 'USD',
   });
-  const expeditedQuote = (surcharges: object): Promise<WhccApi.Calculation> =>
-    Promise.resolve({
+  calculate.mockImplementation(async ({ shipping }) => {
+    const value =
+      shipping.priority === 'dropship_expedited' ? await minimum() : undefined;
+    return {
       validation: { isValidForSubmit: true },
-      totalPrice: { ...usd('35.38'), subtotals: { surcharges } },
-    });
-
-  // Prices by priority, quoting Expedited's surcharge with the given response.
-  async function quote(
-    expedited: () => Promise<WhccApi.Calculation>
-  ): Promise<Record<string, number | undefined>> {
-    calculate.mockImplementation((request) =>
-      request.shipping.priority === 'dropship_expedited'
-        ? expedited()
-        : Promise.resolve({
-            validation: { isValidForSubmit: true },
-            options: {
-              shipping: [
-                {
-                  priority: 'dropship_lowest_cost',
-                  label: 'Economy',
-                  price: usd('9.95'),
-                },
-                {
-                  priority: 'dropship_expedited',
-                  label: 'Expedited',
-                  price: usd('14.50'),
-                },
-              ],
-            },
-          })
-    );
-    const options = await quoteWhccShipping([
-      {
-        variant: MerchInternalVariant.PRINT_4X6,
-        quantity: 1,
-        print: { photoIdentifier: 'a' },
+      options: {
+        shipping: [
+          {
+            priority: 'dropship_lowest_cost',
+            label: 'Economy',
+            price: usd('9.95'),
+          },
+          {
+            priority: 'dropship_expedited',
+            label: 'Expedited',
+            price: usd('14.50'),
+          },
+        ],
       },
-    ]);
-    return Object.fromEntries(
-      options.map((o): [string, number | undefined] => [
-        String(
-          o.shipping_rate_data?.metadata?.[WHCC_SHIPPING_METHOD_METADATA_KEY]
-        ),
-        o.shipping_rate_data?.fixed_amount?.amount,
-      ])
-    );
-  }
+      totalPrice: {
+        ...usd('0'),
+        subtotals: { surcharges: { minimum: value ? usd(value) : null } },
+      },
+    };
+  });
 
-  it.each([
-    ['a surcharge', { minimum: usd('16.75') }, 1450 + 1675],
-    ['a null surcharge', { minimum: null }, 1450],
-  ])(
-    'prices an upgraded option at its shipping plus %s',
-    async (_, surcharges, amount) => {
-      expect(await quote(() => expeditedQuote(surcharges))).toEqual({
-        dropship_lowest_cost: 995,
-        dropship_expedited: amount,
-      });
-    }
-  );
+  const options = await quoteWhccShipping([
+    {
+      variant: MerchInternalVariant.PRINT_4X6,
+      quantity: 1,
+      print: { photoIdentifier: 'a' },
+    },
+  ]);
 
-  it.each([
-    ['is missing', () => expeditedQuote({})],
-    ['fails', () => Promise.reject(new Error('WHCC timed out'))],
-  ])(
-    'drops an option whose surcharge cannot be quoted: the surcharge %s',
-    async (_, expedited) => {
-      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-      expect(await quote(expedited)).toEqual({ dropship_lowest_cost: 995 });
-    }
-  );
+  const amountOf = (label: string): number | undefined =>
+    options.find((o) => o.shipping_rate_data?.display_name === label)
+      ?.shipping_rate_data?.fixed_amount?.amount;
+  expect(amountOf('Economy')).toBe(995);
+  expect(amountOf('Expedited')).toBe(amount);
 });

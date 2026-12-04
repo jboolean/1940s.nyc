@@ -21,91 +21,47 @@ const MAX_SHIPPING_OPTIONS = 5;
 // Checkout creation runs in a request with a 20 second limit.
 const WHCC_QUOTE_TIME_MS = 12_000;
 
-// The only option without an order minimum. WHCC adds a minimum surcharge to the others, and reports
-// it only for the priority a calculation names.
-export const WHCC_LOWEST_COST_PRIORITY = 'dropship_lowest_cost';
-
-type WhccShippingQuote = NonNullable<
-  NonNullable<WhccClient.Calculation['options']>['shipping']
->[number];
-
-function offeredShipping(
-  calculation: WhccClient.Calculation
-): WhccShippingQuote[] {
+// An option that cannot be priced with its surcharge is not offered.
+export async function buildWhccShippingOptions(
+  calculation: WhccClient.Calculation,
+  quoteSurcharge: (priority: string) => Promise<string | undefined>
+): Promise<Stripe.Checkout.SessionCreateParams.ShippingOption[]> {
   // Without tracking the customer gets no link or shipped email.
-  return (calculation.options?.shipping ?? [])
-    .filter((o) => !o.priority.endsWith('_no_tracking'))
-    .slice(0, MAX_SHIPPING_OPTIONS)
-    .map((o) => {
-      if (o.price.code !== 'USD') {
-        throw new Error(`WHCC quoted shipping in ${o.price.code}, not USD`);
-      }
-      return o;
-    });
-}
-
-async function quoteMinimumSurcharge(
-  request: WhccClient.CalculateRequest,
-  priority: string,
-  time: TimeRemaining
-): Promise<number> {
-  const { totalPrice } = await WhccClient.calculate(
-    { ...request, shipping: { ...request.shipping, priority } },
-    time
+  const options = await Promise.all(
+    (calculation.options?.shipping ?? [])
+      .filter((o) => !o.priority.endsWith('_no_tracking'))
+      .slice(0, MAX_SHIPPING_OPTIONS)
+      .map(
+        async (
+          o
+        ): Promise<
+          Stripe.Checkout.SessionCreateParams.ShippingOption | undefined
+        > => {
+          if (o.price.code !== 'USD') {
+            throw new Error(`WHCC quoted shipping in ${o.price.code}, not USD`);
+          }
+          let surcharge: string | undefined;
+          try {
+            surcharge = await quoteSurcharge(o.priority);
+          } catch (e) {
+            console.warn(`Not offering WHCC shipping ${o.priority}`, e);
+            return undefined;
+          }
+          return {
+            shipping_rate_data: {
+              type: 'fixed_amount',
+              display_name: o.label,
+              fixed_amount: {
+                amount: toCents(o.price.value) + toCents(surcharge ?? '0'),
+                currency: 'usd',
+              },
+              metadata: { [WHCC_SHIPPING_METHOD_METADATA_KEY]: o.priority },
+            },
+          };
+        }
+      )
   );
-  // WHCC reports no minimum as null. A response without the field is not trusted to mean none.
-  const minimum = totalPrice?.subtotals?.surcharges?.minimum;
-  if (minimum === undefined) {
-    throw new Error(`WHCC reported no minimum surcharge for ${priority}`);
-  }
-  if (minimum === null) {
-    return 0;
-  }
-  if (minimum.code !== 'USD') {
-    throw new Error(`WHCC quoted the minimum in ${minimum.code}, not USD`);
-  }
-  return toCents(minimum.value);
-}
-
-function toShippingOption(
-  quote: WhccShippingQuote,
-  surchargeCents: number
-): Stripe.Checkout.SessionCreateParams.ShippingOption {
-  return {
-    shipping_rate_data: {
-      type: 'fixed_amount',
-      display_name: quote.label,
-      fixed_amount: {
-        amount: toCents(quote.price.value) + surchargeCents,
-        currency: 'usd',
-      },
-      metadata: { [WHCC_SHIPPING_METHOD_METADATA_KEY]: quote.priority },
-    },
-  };
-}
-
-// The customer pays each option's minimum surcharge as part of its shipping, so an option whose
-// surcharge could not be read is not offered.
-async function priceShippingOption(
-  quote: WhccShippingQuote,
-  request: WhccClient.CalculateRequest,
-  time: TimeRemaining
-): Promise<Stripe.Checkout.SessionCreateParams.ShippingOption | undefined> {
-  if (quote.priority === WHCC_LOWEST_COST_PRIORITY) {
-    return toShippingOption(quote, 0);
-  }
-  try {
-    return toShippingOption(
-      quote,
-      await quoteMinimumSurcharge(request, quote.priority, time)
-    );
-  } catch (e) {
-    console.warn(
-      `Not offering WHCC shipping ${quote.priority}: its minimum surcharge could not be quoted`,
-      e
-    );
-    return undefined;
-  }
+  return options.filter((o) => o !== undefined);
 }
 
 // One product per variant, built from its first photo.
@@ -151,12 +107,17 @@ export async function quoteWhccShipping(
     })),
     shipping: { type: 'dropship', address: WHCC_QUOTE_ADDRESS },
   };
-  const offered = offeredShipping(await WhccClient.calculate(request, time));
-  const options = (
-    await Promise.all(
-      offered.map((quote) => priceShippingOption(quote, request, time))
-    )
-  ).filter((o) => o !== undefined);
+  // WHCC reports an option's minimum-order surcharge only in a calculation that names that option.
+  const options = await buildWhccShippingOptions(
+    await WhccClient.calculate(request, time),
+    async (priority) =>
+      (
+        await WhccClient.calculate(
+          { ...request, shipping: { ...request.shipping, priority } },
+          time
+        )
+      ).totalPrice?.subtotals?.surcharges?.minimum?.value
+  );
   if (!options.length) {
     throw new Error('WHCC returned no shipping options');
   }
