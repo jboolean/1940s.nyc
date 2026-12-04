@@ -10,11 +10,13 @@ import stylesheet from './OrderSummary.less';
 export default function OrderSummary({
   totalCents,
   canOrder,
+  isCheckingOut,
   onAddToCart,
   onCheckout,
 }: {
   totalCents: number;
   canOrder: boolean;
+  isCheckingOut: boolean;
   onAddToCart: () => void;
   onCheckout: () => void;
 }): React.JSX.Element {
@@ -55,7 +57,7 @@ export default function OrderSummary({
           disabled={!canOrder}
           data-testid="print-checkout-button"
         >
-          Continue to Checkout
+          {isCheckingOut ? 'Preparing checkout…' : 'Continue to Checkout'}
         </Button>
       </div>
     </div>

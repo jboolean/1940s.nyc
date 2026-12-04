@@ -282,7 +282,7 @@ export default function PrintCartModal(): React.JSX.Element {
               disabled={isCheckingOut || products === null || hasUnavailable}
               data-testid="print-cart-checkout-button"
             >
-              Continue to Checkout
+              {isCheckingOut ? 'Preparing checkout…' : 'Continue to Checkout'}
             </Button>
           </div>
         )}

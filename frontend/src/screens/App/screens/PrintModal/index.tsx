@@ -114,6 +114,7 @@ export default function PrintModal(): React.JSX.Element {
                   <OrderSummary
                     totalCents={total}
                     canOrder={!isCheckingOut && !!variant && isQuantityValid}
+                    isCheckingOut={isCheckingOut}
                     onAddToCart={addToCart}
                     onCheckout={() => void checkout()}
                   />

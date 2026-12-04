@@ -241,6 +241,19 @@ test('print modal — checkout goes to Stripe', async ({ page }) => {
   await expectStripeRedirect(page);
 });
 
+test('print modal — the checkout button is busy while the session is created', async ({
+  page,
+}) => {
+  await openPrintModal(page, PHOTO_1940);
+  await stubCheckoutSession(page, 1000);
+
+  const button = page.locator('[data-testid="print-checkout-button"]');
+  await button.click();
+  await expect(button).toBeDisabled();
+  await expect(button).toHaveText('Preparing checkout…');
+  await expectStripeRedirect(page);
+});
+
 test('print modal — closing while the session is created does not go to Stripe', async ({
   page,
 }) => {
