@@ -69,21 +69,24 @@ it('quotes each variant with its own total quantity', async () => {
 });
 
 describe('shipping prices', () => {
-  const ITEM = {
-    variant: MerchInternalVariant.PRINT_4X6,
-    quantity: 1,
-    print: { photoIdentifier: 'a' },
-  };
   const usd = (value: string): { value: string; code: string } => ({
     value,
     code: 'USD',
   });
+  const expeditedQuote = (surcharges: object): Promise<WhccApi.Calculation> =>
+    Promise.resolve({
+      validation: { isValidForSubmit: true },
+      totalPrice: { ...usd('35.38'), subtotals: { surcharges } },
+    });
 
-  beforeEach(() => {
-    calculate.mockImplementation((request) => {
-      switch (request.shipping.priority) {
-        case undefined:
-          return Promise.resolve({
+  // Prices by priority, quoting Expedited's surcharge with the given response.
+  async function quote(
+    expedited: () => Promise<WhccApi.Calculation>
+  ): Promise<Record<string, number | undefined>> {
+    calculate.mockImplementation((request) =>
+      request.shipping.priority === 'dropship_expedited'
+        ? expedited()
+        : Promise.resolve({
             validation: { isValidForSubmit: true },
             options: {
               shipping: [
@@ -97,44 +100,48 @@ describe('shipping prices', () => {
                   label: 'Expedited',
                   price: usd('14.50'),
                 },
-                {
-                  priority: 'dropship_one_day_priority',
-                  label: 'Priority One-Day',
-                  price: usd('26.72'),
-                },
               ],
             },
-          });
-        case 'dropship_expedited':
-          return Promise.resolve({
-            validation: { isValidForSubmit: true },
-            totalPrice: {
-              ...usd('35.38'),
-              subtotals: { surcharges: { minimum: usd('16.75') } },
-            },
-          });
-        default:
-          return Promise.reject(new Error('WHCC timed out'));
-      }
-    });
-  });
+          })
+    );
+    const options = await quoteWhccShipping([
+      {
+        variant: MerchInternalVariant.PRINT_4X6,
+        quantity: 1,
+        print: { photoIdentifier: 'a' },
+      },
+    ]);
+    return Object.fromEntries(
+      options.map((o): [string, number | undefined] => [
+        String(
+          o.shipping_rate_data?.metadata?.[WHCC_SHIPPING_METHOD_METADATA_KEY]
+        ),
+        o.shipping_rate_data?.fixed_amount?.amount,
+      ])
+    );
+  }
 
   it.each([
-    ['dropship_lowest_cost', 995],
-    ['dropship_expedited', 1450 + 1675],
-    ['dropship_one_day_priority', undefined],
+    ['a surcharge', { minimum: usd('16.75') }, 1450 + 1675],
+    ['a null surcharge', { minimum: null }, 1450],
   ])(
-    'offers %s at its price plus the minimum surcharge WHCC reports for it',
-    async (priority, amount) => {
+    'prices an upgraded option at its shipping plus %s',
+    async (_, surcharges, amount) => {
+      expect(await quote(() => expeditedQuote(surcharges))).toEqual({
+        dropship_lowest_cost: 995,
+        dropship_expedited: amount,
+      });
+    }
+  );
+
+  it.each([
+    ['is missing', () => expeditedQuote({})],
+    ['fails', () => Promise.reject(new Error('WHCC timed out'))],
+  ])(
+    'drops an option whose surcharge cannot be quoted: the surcharge %s',
+    async (_, expedited) => {
       jest.spyOn(console, 'warn').mockImplementation(() => undefined);
-      const options = await quoteWhccShipping([ITEM]);
-      const option = options.find(
-        (o) =>
-          o.shipping_rate_data?.metadata?.[
-            WHCC_SHIPPING_METHOD_METADATA_KEY
-          ] === priority
-      );
-      expect(option?.shipping_rate_data?.fixed_amount?.amount).toBe(amount);
+      expect(await quote(expedited)).toEqual({ dropship_lowest_cost: 995 });
     }
   );
 });

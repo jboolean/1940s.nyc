@@ -8,6 +8,7 @@ import {
 import * as WhccClient from '../../whcc/whccApi';
 import {
   quoteWhccShipping,
+  WHCC_LOWEST_COST_PRIORITY,
   WHCC_SHIPPING_METHOD_METADATA_KEY,
 } from '../../whcc/whccShipping';
 import { syncSubmission } from '../../whcc/WhccCallbackService';
@@ -24,7 +25,7 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
 
   quoteShippingOptions: quoteWhccShipping,
   shippingMethodMetadataKey: WHCC_SHIPPING_METHOD_METADATA_KEY,
-  defaultShippingMethod: 'dropship_lowest_cost',
+  defaultShippingMethod: WHCC_LOWEST_COST_PRIORITY,
 
   createOrder() {
     return Promise.resolve({});

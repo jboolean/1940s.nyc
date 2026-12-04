@@ -23,7 +23,7 @@ const WHCC_QUOTE_TIME_MS = 12_000;
 
 // The only option without an order minimum. WHCC adds a minimum surcharge to the others, and reports
 // it only for the priority a calculation names.
-const NO_MINIMUM_PRIORITY = 'dropship_lowest_cost';
+export const WHCC_LOWEST_COST_PRIORITY = 'dropship_lowest_cost';
 
 type WhccShippingQuote = NonNullable<
   NonNullable<WhccClient.Calculation['options']>['shipping']
@@ -53,8 +53,12 @@ async function quoteMinimumSurcharge(
     { ...request, shipping: { ...request.shipping, priority } },
     time
   );
+  // WHCC reports no minimum as null. A response without the field is not trusted to mean none.
   const minimum = totalPrice?.subtotals?.surcharges?.minimum;
-  if (!minimum) {
+  if (minimum === undefined) {
+    throw new Error(`WHCC reported no minimum surcharge for ${priority}`);
+  }
+  if (minimum === null) {
     return 0;
   }
   if (minimum.code !== 'USD') {
@@ -87,7 +91,7 @@ async function priceShippingOption(
   request: WhccClient.CalculateRequest,
   time: TimeRemaining
 ): Promise<Stripe.Checkout.SessionCreateParams.ShippingOption | undefined> {
-  if (quote.priority === NO_MINIMUM_PRIORITY) {
+  if (quote.priority === WHCC_LOWEST_COST_PRIORITY) {
     return toShippingOption(quote, 0);
   }
   try {
