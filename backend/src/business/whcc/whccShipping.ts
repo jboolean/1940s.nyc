@@ -18,9 +18,6 @@ const WHCC_QUOTE_ADDRESS = { state: 'NY', country: 'US' };
 // Stripe allows five shipping options per session.
 const MAX_SHIPPING_OPTIONS = 5;
 
-// Checkout creation runs in a request with a 20 second limit.
-const WHCC_QUOTE_TIME_MS = 12_000;
-
 // An option that cannot be priced with its surcharge is not offered.
 export async function buildWhccShippingOptions(
   calculation: WhccClient.Calculation,
@@ -95,7 +92,7 @@ export async function quoteWhccShipping(
       quantity: line.quantity,
     };
   });
-  const time = TimeRemaining.of(WHCC_QUOTE_TIME_MS);
+  const time = TimeRemaining.unlimited();
   const built = await buildConfiguredProductsInOrder(
     lines.map((l) => l.request),
     time
