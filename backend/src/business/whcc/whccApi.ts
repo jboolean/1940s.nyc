@@ -103,7 +103,7 @@ export interface Submission {
   totalPrice?: WhccTotalPrice;
 }
 
-interface WhccMoney {
+export interface WhccMoney {
   value: string;
   code: string;
 }
@@ -112,7 +112,11 @@ interface WhccMoney {
 // are declared.
 export interface WhccTotalPrice extends WhccMoney {
   total?: WhccMoney;
-  subtotals?: { shipping?: WhccMoney; salesTax?: WhccMoney };
+  subtotals?: {
+    shipping?: WhccMoney;
+    salesTax?: WhccMoney;
+    surcharges?: { minimum?: WhccMoney | null };
+  };
 }
 
 export interface Calculation {
@@ -124,6 +128,7 @@ export interface Calculation {
       price: { value: string; code: string };
     }[];
   };
+  totalPrice?: WhccTotalPrice;
 }
 
 // A 401, or a 403 with a { message } body, comes from the gateway (bad key). Any other body is
