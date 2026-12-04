@@ -11,8 +11,9 @@ import {
   WHCC_SHIPPING_METHOD_METADATA_KEY,
 } from '../../whcc/whccShipping';
 import { syncSubmission } from '../../whcc/WhccCallbackService';
+import whccSubmissionToCosts from '../../whcc/whccSubmissionToCosts';
 import required from '../../utils/required';
-import type TimeRemaining from '../../utils/TimeRemaining';
+import TimeRemaining from '../../utils/TimeRemaining';
 import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
@@ -65,19 +66,23 @@ const WhccFulfillmentProvider: FulfillmentProvider = {
       throw new Error(`WHCC says order ${order.id} is not valid to submit`);
     }
 
-    const { id } = await WhccClient.submit(
+    const submitted = await WhccClient.submit(
       submission,
       getWhccReference(order.id),
       time
     );
-    return { providerOrderId: id };
+    return {
+      providerOrderId: submitted.id,
+      costs: whccSubmissionToCosts(submitted),
+    };
   },
 
   syncSubmittedOrder: syncSubmission,
 
   async cancelSubmittedOrder(order: MerchOrder): Promise<void> {
     const submission = await WhccClient.getSubmission(
-      required(order.providerOrderId, 'providerOrderId')
+      required(order.providerOrderId, 'providerOrderId'),
+      TimeRemaining.unlimited()
     );
     for (const whccOrder of submission.orders ?? []) {
       const url = whccOrder.actions?.fulfillment?.url;

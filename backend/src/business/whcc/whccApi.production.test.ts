@@ -9,7 +9,10 @@ describe('whccApi', () => {
     process.env.STAGE = 'production';
     delete process.env.WHCC_SK;
     const { getSubmission } = await import('./whccApi');
-    await expect(getSubmission('s')).rejects.toThrow('WHCC_SK');
+    const { default: TimeRemaining } = await import('../utils/TimeRemaining');
+    await expect(getSubmission('s', TimeRemaining.unlimited())).rejects.toThrow(
+      'WHCC_SK'
+    );
   });
 
   it('follows action links only on the live host in production', async () => {

@@ -1,7 +1,8 @@
 import { AppDataSource } from '../../createConnection';
 import MerchProvider from '../../enum/MerchProvider';
 import EmailService from '../email/EmailService';
-import { onShipmentSent } from './MerchOrderService';
+import MerchOrderFulfillmentState from '../../enum/MerchOrderFulfillmentState';
+import { onPrinterStatusChanged, onShipmentSent } from './MerchOrderService';
 
 jest.mock('../email/EmailService', () => ({
   __esModule: true,
@@ -20,11 +21,13 @@ jest.mock('../users/UserService', () => ({
 
 // Pulled in by the fulfillment providers, neither is used by onShipmentSent.
 jest.mock('../utils/printfulApi', () => ({}));
+jest.mock('../../third-party/stripe', () => ({}));
 jest.mock('../whcc/whccApi', () => ({}));
 
 interface FakeOrder {
   id: number;
   providerOrderId: string;
+  fulfillmentState?: MerchOrderFulfillmentState;
   trackingUrl: string | null;
   emailedTrackingUrl: string | null;
 }
@@ -239,4 +242,17 @@ it('propagates the send error even when clearing the write fails', async () => {
     new Error('the database is unreachable')
   );
   reported.mockRestore();
+});
+
+it('returns the order on a status refresh that changes nothing, so costs can still be recorded', async () => {
+  const order = addOrder('sub_unchanged');
+  order.fulfillmentState = MerchOrderFulfillmentState.IN_PROGRESS;
+
+  await expect(
+    onPrinterStatusChanged(
+      MerchProvider.WHCC,
+      'sub_unchanged',
+      MerchOrderFulfillmentState.IN_PROGRESS
+    )
+  ).resolves.toBe(order);
 });

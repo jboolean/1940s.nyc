@@ -1,13 +1,18 @@
 import MerchProvider from '../../enum/MerchProvider';
 import * as MerchOrderService from '../merch/MerchOrderService';
+import TimeRemaining from '../utils/TimeRemaining';
 import * as WhccClient from './whccApi';
+import whccSubmissionToCosts from './whccSubmissionToCosts';
 import whccSubmissionToFulfillmentState from './WhccToMerchOrderStatusMap';
 
 // Re-reads the submission from WHCC and applies its status.
-export async function syncSubmission(submissionId: string): Promise<void> {
-  const submission = await WhccClient.getSubmission(submissionId);
+export async function syncSubmission(
+  submissionId: string,
+  time: TimeRemaining
+): Promise<void> {
+  const submission = await WhccClient.getSubmission(submissionId, time);
 
-  await MerchOrderService.onPrinterStatusChanged(
+  const order = await MerchOrderService.onPrinterStatusChanged(
     MerchProvider.WHCC,
     submissionId,
     whccSubmissionToFulfillmentState(submission)
@@ -26,6 +31,12 @@ export async function syncSubmission(submissionId: string): Promise<void> {
       trackingUrl
     );
   }
+
+  // Sales tax is settled only after the order is placed, so the costs are recorded again here.
+  const costs = whccSubmissionToCosts(submission);
+  if (order && costs) {
+    await MerchOrderService.onFulfillmentCostsReported(order, costs);
+  }
 }
 
 // The webhook route checks the signature. Only the ConfirmationId is used.
@@ -34,9 +45,10 @@ export async function handleEvent(event: {
   confirmationId: string;
   sequenceNumber: string;
 }): Promise<void> {
-  const { submissions } = await WhccClient.listSubmissions({
-    confirmationId: event.confirmationId,
-  });
+  const { submissions } = await WhccClient.listSubmissions(
+    { confirmationId: event.confirmationId },
+    TimeRemaining.unlimited()
+  );
   console.log(
     `WHCC event ${event.eventType} ${event.confirmationId} ${event.sequenceNumber} ->`,
     submissions.length
@@ -51,6 +63,6 @@ export async function handleEvent(event: {
     return;
   }
   for (const { id } of submissions) {
-    await syncSubmission(id);
+    await syncSubmission(id, TimeRemaining.unlimited());
   }
 }

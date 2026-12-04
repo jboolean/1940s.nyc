@@ -123,10 +123,11 @@ export async function addItemToOrder(item: MerchOrderItem): Promise<void> {
 
 export async function submitOrderForFulfillment(
   printfulOrderId: number
-): Promise<void> {
-  await confirmOrder({
+): Promise<PrintfulOrder | undefined> {
+  const confirmed = await confirmOrder({
     path: {
       order_id: printfulOrderId,
     },
   });
+  return confirmed.data?.data;
 }

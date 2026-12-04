@@ -3,6 +3,7 @@ import { AppDataSource } from '../../createConnection';
 import MerchOrder from '../../entities/MerchOrder';
 import MerchProvider from '../../enum/MerchProvider';
 import * as MerchOrderService from '../merch/MerchOrderService';
+import prodigiOrderToCosts from './prodigiOrderToCosts';
 import * as ProdigiService from './ProdigiService';
 import prodigiOrderToFulfillmentState from './ProdigiToMerchOrderStatusMap';
 
@@ -61,6 +62,12 @@ export async function handleOrderCallback(
         shipment.tracking.url
       );
     }
+  }
+
+  // Charges usually appear only after the order is created, so they are recorded from here.
+  const costs = prodigiOrderToCosts(prodigiOrder);
+  if (costs) {
+    await MerchOrderService.onFulfillmentCostsReported(merchOrder, costs);
   }
   return true;
 }

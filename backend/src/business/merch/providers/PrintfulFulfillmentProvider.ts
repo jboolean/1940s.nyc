@@ -7,6 +7,7 @@ import {
   PRINTFUL_SHIPPING_METHOD_METADATA_KEY,
   quotePrintfulShipping,
 } from '../printfulShipping';
+import printfulOrderToCosts from '../printfulOrderToCosts';
 import * as PrintfulService from '../PrintfulService';
 import FulfillmentProvider, {
   CreatedProviderOrder,
@@ -42,10 +43,18 @@ const PrintfulFulfillmentProvider: FulfillmentProvider = {
   async submitOrderForFulfillment(
     order: MerchOrder
   ): Promise<CreatedProviderOrder> {
-    await PrintfulService.submitOrderForFulfillment(
+    const confirmed = await PrintfulService.submitOrderForFulfillment(
       Number(required(order.providerOrderId, 'providerOrderId'))
     );
-    return {};
+    // Printful sends no costs after confirmation, so costs still being calculated are not recorded.
+    const costs = confirmed && printfulOrderToCosts(confirmed);
+    if (!costs) {
+      console.warn(
+        '[merch] Printful had no final costs at confirmation',
+        order.id
+      );
+    }
+    return { costs };
   },
 };
 

@@ -1,5 +1,6 @@
 import { AxiosError, type AxiosResponse } from 'axios';
 import { getV1CommerceSubmissionsSubmissionid } from '../../third-party/whcc/client/sdk.gen';
+import TimeRemaining from '../utils/TimeRemaining';
 import { getSubmission, WhccApiError } from './whccApi';
 
 jest.mock('../../third-party/whcc/client/sdk.gen', () => ({
@@ -30,19 +31,21 @@ beforeEach(() => {
 
 it('tells a gateway key rejection from Problem Details, and never rethrows the request config', async () => {
   reject(403, { message: 'Forbidden' });
-  await expect(getSubmission('s')).rejects.toMatchObject({
+  await expect(
+    getSubmission('s', TimeRemaining.unlimited())
+  ).rejects.toMatchObject({
     status: 403,
     gatewayMessage: 'Forbidden',
   });
 
   reject(409, { title: 'Conflict', code: 'submission.idempotency_conflict' });
-  const error = (await getSubmission('s').catch(
+  const error = (await getSubmission('s', TimeRemaining.unlimited()).catch(
     (e: unknown) => e
   )) as WhccApiError;
   expect(error.problem?.code).toBe('submission.idempotency_conflict');
 
   send.mockRejectedValue(new AxiosError('timeout', 'ECONNABORTED'));
-  const timeout = (await getSubmission('s').catch(
+  const timeout = (await getSubmission('s', TimeRemaining.unlimited()).catch(
     (e: unknown) => e
   )) as WhccApiError;
   expect(timeout).toBeInstanceOf(WhccApiError);
