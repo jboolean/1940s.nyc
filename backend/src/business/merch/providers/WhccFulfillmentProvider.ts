@@ -1,4 +1,6 @@
 import MerchOrder from '../../../entities/MerchOrder';
+import required from '../../utils/required';
+import TimeRemaining from '../../utils/TimeRemaining';
 import { buildConfiguredProducts } from '../../whcc/buildConfiguredProducts';
 import {
   buildWhccConfiguredProducts,
@@ -6,21 +8,19 @@ import {
   getWhccReference,
 } from '../../whcc/buildWhccSubmission';
 import * as WhccClient from '../../whcc/whccApi';
+import { syncSubmission } from '../../whcc/WhccCallbackService';
 import {
   quoteWhccShipping,
   WHCC_SHIPPING_METHOD_METADATA_KEY,
 } from '../../whcc/whccShipping';
-import { syncSubmission } from '../../whcc/WhccCallbackService';
 import whccSubmissionToCosts from '../../whcc/whccSubmissionToCosts';
-import required from '../../utils/required';
-import TimeRemaining from '../../utils/TimeRemaining';
 import FulfillmentProvider, {
   CreatedProviderOrder,
 } from './FulfillmentProvider';
 
 // WHCC has no draft orders. Nothing is created until submit.
 const WhccFulfillmentProvider: FulfillmentProvider = {
-  requiresReview: true,
+  requiresReview: false,
 
   quoteShippingOptions: quoteWhccShipping,
   shippingMethodMetadataKey: WHCC_SHIPPING_METHOD_METADATA_KEY,
