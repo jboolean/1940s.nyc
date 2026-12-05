@@ -17,7 +17,7 @@ interface MerchVariantInfo {
 const article = (width: number): string => (width === 8 ? 'An' : 'A');
 
 const lustrePhotoPrintDescription = (width: number, height: number): string =>
-  `${article(width)} ${width}x${height}" paper print, professionally printed on archival semi-gloss lustre paper using a silver halide chemical process.`;
+  `${article(width)} ${width}x${height}" paper print, professionally printed with a silver halide process on archival semi-gloss lustre paper.`;
 
 const WALL_HANGER_BACK = 'Arrives with a wire hanger, ready to hang.';
 const EASEL_BACK = 'Has an easel back so it stands on a desk or table.';

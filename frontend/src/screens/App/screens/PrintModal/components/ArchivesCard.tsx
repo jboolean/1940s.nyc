@@ -3,18 +3,18 @@ import React from 'react';
 import { API_BASE } from 'utils/apiConstants';
 
 import ExternalIcon from 'shared/components/ExternalIcon';
+import type { Photo } from 'shared/utils/photosApi';
 import recordEvent from 'shared/utils/recordEvent';
 import { ORDER_PRINT_EXTERNAL_LINK_MESSAGE } from '../archivesLink';
 import stylesheet from './ArchivesCard.less';
 
 export default function ArchivesCard({
   photoIdentifier,
-  isOnlyOption,
+  collection,
   className,
 }: {
   photoIdentifier: string;
-  // True for 1980s photos, which can only be ordered from the Municipal Archives.
-  isOnlyOption: boolean;
+  collection: Photo['collection'] | undefined;
   className?: string;
 }): React.JSX.Element {
   return (
@@ -33,7 +33,7 @@ export default function ArchivesCard({
         return true;
       }}
     >
-      {!isOnlyOption && (
+      {collection !== '1980' && (
         <div className={stylesheet.archivesLabel}>Alternative</div>
       )}
       <div className={stylesheet.archivesTitle}>
@@ -43,7 +43,7 @@ export default function ArchivesCard({
       <div>
         Click here to order directly from the Archives instead of from{' '}
         <i>1940s.nyc</i>.{' '}
-        {isOnlyOption && (
+        {collection === '1980' && (
           <>
             Photos from the 1980s collection are only available from the
             Municipal Archives.{' '}
@@ -54,6 +54,13 @@ export default function ArchivesCard({
           luster inkjet paper. Fulfillment time is three to six weeks, but may
           vary.{' '}
         </>
+        {collection === '1980' && (
+          <>
+            Most 80s images on this site are Laserdisc video stills, and are
+            much lower quality than the camera negative from which a print would
+            be made.{' '}
+          </>
+        )}
         <>
           <i>1940s.nyc</i> is not affiliated with the Municipal Archives and
           cannot help with orders placed directly from the Municipal Archives.

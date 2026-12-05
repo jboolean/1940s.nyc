@@ -125,7 +125,7 @@ export default function PrintModal(): React.JSX.Element {
             {photoIdentifier && (
               <ArchivesCard
                 photoIdentifier={photoIdentifier}
-                isOnlyOption={photo !== null && photo.collection !== '1940'}
+                collection={photo?.collection}
                 className={stylesheet.archives}
               />
             )}
