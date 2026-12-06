@@ -201,7 +201,7 @@ const FULFILLMENT_COST_METADATA_KEYS: Record<keyof FulfillmentCosts, string> = {
   tax: 'fulfillment-tax',
 };
 
-// Stripe's defaults of 80 seconds and two retries could use up a scheduled run.
+// Stripe's defaults of 80 seconds and two retries would stall a scheduled run or an admin request.
 const STRIPE_REQUEST_OPTIONS = { timeout: 10_000, maxNetworkRetries: 0 };
 // A session read and a payment intent update.
 export const RECORD_COSTS_WORST_CASE_MS = 2 * STRIPE_REQUEST_OPTIONS.timeout;
@@ -407,6 +407,7 @@ export async function cancelOrder(orderId: number): Promise<void> {
       throw new BadRequest('The printer can no longer cancel this order');
     }
     order.fulfillmentState = MerchOrderFulfillmentState.CANCELED;
+    await orderRepository.save(order);
   } else if (
     ![
       MerchOrderFulfillmentState.DRAFT,
@@ -418,7 +419,25 @@ export async function cancelOrder(orderId: number): Promise<void> {
     // Printful has not built canceling into their v2 API yet.
     throw new BadRequest('Cannot cancel order that is already submitted');
   }
-  // TODO does this need to refund?
+  // Gift orders come from tip checkouts, where the gift is a $0 line, so this refunds the whole tip
+  // for a one-time gift and throws for a monthly one, whose subscription session has no payment
+  // intent. Gifts are off while GIFT_REGISTRY is empty; revisit this if they come back.
+  const session = await stripe.checkout.sessions.retrieve(
+    order.stripeCheckoutSessionId,
+    {},
+    STRIPE_REQUEST_OPTIONS
+  );
+  const paymentIntent = session.payment_intent;
+  if (typeof paymentIntent !== 'string') {
+    throw new Error('The checkout session has no payment intent');
+  }
+  await stripe.refunds.create(
+    { payment_intent: paymentIntent },
+    {
+      ...STRIPE_REQUEST_OPTIONS,
+      idempotencyKey: `merch-order-${order.id}-cancel-refund`,
+    }
+  );
   order.state = MerchOrderState.CANCELED;
   await orderRepository.save(order);
 }
