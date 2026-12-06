@@ -4,7 +4,11 @@ import {
   MerchInternalVariant,
 } from 'shared/utils/merch/Order';
 import { getPhoto, Photo } from 'shared/utils/photosApi';
-import recordEvent from 'shared/utils/recordEvent';
+import {
+  CHECKOUT_SESSION_ID_QUERY,
+  recordBeginCheckout,
+  recordEcommerceEvent,
+} from 'shared/utils/recordEvent';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import usePrintCartStore from '../../PrintCart/stores/PrintCartStore';
@@ -102,17 +106,21 @@ const usePrintCheckoutStore = create(
             }
           }
           if (request !== latestRequest) return;
+          const defaultProduct =
+            products.find((p) => p.variant === DEFAULT_PRINT_VARIANT) ??
+            products[0];
           set((draft) => {
             draft.photo = photo;
             draft.products = products;
-            draft.variant =
-              products.find((p) => p.variant === DEFAULT_PRINT_VARIANT)
-                ?.variant ??
-              products[0]?.variant ??
-              null;
+            draft.variant = defaultProduct?.variant ?? null;
             draft.errorMessage = errorMessage;
             draft.isLoading = false;
           });
+          if (defaultProduct) {
+            recordEcommerceEvent('view_item', [
+              { ...defaultProduct, quantity: 1 },
+            ]);
+          }
         })
         .catch((err: unknown) => {
           console.error('Error loading photo', err);
@@ -154,8 +162,9 @@ const usePrintCheckoutStore = create(
     },
 
     addToCart: () => {
-      const { photo, variant, quantity, colorize } = get();
+      const { photo, variant, quantity, colorize, products } = get();
       if (!photo || !variant) return;
+      const product = products.find((p) => p.variant === variant);
       if (usePrintCartStore.getState().isCheckingOut) {
         set((draft) => {
           draft.errorMessage =
@@ -168,7 +177,7 @@ const usePrintCheckoutStore = create(
         variant,
         quantity,
         colorize,
-        label: get().products.find((p) => p.variant === variant)?.label,
+        label: product?.label,
       });
       if (!added) {
         set((draft) => {
@@ -177,7 +186,9 @@ const usePrintCheckoutStore = create(
         });
         return;
       }
-      recordEvent({ category: 'Prints', action: 'Click Add To Cart' });
+      if (product) {
+        recordEcommerceEvent('add_to_cart', [{ ...product, quantity }]);
+      }
       get().close();
     },
 
@@ -192,18 +203,13 @@ const usePrintCheckoutStore = create(
         draft.errorMessage = null;
       });
       try {
-        const price = products.find((p) => p.variant === variant)?.priceAmount;
-        recordEvent({
-          category: 'Prints',
-          action: 'Click Checkout',
-          label: 'modal',
-          value: price ? price * quantity : undefined,
-        });
+        const product = products.find((p) => p.variant === variant);
+        if (product) recordBeginCheckout([{ ...product, quantity }]);
 
         const base = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
         const url = await createPrintCheckoutSession(
           [{ photoIdentifier: photo.identifier, variant, quantity, colorize }],
-          `${base}?noWelcome=&printSuccess=${window.location.hash}`,
+          `${base}?noWelcome=&printSuccess=&${CHECKOUT_SESSION_ID_QUERY}${window.location.hash}`,
           `${base}?noWelcome=${window.location.hash}`
         );
         // Closing the modal while the session is being created would otherwise still send the

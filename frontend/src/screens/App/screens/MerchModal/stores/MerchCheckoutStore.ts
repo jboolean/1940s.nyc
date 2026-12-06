@@ -1,5 +1,9 @@
 import { MerchInternalVariant } from 'shared/utils/merch/Order';
-import recordEvent from 'shared/utils/recordEvent';
+import {
+  CHECKOUT_SESSION_ID_QUERY,
+  recordBeginCheckout,
+  recordEcommerceEvent,
+} from 'shared/utils/recordEvent';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import useLoginStore from '../../../../../shared/stores/LoginStore';
@@ -56,6 +60,10 @@ const useMerchCheckoutStore = create(
               draft.productQuantities[product.variant] = 1;
             });
           });
+          recordEcommerceEvent(
+            'view_item',
+            products.map((product) => ({ ...product, quantity: 1 }))
+          );
         })
         .catch((err: unknown) => {
           set((draft) => {
@@ -96,14 +104,14 @@ const useMerchCheckoutStore = create(
           return;
         }
 
-        const items = availableProducts
+        const lines = availableProducts
           .filter((product) => productQuantities[product.variant] > 0)
           .map((product) => ({
-            variant: product.variant,
+            ...product,
             quantity: productQuantities[product.variant],
           }));
 
-        if (items.length === 0) {
+        if (lines.length === 0) {
           set((draft) => {
             draft.errorMessage = 'Please select at least one item';
             draft.isCheckingOut = false;
@@ -111,23 +119,16 @@ const useMerchCheckoutStore = create(
           return;
         }
 
-        const totalAmountMinorUnits = items.reduce((total, item) => {
-          const product = availableProducts.find(
-            (p) => p.variant === item.variant
-          );
-          return total + (product?.priceAmount ?? 0) * item.quantity;
-        }, 0);
+        recordBeginCheckout(lines);
 
-        recordEvent({
-          category: 'Merch',
-          action: 'Click Checkout',
-          value: totalAmountMinorUnits,
-        });
-
-        const successUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?noWelcome=&tipSuccess=${window.location.hash}`;
+        const successUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?noWelcome=&merchSuccess=&${CHECKOUT_SESSION_ID_QUERY}${window.location.hash}`;
         const cancelUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?noWelcome=&openMerch=${window.location.hash}`;
 
-        await redirectToCheckout(items, successUrl, cancelUrl);
+        await redirectToCheckout(
+          lines.map(({ variant, quantity }) => ({ variant, quantity })),
+          successUrl,
+          cancelUrl
+        );
       } catch (error) {
         set((draft) => {
           // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access

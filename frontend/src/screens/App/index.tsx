@@ -22,6 +22,10 @@ import AllStories from './screens/AllStories';
 import Outtakes from './screens/Outtakes';
 
 import useLoginStore from 'shared/stores/LoginStore';
+import {
+  CHECKOUT_SESSION_ID_PARAM,
+  recordPendingPurchase,
+} from 'shared/utils/recordEvent';
 import { OptimizeExperimentsProvider } from 'shared/utils/OptimizeExperiments';
 import 'utils/optimize';
 import AdminRoutes from './screens/Admin/AdminRoutes';
@@ -51,6 +55,8 @@ const openTipJarOnLoad = searchParams.has('openTipJar');
 const openMerchOnLoad = searchParams.has('openMerch');
 const printSuccessOnLoad = searchParams.has('printSuccess');
 const printSuccessFromCart = searchParams.get('printSuccess') === 'cart';
+const merchSuccessOnLoad = searchParams.has('merchSuccess');
+const checkoutSessionId = searchParams.get(CHECKOUT_SESSION_ID_PARAM);
 const noWelcome = searchParams.has('noWelcome');
 const noTipJar = searchParams.has('noTipJar');
 const openCreditPurchaseOnLoad = searchParams.has('openCreditPurchase');
@@ -59,6 +65,8 @@ if (noWelcome) searchParams.delete('noWelcome');
 if (noTipJar) searchParams.delete('noTipJar');
 if (openMerchOnLoad) searchParams.delete('openMerch');
 if (printSuccessOnLoad) searchParams.delete('printSuccess');
+if (merchSuccessOnLoad) searchParams.delete('merchSuccess');
+searchParams.delete(CHECKOUT_SESSION_ID_PARAM);
 if (openCreditPurchaseOnLoad) searchParams.delete('openCreditPurchase');
 const currentUrl = new URL(window.location.href);
 currentUrl.search = searchParams.toString();
@@ -90,7 +98,8 @@ function Modals(): React.JSX.Element {
       !openMerchOnLoad &&
       !noWelcome &&
       !openCreditPurchaseOnLoad &&
-      !printSuccessOnLoad
+      !printSuccessOnLoad &&
+      !merchSuccessOnLoad
   );
 
   const onMap = useMatch('/map/*');
@@ -112,8 +121,9 @@ function Modals(): React.JSX.Element {
   }, []);
 
   React.useEffect(() => {
-    if (printSuccessOnLoad) {
+    if (printSuccessOnLoad || merchSuccessOnLoad) {
       showPrintOrderPlaced();
+      recordPendingPurchase(checkoutSessionId);
       if (printSuccessFromCart) usePrintCartStore.getState().clear();
     }
   }, []);
