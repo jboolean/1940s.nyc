@@ -419,6 +419,9 @@ export async function cancelOrder(orderId: number): Promise<void> {
     // Printful has not built canceling into their v2 API yet.
     throw new BadRequest('Cannot cancel order that is already submitted');
   }
+  // Gift orders come from tip checkouts, where the gift is a $0 line, so this refunds the whole tip
+  // for a one-time gift and throws for a monthly one, whose subscription session has no payment
+  // intent. Gifts are off while GIFT_REGISTRY is empty; revisit this if they come back.
   const session = await stripe.checkout.sessions.retrieve(
     order.stripeCheckoutSessionId,
     {},
