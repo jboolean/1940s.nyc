@@ -5,7 +5,12 @@ import Button from 'shared/components/Button';
 import FourtiesModal from 'shared/components/Modal';
 import TextButton from 'shared/components/TextButton';
 import TextInput from 'shared/components/TextInput';
-import recordEvent from 'shared/utils/recordEvent';
+import recordEvent, {
+  CHECKOUT_SESSION_ID_QUERY,
+  EcommerceLine,
+  recordBeginCheckout,
+  recordEcommerceEvent,
+} from 'shared/utils/recordEvent';
 import { forgeImgSrc } from '../ViewerPane/components/ImageStack';
 import {
   createPrintCheckoutSession,
@@ -91,6 +96,19 @@ function QuantityInput({
   );
 }
 
+function toEcommerceLines(
+  items: CartItem[],
+  products: PrintProductApiResponse[]
+): EcommerceLine[] {
+  return items
+    .map((item) => ({
+      product: products.find((p) => p.variant === item.variant),
+      quantity: item.quantity,
+    }))
+    .filter(({ product }) => product)
+    .map(({ product, quantity }) => ({ ...product, quantity }));
+}
+
 export default function PrintCartModal(): React.JSX.Element {
   const {
     items,
@@ -114,7 +132,12 @@ export default function PrintCartModal(): React.JSX.Element {
     let cancelled = false;
     getAvailablePrintProducts()
       .then((result) => {
-        if (!cancelled) setProducts(result);
+        if (cancelled) return;
+        setProducts(result);
+        recordEcommerceEvent(
+          'view_cart',
+          toEcommerceLines(usePrintCartStore.getState().items, result)
+        );
       })
       .catch((err: unknown) => {
         console.error('Error loading print products', err);
@@ -147,12 +170,7 @@ export default function PrintCartModal(): React.JSX.Element {
     setCheckingOut(true);
     setErrorMessage(null);
     try {
-      recordEvent({
-        category: 'Prints',
-        action: 'Click Cart Checkout',
-        label: 'cart',
-        value: total || undefined,
-      });
+      recordBeginCheckout(toEcommerceLines(items, products ?? []));
       const base = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
       const url = await createPrintCheckoutSession(
         items.map(({ photoIdentifier, variant, quantity, colorize }) => ({
@@ -161,7 +179,7 @@ export default function PrintCartModal(): React.JSX.Element {
           quantity,
           colorize,
         })),
-        `${base}?noWelcome=&printSuccess=cart${window.location.hash}`,
+        `${base}?noWelcome=&printSuccess=cart&${CHECKOUT_SESSION_ID_QUERY}${window.location.hash}`,
         `${base}?noWelcome=${window.location.hash}`
       );
       if (!usePrintCartStore.getState().isOpen) {
