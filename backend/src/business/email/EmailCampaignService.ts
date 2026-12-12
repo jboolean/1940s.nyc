@@ -49,9 +49,9 @@ class EmailCampaignService {
           SELECT DISTINCT ON (stories.storyteller_email)
             stories.storyteller_email, $1, $2, $3, $4,
             jsonb_build_object(
-              'photoIdentifier', stories.photo,
-              'lat', effective_geocodes_view.lng_lat[1],
-              'lng', effective_geocodes_view.lng_lat[0]
+              'storyPhotoIdentifier', stories.photo,
+              'storyLat', effective_geocodes_view.lng_lat[1],
+              'storyLng', effective_geocodes_view.lng_lat[0]
             )
           FROM stories
           JOIN effective_geocodes_view ON effective_geocodes_view.identifier = stories.photo

@@ -74,8 +74,8 @@ it.each([
 
 it.each([
   [
-    { photoIdentifier: 'p1', lat: 40.7, lng: -73.9 },
-    { photoIdentifier: 'p1', lat: 40.7, lng: -73.9 },
+    { storyPhotoIdentifier: 'p1', storyLat: 40.7, storyLng: -73.9 },
+    { storyPhotoIdentifier: 'p1', storyLat: 40.7, storyLng: -73.9 },
   ],
   [null, {}],
 ])(
