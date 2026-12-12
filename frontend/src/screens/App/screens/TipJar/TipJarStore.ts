@@ -5,6 +5,7 @@ import recordEvent from 'shared/utils/recordEvent';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
+import usePrintCheckoutStore from '../PrintModal/stores/PrintCheckoutStore';
 import redirectToCheckout from './redirectToCheckout';
 import redirectToCustomerPortal from './redirectToCustomerPortal';
 import Gift from './utils/Gift';
@@ -191,6 +192,7 @@ const useTipJarStore = create(
 
 // Auto-open tip jar
 setTimeout(() => {
+  if (usePrintCheckoutStore.getState().isOpen) return;
   const { openedOn, open } = useTipJarStore.getState();
   if (!openedOn || new Date().getTime() - openedOn > RE_ENGAGE_DELAY) {
     open();
