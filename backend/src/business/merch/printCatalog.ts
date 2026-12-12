@@ -84,6 +84,10 @@ export const PRINT_PRODUCTS: PrintProduct[] = [
     [MerchProvider.WHCC]: whccFramedPrint('12x18', WHCC_WALL_HANGER_BACKING),
   },
   {
+    variant: MerchInternalVariant.FRAMED_PRINT_16X24_WALL,
+    [MerchProvider.WHCC]: whccFramedPrint('16x24', WHCC_WALL_HANGER_BACKING),
+  },
+  {
     variant: MerchInternalVariant.FRAMED_PRINT_5X7_EASEL,
     [MerchProvider.WHCC]: whccFramedPrint('5x7', WHCC_EASEL_BACKING),
   },

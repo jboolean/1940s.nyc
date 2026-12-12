@@ -75,6 +75,13 @@ export const MERCH_CATALOG = {
     provider: MerchProvider.WHCC,
     printfileExtension: 'jpg',
   },
+  [MerchInternalVariant.FRAMED_PRINT_16X24_WALL]: {
+    label: '16×24 framed wall print',
+    description: framedPrintDescription(16, 24, WALL_HANGER_BACK),
+    kind: 'print',
+    provider: MerchProvider.WHCC,
+    printfileExtension: 'jpg',
+  },
   [MerchInternalVariant.FRAMED_PRINT_5X7_EASEL]: {
     label: '5×7 framed tabletop print',
     description: framedPrintDescription(5, 7, EASEL_BACK),

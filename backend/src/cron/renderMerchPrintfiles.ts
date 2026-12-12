@@ -9,8 +9,11 @@ import renderToteBag from '../business/merch/renderToteBag';
 import { getPrintProduct } from '../business/merch/printCatalog';
 import {
   copyOriginalToPrintJpeg,
+  getPhotoJpeg,
   PrintfileExtension,
   uploadPrintfile,
+  upscalePrintfile,
+  type UpscaleBox,
 } from '../business/utils/printfileUtils';
 import { logCountMetric } from '../business/utils/metrics';
 import type TimeRemaining from '../business/utils/TimeRemaining';
@@ -29,6 +32,8 @@ import MerchOrderState from '../enum/MerchOrderState';
 const RENDER_TIMEOUT_MS = 90_000;
 export const MAX_PRINTFILE_ATTEMPTS = 5;
 export const METRICS_NAMESPACE = 'fourtiesnyc/merch';
+// 16×24 inches at 300 DPI.
+const PRINT_16X24_UPSCALE: UpscaleBox = { shortSidePx: 4800, longSidePx: 7200 };
 
 interface RenderedPrintfile {
   extension: PrintfileExtension;
@@ -97,35 +102,51 @@ async function renderTote(
 
 async function renderPrint(
   item: MerchOrderItem,
-  options: PrintCustomizationOptions
+  options: PrintCustomizationOptions,
+  upscale?: UpscaleBox
 ): Promise<RenderedPrintfile> {
   if (!getPrintProduct(item.internalVariant)) {
     throw new Error(`No print product for ${item.internalVariant}`);
   }
   const extension = getPrintfileExtensionForVariant(item.internalVariant);
-  if (options.colorize) {
-    return {
-      extension,
-      buffer: await withTimeout(
-        RENDER_TIMEOUT_MS,
-        'Colorization',
-        colorizePhotoAtFullResolution(options.photoIdentifier)
-      ),
-    };
+  if (!options.colorize && !upscale) {
+    // A server-side copy of the full-resolution original, so the bytes never pass through here.
+    await withTimeout(
+      RENDER_TIMEOUT_MS,
+      'Original copy',
+      copyOriginalToPrintJpeg(item.id, options.photoIdentifier)
+    );
+    return { extension };
   }
-  // A server-side copy of the full-resolution original, so the bytes never pass through here.
-  await withTimeout(
-    RENDER_TIMEOUT_MS,
-    'Original copy',
-    copyOriginalToPrintJpeg(item.id, options.photoIdentifier)
-  );
-  return { extension };
+  const renderBuffer = async (): Promise<Buffer> => {
+    const image = options.colorize
+      ? await colorizePhotoAtFullResolution(options.photoIdentifier)
+      : await getPhotoJpeg(options.photoIdentifier);
+    return upscale ? upscalePrintfile(image, upscale) : image;
+  };
+  return {
+    extension,
+    buffer: await withTimeout(
+      RENDER_TIMEOUT_MS,
+      options.colorize ? 'Colorization' : 'Upscale',
+      renderBuffer()
+    ),
+  };
 }
 
 function isPrintOptions(
   options: MerchCustomizationOptions
 ): options is PrintCustomizationOptions {
   return isPrintVariant(options.variant);
+}
+
+function toPrintOptions(
+  options: MerchCustomizationOptions
+): PrintCustomizationOptions {
+  if (!isPrintOptions(options)) {
+    throw new Error('Print item does not carry print options');
+  }
+  return options;
 }
 
 function render(
@@ -144,10 +165,9 @@ function render(
     case MerchInternalVariant.FRAMED_PRINT_8X12_WALL:
     case MerchInternalVariant.FRAMED_PRINT_12X18_WALL:
     case MerchInternalVariant.FRAMED_PRINT_5X7_EASEL:
-      if (!isPrintOptions(options)) {
-        throw new Error('Print item does not carry print options');
-      }
-      return renderPrint(item, options);
+      return renderPrint(item, toPrintOptions(options));
+    case MerchInternalVariant.FRAMED_PRINT_16X24_WALL:
+      return renderPrint(item, toPrintOptions(options), PRINT_16X24_UPSCALE);
     // The readers tolerate a variant this build no longer sells and degrade, so the renderer does
     // too: an unknown one is a variant nothing here can print, not a bug in the code. Annotating it
     // `never` keeps the compiler checking that every variant has a case, and the throw below is
