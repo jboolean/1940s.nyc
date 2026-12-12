@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { EmailCampaignType } from 'screens/App/shared/types/EmailCampaign';
 import Button from 'shared/components/Button';
 import Checkbox from 'shared/components/Checkbox';
 import Modal from 'shared/components/Modal';
+import Select from 'shared/components/Select';
 import TextInput from 'shared/components/TextInput';
 import stylesheet from './EmailCampaign.less';
 import useEmailCampaignStore from './stores/EmailCampaignStore';
@@ -11,15 +13,31 @@ const DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
   timeStyle: 'full',
 });
 
+const CAMPAIGN_TYPES: Record<
+  EmailCampaignType,
+  { label: string; audience: string }
+> = {
+  [EmailCampaignType.NEWSLETTER]: {
+    label: 'Newsletter to the mailing list',
+    audience: 'the whole mailing list',
+  },
+  [EmailCampaignType.STORY]: {
+    label: '1940s story photo to each storyteller',
+    audience: 'everyone with a published story on a 1940s photo',
+  },
+};
+
 export default function EmailCampaign(): React.JSX.Element {
   const {
     template,
+    campaignType,
     livemode,
     sendOn,
     isLoading,
     isSent,
     error,
     setTemplate,
+    setCampaignType,
     setLivemode,
     setSendOn,
     send,
@@ -41,6 +59,16 @@ export default function EmailCampaign(): React.JSX.Element {
         value={template}
         onChange={(e) => setTemplate(e.target.value.trim())}
       />
+      <Select
+        value={campaignType}
+        onChange={(e) => setCampaignType(e.target.value as EmailCampaignType)}
+      >
+        {Object.entries(CAMPAIGN_TYPES).map(([type, { label }]) => (
+          <option key={type} value={type}>
+            {label}
+          </option>
+        ))}
+      </Select>
       <label className={stylesheet.checkboxLabel}>
         <Checkbox
           checked={livemode}
@@ -66,7 +94,10 @@ export default function EmailCampaign(): React.JSX.Element {
             <div>
               Send template “{template}” on{' '}
               {DATE_FORMATTER.format(new Date(sendOn))}
-              {livemode ? ' to the whole mailing list' : ' in test mode'}?
+              {livemode
+                ? ` to ${CAMPAIGN_TYPES[campaignType].audience}`
+                : ' in test mode'}
+              ?
             </div>
             {livemode && (
               <label className={stylesheet.checkboxLabel}>

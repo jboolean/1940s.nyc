@@ -1,6 +1,7 @@
 import { Body, Controller, Post, Route, Security } from '@tsoa/runtime';
 import { BadRequest } from 'http-errors';
 import EmailCampaignService from '../business/email/EmailCampaignService';
+import EmailCampaignType from '../enum/EmailCampaignType';
 import { Email } from './CommonApiTypes';
 
 type MailingListRequest = {
@@ -12,6 +13,7 @@ type EmailCampaignRequest = {
   template: string;
   livemode: boolean;
   sendOn: Date;
+  campaignType?: EmailCampaignType;
 };
 
 @Route('email-campaigns')
@@ -37,7 +39,8 @@ export class EmailCampaignController extends Controller {
     await EmailCampaignService.enqueueEmailCampaign(
       emailCampaignRequest.template,
       emailCampaignRequest.livemode,
-      emailCampaignRequest.sendOn
+      emailCampaignRequest.sendOn,
+      emailCampaignRequest.campaignType ?? EmailCampaignType.NEWSLETTER
     );
   }
 }

@@ -1,4 +1,5 @@
 import axios, { HttpStatusCode } from 'axios';
+import { EmailCampaignType } from 'screens/App/shared/types/EmailCampaign';
 import api from 'shared/utils/api';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -7,6 +8,7 @@ const STATUSES_WITH_MESSAGES: number[] = [HttpStatusCode.BadRequest];
 
 interface State {
   template: string;
+  campaignType: EmailCampaignType;
   livemode: boolean;
   sendOn: string;
   isLoading: boolean;
@@ -16,6 +18,7 @@ interface State {
 
 interface Actions {
   setTemplate(template: string): void;
+  setCampaignType(campaignType: EmailCampaignType): void;
   setLivemode(livemode: boolean): void;
   setSendOn(sendOn: string): void;
   send(): Promise<void>;
@@ -24,6 +27,7 @@ interface Actions {
 const useEmailCampaignStore = create(
   immer<State & Actions>((set, get) => ({
     template: '',
+    campaignType: EmailCampaignType.NEWSLETTER,
     livemode: false,
     sendOn: '',
     isLoading: false,
@@ -32,6 +36,11 @@ const useEmailCampaignStore = create(
     setTemplate: (template) => {
       set((state) => {
         state.template = template;
+      });
+    },
+    setCampaignType: (campaignType) => {
+      set((state) => {
+        state.campaignType = campaignType;
       });
     },
     setLivemode: (livemode) => {
@@ -45,7 +54,7 @@ const useEmailCampaignStore = create(
       });
     },
     send: async () => {
-      const { template, livemode, sendOn } = get();
+      const { template, campaignType, livemode, sendOn } = get();
       set((state) => {
         state.isLoading = true;
         state.isSent = false;
@@ -54,6 +63,7 @@ const useEmailCampaignStore = create(
       try {
         await api.post('/email-campaigns/send-campaign', {
           template,
+          campaignType,
           livemode,
           sendOn: new Date(sendOn),
         });
