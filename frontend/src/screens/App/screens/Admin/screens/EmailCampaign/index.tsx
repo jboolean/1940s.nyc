@@ -22,8 +22,8 @@ const CAMPAIGN_TYPES: Record<
     audience: 'the whole mailing list',
   },
   [EmailCampaignType.STORY]: {
-    label: 'Story photo to each storyteller',
-    audience: 'everyone with a published story',
+    label: '1940s story photo to each storyteller',
+    audience: 'everyone with a published story on a 1940s photo',
   },
 };
 

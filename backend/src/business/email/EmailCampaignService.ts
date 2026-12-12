@@ -5,6 +5,7 @@ import { AppDataSource } from '../../createConnection';
 import CampaignSend from '../../entities/CampaignSend';
 import MailingListMember from '../../entities/MailingListMember';
 import CampaignSendStatus from '../../enum/CampaignSendStatus';
+import Collection from '../../enum/Collection';
 import EmailCampaignType from '../../enum/EmailCampaignType';
 import StoryState from '../../enum/StoryState';
 import EmailService from './EmailService';
@@ -58,9 +59,10 @@ class EmailCampaignService {
           WHERE stories.state = $5
             AND stories.storyteller_email IS NOT NULL
             AND effective_geocodes_view.lng_lat IS NOT NULL
+            AND effective_geocodes_view.collection = $6
           ON CONFLICT DO NOTHING
         `,
-          [...sendParams, StoryState.PUBLISHED]
+          [...sendParams, StoryState.PUBLISHED, Collection.FOURTIES]
         );
         break;
     }

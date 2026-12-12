@@ -51,7 +51,7 @@ it.each([
   [
     EmailCampaignType.STORY,
     'FROM stories',
-    ['t', true, SEND_ON, CampaignSendStatus.PENDING, 'published'],
+    ['t', true, SEND_ON, CampaignSendStatus.PENDING, 'published', '1940'],
   ],
 ])(
   'enqueues a %s campaign from its audience',
