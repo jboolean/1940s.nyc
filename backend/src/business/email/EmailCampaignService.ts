@@ -52,12 +52,10 @@ class EmailCampaignService {
             jsonb_build_object(
               'storyPhotoIdentifier', stories.photo,
               'storyLat', effective_geocodes_view.lng_lat[1],
-              'storyLng', effective_geocodes_view.lng_lat[0],
-              'storyAddress', effective_addresses_view.address
+              'storyLng', effective_geocodes_view.lng_lat[0]
             )
           FROM stories
           JOIN effective_geocodes_view ON effective_geocodes_view.identifier = stories.photo
-          LEFT JOIN effective_addresses_view ON effective_addresses_view.identifier = stories.photo
           WHERE stories.state = $5
             AND stories.storyteller_email IS NOT NULL
             AND effective_geocodes_view.lng_lat IS NOT NULL
