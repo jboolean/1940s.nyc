@@ -5,6 +5,9 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { NotFound } from 'http-errors';
+import sharp from 'sharp';
+import { JPEG_QUALITY } from '../color/applyColorToOriginal';
 import { bypassCloudflare } from './cloudflareOrigins';
 import isProduction from './isProduction';
 
@@ -68,9 +71,13 @@ export function getPrintfileDirectUrl(
   );
 }
 
+function getOriginalKey(photoIdentifier: string): string {
+  return `jpg/${photoIdentifier}.jpg`;
+}
+
 // Public URL of the original photo. Used for shipping quotes, before a print file exists.
 export function getOriginalPublicUrl(photoIdentifier: string): string {
-  return `https://photos.1940s.nyc/jpg/${photoIdentifier}.jpg`;
+  return `https://photos.1940s.nyc/${getOriginalKey(photoIdentifier)}`;
 }
 
 // Server-side copy of the full-resolution original, without downloading it.
@@ -81,11 +88,51 @@ export async function copyOriginalToPrintJpeg(
   await s3.send(
     new CopyObjectCommand({
       Bucket: 'fourties-photos',
-      CopySource: `fourties-photos/jpg/${photoIdentifier}.jpg`,
+      CopySource: `fourties-photos/${getOriginalKey(photoIdentifier)}`,
       Key: getPrintfileKey(merchItemId, 'jpg'),
       ContentType: CONTENT_TYPES.jpg,
       MetadataDirective: 'REPLACE',
       CacheControl: 'no-cache',
     })
   );
+}
+
+export async function getOriginalJpeg(
+  photoIdentifier: string
+): Promise<Buffer> {
+  const { Body } = await s3.send(
+    new GetObjectCommand({
+      Bucket: 'fourties-photos',
+      Key: getOriginalKey(photoIdentifier),
+    })
+  );
+  if (!Body) {
+    throw new NotFound('Original image not found');
+  }
+  return Buffer.from(await Body.transformToByteArray());
+}
+
+// A box an image is resized to fit inside, keeping its aspect ratio.
+export interface UpscaleBox {
+  shortSidePx: number;
+  longSidePx: number;
+}
+
+// Resizes an image to fit inside the box, turned to match the image's orientation.
+export async function upscalePrintfile(
+  image: Buffer,
+  { shortSidePx, longSidePx }: UpscaleBox
+): Promise<Buffer> {
+  const { autoOrient } = await sharp(image).metadata();
+  const isLandscape = autoOrient.width > autoOrient.height;
+  return sharp(image)
+    .autoOrient()
+    .resize({
+      width: isLandscape ? longSidePx : shortSidePx,
+      height: isLandscape ? shortSidePx : longSidePx,
+      fit: 'inside',
+      kernel: 'cubic',
+    })
+    .jpeg({ quality: JPEG_QUALITY })
+    .toBuffer();
 }

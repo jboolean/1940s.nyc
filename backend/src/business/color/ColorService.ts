@@ -5,11 +5,11 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { NotFound } from 'http-errors';
 import sharp from 'sharp';
 import applyColorToOriginal, { JPEG_QUALITY } from './applyColorToOriginal';
 import * as LedgerService from '../ledger/LedgerService';
 import isProduction from '../utils/isProduction';
+import { getOriginalJpeg } from '../utils/printfileUtils';
 import { colorizeImageWithAutoPromptBase64 } from '../utils/paletteApi';
 
 const s3 = new S3Client();
@@ -23,21 +23,6 @@ const FULL_RESOLUTION_PREFIX = 'tmp/colorized-full';
 const FULL_RESOLUTION_DEV_PREFIX = 'tmp/colorized-full-dev';
 
 type PaletteResolution = 'watermarked-sd' | 'sd' | '4k';
-
-async function getSourceImage(sourceKey: string): Promise<Buffer> {
-  const s3Response = await s3.send(
-    new GetObjectCommand({
-      Bucket: 'fourties-photos',
-      Key: sourceKey,
-    })
-  );
-
-  if (!s3Response.Body) {
-    throw new NotFound('Original image not found');
-  }
-
-  return Buffer.from(await s3Response.Body.transformToByteArray());
-}
 
 async function colorizeImage(
   image: Buffer,
@@ -57,12 +42,12 @@ async function colorizeImage(
 }
 
 async function createColorVersion(
-  sourceKey: string,
+  identifier: string,
   destinationKey: string,
   useTestingResolution: boolean
 ): Promise<void> {
   const colorizedImage = await colorizeImage(
-    await getSourceImage(sourceKey),
+    await getOriginalJpeg(identifier),
     useTestingResolution ? 'watermarked-sd' : 'sd'
   );
 
@@ -105,9 +90,7 @@ export async function colorizeAtFullResolution(image: Buffer): Promise<Buffer> {
 export async function colorizePhotoAtFullResolution(
   identifier: string
 ): Promise<Buffer> {
-  return colorizeAtFullResolution(
-    await getSourceImage(`jpg/${identifier}.jpg`)
-  );
+  return colorizeAtFullResolution(await getOriginalJpeg(identifier));
 }
 
 /**
@@ -149,7 +132,6 @@ export async function getColorizedImage(
   identifier: string,
   userId: number
 ): Promise<string> {
-  const sourceKey = `jpg/${identifier}.jpg`;
   const destinationDirectory = isProduction() ? 'colorized' : 'colorized-dev';
   const destinationKey = `${destinationDirectory}/${identifier}.jpg`;
 
@@ -165,7 +147,7 @@ export async function getColorizedImage(
 
   if (!headObjectResponse) {
     await LedgerService.withMeteredUsage(userId, identifier, async () => {
-      await createColorVersion(sourceKey, destinationKey, !isProduction());
+      await createColorVersion(identifier, destinationKey, !isProduction());
     });
   }
 

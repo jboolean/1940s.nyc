@@ -24,6 +24,9 @@ const MERCH_PRODUCT_IDS: Record<MerchInternalVariant, string | undefined> = {
   [MerchInternalVariant.FRAMED_PRINT_12X18_WALL]: isProduction()
     ? 'prod_VhTqngjuaI45Bh'
     : 'prod_VhTl6tKNJVwHPv',
+  [MerchInternalVariant.FRAMED_PRINT_16X24_WALL]: isProduction()
+    ? 'prod_VnSp6AYEsuN0iR'
+    : 'prod_VnT0nbkuzFfIA1',
   [MerchInternalVariant.FRAMED_PRINT_5X7_EASEL]: isProduction()
     ? 'prod_Vfcu7QBHdlxYcZ'
     : 'prod_VfbmFYcvZM6TrL',

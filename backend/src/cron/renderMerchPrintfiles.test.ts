@@ -39,13 +39,17 @@ jest.mock('../business/merch/renderToteBag', () => ({
 }));
 jest.mock('../business/utils/printfileUtils', () => ({
   copyOriginalToPrintJpeg: jest.fn(() => Promise.resolve()),
+  getOriginalJpeg: jest.fn(() => Promise.resolve(Buffer.from('original'))),
   uploadPrintfile: jest.fn(),
+  upscalePrintfile: jest.fn(() => Promise.resolve(Buffer.from('upscaled'))),
 }));
 
-const { copyOriginalToPrintJpeg, uploadPrintfile } = jest.requireMock<{
-  copyOriginalToPrintJpeg: jest.Mock;
-  uploadPrintfile: jest.Mock;
-}>('../business/utils/printfileUtils');
+const { copyOriginalToPrintJpeg, uploadPrintfile, upscalePrintfile } =
+  jest.requireMock<{
+    copyOriginalToPrintJpeg: jest.Mock;
+    uploadPrintfile: jest.Mock;
+    upscalePrintfile: jest.Mock;
+  }>('../business/utils/printfileUtils');
 
 function toteItem(id: number, attempts?: number): object {
   return {
@@ -62,14 +66,19 @@ function toteItem(id: number, attempts?: number): object {
   };
 }
 
-function printItem(id: number, colorize: boolean, attempts?: number): object {
+function printItem(
+  id: number,
+  colorize: boolean,
+  attempts?: number,
+  variant: MerchInternalVariant = MerchInternalVariant.PRINT_8X12
+): object {
   return {
     id,
     order: { id: 77 },
-    internalVariant: MerchInternalVariant.PRINT_8X12,
+    internalVariant: variant,
     printfileAttempts: attempts,
     customizationOptions: {
-      variant: MerchInternalVariant.PRINT_8X12,
+      variant,
       photoIdentifier: `p${id}`,
       colorize,
     },
@@ -197,6 +206,38 @@ describe('renderMerchPrintfiles', () => {
 
     expect(uploadPrintfile).toHaveBeenCalledWith(3, 'jpg', expect.any(Buffer));
   });
+
+  it.each([
+    { colorize: false, source: 'original' },
+    { colorize: true, source: 'jpg' },
+  ])(
+    'upscales a 16×24 print from the $source when colorize is $colorize',
+    async ({ colorize, source }) => {
+      getMany.mockResolvedValue([
+        printItem(
+          4,
+          colorize,
+          undefined,
+          MerchInternalVariant.FRAMED_PRINT_16X24_WALL
+        ),
+      ]);
+      jest
+        .mocked(colorizePhotoAtFullResolution)
+        .mockResolvedValue(Buffer.from('jpg'));
+      await renderMerchPrintfiles(TimeRemaining.unlimited());
+
+      expect(upscalePrintfile).toHaveBeenCalledWith(Buffer.from(source), {
+        shortSidePx: 4800,
+        longSidePx: 7200,
+      });
+      expect(copyOriginalToPrintJpeg).not.toHaveBeenCalled();
+      expect(uploadPrintfile).toHaveBeenCalledWith(
+        4,
+        'jpg',
+        Buffer.from('upscaled')
+      );
+    }
+  );
 
   it('counts the attempt before calling out, and a failure does not stop other items', async () => {
     getMany.mockResolvedValue([printItem(1, true), printItem(2, false)]);
