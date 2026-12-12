@@ -5,6 +5,8 @@ import { AppDataSource } from '../../createConnection';
 import CampaignSend from '../../entities/CampaignSend';
 import MailingListMember from '../../entities/MailingListMember';
 import CampaignSendStatus from '../../enum/CampaignSendStatus';
+import EmailCampaignType from '../../enum/EmailCampaignType';
+import StoryState from '../../enum/StoryState';
 import EmailService from './EmailService';
 import EmailStreamType from './templates/EmailStreamType';
 import Senders from './templates/Senders';
@@ -16,7 +18,8 @@ class EmailCampaignService {
   async enqueueEmailCampaign(
     template: string,
     livemode: boolean,
-    sendOn: Date
+    sendOn: Date,
+    campaignType: EmailCampaignType
   ): Promise<void> {
     if (sendOn < new Date()) {
       throw new Error('Cannot schedule email campaign in the past');
@@ -25,14 +28,42 @@ class EmailCampaignService {
       throw new BadRequest(`Email template "${template}" does not exist`);
     }
 
-    await AppDataSource.query(
-      `
-      INSERT INTO campaign_sends (address, template, livemode, send_on, status)
-      SELECT address, $1, $2, $3, $4 FROM mailing_list_members
-      ON CONFLICT DO NOTHING
-    `,
-      [template, livemode, sendOn, CampaignSendStatus.PENDING]
-    );
+    const sendParams = [template, livemode, sendOn, CampaignSendStatus.PENDING];
+
+    switch (campaignType) {
+      case EmailCampaignType.NEWSLETTER:
+        await AppDataSource.query(
+          `
+          INSERT INTO campaign_sends (address, template, livemode, send_on, status)
+          SELECT address, $1, $2, $3, $4 FROM mailing_list_members
+          ON CONFLICT DO NOTHING
+        `,
+          sendParams
+        );
+        break;
+      case EmailCampaignType.STORY:
+        // Postgres points are (x, y), stored here as (lng, lat).
+        await AppDataSource.query(
+          `
+          INSERT INTO campaign_sends (address, template, livemode, send_on, status, template_context)
+          SELECT DISTINCT ON (stories.storyteller_email)
+            stories.storyteller_email, $1, $2, $3, $4,
+            jsonb_build_object(
+              'photoIdentifier', stories.photo,
+              'lat', effective_geocodes_view.lng_lat[1],
+              'lng', effective_geocodes_view.lng_lat[0]
+            )
+          FROM stories
+          JOIN effective_geocodes_view ON effective_geocodes_view.identifier = stories.photo
+          WHERE stories.state = $5
+            AND stories.storyteller_email IS NOT NULL
+            AND effective_geocodes_view.lng_lat IS NOT NULL
+          ON CONFLICT DO NOTHING
+        `,
+          [...sendParams, StoryState.PUBLISHED]
+        );
+        break;
+    }
   }
 
   async addToMailingList(
@@ -84,7 +115,7 @@ class EmailCampaignService {
       streamType: EmailStreamType.BROADCAST,
       to: send.address,
 
-      templateContext: {},
+      templateContext: send.templateContext ?? {},
       metadata: { sendId: `${send.id}`, template: send.template },
     }));
 

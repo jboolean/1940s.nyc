@@ -27,4 +27,7 @@ export default class CampaignSend {
     type: 'jsonb',
   })
   result?: object;
+
+  @Column({ type: 'jsonb', nullable: true })
+  templateContext!: Record<string, unknown> | null;
 }
