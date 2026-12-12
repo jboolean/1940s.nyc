@@ -9,7 +9,7 @@ import renderToteBag from '../business/merch/renderToteBag';
 import { getPrintProduct } from '../business/merch/printCatalog';
 import {
   copyOriginalToPrintJpeg,
-  getOriginalJpeg,
+  getPhotoJpeg,
   PrintfileExtension,
   uploadPrintfile,
   upscalePrintfile,
@@ -121,14 +121,14 @@ async function renderPrint(
   const renderBuffer = async (): Promise<Buffer> => {
     const image = options.colorize
       ? await colorizePhotoAtFullResolution(options.photoIdentifier)
-      : await getOriginalJpeg(options.photoIdentifier);
+      : await getPhotoJpeg(options.photoIdentifier);
     return upscale ? upscalePrintfile(image, upscale) : image;
   };
   return {
     extension,
     buffer: await withTimeout(
       RENDER_TIMEOUT_MS,
-      options.colorize ? 'Colorization' : 'Original upscale',
+      options.colorize ? 'Colorization' : 'Upscale',
       renderBuffer()
     ),
   };

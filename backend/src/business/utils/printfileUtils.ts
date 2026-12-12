@@ -71,13 +71,13 @@ export function getPrintfileDirectUrl(
   );
 }
 
-function getOriginalKey(photoIdentifier: string): string {
+function getPhotoJpegKey(photoIdentifier: string): string {
   return `jpg/${photoIdentifier}.jpg`;
 }
 
 // Public URL of the original photo. Used for shipping quotes, before a print file exists.
 export function getOriginalPublicUrl(photoIdentifier: string): string {
-  return `https://photos.1940s.nyc/${getOriginalKey(photoIdentifier)}`;
+  return `https://photos.1940s.nyc/${getPhotoJpegKey(photoIdentifier)}`;
 }
 
 // Server-side copy of the full-resolution original, without downloading it.
@@ -88,7 +88,7 @@ export async function copyOriginalToPrintJpeg(
   await s3.send(
     new CopyObjectCommand({
       Bucket: 'fourties-photos',
-      CopySource: `fourties-photos/${getOriginalKey(photoIdentifier)}`,
+      CopySource: `fourties-photos/${getPhotoJpegKey(photoIdentifier)}`,
       Key: getPrintfileKey(merchItemId, 'jpg'),
       ContentType: CONTENT_TYPES.jpg,
       MetadataDirective: 'REPLACE',
@@ -97,30 +97,26 @@ export async function copyOriginalToPrintJpeg(
   );
 }
 
-export async function getOriginalJpeg(
-  photoIdentifier: string
-): Promise<Buffer> {
+export async function getPhotoJpeg(photoIdentifier: string): Promise<Buffer> {
   const { Body } = await s3.send(
     new GetObjectCommand({
       Bucket: 'fourties-photos',
-      Key: getOriginalKey(photoIdentifier),
+      Key: getPhotoJpegKey(photoIdentifier),
     })
   );
   if (!Body) {
-    throw new NotFound('Original image not found');
+    throw new NotFound('Photo JPEG not found');
   }
   return Buffer.from(await Body.transformToByteArray());
 }
 
 const UPSCALE_DPI = 300;
 
-// A box an image is resized to fit inside, keeping its aspect ratio.
 export interface UpscaleBox {
   shortSidePx: number;
   longSidePx: number;
 }
 
-// Resizes an image to fit inside the box, turned to match the image's orientation.
 export async function upscalePrintfile(
   image: Buffer,
   { shortSidePx, longSidePx }: UpscaleBox

@@ -39,7 +39,7 @@ jest.mock('../business/merch/renderToteBag', () => ({
 }));
 jest.mock('../business/utils/printfileUtils', () => ({
   copyOriginalToPrintJpeg: jest.fn(() => Promise.resolve()),
-  getOriginalJpeg: jest.fn(() => Promise.resolve(Buffer.from('original'))),
+  getPhotoJpeg: jest.fn(() => Promise.resolve(Buffer.from('photo'))),
   uploadPrintfile: jest.fn(),
   upscalePrintfile: jest.fn(() => Promise.resolve(Buffer.from('upscaled'))),
 }));
@@ -208,7 +208,7 @@ describe('renderMerchPrintfiles', () => {
   });
 
   it.each([
-    { colorize: false, source: 'original' },
+    { colorize: false, source: 'photo' },
     { colorize: true, source: 'jpg' },
   ])(
     'upscales a 16×24 print from the $source when colorize is $colorize',

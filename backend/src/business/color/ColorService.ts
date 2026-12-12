@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import applyColorToOriginal, { JPEG_QUALITY } from './applyColorToOriginal';
 import * as LedgerService from '../ledger/LedgerService';
 import isProduction from '../utils/isProduction';
-import { getOriginalJpeg } from '../utils/printfileUtils';
+import { getPhotoJpeg } from '../utils/printfileUtils';
 import { colorizeImageWithAutoPromptBase64 } from '../utils/paletteApi';
 
 const s3 = new S3Client();
@@ -47,7 +47,7 @@ async function createColorVersion(
   useTestingResolution: boolean
 ): Promise<void> {
   const colorizedImage = await colorizeImage(
-    await getOriginalJpeg(identifier),
+    await getPhotoJpeg(identifier),
     useTestingResolution ? 'watermarked-sd' : 'sd'
   );
 
@@ -90,7 +90,7 @@ export async function colorizeAtFullResolution(image: Buffer): Promise<Buffer> {
 export async function colorizePhotoAtFullResolution(
   identifier: string
 ): Promise<Buffer> {
-  return colorizeAtFullResolution(await getOriginalJpeg(identifier));
+  return colorizeAtFullResolution(await getPhotoJpeg(identifier));
 }
 
 /**
