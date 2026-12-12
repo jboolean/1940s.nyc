@@ -47,17 +47,17 @@ class EmailCampaignService {
         await AppDataSource.query(
           `
           INSERT INTO campaign_sends (address, template, livemode, send_on, status, template_context)
-          SELECT DISTINCT ON (stories.storyteller_email)
-            stories.storyteller_email, $1, $2, $3, $4,
+          SELECT DISTINCT ON (mailing_list_members.address)
+            mailing_list_members.address, $1, $2, $3, $4,
             jsonb_build_object(
               'storyPhotoIdentifier', stories.photo,
               'storyLat', effective_geocodes_view.lng_lat[1],
               'storyLng', effective_geocodes_view.lng_lat[0]
             )
-          FROM stories
+          FROM mailing_list_members
+          JOIN stories ON stories.storyteller_email = mailing_list_members.address
           JOIN effective_geocodes_view ON effective_geocodes_view.identifier = stories.photo
           WHERE stories.state = $5
-            AND stories.storyteller_email IS NOT NULL
             AND effective_geocodes_view.lng_lat IS NOT NULL
             AND effective_geocodes_view.collection = $6
           ON CONFLICT DO NOTHING
