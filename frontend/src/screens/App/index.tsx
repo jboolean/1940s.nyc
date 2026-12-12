@@ -41,7 +41,10 @@ import MerchModal, { openMerchModal } from './screens/MerchModal';
 import NewsletterModal from './screens/NewsletterModal';
 import PrintCartModal from './screens/PrintCart';
 import usePrintCartStore from './screens/PrintCart/stores/PrintCartStore';
-import PrintModal, { showPrintOrderPlaced } from './screens/PrintModal';
+import PrintModal, {
+  openPrintModal,
+  showPrintOrderPlaced,
+} from './screens/PrintModal';
 import SubmitStoryWizard from './screens/SubmitStoryWizard';
 import TipJar, { useTipJarStore } from './screens/TipJar';
 
@@ -60,6 +63,7 @@ const checkoutSessionId = searchParams.get(CHECKOUT_SESSION_ID_PARAM);
 const noWelcome = searchParams.has('noWelcome');
 const noTipJar = searchParams.has('noTipJar');
 const openCreditPurchaseOnLoad = searchParams.has('openCreditPurchase');
+const openOrderPrintOnLoad = searchParams.has('openOrderPrint');
 
 if (noWelcome) searchParams.delete('noWelcome');
 if (noTipJar) searchParams.delete('noTipJar');
@@ -68,6 +72,7 @@ if (printSuccessOnLoad) searchParams.delete('printSuccess');
 if (merchSuccessOnLoad) searchParams.delete('merchSuccess');
 searchParams.delete(CHECKOUT_SESSION_ID_PARAM);
 if (openCreditPurchaseOnLoad) searchParams.delete('openCreditPurchase');
+if (openOrderPrintOnLoad) searchParams.delete('openOrderPrint');
 const currentUrl = new URL(window.location.href);
 currentUrl.search = searchParams.toString();
 window.history.replaceState(
@@ -98,12 +103,15 @@ function Modals(): React.JSX.Element {
       !openMerchOnLoad &&
       !noWelcome &&
       !openCreditPurchaseOnLoad &&
+      !openOrderPrintOnLoad &&
       !printSuccessOnLoad &&
       !merchSuccessOnLoad
   );
 
   const onMap = useMatch('/map/*');
   const onStories = useMatch('/stories/*');
+  const mapPhotoMatch = useMatch('/map/photo/:identifier');
+  const mapPhotoIdentifier = mapPhotoMatch?.params.identifier;
   const onMapOrStories = onMap !== null || onStories !== null;
 
   const openTipJar = useTipJarStore((state) => state.open);
@@ -132,6 +140,13 @@ function Modals(): React.JSX.Element {
     if (openCreditPurchaseOnLoad) {
       openCreditPurchaseModal();
     }
+  }, []);
+
+  React.useEffect(() => {
+    if (openOrderPrintOnLoad && mapPhotoIdentifier) {
+      openPrintModal(mapPhotoIdentifier);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on load
   }, []);
 
   return (

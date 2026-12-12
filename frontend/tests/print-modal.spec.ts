@@ -274,3 +274,19 @@ test('print modal — returning from Stripe shows the order placed screen', asyn
     page.locator('[data-testid="print-order-placed"]')
   ).toBeVisible();
 });
+
+test('print modal — opens via ?openOrderPrint', async ({ page }) => {
+  await stubPrintApi(page, PHOTO_1940);
+  await page.goto(
+    url(`/map/photo/${PHOTO_1940}`, {
+      extra: 'openOrderPrint',
+      hash: PHOTO_HASH,
+    })
+  );
+
+  await expect(page.locator('[data-testid="print-modal"]')).toBeVisible();
+  await expect(page).toHaveURL(
+    new URL(`/map/photo/${PHOTO_1940}${PHOTO_HASH}`, page.url()).href
+  );
+  await expect(page.locator('[data-testid="welcome-modal"]')).toBeHidden();
+});
