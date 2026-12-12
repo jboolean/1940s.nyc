@@ -24,10 +24,12 @@ describe('upscalePrintfile', () => {
         width: outWidth,
         height: outHeight,
         format,
+        density,
       } = await sharp(upscaled).metadata();
-      expect({ width: outWidth, height: outHeight, format }).toEqual({
+      expect({ width: outWidth, height: outHeight, format, density }).toEqual({
         ...expected,
         format: 'jpeg',
+        density: 300,
       });
     }
   );

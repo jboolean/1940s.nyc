@@ -112,6 +112,8 @@ export async function getOriginalJpeg(
   return Buffer.from(await Body.transformToByteArray());
 }
 
+const UPSCALE_DPI = 300;
+
 // A box an image is resized to fit inside, keeping its aspect ratio.
 export interface UpscaleBox {
   shortSidePx: number;
@@ -125,14 +127,19 @@ export async function upscalePrintfile(
 ): Promise<Buffer> {
   const { autoOrient } = await sharp(image).metadata();
   const isLandscape = autoOrient.width > autoOrient.height;
-  return sharp(image)
-    .autoOrient()
-    .resize({
-      width: isLandscape ? longSidePx : shortSidePx,
-      height: isLandscape ? shortSidePx : longSidePx,
-      fit: 'inside',
-      kernel: 'cubic',
-    })
-    .jpeg({ quality: JPEG_QUALITY })
-    .toBuffer();
+  return (
+    sharp(image)
+      .autoOrient()
+      .resize({
+        width: isLandscape ? longSidePx : shortSidePx,
+        height: isLandscape ? shortSidePx : longSidePx,
+        fit: 'inside',
+        kernel: 'cubic',
+      })
+      // withDensity also keeps the input's EXIF, so the EXIF is replaced with an empty set first.
+      .withExif({})
+      .withDensity(UPSCALE_DPI)
+      .jpeg({ quality: JPEG_QUALITY })
+      .toBuffer()
+  );
 }
