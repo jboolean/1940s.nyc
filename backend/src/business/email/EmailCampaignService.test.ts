@@ -50,7 +50,7 @@ it.each([
   ],
   [
     EmailCampaignType.STORY,
-    'FROM stories',
+    'JOIN stories ON stories.storyteller_email = mailing_list_members.address',
     ['t', true, SEND_ON, CampaignSendStatus.PENDING, 'published', '1940'],
   ],
 ])(

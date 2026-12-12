@@ -18,12 +18,12 @@ const CAMPAIGN_TYPES: Record<
   { label: string; audience: string }
 > = {
   [EmailCampaignType.NEWSLETTER]: {
-    label: 'Newsletter to the mailing list',
+    label: 'Full mailing list',
     audience: 'the whole mailing list',
   },
   [EmailCampaignType.STORY]: {
-    label: '1940s story photo to each storyteller',
-    audience: 'everyone with a published story on a 1940s photo',
+    label: 'Mailing list with 40s story',
+    audience: 'mailing list members with a published 1940s story',
   },
 };
 
