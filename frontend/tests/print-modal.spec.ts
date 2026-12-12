@@ -275,18 +275,22 @@ test('print modal — returning from Stripe shows the order placed screen', asyn
   ).toBeVisible();
 });
 
-test('print modal — opens via ?openOrderPrint', async ({ page }) => {
-  await stubPrintApi(page, PHOTO_1940);
-  await page.goto(
-    url(`/map/photo/${PHOTO_1940}`, {
-      extra: 'openOrderPrint',
-      hash: PHOTO_HASH,
-    })
-  );
+for (const section of ['map', 'stories']) {
+  test(`print modal — opens via ?openOrderPrint on /${section}`, async ({
+    page,
+  }) => {
+    await stubPrintApi(page, PHOTO_1940);
+    await page.goto(
+      url(`/${section}/photo/${PHOTO_1940}`, {
+        extra: 'openOrderPrint',
+        hash: PHOTO_HASH,
+      })
+    );
 
-  await expect(page.locator('[data-testid="print-modal"]')).toBeVisible();
-  await expect(page).toHaveURL(
-    new URL(`/map/photo/${PHOTO_1940}${PHOTO_HASH}`, page.url()).href
-  );
-  await expect(page.locator('[data-testid="welcome-modal"]')).toBeHidden();
-});
+    await expect(page.locator('[data-testid="print-modal"]')).toBeVisible();
+    await expect(page).toHaveURL(
+      new URL(`/${section}/photo/${PHOTO_1940}${PHOTO_HASH}`, page.url()).href
+    );
+    await expect(page.locator('[data-testid="welcome-modal"]')).toBeHidden();
+  });
+}

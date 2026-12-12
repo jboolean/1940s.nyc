@@ -97,21 +97,22 @@ function Modals(): React.JSX.Element {
   const [isThankYouOpen, setThankYouOpen] = React.useState(thankYouInitial);
   const [isCreditPurchaseSuccessOpen, setCreditPurchaseSuccessOpen] =
     React.useState(creditSuccessInitial);
+  const photoMatch = useMatch('/:section/photo/:identifier');
+  const photoIdentifier = photoMatch?.params.identifier;
+  const openOrderPrintOnPhoto = openOrderPrintOnLoad && !!photoIdentifier;
   const [isWelcomeOpen, setWelcomeOpen] = React.useState(
     !isThankYouOpen &&
       !openTipJarOnLoad &&
       !openMerchOnLoad &&
       !noWelcome &&
       !openCreditPurchaseOnLoad &&
-      !openOrderPrintOnLoad &&
+      !openOrderPrintOnPhoto &&
       !printSuccessOnLoad &&
       !merchSuccessOnLoad
   );
 
   const onMap = useMatch('/map/*');
   const onStories = useMatch('/stories/*');
-  const mapPhotoMatch = useMatch('/map/photo/:identifier');
-  const mapPhotoIdentifier = mapPhotoMatch?.params.identifier;
   const onMapOrStories = onMap !== null || onStories !== null;
 
   const openTipJar = useTipJarStore((state) => state.open);
@@ -143,8 +144,8 @@ function Modals(): React.JSX.Element {
   }, []);
 
   React.useEffect(() => {
-    if (openOrderPrintOnLoad && mapPhotoIdentifier) {
-      openPrintModal(mapPhotoIdentifier);
+    if (openOrderPrintOnLoad && photoIdentifier) {
+      openPrintModal(photoIdentifier);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on load
   }, []);
