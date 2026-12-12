@@ -123,19 +123,15 @@ export async function upscalePrintfile(
 ): Promise<Buffer> {
   const { autoOrient } = await sharp(image).metadata();
   const isLandscape = autoOrient.width > autoOrient.height;
-  return (
-    sharp(image)
-      .autoOrient()
-      .resize({
-        width: isLandscape ? longSidePx : shortSidePx,
-        height: isLandscape ? shortSidePx : longSidePx,
-        fit: 'inside',
-        kernel: 'cubic',
-      })
-      // withDensity also keeps the input's EXIF, so the EXIF is replaced with an empty set first.
-      .withExif({})
-      .withDensity(UPSCALE_DPI)
-      .jpeg({ quality: JPEG_QUALITY })
-      .toBuffer()
-  );
+  return sharp(image)
+    .autoOrient()
+    .resize({
+      width: isLandscape ? longSidePx : shortSidePx,
+      height: isLandscape ? shortSidePx : longSidePx,
+      fit: 'inside',
+      kernel: 'cubic',
+    })
+    .withDensity(UPSCALE_DPI)
+    .jpeg({ quality: JPEG_QUALITY })
+    .toBuffer();
 }
