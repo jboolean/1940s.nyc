@@ -131,8 +131,8 @@ functions:
     events:
       - schedule: rate(1 minute)
     timeout: 900
-  renderMerchPrintfiles:
-    handler: renderMerchPrintfiles.handler
+  merchCron:
+    handler: merchCron.handler
     events:
       - schedule: rate(5 minutes)
     timeout: 300
@@ -183,4 +183,17 @@ custom:
     uploadGitMetadata: false
     addLayers: true
     exclude:
-      - renderMerchPrintfiles
+      - merchCron
+  # The Datadog log forwarder. merchCron is excluded from the plugin above, so its logs reach Datadog
+  # only through the subscription filter below.
+  datadogForwarderArn: arn:aws:lambda:${aws:region}:${aws:accountId}:function:datadog-forwarder-Forwarder-MbOFaF82ALpZ
+
+resources:
+  Resources:
+    MerchCronLogSubscriptionFilter:
+      Type: AWS::Logs::SubscriptionFilter
+      DependsOn: MerchCronLogGroup
+      Properties:
+        LogGroupName: !Ref MerchCronLogGroup
+        FilterPattern: ""
+        DestinationArn: ${self:custom.datadogForwarderArn}

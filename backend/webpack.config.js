@@ -17,7 +17,7 @@ module.exports = {
     syncMapSelfHosted: './syncMapSelfHosted.ts',
     generateStoryTitles: './generateStoryTitles.ts',
     sendEmailCampaigns: './sendEmailCampaigns.ts',
-    renderMerchPrintfiles: './renderMerchPrintfiles.ts',
+    merchCron: './merchCron.ts',
     registerPrintfulWebhooks: './registerPrintfulWebhooks.ts',
     registerWhccWebhooks: './registerWhccWebhooks.ts',
   },
