@@ -277,6 +277,7 @@ router.post<'/', unknown, unknown, Buffer, unknown>('/', async (req, res) => {
         const order = await MerchOrderService.createMerchOrder(
           userId,
           session.id,
+          paymentIntentId,
           shippingAddress,
           newItems,
           provider,

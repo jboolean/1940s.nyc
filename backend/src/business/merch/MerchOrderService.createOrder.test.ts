@@ -1,6 +1,7 @@
 import MerchInternalVariant from '../../enum/MerchInternalVariant';
 import MerchItemState from '../../enum/MerchItemState';
 import MerchProvider from '../../enum/MerchProvider';
+import stripe from '../../third-party/stripe';
 import EmailService from '../email/EmailService';
 import { createMerchOrder, NewOrderItem } from './MerchOrderService';
 import getFulfillmentProvider from './providers/getFulfillmentProvider';
@@ -15,7 +16,10 @@ const repo = {
   findOneBy: jest.fn(() => Promise.resolve(null)),
 };
 
-jest.mock('../../third-party/stripe', () => ({}));
+jest.mock('../../third-party/stripe', () => ({
+  __esModule: true,
+  default: { paymentIntents: { update: jest.fn() } },
+}));
 jest.mock('../../createConnection', () => ({
   AppDataSource: {
     getRepository: () => repo,
@@ -75,6 +79,7 @@ describe('createMerchOrder', () => {
       createMerchOrder(
         1,
         'cs_3',
+        'pi_1',
         {},
         [print],
         MerchProvider.PRODIGI,
@@ -91,6 +96,7 @@ describe('createMerchOrder', () => {
     await createMerchOrder(
       1,
       'cs_5',
+      'pi_1',
       {},
       [{ variant: MerchInternalVariant.TOTE_BAG_SMALL }],
       MerchProvider.PRINTFUL
@@ -109,6 +115,7 @@ describe('createMerchOrder', () => {
     await createMerchOrder(
       1,
       'cs_4',
+      'pi_1',
       { line1: '1 Main St' },
       [print],
       MerchProvider.PRINTFUL
@@ -132,11 +139,47 @@ describe('createMerchOrder', () => {
       createMerchOrder(
         1,
         'cs_dup',
+        'pi_1',
         {},
         [{ variant: print.variant }],
         MerchProvider.PRODIGI
       )
     ).resolves.toEqual({ id: 42 });
     expect(provider.createOrder).not.toHaveBeenCalled();
+  });
+
+  it('records the order number on the payment', async () => {
+    jest.mocked(getFulfillmentProvider).mockReturnValue({
+      createOrder: () => Promise.resolve({}),
+    } as never);
+
+    await createMerchOrder(
+      1,
+      'cs_6',
+      'pi_1',
+      {},
+      [print],
+      MerchProvider.PRODIGI
+    );
+
+    expect(stripe.paymentIntents.update).toHaveBeenCalledWith(
+      'pi_1',
+      { metadata: { 'order-id': '7' } },
+      expect.anything()
+    );
+  });
+
+  it('does not fail the order when the payment cannot be updated', async () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    jest.mocked(getFulfillmentProvider).mockReturnValue({
+      createOrder: () => Promise.resolve({}),
+    } as never);
+    jest
+      .mocked(stripe.paymentIntents.update)
+      .mockRejectedValueOnce(new Error('stripe'));
+
+    await expect(
+      createMerchOrder(1, 'cs_7', 'pi_1', {}, [print], MerchProvider.PRODIGI)
+    ).resolves.toMatchObject({ id: 7 });
   });
 });
