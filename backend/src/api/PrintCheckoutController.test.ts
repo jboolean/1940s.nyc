@@ -126,6 +126,9 @@ describe('PrintCheckoutController.getAvailableProducts', () => {
     const controller = new PrintCheckoutController();
     const products = await controller.getAvailableProducts();
 
+    expect(ProductRegistry.getAvailableProducts).toHaveBeenCalledWith(
+      expect.not.arrayContaining([MerchInternalVariant.PRINT_4X6])
+    );
     expect(controller.getHeaders()).toEqual({
       'Cache-Control': 'public, max-age=300',
     });
@@ -146,28 +149,6 @@ describe('PrintCheckoutController.getAvailableProducts', () => {
         printShortSideInches: 5,
         printLongSideInches: 7,
       },
-    ]);
-  });
-
-  it('flags the discontinued 4×6 print', async () => {
-    jest.mocked(ProductRegistry.getAvailableProducts).mockResolvedValue([
-      {
-        variant: MerchInternalVariant.PRINT_4X6,
-        label: '4×6 print',
-        priceAmount: 900,
-      },
-      {
-        variant: MerchInternalVariant.PRINT_8X12,
-        label: '8×12 print',
-        priceAmount: 1900,
-      },
-    ]);
-
-    const products = await new PrintCheckoutController().getAvailableProducts();
-
-    expect(products.map((p) => [p.variant, p.discontinued])).toEqual([
-      [MerchInternalVariant.PRINT_4X6, true],
-      [MerchInternalVariant.PRINT_8X12, false],
     ]);
   });
 });

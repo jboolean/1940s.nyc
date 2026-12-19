@@ -14,7 +14,6 @@ import { getUserFromRequestOrCreateAndSetCookie } from './auth/userAuthUtils';
 import * as MerchCheckoutService from '../business/merch/MerchCheckoutService';
 import {
   getMerchDescription,
-  isMerchDiscontinued,
   PRINT_VARIANTS,
 } from '../business/merch/merchCatalog';
 import { getWhccFrame, type PrintFrame } from '../business/merch/printCatalog';
@@ -41,7 +40,6 @@ interface PrintProductApiResponse {
   priceAmount: number;
   description?: string;
   frame?: PrintFrame;
-  discontinued: boolean;
 }
 
 @Route('print-checkout')
@@ -80,7 +78,12 @@ export class PrintCheckoutController extends Controller {
 
   @Get('/available-products')
   public async getAvailableProducts(): Promise<PrintProductApiResponse[]> {
-    const products = await ProductRegistry.getAvailableProducts(PRINT_VARIANTS);
+    // 4×6 is no longer sold, but stays in the catalog for fulfilment and past orders.
+    const products = await ProductRegistry.getAvailableProducts(
+      PRINT_VARIANTS.filter(
+        (variant) => variant !== MerchInternalVariant.PRINT_4X6
+      )
+    );
 
     // The catalog is public and only changes when a price does, so let browsers and
     // shared caches hold onto it for a few minutes.
@@ -90,7 +93,6 @@ export class PrintCheckoutController extends Controller {
       ...product,
       description: getMerchDescription(product.variant),
       frame: getWhccFrame(product.variant),
-      discontinued: isMerchDiscontinued(product.variant),
     }));
   }
 }

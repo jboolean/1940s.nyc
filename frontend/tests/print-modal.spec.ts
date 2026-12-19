@@ -6,12 +6,7 @@ const PHOTO_1980 = 'nynyma_rec0040_1_00581_0064';
 const PHOTO_HASH = '#17.5/40.729011/-74.005661';
 
 const PRODUCTS = [
-  {
-    variant: 'print-4x6',
-    label: '4×6 print',
-    priceAmount: 900,
-    discontinued: true,
-  },
+  { variant: 'print-4x6', label: '4×6 print', priceAmount: 900 },
   { variant: 'print-8x12', label: '8×12 print', priceAmount: 1900 },
   {
     variant: 'framed-print-8x12-wall',
@@ -214,18 +209,6 @@ test('print modal — the 8×12 print is selected when the modal opens', async (
   await expect(
     page.locator('[data-testid="print-product-select"]')
   ).toHaveValue('print-8x12');
-});
-
-test('print modal — a discontinued print is not offered', async ({ page }) => {
-  await openPrintModal(page, PHOTO_1940);
-
-  await expect(
-    page.locator('[data-testid="print-product-select"] option')
-  ).toHaveText([
-    '8×12 print ($19)',
-    '8×12 framed wall print ($59)',
-    '5×7 framed tabletop print ($39)',
-  ]);
 });
 
 test('print modal — the product, quantity and colorize options set the order', async ({

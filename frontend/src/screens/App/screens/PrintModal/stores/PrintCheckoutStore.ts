@@ -96,11 +96,7 @@ const usePrintCheckoutStore = create(
           let errorMessage: string | null = null;
           if (photo?.collection === '1940') {
             try {
-              // The list keeps discontinued prints so a cart that already holds one can
-              // still be priced, but they are not offered for new orders.
-              products = (await getAvailablePrintProducts()).filter(
-                (product) => !product.discontinued
-              );
+              products = await getAvailablePrintProducts();
             } catch (err) {
               console.error('Error loading print products', err);
             }

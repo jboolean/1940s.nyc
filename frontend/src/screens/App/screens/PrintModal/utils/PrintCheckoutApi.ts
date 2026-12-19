@@ -14,7 +14,6 @@ export interface PrintProductApiResponse {
   priceAmount: number;
   description?: string;
   frame?: PrintFrame;
-  discontinued: boolean;
 }
 
 export function getAvailablePrintProducts(): Promise<
