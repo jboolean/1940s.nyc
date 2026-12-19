@@ -148,4 +148,26 @@ describe('PrintCheckoutController.getAvailableProducts', () => {
       },
     ]);
   });
+
+  it('flags the discontinued 4×6 print', async () => {
+    jest.mocked(ProductRegistry.getAvailableProducts).mockResolvedValue([
+      {
+        variant: MerchInternalVariant.PRINT_4X6,
+        label: '4×6 print',
+        priceAmount: 900,
+      },
+      {
+        variant: MerchInternalVariant.PRINT_8X12,
+        label: '8×12 print',
+        priceAmount: 1900,
+      },
+    ]);
+
+    const products = await new PrintCheckoutController().getAvailableProducts();
+
+    expect(products.map((p) => [p.variant, p.discontinued])).toEqual([
+      [MerchInternalVariant.PRINT_4X6, true],
+      [MerchInternalVariant.PRINT_8X12, false],
+    ]);
+  });
 });

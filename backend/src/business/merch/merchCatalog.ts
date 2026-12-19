@@ -12,6 +12,8 @@ interface MerchVariantInfo {
   kind: MerchKind;
   provider: MerchProvider;
   printfileExtension: PrintfileExtension;
+  // No longer offered to new buyers, but still priced, fulfilled and shown on past orders.
+  discontinued?: boolean;
 }
 
 const article = (width: number): string => (width === 8 ? 'An' : 'A');
@@ -45,6 +47,7 @@ export const MERCH_CATALOG = {
     kind: 'print',
     provider: MerchProvider.WHCC,
     printfileExtension: 'jpg',
+    discontinued: true,
   },
   [MerchInternalVariant.PRINT_8X12]: {
     label: '8×12 print',
@@ -118,6 +121,11 @@ export function getMerchDescription(
 ): string | undefined {
   const info: MerchVariantInfo | undefined = MERCH_CATALOG[variant];
   return info?.description;
+}
+
+export function isMerchDiscontinued(variant: MerchInternalVariant): boolean {
+  const info: MerchVariantInfo | undefined = MERCH_CATALOG[variant];
+  return info?.discontinued ?? false;
 }
 
 // Unlike the display lookups, this has no fallback: the provider prints and charges for the order,

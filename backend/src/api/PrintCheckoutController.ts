@@ -14,6 +14,7 @@ import { getUserFromRequestOrCreateAndSetCookie } from './auth/userAuthUtils';
 import * as MerchCheckoutService from '../business/merch/MerchCheckoutService';
 import {
   getMerchDescription,
+  isMerchDiscontinued,
   PRINT_VARIANTS,
 } from '../business/merch/merchCatalog';
 import { getWhccFrame, type PrintFrame } from '../business/merch/printCatalog';
@@ -40,6 +41,7 @@ interface PrintProductApiResponse {
   priceAmount: number;
   description?: string;
   frame?: PrintFrame;
+  discontinued: boolean;
 }
 
 @Route('print-checkout')
@@ -88,6 +90,7 @@ export class PrintCheckoutController extends Controller {
       ...product,
       description: getMerchDescription(product.variant),
       frame: getWhccFrame(product.variant),
+      discontinued: isMerchDiscontinued(product.variant),
     }));
   }
 }
