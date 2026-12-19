@@ -7,6 +7,7 @@ import toCents from '../utils/toCents';
 import { buildConfiguredProductsInOrder } from './buildConfiguredProducts';
 import { buildWhccConfiguredProduct } from './buildWhccSubmission';
 import * as WhccClient from './whccApi';
+import { withChristmasDeadline } from './whccChristmasShipping';
 import TimeRemaining from '../utils/TimeRemaining';
 
 export const WHCC_SHIPPING_METHOD_METADATA_KEY = 'whcc-shipping-priority';
@@ -23,7 +24,8 @@ export async function buildWhccShippingOptions(
   calculation: WhccClient.Calculation,
   quoteSurcharge: (
     priority: string
-  ) => Promise<WhccClient.WhccMoney | null | undefined>
+  ) => Promise<WhccClient.WhccMoney | null | undefined>,
+  displayName: (label: string, priority: string) => string
 ): Promise<Stripe.Checkout.SessionCreateParams.ShippingOption[]> {
   // Without tracking the customer gets no link or shipped email.
   const options = await Promise.all(
@@ -54,7 +56,7 @@ export async function buildWhccShippingOptions(
           return {
             shipping_rate_data: {
               type: 'fixed_amount',
-              display_name: o.label,
+              display_name: displayName(o.label, o.priority),
               fixed_amount: {
                 amount:
                   toCents(o.price.value) + toCents(surcharge?.value ?? '0'),
@@ -85,7 +87,8 @@ async function quoteMinimumSurcharge(
 // One product per variant, built from its first photo.
 // Shipping depends on product and quantity, not the image.
 export async function quoteWhccShipping(
-  items: ShippingQuoteItem[]
+  items: ShippingQuoteItem[],
+  now = new Date()
 ): Promise<Stripe.Checkout.SessionCreateParams.ShippingOption[]> {
   const byVariant = new Map<
     MerchInternalVariant,
@@ -127,7 +130,14 @@ export async function quoteWhccShipping(
   };
   const options = await buildWhccShippingOptions(
     await WhccClient.calculate(request, time),
-    (priority) => quoteMinimumSurcharge(request, priority, time)
+    (priority) => quoteMinimumSurcharge(request, priority, time),
+    (label, priority) =>
+      withChristmasDeadline(
+        label,
+        priority,
+        lines.map((l) => l.request.productId),
+        now
+      )
   );
   if (!options.length) {
     throw new Error('WHCC returned no shipping options');

@@ -1,6 +1,15 @@
 import MerchInternalVariant from '../../enum/MerchInternalVariant';
+import required from '../utils/required';
 import * as WhccApi from './whccApi';
-import { quoteWhccShipping } from './whccShipping';
+import {
+  BY_CHRISTMAS_SUFFIX,
+  CHRISTMAS_SEASON_STARTS_AT,
+  LAST_ORDER_AT,
+} from './whccChristmasShipping';
+import {
+  quoteWhccShipping,
+  WHCC_SHIPPING_METHOD_METADATA_KEY,
+} from './whccShipping';
 
 jest.mock('./whccApi');
 
@@ -113,9 +122,74 @@ it.each([
     },
   ]);
 
-  const amountOf = (label: string): number | undefined =>
-    options.find((o) => o.shipping_rate_data?.display_name === label)
-      ?.shipping_rate_data?.fixed_amount?.amount;
-  expect(amountOf('Economy')).toBe(995);
-  expect(amountOf('Expedited')).toBe(amount);
+  const amountOf = (priority: string): number | undefined =>
+    options.find(
+      (o) =>
+        o.shipping_rate_data?.metadata?.[WHCC_SHIPPING_METHOD_METADATA_KEY] ===
+        priority
+    )?.shipping_rate_data?.fixed_amount?.amount;
+  expect(amountOf('dropship_lowest_cost')).toBe(995);
+  expect(amountOf('dropship_expedited')).toBe(amount);
 });
+
+const photo = required(LAST_ORDER_AT['photo-print'], 'photo-print dates');
+const framed = required(LAST_ORDER_AT['framed-print'], 'framed-print dates');
+const justBefore = (d: Date): Date => new Date(d.getTime() - 1);
+const justAfter = (d: Date): Date => new Date(d.getTime() + 1);
+const PHOTO = [MerchInternalVariant.PRINT_4X6];
+const FRAMED = [MerchInternalVariant.FRAMED_PRINT_8X12_WALL];
+const ONE_DAY = ['Standard One-Day', 'Priority One-Day'];
+
+it.each([
+  ['before the season', PHOTO, justBefore(CHRISTMAS_SEASON_STARTS_AT), []],
+  [
+    'on the last standard day',
+    PHOTO,
+    photo.standard,
+    ['Economy', 'Expedited', ...ONE_DAY],
+  ],
+  ['after the last standard day', PHOTO, justAfter(photo.standard), ONE_DAY],
+  ['after the last framed one-day day', FRAMED, justAfter(framed.oneDay), []],
+  [
+    'for a mixed cart after the framed one-day day',
+    [...PHOTO, ...FRAMED],
+    justAfter(framed.oneDay),
+    [],
+  ],
+  ['after the season', PHOTO, justAfter(photo.oneDay), []],
+])(
+  'marks options that arrive by Christmas %s',
+  async (_, variants, now, labelled: string[]) => {
+    const labels = [
+      ['dropship_lowest_cost', 'Economy'],
+      ['dropship_expedited', 'Expedited'],
+      ['dropship_one_day_standard', 'Standard One-Day'],
+      ['dropship_one_day_priority', 'Priority One-Day'],
+    ];
+    calculate.mockResolvedValue({
+      validation: { isValidForSubmit: true },
+      options: {
+        shipping: labels.map(([priority, label]) => ({
+          priority,
+          label,
+          price: { value: '9.95', code: 'USD' },
+        })),
+      },
+    });
+
+    const options = await quoteWhccShipping(
+      variants.map((variant, i) => ({
+        variant,
+        quantity: 1,
+        print: { photoIdentifier: String(i) },
+      })),
+      now
+    );
+
+    expect(options.map((o) => o.shipping_rate_data?.display_name)).toEqual(
+      labels.map(([, label]) =>
+        labelled.includes(label) ? label + BY_CHRISTMAS_SUFFIX : label
+      )
+    );
+  }
+);
