@@ -78,7 +78,12 @@ export class PrintCheckoutController extends Controller {
 
   @Get('/available-products')
   public async getAvailableProducts(): Promise<PrintProductApiResponse[]> {
-    const products = await ProductRegistry.getAvailableProducts(PRINT_VARIANTS);
+    // 4×6 is no longer sold, but stays in the catalog for fulfilment and past orders.
+    const products = await ProductRegistry.getAvailableProducts(
+      PRINT_VARIANTS.filter(
+        (variant) => variant !== MerchInternalVariant.PRINT_4X6
+      )
+    );
 
     // The catalog is public and only changes when a price does, so let browsers and
     // shared caches hold onto it for a few minutes.

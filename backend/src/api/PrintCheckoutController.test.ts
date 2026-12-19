@@ -126,6 +126,9 @@ describe('PrintCheckoutController.getAvailableProducts', () => {
     const controller = new PrintCheckoutController();
     const products = await controller.getAvailableProducts();
 
+    expect(ProductRegistry.getAvailableProducts).toHaveBeenCalledWith(
+      expect.not.arrayContaining([MerchInternalVariant.PRINT_4X6])
+    );
     expect(controller.getHeaders()).toEqual({
       'Cache-Control': 'public, max-age=300',
     });
