@@ -61,9 +61,37 @@ function needsCustomization(newItems: NewOrderItem[]): boolean {
   );
 }
 
+// Stripe's defaults of 80 seconds and two retries would stall a webhook, a scheduled run or an
+// admin request.
+const STRIPE_REQUEST_OPTIONS = { timeout: 10_000, maxNetworkRetries: 0 };
+
+const ORDER_ID_METADATA_KEY = 'order-id';
+
+// Puts the order number on the payment, so a payment found in Stripe from the customer's receipt
+// shows which order it paid for. Never throws: the order is already placed and paid.
+async function recordOrderIdOnPayment(
+  order: MerchOrder,
+  stripePaymentIntentId: string
+): Promise<void> {
+  try {
+    await stripe.paymentIntents.update(
+      stripePaymentIntentId,
+      { metadata: { [ORDER_ID_METADATA_KEY]: order.id.toString() } },
+      STRIPE_REQUEST_OPTIONS
+    );
+  } catch (e) {
+    console.warn(
+      `[merch] Could not record order ${order.id} on its Stripe payment`,
+      e
+    );
+  }
+}
+
 export async function createMerchOrder(
   userId: number,
   stripeCheckoutSessionId: string,
+  // Subscription checkouts have no payment intent.
+  stripePaymentIntentId: string | null,
   shippingAddress: ShippingAddress,
   newItems: NewOrderItem[],
   provider: MerchProvider,
@@ -177,6 +205,10 @@ export async function createMerchOrder(
     }
   }
 
+  if (stripePaymentIntentId) {
+    await recordOrderIdOnPayment(created, stripePaymentIntentId);
+  }
+
   return created;
 }
 
@@ -201,8 +233,6 @@ const FULFILLMENT_COST_METADATA_KEYS: Record<keyof FulfillmentCosts, string> = {
   tax: 'fulfillment-tax',
 };
 
-// Stripe's defaults of 80 seconds and two retries would stall a scheduled run or an admin request.
-const STRIPE_REQUEST_OPTIONS = { timeout: 10_000, maxNetworkRetries: 0 };
 // A session read and a payment intent update.
 export const RECORD_COSTS_WORST_CASE_MS = 2 * STRIPE_REQUEST_OPTIONS.timeout;
 

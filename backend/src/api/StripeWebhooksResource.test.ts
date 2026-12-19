@@ -199,6 +199,7 @@ describe('checkout.session.completed for merch', () => {
     expect(create).toHaveBeenCalledWith(
       9,
       'cs_1',
+      'pi_1',
       expect.objectContaining({ line1: '1 Main', postalCode: '10007' }),
       expect.any(Array),
       'prodigi',
@@ -221,6 +222,7 @@ describe('checkout.session.completed for merch', () => {
     expect(create).toHaveBeenCalledWith(
       9,
       'cs_1',
+      'pi_1',
       expect.anything(),
       expect.any(Array),
       'whcc',
@@ -235,7 +237,7 @@ describe('checkout.session.completed for merch', () => {
       photoIdentifier: 'p1',
       colorize: true,
     };
-    expect(create.mock.calls[0][3]).toEqual([
+    expect(create.mock.calls[0][4]).toEqual([
       {
         variant: 'print-8x12',
         customizationOptions: options,
@@ -273,6 +275,7 @@ describe('checkout.session.completed for merch', () => {
     expect(create).toHaveBeenCalledWith(
       9,
       'cs_1',
+      'pi_1',
       expect.anything(),
       [{ variant: 'tote-bag-small' }, { variant: 'tote-bag-small' }],
       'printful',
