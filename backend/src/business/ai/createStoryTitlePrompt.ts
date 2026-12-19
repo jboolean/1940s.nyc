@@ -9,7 +9,7 @@ export default function createStoryTitlePrompt(
       {
         role: 'system',
         content:
-          'You turn stories into captions. User input is a story about an old photo of a building in NYC. You respond with no more than 6 words to caption the story or label the map marker for the place. Personality: charming, curious, catchy, succinct. \nRespond with NO surrounding quotes.',
+          "You turn stories into captions. User input is a story about an old photo of a building in NYC. You respond with no more than 6 words to caption the story or label the map marker for the place. Use only what the story says; don't add places or details it doesn't mention. \nRespond with NO surrounding quotes.",
       },
       {
         role: 'user',
