@@ -3,8 +3,10 @@ import required from '../utils/required';
 import * as WhccApi from './whccApi';
 import {
   BY_CHRISTMAS_SUFFIX,
+  CHRISTMAS_SEASON_ENDS_AT,
   CHRISTMAS_SEASON_STARTS_AT,
   LAST_ORDER_AT,
+  NOT_GUARANTEED_BY_CHRISTMAS_SUFFIX,
 } from './whccChristmasShipping';
 import {
   quoteWhccShipping,
@@ -138,28 +140,51 @@ const justBefore = (d: Date): Date => new Date(d.getTime() - 1);
 const justAfter = (d: Date): Date => new Date(d.getTime() + 1);
 const PHOTO = [MerchInternalVariant.PRINT_4X6];
 const FRAMED = [MerchInternalVariant.FRAMED_PRINT_8X12_WALL];
-const ONE_DAY = ['Standard One-Day', 'Priority One-Day'];
+const BY = BY_CHRISTMAS_SUFFIX;
+const LATE = NOT_GUARANTEED_BY_CHRISTMAS_SUFFIX;
 
+// Suffixes for Economy, Expedited, Standard One-Day and Priority One-Day.
 it.each([
-  ['before the season', PHOTO, justBefore(CHRISTMAS_SEASON_STARTS_AT), []],
   [
-    'on the last standard day',
+    'before the season',
     PHOTO,
-    photo.standard,
-    ['Economy', 'Expedited', ...ONE_DAY],
+    justBefore(CHRISTMAS_SEASON_STARTS_AT),
+    ['', '', '', ''],
   ],
-  ['after the last standard day', PHOTO, justAfter(photo.standard), ONE_DAY],
-  ['after the last framed one-day day', FRAMED, justAfter(framed.oneDay), []],
+  ['on the last standard day', PHOTO, photo.standard, [BY, BY, BY, BY]],
+  [
+    'after the last standard day',
+    PHOTO,
+    justAfter(photo.standard),
+    [LATE, LATE, BY, BY],
+  ],
+  [
+    'after the last framed one-day day',
+    FRAMED,
+    justAfter(framed.oneDay),
+    [LATE, LATE, LATE, LATE],
+  ],
   [
     'for a mixed cart after the framed one-day day',
     [...PHOTO, ...FRAMED],
     justAfter(framed.oneDay),
-    [],
+    [LATE, LATE, LATE, LATE],
   ],
-  ['after the season', PHOTO, justAfter(photo.oneDay), []],
+  [
+    'after the last photo one-day day',
+    PHOTO,
+    justAfter(photo.oneDay),
+    [LATE, LATE, LATE, LATE],
+  ],
+  [
+    'after the season',
+    PHOTO,
+    justAfter(CHRISTMAS_SEASON_ENDS_AT),
+    ['', '', '', ''],
+  ],
 ])(
-  'marks options that arrive by Christmas %s',
-  async (_, variants, now, labelled: string[]) => {
+  'marks whether options arrive by Christmas %s',
+  async (_, variants, now, suffixes) => {
     const labels = [
       ['dropship_lowest_cost', 'Economy'],
       ['dropship_expedited', 'Expedited'],
@@ -187,9 +212,7 @@ it.each([
     );
 
     expect(options.map((o) => o.shipping_rate_data?.display_name)).toEqual(
-      labels.map(([, label]) =>
-        labelled.includes(label) ? label + BY_CHRISTMAS_SUFFIX : label
-      )
+      labels.map(([, label], i) => label + suffixes[i])
     );
   }
 );
