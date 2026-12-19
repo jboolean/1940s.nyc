@@ -1,6 +1,9 @@
 // From WHCC's holiday guidelines, https://www.whcc.com/ordering/holiday-guidelines. Update each year.
 
 export const CHRISTMAS_SEASON_STARTS_AT = new Date('2026-12-08T00:00:00-06:00');
+export const CHRISTMAS_SEASON_ENDS_AT = new Date(
+  '2026-12-25T23:59:59.999-06:00'
+);
 
 type ChristmasTier = 'standard' | 'oneDay';
 
@@ -27,6 +30,8 @@ const TIER_BY_PRIORITY: Partial<Record<string, ChristmasTier>> = {
 };
 
 export const BY_CHRISTMAS_SUFFIX = ' (by Christmas)';
+export const NOT_GUARANTEED_BY_CHRISTMAS_SUFFIX =
+  ' (not guaranteed by Christmas)';
 
 export function withChristmasDeadline(
   label: string,
@@ -35,12 +40,19 @@ export function withChristmasDeadline(
   now: Date
 ): string {
   const tier = TIER_BY_PRIORITY[priority];
-  if (!tier || !productRefs.length || now < CHRISTMAS_SEASON_STARTS_AT) {
+  if (
+    !tier ||
+    !productRefs.length ||
+    now < CHRISTMAS_SEASON_STARTS_AT ||
+    now > CHRISTMAS_SEASON_ENDS_AT
+  ) {
     return label;
   }
-  const arrivesByChristmas = productRefs.every((ref) => {
-    const lastOrderAt = LAST_ORDER_AT[ref]?.[tier];
-    return lastOrderAt !== undefined && now <= lastOrderAt;
-  });
-  return arrivesByChristmas ? label + BY_CHRISTMAS_SUFFIX : label;
+  const lastOrderDates = productRefs.map((ref) => LAST_ORDER_AT[ref]?.[tier]);
+  if (!lastOrderDates.every((d): d is Date => d !== undefined)) {
+    return label;
+  }
+  return lastOrderDates.every((d) => now <= d)
+    ? label + BY_CHRISTMAS_SUFFIX
+    : label + NOT_GUARANTEED_BY_CHRISTMAS_SUFFIX;
 }
