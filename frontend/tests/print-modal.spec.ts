@@ -1,4 +1,11 @@
 import { expect, Page, test } from '@playwright/test';
+import {
+  CHRISTMAS_DEADLINE_PASSED_NOTE,
+  CHRISTMAS_NOTE_END,
+  CHRISTMAS_NOTE_START,
+  CHRISTMAS_SHIPPING_DEADLINE,
+  ORDER_FOR_CHRISTMAS_NOTE,
+} from '../src/screens/App/screens/PrintModal/utils/christmasShipping';
 import { expectStripeRedirect, url } from './helpers';
 
 const PHOTO_1940 = 'nynyma_rec0040_1_00581_0063';
@@ -232,6 +239,46 @@ test('print modal — the product, quantity and colorize options set the order',
   await colorize.check();
   await expect(colorize).toBeChecked();
 });
+
+const JUST_BEFORE_CHRISTMAS_NOTE_START = new Date(
+  CHRISTMAS_NOTE_START.getTime() - 1
+);
+
+for (const { name, now, note } of [
+  {
+    name: 'is hidden before its start date',
+    now: JUST_BEFORE_CHRISTMAS_NOTE_START,
+    note: null,
+  },
+  {
+    name: 'asks for one day shipping from its start date',
+    now: CHRISTMAS_NOTE_START,
+    note: ORDER_FOR_CHRISTMAS_NOTE,
+  },
+  {
+    name: 'says the deadline passed from the shipping deadline',
+    now: CHRISTMAS_SHIPPING_DEADLINE,
+    note: CHRISTMAS_DEADLINE_PASSED_NOTE,
+  },
+  { name: 'is hidden from its end date', now: CHRISTMAS_NOTE_END, note: null },
+]) {
+  test(`print modal — the Christmas shipping note ${name}`, async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(now);
+    await openPrintModal(page, PHOTO_1940);
+
+    const shippingNote = page.locator(
+      '[data-testid="print-christmas-shipping-note"]'
+    );
+    await expect(page.locator('[data-testid="print-total"]')).toBeVisible();
+    if (note) {
+      await expect(shippingNote).toHaveText(note);
+    } else {
+      await expect(shippingNote).toHaveCount(0);
+    }
+  });
+}
 
 test('print modal — checkout goes to Stripe', async ({ page }) => {
   await openPrintModal(page, PHOTO_1940);

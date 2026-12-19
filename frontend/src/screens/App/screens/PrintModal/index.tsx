@@ -8,6 +8,7 @@ import PrintOptions from './components/PrintOptions';
 import ProductPicker from './components/ProductPicker';
 import stylesheet from './PrintModal.less';
 import usePrintCheckoutStore from './stores/PrintCheckoutStore';
+import { getChristmasShippingNote } from './utils/christmasShipping';
 import { isValidQuantity, parseQuantity } from './utils/quantity';
 
 export default function PrintModal(): React.JSX.Element {
@@ -51,6 +52,7 @@ export default function PrintModal(): React.JSX.Element {
   const total =
     selected && isQuantityValid ? selected.priceAmount * parsedQuantity : 0;
   const canOrder = photo?.collection === '1940' && products.length > 0;
+  const christmasShippingNote = getChristmasShippingNote(new Date());
 
   return (
     <FourtiesModal
@@ -79,6 +81,15 @@ export default function PrintModal(): React.JSX.Element {
               <div className={stylesheet.error} data-testid="print-error">
                 {errorMessage}
               </div>
+            )}
+
+            {photo && canOrder && christmasShippingNote && (
+              <p
+                className={stylesheet.shippingNote}
+                data-testid="print-christmas-shipping-note"
+              >
+                {christmasShippingNote}
+              </p>
             )}
 
             {photo && canOrder && (
