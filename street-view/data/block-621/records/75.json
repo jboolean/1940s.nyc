@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 75,
+  "address": "79 Charles Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0075",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1866,
+    "pluto": 1866
+  },
+  "differsFromToday": [
+    "3 floors in the photo, 4 today"
+  ],
+  "warnings": [
+    "3 floors, but 4 on the map"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 26,
+      "rightPercent": 49,
+      "why": "Board pointer sits below white painted house between brick neighbours; matches 4 floors",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "high"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": true,
+        "confidence": "high"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Painted-over brick rowhouse with hooded lintels and a shared bracketed cornice; iron fence in front of the basement area."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": ""
+    }
+  }
+}

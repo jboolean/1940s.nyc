@@ -1,0 +1,215 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        213,
+        352
+      ],
+      "topRight": [
+        578,
+        128
+      ],
+      "bottomRight": [
+        562,
+        1140
+      ],
+      "bottomLeft": [
+        213,
+        1092
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-38M on stick",
+      "box": [
+        140,
+        1165,
+        655,
+        1440
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant's hand and arm holding board",
+      "box": [
+        395,
+        1400,
+        1000,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in hat, foreground edge",
+      "box": [
+        890,
+        1095,
+        985,
+        1300
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "dark vintage box delivery truck",
+      "box": [
+        0,
+        1010,
+        245,
+        1185
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in apron, cigarette, standing",
+      "box": [
+        720,
+        1098,
+        790,
+        1300
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat and apron",
+      "box": [
+        780,
+        1096,
+        845,
+        1325
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "goods",
+      "what": "wooden crates and boxes on sidewalk",
+      "box": [
+        270,
+        1112,
+        355,
+        1172
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "woman standing by truck",
+      "box": [
+        245,
+        1060,
+        275,
+        1120
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "low ornate iron areaway railing",
+      "box": [
+        440,
+        1100,
+        565,
+        1160
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "produce displays outside fruit shop",
+      "box": [
+        335,
+        1040,
+        495,
+        1110
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "pole with small sign",
+      "box": [
+        240,
+        950,
+        270,
+        1090
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with keystones, projecting stone sills",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, stepping up to right",
+    "fireEscape": {
+      "bays": [
+        1,
+        4
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [
+      "recessed door",
+      "produce stall with show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "PRIME MEAT MARKET",
+        "style": "serif",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "MEAT-POULTRY FRUITS",
+        "style": "sans",
+        "place": "awning",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "sooty painted brick, worn storefront",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

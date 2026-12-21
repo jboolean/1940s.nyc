@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 170,
+  "address": null,
+  "status": "invented",
+  "sources": {
+    "photo": null,
+    "otherPhotos": [],
+    "readBy": null,
+    "photoWidth": null,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1818,
+    "pluto": 1818
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "style copied from lot 161"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 34,
+      "rightPercent": 53,
+      "why": "Flat five-storey front right of lower arched-window house, three window columns",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "low"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "low"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": ""
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Man wears overcoat and hat; wet street."
+    }
+  }
+}

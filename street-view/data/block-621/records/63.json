@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 63,
+  "address": "55 Charles Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0063",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1867,
+    "pluto": 1867
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 41,
+      "rightPercent": 59.5,
+      "why": "Board pointer sits below this 3-bay brick house beside the white synagogue front",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 4,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "low"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "low"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Low iron fence and gate in front; the cornice appears to continue from the taller house to its left."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Pedestrians in dark coats, strong low sun and long shadows."
+    }
+  }
+}

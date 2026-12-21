@@ -1,0 +1,90 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        458,
+        285
+      ],
+      "topRight": [
+        750,
+        150
+      ],
+      "bottomRight": [
+        750,
+        990
+      ],
+      "bottomLeft": [
+        458,
+        968
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        78,
+        885,
+        368,
+        1027
+      ]
+    },
+    {
+      "what": "fire hydrant",
+      "box": [
+        183,
+        1063,
+        295,
+        1298
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        299,
+        982,
+        610,
+        1050
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        415,
+        1045,
+        542,
+        1482
+      ]
+    },
+    {
+      "what": "walking man",
+      "box": [
+        713,
+        857,
+        779,
+        1018
+      ]
+    },
+    {
+      "what": "trash cans",
+      "box": [
+        768,
+        950,
+        867,
+        1008
+      ]
+    },
+    {
+      "what": "man at right edge",
+      "box": [
+        893,
+        603,
+        1000,
+        1500
+      ]
+    }
+  ]
+}

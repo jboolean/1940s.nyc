@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "block": 59,
+  "lot": 18,
+  "address": "78-80 Cortlandt Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00059_0018",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "10 feet per bay is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 9,
+      "rightPercent": 76,
+      "why": "Corner building with turret above radio shops, near board pointer; matches 5 floors",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 5,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": 7,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "NORTH-STAR AUTO RADIOS CONSOLES",
+          "place": "over-storefront"
+        },
+        {
+          "text": "STAR RADIO CO.",
+          "place": "over-storefront"
+        },
+        {
+          "text": "WAVE",
+          "place": "over-storefront"
+        },
+        {
+          "text": "AUTO RADIO",
+          "place": "over-storefront"
+        },
+        {
+          "text": "STAR RADIO CO.",
+          "place": "over-storefront"
+        },
+        {
+          "text": "RADIO",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "other": "Rounded corner turret with scalloped corbel at the top and a light pier running down to the shops; some upper windows have arched heads on the lowest upper floor."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "People in overcoats"
+    }
+  }
+}

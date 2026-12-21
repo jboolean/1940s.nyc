@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 65,
+  "address": "77 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00622_0065",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1902,
+    "pluto": 1902
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 31,
+      "rightPercent": 48,
+      "why": "Tallest fire-escape building right of pointer; 6 floors between 5-floor left and shorter right neighbour",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "low"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Ground floor is partly hidden by a parked car and railings; the tall brick side wall with a chimney shows above the lower neighbour."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Bright sun and hazy sky suggest warm weather."
+    }
+  }
+}

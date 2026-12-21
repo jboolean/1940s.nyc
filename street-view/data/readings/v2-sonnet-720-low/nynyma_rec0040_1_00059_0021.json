@@ -1,0 +1,92 @@
+{
+  "target": {
+    "leftPercent": 32,
+    "rightPercent": 56.5,
+    "why": "Pointer sits under it; fire escape, 4 floors, between two taller buildings",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "pitched",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "BICYCLES",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "other": "Older low brick building with sloping roof and chimney at the right, fire escape across the middle bay."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "photoFronts": [
+    {
+      "lot": 31,
+      "street": "Dey Street",
+      "why": "The lot is a corner. Its signs read 57\u00bd Dey St, and the elevated railway of Greenwich St runs past the front's left edge."
+    }
+  ],
+  "sameBuilding": [
+    {
+      "lots": [10, 11, 12, 13, 14],
+      "photoLot": 10,
+      "why": "The photo of lot 10 shows one three-storey front with one unbroken cornice. The atlas marks each lot with 3 storeys and prints one name, N.Y. Telegram, across all of them."
+    }
+  ],
+  "houses": [
+    {
+      "lot": 3,
+      "which": "only the right half of the light brick building with the fire escape: the three window columns beside the dark EMCO building",
+      "why": "Lots 3 and 4 share the building, each 25 feet wide",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 4,
+      "which": "only the left half of the light brick building with the fire escape: the three window columns above AUTO SUPPLIES",
+      "why": "Lots 3 and 4 share the building, each 25 feet wide",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 5,
+      "which": "only the right-hand part of the garage, from the pier numbered 119 to the four-storey building: one wide door",
+      "why": "The pier numbers mark the lots",
+      "wrong": ["front"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 36,
+    "rightPercent": 64,
+    "why": "Arrow Radio / Sakser State Bank building between taller neighbours, pointer below",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "industrial-sash",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "shaped-parapet",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SAKSER STATE BANK",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "ARROW RADIO",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ARROW",
+        "place": "projecting"
+      },
+      {
+        "text": "ARROW",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "limestone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Upper two floors are one large multi-pane window group framed between stone piers, with roundel medallions flanking the bank name."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

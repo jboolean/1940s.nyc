@@ -1,0 +1,109 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        340,
+        178
+      ],
+      "topRight": [
+        577,
+        293
+      ],
+      "bottomRight": [
+        600,
+        1040
+      ],
+      "bottomLeft": [
+        345,
+        985
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in fedora and dark overcoat",
+      "box": [
+        690,
+        1010,
+        985,
+        1500
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 621 - 53M",
+      "box": [
+        255,
+        1050,
+        762,
+        1170
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin pole holding the number board",
+      "box": [
+        498,
+        1160,
+        512,
+        1470
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark vintage sedan, front view",
+      "box": [
+        420,
+        980,
+        985,
+        1400
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan, close left",
+      "box": [
+        0,
+        1105,
+        350,
+        1500
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain flat sills, simple flat lintels, no hoods; arched door surround",
+    "shades": "some",
+    "cornice": "plain projecting cornice with small brackets",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "grimy stone, dark soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

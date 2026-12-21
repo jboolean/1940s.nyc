@@ -1,0 +1,122 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        472,
+        222
+      ],
+      "topRight": [
+        608,
+        322
+      ],
+      "bottomRight": [
+        608,
+        893
+      ],
+      "bottomLeft": [
+        472,
+        915
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-69M",
+      "box": [
+        308,
+        925,
+        820,
+        1045
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin board stand pole",
+      "box": [
+        558,
+        1035,
+        592,
+        1475
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "black four-door sedan, white-wall tires",
+      "box": [
+        0,
+        783,
+        448,
+        1145
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe",
+      "box": [
+        655,
+        435,
+        718,
+        922
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence",
+      "box": [
+        375,
+        810,
+        598,
+        915
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "walking figure in dark coat",
+      "box": [
+        823,
+        815,
+        859,
+        888
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Flat lintels with projecting cornice hoods and stone sills; arched ornate doorway surround",
+    "shades": "some",
+    "cornice": "Bracketed cornice with heavy modillions and frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dirty brick, weathered stoop",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

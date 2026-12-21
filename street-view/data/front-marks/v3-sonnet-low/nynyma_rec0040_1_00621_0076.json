@@ -1,0 +1,135 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        266,
+        290
+      ],
+      "topRight": [
+        612,
+        238
+      ],
+      "bottomRight": [
+        615,
+        1145
+      ],
+      "bottomLeft": [
+        265,
+        1135
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-76M on pole",
+      "box": [
+        205,
+        1130,
+        697,
+        1500
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark car, partly visible corner",
+      "box": [
+        835,
+        1350,
+        985,
+        1485
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round iron cover",
+      "box": [
+        718,
+        1452,
+        800,
+        1488
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area fence, ornate posts",
+      "box": [
+        300,
+        985,
+        640,
+        1148
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "black iron fence, tall ornate post",
+      "box": [
+        750,
+        975,
+        985,
+        1178
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "stoop iron handrails",
+      "box": [
+        20,
+        920,
+        285,
+        1125
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "sidewalk grate near curb",
+      "box": [
+        918,
+        1238,
+        985,
+        1262
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "segmental arched stone hoods, projecting stone sills, plain brick walls",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils and large scrolled brackets",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "sooty brick, basement level darkened",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": null
+  }
+}

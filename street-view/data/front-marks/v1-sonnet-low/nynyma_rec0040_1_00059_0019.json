@@ -1,0 +1,81 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        360,
+        318
+      ],
+      "topRight": [
+        638,
+        368
+      ],
+      "bottomRight": [
+        640,
+        908
+      ],
+      "bottomLeft": [
+        358,
+        878
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car moving left",
+      "box": [
+        14,
+        862,
+        442,
+        1040
+      ]
+    },
+    {
+      "what": "parked car",
+      "box": [
+        418,
+        878,
+        666,
+        985
+      ]
+    },
+    {
+      "what": "parked car right",
+      "box": [
+        666,
+        873,
+        800,
+        975
+      ]
+    },
+    {
+      "what": "car foreground right",
+      "box": [
+        702,
+        788,
+        988,
+        1150
+      ]
+    },
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        375,
+        970,
+        660,
+        1445
+      ]
+    },
+    {
+      "what": "flagpole",
+      "box": [
+        479,
+        100,
+        492,
+        345
+      ]
+    }
+  ]
+}

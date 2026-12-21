@@ -1,0 +1,258 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        348,
+        100
+      ],
+      "topRight": [
+        588,
+        385
+      ],
+      "bottomRight": [
+        585,
+        895
+      ],
+      "bottomLeft": [
+        340,
+        915
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "West 4 Street",
+      "kind": "street",
+      "topLeft": [
+        0,
+        172
+      ],
+      "topRight": [
+        348,
+        100
+      ],
+      "bottomRight": [
+        340,
+        915
+      ],
+      "bottomLeft": [
+        0,
+        935
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 621-58 M",
+      "box": [
+        280,
+        972,
+        662,
+        1048
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand",
+      "box": [
+        470,
+        1048,
+        545,
+        1482
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in pavement",
+      "box": [
+        710,
+        1345,
+        900,
+        1405
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "goods",
+      "what": "discarded crumpled paper debris",
+      "box": [
+        512,
+        1128,
+        580,
+        1160
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "fire hydrant on corner",
+      "box": [
+        82,
+        932,
+        130,
+        1008
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark parked car, edge of frame",
+      "box": [
+        0,
+        905,
+        55,
+        982
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "pushcart",
+      "what": "two-wheeled handcart",
+      "box": [
+        635,
+        903,
+        730,
+        1050
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "woman in light coat, heels",
+      "box": [
+        918,
+        828,
+        972,
+        988
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in street",
+      "box": [
+        795,
+        980,
+        885,
+        997
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "tall lamp post, globe",
+      "box": [
+        315,
+        620,
+        336,
+        958
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence along areaway",
+      "box": [
+        60,
+        898,
+        345,
+        955
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark vintage sedan",
+      "box": [
+        828,
+        865,
+        917,
+        942
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash cans by stoop",
+      "box": [
+        533,
+        908,
+        582,
+        937
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "small distant pedestrian",
+      "box": [
+        620,
+        873,
+        642,
+        937
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "stone lintels and sills, flat or slightly projecting heads",
+    "shades": "some",
+    "cornice": "bracketed projecting cornice with dentils and frieze",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "soot-stained brick, patched areas, peeling negative damage",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

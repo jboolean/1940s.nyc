@@ -1,0 +1,183 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        22,
+        490
+      ],
+      "topRight": [
+        598,
+        372
+      ],
+      "bottomRight": [
+        600,
+        850
+      ],
+      "bottomLeft": [
+        18,
+        875
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-3 M",
+      "box": [
+        378,
+        1052,
+        628,
+        1108
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "crouching assistant holding board, dark coat",
+      "box": [
+        390,
+        1095,
+        660,
+        1440
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in cobbles",
+      "box": [
+        558,
+        1345,
+        745,
+        1400
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "flat round cover",
+      "box": [
+        825,
+        1143,
+        930,
+        1162
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        428,
+        945,
+        835,
+        1095
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        92,
+        948,
+        385,
+        1075
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark car at right edge",
+      "box": [
+        870,
+        975,
+        986,
+        1100
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "car partly visible at left edge",
+      "box": [
+        15,
+        950,
+        100,
+        1050
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "projecting brick lintels and sills, simple flat dark frames",
+    "shades": "some",
+    "cornice": "plain flat parapet, thin cornice line",
+    "fireEscape": {
+      "bays": [
+        1,
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "TRUCK COVERS & HARNESSES",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "AUTO SUPPLIES",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "AUTO TOPS",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "painted brick, patchy, dirty, stars on wall",
+    "rooftop": "bulkhead with antenna mast, chimney, water tank nearby"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": null,
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

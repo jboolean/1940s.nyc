@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 63,
+  "address": "73 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00622_0063",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1868,
+    "pluto": 1868
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "unsure which building it is",
+    "18 feet per floor is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 35,
+      "rightPercent": 59,
+      "why": "Pointer sits under the oriel; cornice step marks a narrow 3-bay house",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "low"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "arched",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "low"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brownstone",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Projecting multi-pane oriel with small sloped roof at ground level on the left side of the front."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": ""
+    }
+  }
+}

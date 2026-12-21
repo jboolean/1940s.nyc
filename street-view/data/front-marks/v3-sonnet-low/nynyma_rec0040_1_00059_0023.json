@@ -1,0 +1,195 @@
+{
+  "fronts": [
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        181,
+        418
+      ],
+      "topRight": [
+        490,
+        140
+      ],
+      "bottomRight": [
+        497,
+        985
+      ],
+      "bottomLeft": [
+        170,
+        918
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-23 M on tripod",
+      "box": [
+        275,
+        975,
+        495,
+        1320
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round patterned cover",
+      "box": [
+        180,
+        1225,
+        490,
+        1290
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark two-door sedan, parked",
+      "box": [
+        598,
+        872,
+        982,
+        1062
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "short fire hydrant",
+      "box": [
+        36,
+        970,
+        98,
+        1098
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, partly hidden",
+      "box": [
+        8,
+        902,
+        160,
+        1055
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "old open-front touring car",
+      "box": [
+        292,
+        912,
+        470,
+        985
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "small dark sedan, parked",
+      "box": [
+        190,
+        918,
+        302,
+        1012
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, distant",
+      "box": [
+        105,
+        926,
+        195,
+        992
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "street-sign",
+      "what": "post with diamond sign",
+      "box": [
+        72,
+        935,
+        122,
+        1115
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain brick openings, steel industrial sash, simple masonry sills",
+    "shades": "some",
+    "cornice": "plain flat brick parapet, small corbelled stepping",
+    "fireEscape": {
+      "bays": [
+        6,
+        7
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "REGAL RADIO STORES",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "TUBES",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "RADIO",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "sooty brick, grimy glass, some broken panes",
+    "rooftop": "radio antenna mast on roof"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        318,
+        440
+      ],
+      "topRight": [
+        597,
+        400
+      ],
+      "bottomRight": [
+        597,
+        835
+      ],
+      "bottomLeft": [
+        318,
+        845
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Hudson Street",
+      "kind": "side-wall",
+      "topLeft": [
+        300,
+        188
+      ],
+      "topRight": [
+        580,
+        200
+      ],
+      "bottomRight": [
+        580,
+        395
+      ],
+      "bottomLeft": [
+        322,
+        440
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-4 M on stand",
+      "box": [
+        323,
+        820,
+        742,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "old stake truck, wooden slatted body",
+      "box": [
+        0,
+        660,
+        305,
+        912
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark vintage pickup truck",
+      "box": [
+        772,
+        710,
+        975,
+        842
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "other",
+      "what": "Mobilgas round standing sign",
+      "box": [
+        630,
+        735,
+        664,
+        783
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "Mobilgas round standing sign",
+      "box": [
+        630,
+        735,
+        664,
+        783
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "elevated",
+      "what": "fire escape tower on dark brick building",
+      "box": [
+        903,
+        255,
+        975,
+        380
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": null,
+    "shades": "none",
+    "cornice": null,
+    "fireEscape": null,
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "garage opening"
+    ],
+    "lettering": [
+      {
+        "text": "SOBOL BROS. SOCONY",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "AUTO REPAIRS",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "RUBY'S AUTO REPAIRS",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "Mobilgas",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "LION BEER-ALE",
+        "style": "sans",
+        "place": "painted wall",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark grimy brick, worn garage front",
+    "rooftop": "chimney and antennas behind"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": null,
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

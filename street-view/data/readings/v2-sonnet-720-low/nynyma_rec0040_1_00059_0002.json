@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 8,
+    "rightPercent": 50,
+    "why": "Sign 116 over the shop; dark brick building with fire escapes, left of Hughes & O'Connell",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "BUYS EMCO SELLS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "EVERYTHING",
+        "place": "over-storefront"
+      },
+      {
+        "text": "116",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Faded painted wall lettering across the second floor; fire escape with balconies on the left side of the front."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

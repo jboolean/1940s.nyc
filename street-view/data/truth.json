@@ -1,0 +1,326 @@
+{
+  "labelledBy": "claude-opus-5-6, from the full-size photos, before any model was run",
+  "photos": [
+    {
+      "identifier": "nynyma_rec0040_1_00059_0001",
+      "target": [14, 85],
+      "expected": {
+        "floors": [4],
+        "bays": [5],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["storefront"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "sideBays": [3],
+        "raisedBasement": [false]
+      },
+      "signWords": ["HUGHES", "CONNELL", "HOTEL"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0008",
+      "target": [30, 100],
+      "expected": {
+        "floors": [3],
+        "bays": [2],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["residential", "industrial"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["GULF", "STERN BROS", "AUTO REPAIRS"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0010",
+      "target": [0, 61],
+      "expected": {
+        "floors": [3],
+        "bays": [9],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["garage", "storefront", "industrial"],
+        "cornice": ["simple", "bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0016",
+      "target": [23, 50],
+      "expected": {
+        "floors": [4],
+        "bays": [7],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["industrial", "garage"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["PALUMBO", "ICE CUBE", "BE SAFE WITH ICE"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0019",
+      "target": [36, 64],
+      "expected": {
+        "floors": [3],
+        "bays": [1, 4, 5],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["storefront"],
+        "cornice": ["none", "simple"],
+        "roofline": ["shaped-parapet"],
+        "wallMaterial": ["limestone", "terra-cotta", "concrete", "stucco"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["ARROW", "RADIO", "SAKSER STATE BANK"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0023",
+      "target": [18, 49],
+      "expected": {
+        "floors": [4],
+        "bays": [5],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["storefront"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat", "shaped-parapet"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0027",
+      "target": [27, 62],
+      "expected": {
+        "floors": [5],
+        "bays": [6],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["storefront"],
+        "cornice": ["simple", "bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["SUPER RADIO"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0036",
+      "target": [43, 74],
+      "expected": {
+        "floors": [4],
+        "bays": [3],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["storefront"],
+        "cornice": ["simple", "bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["PUBLIX"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0001",
+      "target": [16, 85],
+      "expected": {
+        "floors": [0, 1],
+        "bays": null,
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["open-lot", "garage"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat"],
+        "wallMaterial": null,
+        "raisedBasement": [false]
+      },
+      "signWords": ["SOBOL BROS", "BRAKES", "MOBIL"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0004",
+      "target": [32, 59],
+      "expected": {
+        "floors": [2],
+        "bays": [3, 4],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["garage"],
+        "cornice": ["none", "simple"],
+        "roofline": ["shaped-parapet"],
+        "wallMaterial": ["brick", "stucco"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["RUBY", "AUTO REPAIRS", "SOBOL BROS"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0008",
+      "target": [18, 72],
+      "expected": {
+        "floors": [5],
+        "bays": [3],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["storefront"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "sideBays": [5, 6, 7],
+        "raisedBasement": [false]
+      },
+      "signWords": ["THRIFT SHOP", "FIDELIO"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0013",
+      "target": [26, 43],
+      "expected": {
+        "floors": [6],
+        "bays": [6],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0022",
+      "target": [43, 65],
+      "expected": {
+        "floors": [4],
+        "bays": [3],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["storefront"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["MEAT MARKET"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0027",
+      "target": [21, 65],
+      "expected": {
+        "floors": [3],
+        "bays": [6],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["garage"],
+        "cornice": ["none", "simple"],
+        "roofline": ["flat", "shaped-parapet"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": ["GARAGE", "ESSO", "ABINGDON"]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0035",
+      "target": [37, 58],
+      "expected": {
+        "floors": [5],
+        "bays": [6],
+        "stoop": [false],
+        "fireEscape": [true],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["mansard"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [false]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0047",
+      "target": [42, 56],
+      "expected": {
+        "floors": [3],
+        "bays": [3],
+        "stoop": [true],
+        "fireEscape": [false],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brownstone"],
+        "raisedBasement": [true]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0056",
+      "target": [43, 64],
+      "expected": {
+        "floors": [5],
+        "bays": [4],
+        "stoop": [true],
+        "fireEscape": [true],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [true]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0059",
+      "target": [43, 65],
+      "expected": {
+        "floors": [3],
+        "bays": [3],
+        "stoop": [true],
+        "fireEscape": [false],
+        "groundFloor": ["residential"],
+        "cornice": ["simple", "bracketed"],
+        "roofline": ["mansard"],
+        "wallMaterial": ["brownstone"],
+        "raisedBasement": [true]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0064",
+      "target": [38, 56],
+      "expected": {
+        "floors": [3],
+        "bays": [3],
+        "stoop": [false],
+        "fireEscape": [false],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [true]
+      },
+      "signWords": []
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0073",
+      "target": [20, 50],
+      "expected": {
+        "floors": [3],
+        "bays": [3],
+        "stoop": [true],
+        "fireEscape": [false],
+        "groundFloor": ["residential"],
+        "cornice": ["bracketed"],
+        "roofline": ["flat"],
+        "wallMaterial": ["brick"],
+        "raisedBasement": [true]
+      },
+      "signWords": []
+    }
+  ]
+}

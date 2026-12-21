@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 64,
+  "address": "75 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00622_0064",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1854,
+    "pluto": 1854
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 17,
+      "rightPercent": 52,
+      "why": "Board pointer is below this 3-storey brick house between the 6-storey tenement and the stoop house",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "high"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Door is on the right side of the front with a stoop and iron railings; basement windows sit behind a front area fence."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Man in short-sleeved shirt, bright sun, suggests summer."
+    }
+  }
+}

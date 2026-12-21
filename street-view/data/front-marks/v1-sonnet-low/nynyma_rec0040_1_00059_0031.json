@@ -1,0 +1,81 @@
+{
+  "fronts": [
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        370,
+        258
+      ],
+      "topRight": [
+        942,
+        238
+      ],
+      "bottomRight": [
+        960,
+        1080
+      ],
+      "bottomLeft": [
+        360,
+        1052
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        455,
+        988,
+        797,
+        1115
+      ]
+    },
+    {
+      "what": "truck",
+      "box": [
+        840,
+        955,
+        988,
+        1130
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        210,
+        1070,
+        468,
+        1130
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        225,
+        1125,
+        400,
+        1480
+      ]
+    },
+    {
+      "what": "elevated railway",
+      "box": [
+        10,
+        25,
+        355,
+        1135
+      ]
+    },
+    {
+      "what": "person",
+      "box": [
+        198,
+        985,
+        226,
+        1058
+      ]
+    }
+  ]
+}

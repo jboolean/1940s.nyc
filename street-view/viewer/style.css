@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #c9ccce;
+  color: #f2efe8;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+#view {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: grab;
+  touch-action: none;
+}
+#view:active {
+  cursor: grabbing;
+}
+#controls {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.group {
+  display: flex;
+  gap: 4px;
+}
+button {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(20 20 20 / 72%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover,
+button[aria-pressed='true'] {
+  background: rgb(20 20 20 / 95%);
+}
+button[aria-pressed='true'] {
+  outline: 1px solid #f2efe8;
+}
+#help {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgb(20 20 20 / 60%);
+}
+#panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 340px;
+  max-width: 100vw;
+  height: 100vh;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgb(24 23 21 / 94%);
+}
+#panel img {
+  width: 100%;
+}
+#panel h2 {
+  margin: 0 32px 10px 0;
+  font-size: 18px;
+}
+#panel dl {
+  margin: 12px 0;
+}
+#panel dt {
+  margin-top: 8px;
+  font-weight: 600;
+}
+#panel dd {
+  margin: 0;
+}
+#panel .basis {
+  color: #b9b2a3;
+}
+#panel .close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.no-interface #controls,
+.no-interface #help,
+.no-interface #panel {
+  display: none;
+}

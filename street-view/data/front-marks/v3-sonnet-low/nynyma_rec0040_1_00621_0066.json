@@ -1,0 +1,109 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        400,
+        200
+      ],
+      "topRight": [
+        553,
+        300
+      ],
+      "bottomRight": [
+        553,
+        895
+      ],
+      "bottomLeft": [
+        398,
+        880
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 621-66 M on tripod",
+      "box": [
+        325,
+        880,
+        690,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round brick-patterned cover",
+      "box": [
+        295,
+        1245,
+        600,
+        1350
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, dented grille",
+      "box": [
+        570,
+        775,
+        980,
+        1075
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "black wrought-iron fence, gate posts",
+      "box": [
+        155,
+        755,
+        470,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railings",
+      "box": [
+        400,
+        730,
+        720,
+        890
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with shaped lintels, stone sills, round-headed upper windows",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils and modillions",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty brick, soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 40,
+    "rightPercent": 55,
+    "why": "Pointer sits near the tall building; 78 is the 3-bay brownstone to its left",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "hooded",
+      "confidence": "low"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brownstone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "High stoop with cast-iron railings; a street lamp stands in front of the building."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "note": "Street items marked by eye, with the point where each touches the ground, on the same 1000 by 1500 grid. Small or doubtful things are left out, so an extra item in a reading is not always wrong.",
+  "photos": [
+    {
+      "identifier": "nynyma_rec0040_1_00059_0010",
+      "items": [
+        {
+          "type": "lamp",
+          "at": [
+            854,
+            1152
+          ]
+        },
+        {
+          "type": "truck",
+          "at": [
+            683,
+            1042
+          ]
+        },
+        {
+          "type": "car",
+          "at": [
+            505,
+            1048
+          ]
+        },
+        {
+          "type": "car",
+          "at": [
+            885,
+            1021
+          ]
+        },
+        {
+          "type": "car",
+          "at": [
+            932,
+            1095
+          ]
+        },
+        {
+          "type": "manhole",
+          "at": [
+            186,
+            1247
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00059_0022",
+      "items": [
+        {
+          "type": "bus",
+          "at": [
+            87,
+            1071
+          ]
+        },
+        {
+          "type": "pushcart",
+          "at": [
+            405,
+            1053
+          ]
+        },
+        {
+          "type": "person",
+          "at": [
+            405,
+            1050
+          ]
+        },
+        {
+          "type": "person",
+          "at": [
+            553,
+            1017
+          ]
+        },
+        {
+          "type": "car",
+          "at": [
+            755,
+            1037
+          ]
+        },
+        {
+          "type": "car",
+          "at": [
+            910,
+            1133
+          ]
+        },
+        {
+          "type": "hydrant",
+          "at": [
+            658,
+            1234
+          ]
+        },
+        {
+          "type": "manhole",
+          "at": [
+            227,
+            1328
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0042",
+      "items": [
+        {
+          "type": "car",
+          "at": [
+            213,
+            932
+          ]
+        },
+        {
+          "type": "person",
+          "at": [
+            329,
+            1040
+          ]
+        },
+        {
+          "type": "grate",
+          "at": [
+            593,
+            1351
+          ]
+        },
+        {
+          "type": "tree",
+          "at": [
+            19,
+            1087
+          ]
+        },
+        {
+          "type": "railing",
+          "at": [
+            590,
+            925
+          ]
+        },
+        {
+          "type": "ash-can",
+          "at": [
+            826,
+            944
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "nynyma_rec0040_1_00621_0047",
+      "items": [
+        {
+          "type": "lamp",
+          "at": [
+            606,
+            846
+          ]
+        },
+        {
+          "type": "railing",
+          "at": [
+            330,
+            860
+          ]
+        },
+        {
+          "type": "ash-can",
+          "at": [
+            311,
+            870
+          ]
+        },
+        {
+          "type": "ash-can",
+          "at": [
+            346,
+            873
+          ]
+        },
+        {
+          "type": "hydrant",
+          "at": [
+            851,
+            838
+          ]
+        },
+        {
+          "type": "grate",
+          "at": [
+            773,
+            1082
+          ]
+        }
+      ]
+    }
+  ]
+}

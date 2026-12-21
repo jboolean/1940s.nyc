@@ -1,0 +1,167 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        383,
+        152
+      ],
+      "topRight": [
+        655,
+        378
+      ],
+      "bottomRight": [
+        652,
+        1155
+      ],
+      "bottomLeft": [
+        368,
+        1088
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        105,
+        275
+      ],
+      "topRight": [
+        378,
+        150
+      ],
+      "bottomRight": [
+        372,
+        665
+      ],
+      "bottomLeft": [
+        75,
+        535
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in fedora and dark overcoat",
+      "box": [
+        760,
+        985,
+        975,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 622-67M",
+      "box": [
+        322,
+        1180,
+        686,
+        1275
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan front, chrome grille",
+      "box": [
+        0,
+        1212,
+        290,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "black iron fence along basement areaway",
+      "box": [
+        40,
+        1110,
+        370,
+        1210
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "tree",
+      "what": "small bare tree by stoop",
+      "box": [
+        440,
+        930,
+        520,
+        1100
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash cans and trash by stoop",
+      "box": [
+        590,
+        1120,
+        700,
+        1180
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "parked car partly hidden by man",
+      "box": [
+        795,
+        1100,
+        975,
+        1230
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched round-head windows with hoods on lower floors; flat lintels and sills above",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, stepped at right",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "sooty brick, dark weathering",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

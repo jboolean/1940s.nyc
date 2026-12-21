@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 60,
+  "address": "256 West 4 Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0060",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1899,
+    "pluto": 1899
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 23,
+      "rightPercent": 59,
+      "why": "Narrow dark brick house with stoop above the board pointer",
+      "confidence": "high"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 2,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "medium"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Arched double doors with carved surround at the top of a steep stoop with iron railings; sills and lintels projecting over the windows."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "man in the foreground wears a fedora"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+import type { FrontPose } from './camera.ts';
+import type { Box, FrontLayout } from './frontLayout.ts';
+import type { ColorBasis, FrontColors } from './palette.ts';
+import type { PlanPoint } from './planMath.ts';
+import type { Lettering, StreetItem } from './frontMarks.ts';
+import type { BuildingRecord } from './schema.ts';
+
+/** What the kit needs, beside the layout, to build a front in 3D. */
+export type Look = {
+  colors: FrontColors;
+  material: string;
+  painted: boolean;
+  windowHead: 'flat' | 'arched' | 'hooded';
+  panes: number;
+  cornice: 'none' | 'simple' | 'bracketed';
+  shopfront: boolean;
+  /** Whether an iron fence stands before the front. */
+  fence: boolean;
+  /** How the signs in the photo are lettered. */
+  lettering: Lettering[];
+};
+
+/** What the browser loads for one block. Metres, x east and z south. */
+export type SceneFront = {
+  /** Names the front's pictures, for example `59-31-dey`. */
+  id: string;
+  /** Null for a bare side wall. */
+  street: string | null;
+  left: PlanPoint;
+  right: PlanPoint;
+  normal: PlanPoint;
+  layout: FrontLayout;
+  /** Set where the front was measured in its photo. */
+  photo: {
+    layout: FrontLayout;
+    /** Whether the photo is too coarse for the windows to look right. */
+    isSoft: boolean;
+    /** The photo of the outside steps, seen from its own camera. */
+    stoop: { pose: FrontPose; crop: Box } | null;
+    /** Shares of the front's surface, from 0 to 1. */
+    own: number;
+    drawn: number;
+  } | null;
+};
+
+export type SceneBuilding = {
+  block: number;
+  lots: number[];
+  address: string | null;
+  status: BuildingRecord['status'];
+  photo: string | null;
+  height: number;
+  rings: PlanPoint[][];
+  look: Look;
+  colorBasis: ColorBasis;
+  /** Details for the panel, each with how it is known. */
+  facts: { label: string; value: string; basis: string }[];
+  /** Where the photographer's lens was, and which way it pointed. */
+  camera: {
+    position: [number, number, number];
+    direction: [number, number, number];
+  } | null;
+  fronts: SceneFront[];
+};
+
+export type SceneStreet = {
+  name: string;
+  left: PlanPoint;
+  right: PlanPoint;
+  normal: PlanPoint;
+  width: number;
+  sidewalk: number;
+  paving: 'block' | 'asphalt';
+  elevatedRailway: boolean;
+};
+
+export type SceneMass = {
+  ring: PlanPoint[];
+  height: number;
+  look: Look;
+  /** Invented fronts, where it faces the block. */
+  fronts: SceneFront[];
+};
+
+/** Something on the street that photos show, on the map. */
+export type SceneItem = {
+  type: StreetItem['type'];
+  what: string;
+  at: PlanPoint;
+  /** The way the street runs there. */
+  along: PlanPoint;
+  side: 'near' | 'far' | null;
+  /** Lots whose photos show it. */
+  lots: number[];
+};
+
+export type Scene = {
+  block: number;
+  /** The street lines around each part of the block. */
+  parts: PlanPoint[][];
+  streets: SceneStreet[];
+  buildings: SceneBuilding[];
+  /** Buildings across the street: invented, apart from outline and height. */
+  masses: SceneMass[];
+  items: SceneItem[];
+};

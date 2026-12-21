@@ -1,0 +1,161 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        312,
+        42
+      ],
+      "topRight": [
+        549,
+        185
+      ],
+      "bottomRight": [
+        545,
+        932
+      ],
+      "bottomLeft": [
+        310,
+        880
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-43 M",
+      "box": [
+        355,
+        972,
+        802,
+        1062
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "board stand pole",
+      "box": [
+        577,
+        1062,
+        622,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "other",
+      "what": "camera or car part in corner",
+      "box": [
+        5,
+        1255,
+        130,
+        1450
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s sedan, parked",
+      "box": [
+        845,
+        842,
+        980,
+        948
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence along areaway",
+      "box": [
+        70,
+        842,
+        660,
+        950
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "stoop iron handrail",
+      "box": [
+        510,
+        768,
+        735,
+        930
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing in doorway",
+      "box": [
+        480,
+        700,
+        520,
+        785
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "dark ash can by fence",
+      "box": [
+        212,
+        898,
+        265,
+        948
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "iron railing at stoop left",
+      "box": [
+        5,
+        842,
+        25,
+        935
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, flat; arched doorway surround",
+    "shades": "some",
+    "cornice": "simple bracketed cornice, partly visible",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty brick, weathered stone",
+    "rooftop": "tall chimney stack behind roofline"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

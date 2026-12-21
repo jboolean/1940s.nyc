@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 21,
+    "rightPercent": 65,
+    "why": "Garage building with Esso signs above board pointer, between 5-floor tenement and low building",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "industrial-sash",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "multi-pane",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "roofline": {
+      "value": "shaped-parapet",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "COLONIAL Esso DEALER",
+        "place": "projecting"
+      },
+      {
+        "text": "GARAGE PERRY ABINGDON",
+        "place": "projecting"
+      },
+      {
+        "text": "GARAGE",
+        "place": "in-window"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "other": "Wide garage door opening at right of ground floor, stone sills and lintels, brick corbelled parapet with a raised end block."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "man in overcoat and hat, sunny"
+  }
+}

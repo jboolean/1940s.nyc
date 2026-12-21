@@ -1,0 +1,129 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        303,
+        432
+      ],
+      "topRight": [
+        571,
+        265
+      ],
+      "bottomRight": [
+        588,
+        1015
+      ],
+      "bottomLeft": [
+        305,
+        1003
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "West Street side wall",
+      "kind": "side-wall",
+      "topLeft": [
+        578,
+        266
+      ],
+      "topRight": [
+        868,
+        383
+      ],
+      "bottomRight": [
+        868,
+        965
+      ],
+      "bottomLeft": [
+        592,
+        1015
+      ],
+      "confidence": "low"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car right",
+      "box": [
+        668,
+        885,
+        1000,
+        1140
+      ]
+    },
+    {
+      "what": "car behind",
+      "box": [
+        730,
+        903,
+        892,
+        990
+      ]
+    },
+    {
+      "what": "car left",
+      "box": [
+        30,
+        928,
+        242,
+        1055
+      ]
+    },
+    {
+      "what": "person",
+      "box": [
+        408,
+        925,
+        445,
+        1020
+      ]
+    },
+    {
+      "what": "person left",
+      "box": [
+        237,
+        942,
+        254,
+        988
+      ]
+    },
+    {
+      "what": "hydrant",
+      "box": [
+        220,
+        970,
+        236,
+        996
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        340,
+        1003,
+        592,
+        1086
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        355,
+        1085,
+        552,
+        1470
+      ]
+    },
+    {
+      "what": "pole",
+      "box": [
+        588,
+        600,
+        606,
+        1018
+      ]
+    }
+  ]
+}

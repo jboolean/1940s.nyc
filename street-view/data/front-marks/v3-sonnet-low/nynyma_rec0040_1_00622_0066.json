@@ -1,0 +1,178 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        503,
+        345
+      ],
+      "topRight": [
+        602,
+        432
+      ],
+      "bottomRight": [
+        604,
+        1140
+      ],
+      "bottomLeft": [
+        503,
+        1128
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in fedora and dark overcoat",
+      "box": [
+        745,
+        1048,
+        975,
+        1485
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 622-66M on pole",
+      "box": [
+        396,
+        1175,
+        690,
+        1265
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked, rear view",
+      "box": [
+        640,
+        1130,
+        945,
+        1330
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "tree",
+      "what": "small bare street tree",
+      "box": [
+        255,
+        830,
+        420,
+        1270
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "square tree pit grate",
+      "box": [
+        238,
+        1255,
+        345,
+        1280
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area railing",
+      "box": [
+        0,
+        1125,
+        260,
+        1260
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "dark ash cans by stoop",
+      "box": [
+        398,
+        1140,
+        425,
+        1200
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant pedestrians on sidewalk",
+      "box": [
+        605,
+        1120,
+        665,
+        1190
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "distant parked car",
+      "box": [
+        870,
+        1115,
+        940,
+        1150
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "simple stone lintels and sills, tall double-hung windows",
+    "shades": "some",
+    "cornice": "bracketed metal cornice, modest projection",
+    "fireEscape": {
+      "bays": [
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [
+      {
+        "text": "HAND LAUNDRY",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "sooty brick, grimy",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

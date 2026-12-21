@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 14,
+    "rightPercent": 50,
+    "why": "Board pointer below Palumbo Ice Cubes painted wall; matches 174-176 address",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 6,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "medium"
+    },
+    "signs": [
+      {
+        "text": "PALUMBO ICE CUBES",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "BE SAFE WITH ICE",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Arched loading opening at ground level beside the shopfront; upper windows partly shuttered and boarded."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

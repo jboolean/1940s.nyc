@@ -1,0 +1,148 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        613,
+        212
+      ],
+      "topRight": [
+        762,
+        268
+      ],
+      "bottomRight": [
+        766,
+        876
+      ],
+      "bottomLeft": [
+        613,
+        888
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark sedan, rear fender, foreground",
+      "box": [
+        0,
+        840,
+        312,
+        1450
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot-number board 621-54 M on pole",
+      "box": [
+        368,
+        920,
+        818,
+        1478
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, front view, plate 328-599",
+      "box": [
+        768,
+        775,
+        985,
+        1035
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by stoop",
+      "box": [
+        765,
+        845,
+        802,
+        890
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash cans with debris by stoop",
+      "box": [
+        505,
+        825,
+        540,
+        892
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "wrought iron stoop railings",
+      "box": [
+        640,
+        725,
+        905,
+        880
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence and gate",
+      "box": [
+        340,
+        755,
+        500,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron fence, newel posts",
+      "box": [
+        20,
+        790,
+        300,
+        930
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, arched round-headed doorway with stone surround",
+    "shades": "some",
+    "cornice": "plain flat cornice with simple projecting molding",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained brick, grimy stonework",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

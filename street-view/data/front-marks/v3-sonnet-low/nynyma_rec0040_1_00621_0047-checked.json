@@ -1,0 +1,148 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        418,
+        140
+      ],
+      "topRight": [
+        556,
+        246
+      ],
+      "bottomRight": [
+        556,
+        832
+      ],
+      "bottomLeft": [
+        418,
+        818
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-47 M on stand",
+      "box": [
+        362,
+        892,
+        782,
+        1470
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "round barred street grate",
+      "box": [
+        665,
+        1062,
+        830,
+        1098
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe",
+      "box": [
+        596,
+        432,
+        658,
+        865
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by railing",
+      "box": [
+        345,
+        828,
+        378,
+        878
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with stoop newel posts",
+      "box": [
+        620,
+        765,
+        800,
+        848
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash can near fence",
+      "box": [
+        810,
+        810,
+        840,
+        838
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "small fire hydrant",
+      "box": [
+        846,
+        812,
+        860,
+        840
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant standing pedestrian",
+      "box": [
+        938,
+        784,
+        950,
+        800
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with bracketed lintels and stone sills",
+    "shades": "some",
+    "cornice": "heavy bracketed cornice with ornamental frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained stone, plain wear",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

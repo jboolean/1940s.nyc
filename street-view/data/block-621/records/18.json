@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 18,
+  "address": "380 Bleecker Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0018",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1853,
+    "pluto": 1853
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 32,
+      "rightPercent": 52,
+      "why": "Pointer sits below this cornice-topped brick building; fits 4 floors and narrow width",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 4,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Dark storefront cornice band; neighbour on right has a larger fire escape and Hand Laundry sign."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Man in coat and hat in foreground"
+    }
+  }
+}

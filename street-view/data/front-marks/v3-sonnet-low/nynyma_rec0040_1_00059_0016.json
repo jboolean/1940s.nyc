@@ -1,0 +1,231 @@
+{
+  "fronts": [
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        155,
+        236
+      ],
+      "topRight": [
+        499,
+        408
+      ],
+      "bottomRight": [
+        497,
+        942
+      ],
+      "bottomLeft": [
+        155,
+        962
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark car, cropped at left edge",
+      "box": [
+        20,
+        1060,
+        165,
+        1370
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 59-16 M",
+      "box": [
+        312,
+        950,
+        535,
+        1015
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        378,
+        1005,
+        548,
+        1370
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        778,
+        965,
+        825,
+        1085
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s sedan, parked, facing camera",
+      "box": [
+        608,
+        880,
+        790,
+        1045
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat and hat walking",
+      "box": [
+        890,
+        865,
+        942,
+        1015
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked behind first",
+      "box": [
+        790,
+        882,
+        880,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "dark open-bed truck, parked",
+      "box": [
+        575,
+        873,
+        680,
+        965
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence gate beside shop",
+      "box": [
+        20,
+        845,
+        245,
+        975
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "post with small sign",
+      "box": [
+        275,
+        905,
+        302,
+        972
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "parked car in distance",
+      "box": [
+        862,
+        885,
+        900,
+        955
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "grate",
+      "what": "small sidewalk grate",
+      "box": [
+        765,
+        1090,
+        810,
+        1104
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "distant parked cars",
+      "box": [
+        940,
+        893,
+        978,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain rectangular openings, flat brick lintels, simple sills",
+    "shades": "none",
+    "cornice": "plain flat parapet, no visible ornament",
+    "fireEscape": null,
+    "shopfront": [
+      "door",
+      "window",
+      "wide driveway opening",
+      "door"
+    ],
+    "lettering": [
+      {
+        "text": "PALUMBO ICE CUBES",
+        "style": "sans",
+        "place": "painted wall",
+        "ground": "light"
+      },
+      {
+        "text": "BE SAFE WITH ICE",
+        "style": "sans",
+        "place": "painted wall",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, painted sign faded, boarded and louvered windows",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 42,
+    "rightPercent": 66,
+    "why": "Pointer at 60%; brownstone with stoop and door near lamppost, end of row",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "low"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "arched",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brownstone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Italianate rowhouse with arched doorway, high stoop with cast-iron railings and areaway fence."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

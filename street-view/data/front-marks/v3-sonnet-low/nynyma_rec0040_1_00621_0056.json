@@ -1,0 +1,245 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        322,
+        377
+      ],
+      "topRight": [
+        572,
+        130
+      ],
+      "bottomRight": [
+        600,
+        885
+      ],
+      "bottomLeft": [
+        348,
+        893
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        575,
+        100
+      ],
+      "topRight": [
+        735,
+        130
+      ],
+      "bottomRight": [
+        628,
+        245
+      ],
+      "bottomLeft": [
+        600,
+        265
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-56 M",
+      "box": [
+        286,
+        972,
+        724,
+        1056
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "board stand pole with handle",
+      "box": [
+        484,
+        1056,
+        512,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant's hand and dark sleeve",
+      "box": [
+        720,
+        920,
+        985,
+        1092
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan, rear view",
+      "box": [
+        62,
+        836,
+        316,
+        1040
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark parked sedan",
+      "box": [
+        40,
+        848,
+        104,
+        978
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark parked car, distant",
+      "box": [
+        18,
+        862,
+        56,
+        950
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "ash-can",
+      "what": "pair of metal ash cans",
+      "box": [
+        748,
+        888,
+        812,
+        948
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "tall ash can by stoop",
+      "box": [
+        720,
+        880,
+        764,
+        938
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian walking on sidewalk",
+      "box": [
+        532,
+        842,
+        566,
+        935
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in dark coat",
+      "box": [
+        372,
+        855,
+        394,
+        920
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "street lamp with curved arm",
+      "box": [
+        286,
+        712,
+        310,
+        880
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing along basements",
+      "box": [
+        380,
+        872,
+        640,
+        910
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in road",
+      "box": [
+        808,
+        1194,
+        862,
+        1218
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Projecting lintels with brackets, stone sills, tall double-hung windows",
+    "shades": "some",
+    "cornice": "Deep bracketed cornice sloping with the street",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dark soot-stained brick, weathered stone base",
+    "rooftop": "Tall brick chimney at right end of roof"
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

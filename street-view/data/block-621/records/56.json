@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 56,
+  "address": "58 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0056",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1893,
+    "pluto": null
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "unsure which building it is"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 46,
+      "rightPercent": 66,
+      "why": "Pointer sits under the five-storey fire-escape building left of the stoop house",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "low"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Seen at a steep angle with a zigzag fire escape up the front; exposed brick side wall rises above the lower neighbour."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": ""
+    }
+  }
+}

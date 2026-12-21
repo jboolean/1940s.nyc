@@ -1,0 +1,122 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        348,
+        90
+      ],
+      "topRight": [
+        652,
+        248
+      ],
+      "bottomRight": [
+        660,
+        822
+      ],
+      "bottomLeft": [
+        362,
+        790
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-9 M",
+      "box": [
+        310,
+        930,
+        775,
+        1032
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand of board",
+      "box": [
+        540,
+        1025,
+        612,
+        1478
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark large sedan, white wall tires",
+      "box": [
+        590,
+        728,
+        975,
+        1072
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        0,
+        764,
+        420,
+        1010
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "person leaning from window",
+      "box": [
+        103,
+        705,
+        142,
+        768
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark car behind sedan",
+      "box": [
+        735,
+        755,
+        800,
+        805
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "projecting flat lintels with cornices, stone sills, slender two-over-two sashes",
+    "shades": "some",
+    "cornice": "bracketed cornice with frieze, deep projecting top",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "painted brick, darker base, some soiling",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

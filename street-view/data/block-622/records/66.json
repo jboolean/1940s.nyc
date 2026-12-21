@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 66,
+  "address": "79 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00622_0066",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1895,
+    "pluto": 1895
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "unsure which building it is"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 51,
+      "rightPercent": 66,
+      "why": "Pointer sits under this narrow fire-escape building, between taller neighbours",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "low"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "low"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Ground floor is largely hidden behind the parked car and street clutter, so the edges are uncertain."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "bare",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Man in overcoat and hat, bare street tree, wet pavement."
+    }
+  }
+}

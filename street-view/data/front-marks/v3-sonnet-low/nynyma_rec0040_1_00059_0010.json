@@ -1,0 +1,174 @@
+{
+  "fronts": [
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        450,
+        529
+      ],
+      "topRight": [
+        606,
+        575
+      ],
+      "bottomRight": [
+        606,
+        1040
+      ],
+      "bottomLeft": [
+        450,
+        1050
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        20,
+        402
+      ],
+      "topRight": [
+        450,
+        529
+      ],
+      "bottomRight": [
+        450,
+        1050
+      ],
+      "bottomLeft": [
+        20,
+        1068
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-10 M on tripod",
+      "box": [
+        420,
+        1042,
+        712,
+        1482
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light sedan, rear view, whitewall tire",
+      "box": [
+        878,
+        952,
+        997,
+        1100
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "ornate bishop's-crook lamp, globe, street signs",
+      "box": [
+        705,
+        335,
+        878,
+        1158
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "street-sign",
+      "what": "Washington St and One-Way signs",
+      "box": [
+        815,
+        620,
+        908,
+        686
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "tractor-trailer, Clinton Transportation Corporation",
+      "box": [
+        555,
+        903,
+        832,
+        1052
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark vintage sedan parked",
+      "box": [
+        460,
+        980,
+        565,
+        1054
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan far away",
+      "box": [
+        860,
+        972,
+        910,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cast-iron cover",
+      "box": [
+        95,
+        1230,
+        282,
+        1256
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "projecting bracketed lintel hoods, plain stone sills, tall two-over-two sashes",
+    "shades": "none",
+    "cornice": "bracketed cornice with dentils and frieze, stepped down at corner",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [],
+    "awnings": false,
+    "wear": "sooty dark brick, patched brickwork, dirty ground floor",
+    "rooftop": "small brick chimney at right end"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

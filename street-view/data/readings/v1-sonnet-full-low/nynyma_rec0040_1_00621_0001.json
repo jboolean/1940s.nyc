@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 52,
+    "rightPercent": 84,
+    "why": "Pointer at 58%; low Sobol Bros gas station building right of pointer",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 1,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SOBOL BROS.",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ACCESSORIES Mobilubrication BATTERIES",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Mobilgas",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Mobiloil",
+        "place": "painted-on-wall"
+      }
+    ],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "other": "One-storey gas station with a signboard band above and open pump area in front; tall brick party wall rises behind it."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in overcoat and hat"
+  }
+}

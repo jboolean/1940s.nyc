@@ -1,0 +1,122 @@
+[
+    {
+        "lat": 40.7356315,
+        "lng": -74.0040775,
+        "lot": 61,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "67 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0061",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "67",
+        "buildingNumberStart": "67"
+    },
+    {
+        "lat": 40.7356177,
+        "lng": -74.0041749,
+        "lot": 62,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "71 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0062",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "71",
+        "buildingNumberStart": "71"
+    },
+    {
+        "lat": 40.7356068,
+        "lng": -74.0042435,
+        "lot": 63,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "73 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0063",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "73",
+        "buildingNumberStart": "73"
+    },
+    {
+        "lat": 40.7355875,
+        "lng": -74.0043192,
+        "lot": 64,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "75 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0064",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "75",
+        "buildingNumberStart": "75"
+    },
+    {
+        "lat": 40.7355821,
+        "lng": -74.0044094,
+        "lot": 65,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "77 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0065",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "77",
+        "buildingNumberStart": "77"
+    },
+    {
+        "lat": 40.7355711,
+        "lng": -74.004496,
+        "lot": 66,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "79 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0066",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "79",
+        "buildingNumberStart": "79"
+    },
+    {
+        "lat": 40.7355573,
+        "lng": -74.0045862,
+        "lot": 67,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "81 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0067",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "81",
+        "buildingNumberStart": "81"
+    },
+    {
+        "lat": 40.735474,
+        "lng": -74.004648,
+        "lot": 68,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "83 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0068",
+        "locationMethod": "geosearch",
+        "buildingNumberEnd": "83",
+        "buildingNumberStart": "83"
+    },
+    {
+        "lat": 40.7354722,
+        "lng": -74.004727,
+        "lot": 69,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "85 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0069",
+        "locationMethod": "pluto",
+        "buildingNumberEnd": "85",
+        "buildingNumberStart": "85"
+    },
+    {
+        "lat": 40.735602,
+        "lng": -74.004098,
+        "lot": 161,
+        "block": 622,
+        "street": "Perry Street",
+        "address": "69 Perry Street",
+        "identifier": "nynyma_rec0040_1_00622_0161",
+        "locationMethod": "geosearch",
+        "buildingNumberEnd": "69",
+        "buildingNumberStart": "69"
+    }
+]

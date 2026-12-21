@@ -1,0 +1,244 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        378,
+        515
+      ],
+      "topRight": [
+        522,
+        578
+      ],
+      "bottomRight": [
+        522,
+        958
+      ],
+      "bottomLeft": [
+        378,
+        978
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-39 M on stand",
+      "box": [
+        365,
+        1010,
+        583,
+        1405
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe, street signs",
+      "box": [
+        635,
+        550,
+        720,
+        1065
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan at curb",
+      "box": [
+        590,
+        950,
+        810,
+        1065
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light four-door sedan, taxi-like",
+      "box": [
+        12,
+        940,
+        200,
+        1055
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan",
+      "box": [
+        195,
+        955,
+        372,
+        1048
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark boxy sedan",
+      "box": [
+        360,
+        958,
+        490,
+        1035
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan",
+      "box": [
+        500,
+        962,
+        610,
+        1025
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark boxy sedan",
+      "box": [
+        845,
+        950,
+        950,
+        1040
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "horse-cart",
+      "what": "horse-drawn wagon with horse",
+      "box": [
+        770,
+        925,
+        862,
+        1005
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "VIM delivery truck",
+      "box": [
+        875,
+        932,
+        950,
+        990
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "standing man at curb",
+      "box": [
+        12,
+        950,
+        50,
+        1065
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "elevated",
+      "what": "elevated railway station structure",
+      "box": [
+        880,
+        790,
+        985,
+        920
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain rectangular openings, stone sills, small lintels",
+    "shades": "some",
+    "cornice": "projecting bracketed cornice with dentils",
+    "fireEscape": {
+      "bays": [
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "VIM",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "VIM RADIO",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "RADIOS",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "VIM",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      },
+      {
+        "text": "70",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "sooty brick, signs cluttering ground floor",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

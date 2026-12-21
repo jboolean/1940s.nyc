@@ -1,0 +1,217 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        445,
+        432
+      ],
+      "topRight": [
+        600,
+        335
+      ],
+      "bottomRight": [
+        600,
+        908
+      ],
+      "bottomLeft": [
+        445,
+        903
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board, white digits",
+      "box": [
+        375,
+        932,
+        720,
+        1012
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        505,
+        1005,
+        635,
+        1478
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "square iron sidewalk grate",
+      "box": [
+        528,
+        1122,
+        750,
+        1172
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round street cover",
+      "box": [
+        232,
+        998,
+        346,
+        1016
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark two-door sedan, parked",
+      "box": [
+        5,
+        835,
+        162,
+        962
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "other",
+      "what": "fire alarm box on post",
+      "box": [
+        917,
+        650,
+        982,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area railing",
+      "box": [
+        643,
+        862,
+        892,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "folding iron gates at synagogue",
+      "box": [
+        450,
+        808,
+        607,
+        905
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in dark coat",
+      "box": [
+        358,
+        850,
+        383,
+        916
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in coat",
+      "box": [
+        380,
+        850,
+        398,
+        916
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in coat",
+      "box": [
+        395,
+        850,
+        414,
+        916
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway railings, rowhouses",
+      "box": [
+        250,
+        855,
+        440,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant standing pedestrian",
+      "box": [
+        190,
+        852,
+        208,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched openings, round star window, pilasters, pediment, plain sills",
+    "shades": "none",
+    "cornice": "triangular pediment with projecting molded cornice",
+    "fireEscape": null,
+    "shopfront": [
+      "iron gate",
+      "arched recessed doorway",
+      "iron gate"
+    ],
+    "lettering": [],
+    "awnings": false,
+    "wear": "light grime on pale stone facade",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

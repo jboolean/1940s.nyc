@@ -1,0 +1,108 @@
+{
+  "target": {
+    "leftPercent": 36,
+    "rightPercent": 63,
+    "why": "82 on Arrow Radio sign; board pointer below; between neighbours",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 4,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "industrial-sash",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "ARROW RADIO 82 RADIO REPAIRING AMATEUR & EXPERIMENTAL SUPPLIES Replacement Parts SETS CONSOLES 82",
+        "place": "over-storefront"
+      },
+      {
+        "text": "SAKSER STATE BANK",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "ARROW RADIO",
+        "place": "projecting"
+      },
+      {
+        "text": "ARROW",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ARROW",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "limestone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Former bank front with one large two-storey metal-framed window grid above the store and a medallion-flanked sign band at top."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "bright sun, strong shadows"
+  }
+}

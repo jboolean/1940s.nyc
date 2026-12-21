@@ -1,0 +1,325 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        165,
+        625
+      ],
+      "topRight": [
+        838,
+        638
+      ],
+      "bottomRight": [
+        838,
+        792
+      ],
+      "bottomLeft": [
+        165,
+        790
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-1 M",
+      "box": [
+        406,
+        820,
+        715,
+        896
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        466,
+        885,
+        700,
+        1345
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant in hat holding board",
+      "box": [
+        705,
+        428,
+        978,
+        1340
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark cast-iron fire hydrant",
+      "box": [
+        290,
+        880,
+        418,
+        1128
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, partly cropped",
+      "box": [
+        0,
+        735,
+        100,
+        928
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in dark clothes leaning on car",
+      "box": [
+        60,
+        696,
+        142,
+        870
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in cobbles",
+      "box": [
+        420,
+        975,
+        568,
+        1002
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in cobbles",
+      "box": [
+        60,
+        958,
+        160,
+        980
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "round grate cover",
+      "box": [
+        175,
+        902,
+        270,
+        920
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "truck",
+      "what": "dark delivery truck, laundry lettering",
+      "box": [
+        645,
+        732,
+        782,
+        804
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "small dark pickup truck",
+      "box": [
+        220,
+        754,
+        308,
+        800
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "flatbed truck with load",
+      "box": [
+        488,
+        712,
+        600,
+        796
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, far right",
+      "box": [
+        748,
+        775,
+        918,
+        818
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "tall dark street lamp pole",
+      "box": [
+        515,
+        545,
+        535,
+        812
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "gas pump, white",
+      "box": [
+        336,
+        745,
+        362,
+        797
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "gas pump, white",
+      "box": [
+        628,
+        735,
+        650,
+        800
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "gas pump, white",
+      "box": [
+        592,
+        725,
+        612,
+        797
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "small distant pedestrian",
+      "box": [
+        180,
+        757,
+        198,
+        806
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "man standing by lamp base",
+      "box": [
+        553,
+        782,
+        596,
+        830
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": null,
+    "shades": "none",
+    "cornice": null,
+    "fireEscape": null,
+    "shopfront": [
+      "low gas station building",
+      "open service area"
+    ],
+    "lettering": [
+      {
+        "text": "SOBOL BROS",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "BRAKES-TIRES-RADIOS",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "Mobilgas",
+        "style": "other",
+        "place": "painted wall",
+        "ground": "light"
+      },
+      {
+        "text": "ACCESSORIES Mobilubrication BATTERIES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "Mobiloil",
+        "style": "other",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty painted wall, weathered signs",
+    "rooftop": "row of floodlights along sign band"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

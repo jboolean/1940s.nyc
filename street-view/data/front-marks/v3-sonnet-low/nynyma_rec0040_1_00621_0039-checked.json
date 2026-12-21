@@ -1,0 +1,188 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        386,
+        207
+      ],
+      "topRight": [
+        555,
+        108
+      ],
+      "bottomRight": [
+        548,
+        990
+      ],
+      "bottomLeft": [
+        388,
+        975
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-39M",
+      "box": [
+        292,
+        1035,
+        680,
+        1125
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "pole holding lot-number board",
+      "box": [
+        485,
+        1120,
+        525,
+        1475
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant in hat and dark coat",
+      "box": [
+        485,
+        865,
+        985,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in cap and jacket, standing",
+      "box": [
+        150,
+        958,
+        222,
+        1172
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark delivery truck, box body",
+      "box": [
+        198,
+        898,
+        475,
+        1068
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark vintage sedan",
+      "box": [
+        80,
+        945,
+        195,
+        1042
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark car, front fender",
+      "box": [
+        3,
+        1010,
+        78,
+        1115
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark parked sedan, distant",
+      "box": [
+        8,
+        948,
+        80,
+        1020
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron area railing",
+      "box": [
+        640,
+        985,
+        805,
+        1048
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "crates and baskets of produce",
+      "box": [
+        545,
+        985,
+        650,
+        1045
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with keystones, projecting stone sills",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils",
+    "fireEscape": {
+      "bays": [
+        1,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty light brick, soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

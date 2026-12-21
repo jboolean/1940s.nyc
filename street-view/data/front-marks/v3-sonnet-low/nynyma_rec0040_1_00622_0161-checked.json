@@ -1,0 +1,169 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        350,
+        200
+      ],
+      "topRight": [
+        500,
+        298
+      ],
+      "bottomRight": [
+        497,
+        1095
+      ],
+      "bottomLeft": [
+        350,
+        1058
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        225,
+        185
+      ],
+      "topRight": [
+        350,
+        135
+      ],
+      "bottomRight": [
+        350,
+        392
+      ],
+      "bottomLeft": [
+        225,
+        268
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 622-161M",
+      "box": [
+        345,
+        1130,
+        750,
+        1250
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "pole of lot-number board",
+      "box": [
+        545,
+        1245,
+        595,
+        1478
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in fedora and dark coat",
+      "box": [
+        640,
+        955,
+        980,
+        1470
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "woody station wagon, parked",
+      "box": [
+        80,
+        1060,
+        505,
+        1300
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark car, partly cropped",
+      "box": [
+        0,
+        1160,
+        115,
+        1345
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron stoop railing",
+      "box": [
+        465,
+        1075,
+        590,
+        1150
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "row of ash cans",
+      "box": [
+        715,
+        1080,
+        830,
+        1122
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "street lamp with globe",
+      "box": [
+        955,
+        425,
+        982,
+        605
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "projecting bracketed lintels with cornice hoods and stone sills",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, stepping down to the right",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "sooty brick, dark stains",
+    "rooftop": "tall brick chimney stack on left neighbour wall, painted sign"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

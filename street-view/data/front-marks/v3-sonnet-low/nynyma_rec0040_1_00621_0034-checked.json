@@ -1,0 +1,120 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        374,
+        262
+      ],
+      "topRight": [
+        592,
+        212
+      ],
+      "bottomRight": [
+        592,
+        822
+      ],
+      "bottomLeft": [
+        374,
+        826
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-34 M on stand",
+      "box": [
+        300,
+        880,
+        690,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant on curb",
+      "box": [
+        186,
+        855,
+        232,
+        947
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing at basement steps",
+      "box": [
+        3,
+        825,
+        200,
+        915
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in long dark coat standing",
+      "box": [
+        654,
+        753,
+        686,
+        843
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "small hydrant at far curb",
+      "box": [
+        749,
+        803,
+        775,
+        850
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "projecting stone lintel hoods on brackets, plain sills, tall two-over-two sash",
+    "shades": "some",
+    "cornice": "heavy bracketed cornice with mansard roof and dormers above",
+    "fireEscape": null,
+    "shopfront": [
+      "bay show window",
+      "recessed door",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "EDELSTEIN",
+        "style": "other",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "dark grimy brick, worn paint on storefront",
+    "rooftop": "mansard roof with dormer windows, slender antenna"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

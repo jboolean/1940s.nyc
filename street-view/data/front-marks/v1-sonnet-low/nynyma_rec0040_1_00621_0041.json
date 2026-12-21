@@ -1,0 +1,138 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        455,
+        188
+      ],
+      "topRight": [
+        728,
+        225
+      ],
+      "bottomRight": [
+        728,
+        930
+      ],
+      "bottomLeft": [
+        472,
+        940
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        200,
+        435
+      ],
+      "topRight": [
+        455,
+        188
+      ],
+      "bottomRight": [
+        472,
+        940
+      ],
+      "bottomLeft": [
+        205,
+        930
+      ],
+      "confidence": "low"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "lot-number board",
+      "box": [
+        420,
+        968,
+        818,
+        1050
+      ]
+    },
+    {
+      "what": "lot board stand",
+      "box": [
+        615,
+        1050,
+        648,
+        1480
+      ]
+    },
+    {
+      "what": "caution sign and base",
+      "box": [
+        218,
+        830,
+        298,
+        1133
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        385,
+        885,
+        432,
+        978
+      ]
+    },
+    {
+      "what": "pedestrian by cart",
+      "box": [
+        608,
+        878,
+        640,
+        955
+      ]
+    },
+    {
+      "what": "pushcart",
+      "box": [
+        612,
+        895,
+        745,
+        968
+      ]
+    },
+    {
+      "what": "parked car",
+      "box": [
+        798,
+        862,
+        965,
+        950
+      ]
+    },
+    {
+      "what": "car far right",
+      "box": [
+        950,
+        890,
+        978,
+        945
+      ]
+    },
+    {
+      "what": "car left",
+      "box": [
+        22,
+        925,
+        98,
+        980
+      ]
+    },
+    {
+      "what": "lamp post",
+      "box": [
+        808,
+        398,
+        935,
+        968
+      ]
+    }
+  ]
+}

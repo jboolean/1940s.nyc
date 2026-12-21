@@ -1,0 +1,169 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        208,
+        313
+      ],
+      "topRight": [
+        398,
+        250
+      ],
+      "bottomRight": [
+        402,
+        905
+      ],
+      "bottomLeft": [
+        205,
+        805
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "West 4 Street",
+      "kind": "street",
+      "topLeft": [
+        398,
+        250
+      ],
+      "topRight": [
+        848,
+        388
+      ],
+      "bottomRight": [
+        848,
+        862
+      ],
+      "bottomLeft": [
+        402,
+        905
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "old dark truck front, round fender, headlamp",
+      "box": [
+        628,
+        850,
+        980,
+        1410
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-61 M",
+      "box": [
+        208,
+        958,
+        553,
+        1042
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        342,
+        1035,
+        436,
+        1475
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "small fire hydrant at curb",
+      "box": [
+        644,
+        885,
+        664,
+        930
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence around areaway",
+      "box": [
+        193,
+        866,
+        392,
+        920
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "large globe street lamp, cut off",
+      "box": [
+        8,
+        22,
+        72,
+        144
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in road",
+      "box": [
+        540,
+        1008,
+        578,
+        1026
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by doorway",
+      "box": [
+        440,
+        895,
+        486,
+        930
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with brackets on Charles Street; stone sills; plain lintels on side",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils and frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark sooty brick, some grime",
+    "rooftop": "chimney pipes, vent stacks, small rooftop structure"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

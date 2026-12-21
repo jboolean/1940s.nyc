@@ -1,0 +1,156 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        92,
+        541
+      ],
+      "topRight": [
+        462,
+        398
+      ],
+      "bottomRight": [
+        470,
+        1048
+      ],
+      "bottomLeft": [
+        105,
+        1047
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        548,
+        408
+      ],
+      "topRight": [
+        758,
+        562
+      ],
+      "bottomRight": [
+        748,
+        1014
+      ],
+      "bottomLeft": [
+        518,
+        1045
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        290,
+        1068,
+        560,
+        1480
+      ]
+    },
+    {
+      "what": "lamp post",
+      "box": [
+        405,
+        760,
+        440,
+        1078
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        160,
+        995,
+        192,
+        1068
+      ]
+    },
+    {
+      "what": "pedestrians",
+      "box": [
+        318,
+        988,
+        368,
+        1076
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        388,
+        985,
+        422,
+        1075
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        592,
+        960,
+        640,
+        1040
+      ]
+    },
+    {
+      "what": "pedestrians",
+      "box": [
+        698,
+        958,
+        752,
+        1030
+      ]
+    },
+    {
+      "what": "hydrant",
+      "box": [
+        203,
+        1038,
+        220,
+        1076
+      ]
+    },
+    {
+      "what": "hydrant",
+      "box": [
+        710,
+        1000,
+        740,
+        1042
+      ]
+    },
+    {
+      "what": "truck",
+      "box": [
+        795,
+        915,
+        917,
+        1035
+      ]
+    },
+    {
+      "what": "blurred pedestrian",
+      "box": [
+        908,
+        950,
+        972,
+        1062
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        963,
+        985,
+        1000,
+        1042
+      ]
+    }
+  ]
+}

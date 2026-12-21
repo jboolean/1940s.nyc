@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 16,
+  "address": "92-94 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0016",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1914,
+    "pluto": 1914
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "unsure which building it is"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 63,
+      "rightPercent": 81,
+      "why": "Perry side of corner building receding right of the drugstore corner, next to 98 Perry",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": 7,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "shaped-parapet",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "VILLAGE CAFE FIRESIDE",
+          "place": "projecting"
+        },
+        {
+          "text": "DRUGS",
+          "place": "over-storefront"
+        },
+        {
+          "text": "SODA CIGARS",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Corner building with drugstore at the corner, fire escapes on both fronts, and decorative parapet gables at the roof."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "bare",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Bare young street trees and sharp sun shadows."
+    }
+  }
+}

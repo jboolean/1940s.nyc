@@ -1,0 +1,206 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        405,
+        48
+      ],
+      "topRight": [
+        498,
+        22
+      ],
+      "bottomRight": [
+        507,
+        846
+      ],
+      "bottomLeft": [
+        405,
+        832
+      ],
+      "confidence": "low"
+    },
+    {
+      "street": "Charles Street",
+      "kind": "side-wall",
+      "topLeft": [
+        498,
+        22
+      ],
+      "topRight": [
+        570,
+        35
+      ],
+      "bottomRight": [
+        570,
+        175
+      ],
+      "bottomLeft": [
+        498,
+        185
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "man holding lot-number board assistant",
+      "box": [
+        585,
+        610,
+        975,
+        1450
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number sign 621-29 M",
+      "box": [
+        283,
+        920,
+        587,
+        985
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for lot board",
+      "box": [
+        325,
+        985,
+        535,
+        1390
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        70,
+        910,
+        145,
+        1072
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark parked sedan, rear view",
+      "box": [
+        10,
+        778,
+        270,
+        975
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "Esso gasoline pump beside garage",
+      "box": [
+        640,
+        750,
+        700,
+        865
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "woman standing by stroller",
+      "box": [
+        405,
+        790,
+        450,
+        868
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "baby carriage",
+      "box": [
+        455,
+        815,
+        490,
+        865
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "distant parked dark car",
+      "box": [
+        10,
+        805,
+        50,
+        848
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "distant street lamp",
+      "box": [
+        118,
+        740,
+        134,
+        782
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Arched and flat-headed windows with bracketed hoods, stone lintels and sills",
+    "shades": "some",
+    "cornice": "Heavy bracketed cornice with decorated pediment",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dirty brick, soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

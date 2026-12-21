@@ -1,0 +1,87 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        350,
+        222
+      ],
+      "topRight": [
+        552,
+        112
+      ],
+      "bottomRight": [
+        558,
+        932
+      ],
+      "bottomLeft": [
+        350,
+        908
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-23 M on tripod",
+      "box": [
+        288,
+        975,
+        656,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cast iron cover",
+      "box": [
+        598,
+        1248,
+        835,
+        1330
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark overcoat and hat walking",
+      "box": [
+        99,
+        860,
+        128,
+        938
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "flat stone lintels and projecting sills, plain brick, two-over-two sash windows",
+    "shades": "some",
+    "cornice": "plain simple brick cornice, partly hidden by dormer roof",
+    "fireEscape": null,
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained brick, dirty ground floor",
+    "rooftop": "pitched dormer roof with slate"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

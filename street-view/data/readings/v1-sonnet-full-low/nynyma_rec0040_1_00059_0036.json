@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 42,
+    "rightPercent": 74,
+    "why": "Middle building above Publix 62 entrance, between Weston building and Bell Radio building",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "medium"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "PUBLIX RADIO",
+        "place": "over-storefront"
+      },
+      {
+        "text": "PUBLIX 62",
+        "place": "over-storefront"
+      },
+      {
+        "text": "PUBLIX A SAFE PLACE TO BUY RADIO",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Hydro Cresolene Co. 62 Cortlandt St. Second Floor Entrance",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Side entrance doorway to upper floors at left of the shopfront; fire escape zigzags across the right two bays."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "people in heavy overcoats and hats"
+  }
+}

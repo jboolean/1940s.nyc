@@ -1,0 +1,129 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        362,
+        117
+      ],
+      "topRight": [
+        705,
+        137
+      ],
+      "bottomRight": [
+        705,
+        783
+      ],
+      "bottomLeft": [
+        362,
+        783
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "side street",
+      "kind": "side-wall",
+      "topLeft": [
+        177,
+        312
+      ],
+      "topRight": [
+        362,
+        117
+      ],
+      "bottomRight": [
+        362,
+        783
+      ],
+      "bottomLeft": [
+        190,
+        797
+      ],
+      "confidence": "low"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "lamp post with traffic signal",
+      "box": [
+        446,
+        455,
+        532,
+        800
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        308,
+        722,
+        340,
+        798
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        484,
+        708,
+        514,
+        798
+      ]
+    },
+    {
+      "what": "parked car right foreground",
+      "box": [
+        495,
+        665,
+        976,
+        1100
+      ]
+    },
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        253,
+        840,
+        690,
+        1482
+      ]
+    },
+    {
+      "what": "parked car left",
+      "box": [
+        100,
+        732,
+        205,
+        800
+      ]
+    },
+    {
+      "what": "parked car far left",
+      "box": [
+        5,
+        728,
+        66,
+        785
+      ]
+    },
+    {
+      "what": "parked car left",
+      "box": [
+        66,
+        735,
+        110,
+        792
+      ]
+    },
+    {
+      "what": "hydrant or small figure",
+      "box": [
+        600,
+        738,
+        632,
+        782
+      ]
+    }
+  ]
+}

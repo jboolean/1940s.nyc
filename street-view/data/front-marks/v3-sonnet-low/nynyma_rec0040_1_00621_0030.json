@@ -1,0 +1,276 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        440,
+        25
+      ],
+      "topRight": [
+        600,
+        -20
+      ],
+      "bottomRight": [
+        610,
+        885
+      ],
+      "bottomLeft": [
+        440,
+        862
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in fedora and dark overcoat",
+      "box": [
+        590,
+        550,
+        975,
+        1470
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-30M",
+      "box": [
+        190,
+        905,
+        525,
+        1020
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for board",
+      "box": [
+        250,
+        1010,
+        490,
+        1470
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "large patterned utility cover",
+      "box": [
+        0,
+        1315,
+        225,
+        1440
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round ribbed cover",
+      "box": [
+        100,
+        1078,
+        285,
+        1115
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in road",
+      "box": [
+        640,
+        1018,
+        790,
+        1042
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in light coat and cap",
+      "box": [
+        610,
+        788,
+        662,
+        910
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing along basement",
+      "box": [
+        250,
+        850,
+        612,
+        908
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "woman with baby carriage",
+      "box": [
+        418,
+        815,
+        478,
+        908
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in dark coat",
+      "box": [
+        18,
+        835,
+        48,
+        905
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "small distant pedestrian",
+      "box": [
+        148,
+        843,
+        166,
+        896
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "distant figure at curb",
+      "box": [
+        226,
+        840,
+        246,
+        882
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark parked sedan",
+      "box": [
+        45,
+        843,
+        92,
+        885
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan partly visible",
+      "box": [
+        85,
+        847,
+        130,
+        873
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "light sedan distant",
+      "box": [
+        190,
+        840,
+        245,
+        868
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark car at left edge",
+      "box": [
+        0,
+        843,
+        25,
+        880
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "street lamp post distant",
+      "box": [
+        170,
+        770,
+        184,
+        845
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Projecting lintels and sills, bracketed hoods, tall narrow windows",
+    "shades": "some",
+    "cornice": "Bracketed cornice with ornate pediment",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dark soot-stained brick",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

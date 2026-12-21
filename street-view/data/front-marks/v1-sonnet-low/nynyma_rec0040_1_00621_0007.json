@@ -1,0 +1,117 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        325,
+        158
+      ],
+      "topRight": [
+        608,
+        102
+      ],
+      "bottomRight": [
+        610,
+        908
+      ],
+      "bottomLeft": [
+        325,
+        903
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "truck at right",
+      "box": [
+        645,
+        405,
+        975,
+        950
+      ]
+    },
+    {
+      "what": "man at right",
+      "box": [
+        720,
+        510,
+        975,
+        1340
+      ]
+    },
+    {
+      "what": "parked car",
+      "box": [
+        255,
+        843,
+        525,
+        952
+      ]
+    },
+    {
+      "what": "rear car left",
+      "box": [
+        105,
+        850,
+        235,
+        946
+      ]
+    },
+    {
+      "what": "covered truck left",
+      "box": [
+        0,
+        720,
+        178,
+        885
+      ]
+    },
+    {
+      "what": "pedestrians",
+      "box": [
+        265,
+        835,
+        322,
+        897
+      ]
+    },
+    {
+      "what": "car foreground left",
+      "box": [
+        0,
+        915,
+        220,
+        1112
+      ]
+    },
+    {
+      "what": "person left foreground",
+      "box": [
+        0,
+        780,
+        110,
+        1250
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        370,
+        953,
+        720,
+        1030
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        470,
+        1030,
+        660,
+        1480
+      ]
+    }
+  ]
+}

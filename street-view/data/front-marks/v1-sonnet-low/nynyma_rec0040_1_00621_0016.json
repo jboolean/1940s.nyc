@@ -1,0 +1,120 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        195,
+        195
+      ],
+      "topRight": [
+        610,
+        175
+      ],
+      "bottomRight": [
+        643,
+        915
+      ],
+      "bottomLeft": [
+        165,
+        895
+      ],
+      "confidence": "low"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        610,
+        175
+      ],
+      "topRight": [
+        802,
+        335
+      ],
+      "bottomRight": [
+        790,
+        918
+      ],
+      "bottomLeft": [
+        643,
+        915
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "tree left",
+      "box": [
+        0,
+        25,
+        155,
+        1480
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        95,
+        862,
+        303,
+        1047
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        380,
+        935,
+        762,
+        1020
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        530,
+        1015,
+        700,
+        1480
+      ]
+    },
+    {
+      "what": "lamp post",
+      "box": [
+        520,
+        620,
+        562,
+        935
+      ]
+    },
+    {
+      "what": "hydrant",
+      "box": [
+        460,
+        898,
+        486,
+        935
+      ]
+    },
+    {
+      "what": "tree right",
+      "box": [
+        825,
+        110,
+        960,
+        1100
+      ]
+    },
+    {
+      "what": "person",
+      "box": [
+        830,
+        880,
+        985,
+        1500
+      ]
+    }
+  ]
+}

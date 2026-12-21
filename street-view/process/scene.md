@@ -1,0 +1,37 @@
+# Scene rules
+
+The scene is January 1940.
+
+## Look
+
+Closer to Google Street View than to a video game. Surfaces are photographic, with real grain and wear, natural exposure and a natural lens. No clean cartoon shapes and no bright toy colours. The same goes for roads, pavements and sky.
+
+A front wears its own tax photo wherever the photo is usable. A drawn front is the fallback, and drawn parts are blended into the photo.
+
+Colour is the default. Black and white is always one key away and shows the photos' own greys.
+
+## Deciding period questions
+
+Decide small period questions from the date and the evidence. Record the decision and its source in the table below. Ask the project owner only about choices that change the whole look or the scope.
+
+| Question | Decision | Source |
+| --- | --- | --- |
+| Ninth Avenue El on Greenwich St | standing and in service | it closed on June 11, 1940; intact in the photos of block 59, lots 31, 34, 35 and 37 |
+| Elevated highway on West St by block 59 | none | absent from the West St photos of block 59 |
+| Trees | bare | January; bare in the photos of block 621, lots 16 and 42 |
+| Snow | none by default; dry streets | project owner; no snow was found in the photos of either block |
+| Light | light overcast | January; the photos already hold their own sun and shadows, and a second sun would contradict them |
+
+## Photo facts and building facts
+
+The tax photos were taken over several seasons. Snow, leaves, awnings, people and vehicles are facts about the photo. They are stored under `reading.photo` and never drawn as part of the building.
+
+## Construction years
+
+Each record keeps two years: `construction_year` from the city's building footprints and the year built from PLUTO. Many are estimates, and they can disagree. A year never overrules the photo.
+
+## Colour
+
+The photos are black and white, so no colour is ever read from them. The record holds material, whether the wall looks painted, and lightness. Film shifts the brightness of some colours, reds most of all, so lightness is a guide.
+
+Code picks the colour from one shared palette, `src/palette.json`. None of its entries has a cited source yet. Each colour is stored with its basis: `documented`, `inferred from material` or `invented`.

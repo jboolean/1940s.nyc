@@ -1,0 +1,172 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        340,
+        243
+      ],
+      "topRight": [
+        648,
+        310
+      ],
+      "bottomRight": [
+        650,
+        978
+      ],
+      "bottomLeft": [
+        336,
+        908
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-22 M on stand",
+      "box": [
+        453,
+        1048,
+        715,
+        1460
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant numbered 12",
+      "box": [
+        607,
+        1100,
+        688,
+        1235
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, front right",
+      "box": [
+        833,
+        935,
+        992,
+        1135
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "bus",
+      "what": "vintage bus, left edge",
+      "box": [
+        18,
+        873,
+        236,
+        1080
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s sedan parked",
+      "box": [
+        625,
+        942,
+        850,
+        1042
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "pushcart",
+      "what": "wheeled hand cart with wheel",
+      "box": [
+        358,
+        995,
+        445,
+        1055
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in long light coat",
+      "box": [
+        536,
+        931,
+        571,
+        1022
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man pushing cart, dark clothes",
+      "box": [
+        383,
+        930,
+        442,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in sidewalk",
+      "box": [
+        152,
+        1305,
+        297,
+        1342
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched upper windows, stone sills, projecting lintels, banded piers",
+    "shades": "most",
+    "cornice": "deep bracketed cornice with dentils and carved frieze",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed entrance",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "BANDER RUBBER CO.",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, soot staining",
+    "rooftop": "tall flagpole rising behind cornice"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

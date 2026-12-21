@@ -1,0 +1,95 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        435,
+        195
+      ],
+      "topRight": [
+        636,
+        82
+      ],
+      "bottomRight": [
+        642,
+        905
+      ],
+      "bottomLeft": [
+        440,
+        893
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-22M on stand",
+      "box": [
+        290,
+        880,
+        757,
+        1470
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round ribbed cover",
+      "box": [
+        0,
+        1275,
+        130,
+        1335
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover at curb",
+      "box": [
+        0,
+        1030,
+        90,
+        1058
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Projecting stone lintels and sills over tall two-over-two sash windows",
+    "shades": "some",
+    "cornice": "Plain projecting brick cornice stepped up toward right",
+    "fireEscape": null,
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "WAGNER'S MEAT MARKET",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "Dark soot-stained brick, downpipe on each side",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

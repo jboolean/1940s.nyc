@@ -1,0 +1,81 @@
+{
+  "fronts": [
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        283,
+        370
+      ],
+      "topRight": [
+        617,
+        477
+      ],
+      "bottomRight": [
+        614,
+        925
+      ],
+      "bottomLeft": [
+        265,
+        868
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        352,
+        985,
+        560,
+        1075
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        555,
+        988,
+        725,
+        1067
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        78,
+        980,
+        335,
+        1080
+      ]
+    },
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        335,
+        1075,
+        600,
+        1470
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        735,
+        950,
+        815,
+        1135
+      ]
+    },
+    {
+      "what": "lamp post",
+      "box": [
+        875,
+        15,
+        985,
+        1445
+      ]
+    }
+  ]
+}

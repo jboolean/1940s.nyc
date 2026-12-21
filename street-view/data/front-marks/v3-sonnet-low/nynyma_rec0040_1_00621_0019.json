@@ -1,0 +1,133 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        483,
+        122
+      ],
+      "topRight": [
+        780,
+        20
+      ],
+      "bottomRight": [
+        787,
+        968
+      ],
+      "bottomLeft": [
+        489,
+        922
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-19M",
+      "box": [
+        235,
+        880,
+        637,
+        1015
+      ],
+      "side": "road",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        360,
+        1010,
+        515,
+        1475
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "goods",
+      "what": "newspaper and magazine stand",
+      "box": [
+        333,
+        818,
+        405,
+        922
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "wooden crate on sidewalk",
+      "box": [
+        120,
+        928,
+        157,
+        958
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "small hydrant at curb",
+      "box": [
+        207,
+        893,
+        221,
+        912
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant standing figure, dark coat",
+      "box": [
+        8,
+        848,
+        28,
+        890
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, tall double-hung windows, projecting sills",
+    "shades": "some",
+    "cornice": "projecting bracketed cornice, plain frieze",
+    "fireEscape": null,
+    "shopfront": [
+      "dark pier",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "PLUMBING",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "sooty dark brick, grimy storefront",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

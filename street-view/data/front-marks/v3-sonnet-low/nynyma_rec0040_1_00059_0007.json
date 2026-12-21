@@ -1,0 +1,223 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        163,
+        762
+      ],
+      "topRight": [
+        745,
+        730
+      ],
+      "bottomRight": [
+        745,
+        958
+      ],
+      "bottomLeft": [
+        163,
+        950
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 59-7 M on tripod",
+      "box": [
+        288,
+        962,
+        488,
+        1325
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "black sedan, front wheel, fender",
+      "box": [
+        812,
+        805,
+        998,
+        1090
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan at left edge",
+      "box": [
+        22,
+        898,
+        85,
+        1022
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "gas-pump",
+      "what": "Gulf pump island, two pumps",
+      "box": [
+        395,
+        858,
+        468,
+        962
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "gas-pump",
+      "what": "white pump with globe",
+      "box": [
+        165,
+        872,
+        228,
+        950
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "gas-pump",
+      "what": "oil and air service stand",
+      "box": [
+        720,
+        872,
+        792,
+        988
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark overcoat",
+      "box": [
+        68,
+        893,
+        112,
+        1012
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "attendant standing by hydrant",
+      "box": [
+        197,
+        895,
+        240,
+        1010
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "fire hydrant on sidewalk",
+      "box": [
+        200,
+        950,
+        228,
+        1012
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "tall pole, Gulf sign, lamp arms",
+      "box": [
+        630,
+        512,
+        770,
+        985
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "short post by pumps",
+      "box": [
+        178,
+        955,
+        194,
+        1012
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark car behind left pumps",
+      "box": [
+        85,
+        898,
+        135,
+        962
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": null,
+    "shades": "none",
+    "cornice": "plain brick parapet with stepped coping",
+    "fireEscape": null,
+    "shopfront": [
+      "garage door",
+      "garage door",
+      "garage door"
+    ],
+    "lettering": [
+      {
+        "text": "TIRES",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "121",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "119",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "soiled light brick, dark doors",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

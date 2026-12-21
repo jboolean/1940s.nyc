@@ -1,0 +1,186 @@
+{
+  "fronts": [
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        195,
+        187
+      ],
+      "topRight": [
+        544,
+        264
+      ],
+      "bottomRight": [
+        550,
+        923
+      ],
+      "bottomLeft": [
+        195,
+        930
+      ],
+      "confidence": "high"
+    },
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        5,
+        137
+      ],
+      "topRight": [
+        195,
+        187
+      ],
+      "bottomRight": [
+        195,
+        930
+      ],
+      "bottomLeft": [
+        5,
+        938
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 59-25 M on tripod",
+      "box": [
+        327,
+        930,
+        516,
+        1300
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark vintage coupe, white-wall tires",
+      "box": [
+        120,
+        850,
+        438,
+        978
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, mostly out of frame",
+      "box": [
+        922,
+        865,
+        988,
+        985
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan at left edge",
+      "box": [
+        12,
+        868,
+        82,
+        955
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "tall bishop's-crook lamp, street signs",
+      "box": [
+        705,
+        525,
+        765,
+        937
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        625,
+        897,
+        650,
+        943
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        651,
+        882,
+        673,
+        922
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian walking, light clothing",
+      "box": [
+        838,
+        842,
+        861,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "white bracketed hoods over windows, projecting sills, plain brick walls",
+    "shades": "some",
+    "cornice": "plain flat brick cornice, thin dark band",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "CAMERAS & ACCESSORIES",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "CINE EQUIPMENT",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark sooty brick",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

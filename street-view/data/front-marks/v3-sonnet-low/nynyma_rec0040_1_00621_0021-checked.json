@@ -1,0 +1,139 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        215,
+        300
+      ],
+      "topRight": [
+        442,
+        165
+      ],
+      "bottomRight": [
+        462,
+        1002
+      ],
+      "bottomLeft": [
+        215,
+        1008
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-21 M on stand",
+      "box": [
+        142,
+        1022,
+        502,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "pushcart",
+      "what": "wooden two-wheel handcart, spoked wheels",
+      "box": [
+        45,
+        1010,
+        330,
+        1302
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in roadway",
+      "box": [
+        485,
+        1134,
+        590,
+        1152
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "white can by shop step",
+      "box": [
+        563,
+        988,
+        590,
+        1022
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "dark-clothed standing figure",
+      "box": [
+        190,
+        930,
+        230,
+        1015
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "small tin can on sidewalk",
+      "box": [
+        866,
+        1032,
+        890,
+        1062
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Brownstone-colored projecting lintels and sills over double-hung six-over-six windows",
+    "shades": "some",
+    "cornice": "Plain flat cornice, simple brick parapet",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "LOCKSMITH",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "REPAIRS",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark soot-stained brick, worn shopfront",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

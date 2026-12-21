@@ -1,0 +1,180 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        440,
+        150
+      ],
+      "topRight": [
+        855,
+        -150
+      ],
+      "bottomRight": [
+        862,
+        1008
+      ],
+      "bottomLeft": [
+        448,
+        1000
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-21 M on stand",
+      "box": [
+        145,
+        1020,
+        500,
+        1100
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand of lot board",
+      "box": [
+        298,
+        1095,
+        362,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "large wooden two-wheel handcart",
+      "box": [
+        45,
+        1010,
+        330,
+        1300
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in roadway",
+      "box": [
+        485,
+        1133,
+        592,
+        1155
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "light-colored ash can by curb",
+      "box": [
+        563,
+        975,
+        602,
+        1022
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "dark-clothed standing figure",
+      "box": [
+        190,
+        930,
+        230,
+        1018
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "small tin can on sidewalk",
+      "box": [
+        866,
+        1033,
+        890,
+        1062
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, simple projecting heads, double-hung sash windows",
+    "shades": "some",
+    "cornice": "simple projecting bracketed cornice, plain frieze",
+    "fireEscape": {
+      "bays": [
+        1
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "DELICATESSEN",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "HOFFMAN Quality Beverages",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "Coca-Cola",
+        "style": "script",
+        "place": "panel",
+        "ground": "dark"
+      },
+      {
+        "text": "Pepsi-Cola",
+        "style": "other",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "HOME COOKING",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "painted brick, dirty, weathered shopfront",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

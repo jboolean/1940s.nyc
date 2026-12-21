@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 33,
+  "address": "367 Bleecker Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0033",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1868,
+    "pluto": 1868
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 1,
+      "rightPercent": 85,
+      "why": "Corner brick mansard building above Daniel Reeves store, pointer below its storefront",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 6,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": 8,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "mansard",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "DANIEL REEVES",
+          "place": "over-storefront"
+        },
+        {
+          "text": "DANIEL REEVES",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "other": "Corner building with a canted corner storefront, dormers on the mansard, and a second awning-covered shop bay at the far left."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "rolled-up",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Sale posters in the shop windows."
+    }
+  }
+}

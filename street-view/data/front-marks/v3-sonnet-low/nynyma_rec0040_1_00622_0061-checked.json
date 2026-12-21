@@ -1,0 +1,158 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        583,
+        342
+      ],
+      "topRight": [
+        772,
+        490
+      ],
+      "bottomRight": [
+        778,
+        1088
+      ],
+      "bottomLeft": [
+        584,
+        1092
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 622-61M",
+      "box": [
+        365,
+        1115,
+        787,
+        1235
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "assistant's arm in dark coat holding board",
+      "box": [
+        575,
+        1235,
+        980,
+        1500
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "woody station wagon, spare wheel",
+      "box": [
+        0,
+        1062,
+        380,
+        1315
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, rear view",
+      "box": [
+        855,
+        1065,
+        980,
+        1200
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe, scrollwork",
+      "box": [
+        880,
+        430,
+        980,
+        640
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "distant parked dark sedan",
+      "box": [
+        833,
+        1065,
+        900,
+        1135
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron stoop railings",
+      "box": [
+        365,
+        1075,
+        590,
+        1150
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "row of ash cans by railing",
+      "box": [
+        650,
+        1095,
+        750,
+        1145
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Segmental and flat hoods on bracketed lintels, projecting sills, rounded bay windows",
+    "shades": "some",
+    "cornice": "Curved bracketed cornice following rounded bay, dentils",
+    "fireEscape": {
+      "bays": [
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "general grime, weathered stone and brick",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

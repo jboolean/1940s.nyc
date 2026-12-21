@@ -1,0 +1,192 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        298,
+        222
+      ],
+      "topRight": [
+        553,
+        160
+      ],
+      "bottomRight": [
+        565,
+        790
+      ],
+      "bottomLeft": [
+        308,
+        790
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Hudson Street",
+      "kind": "side-wall",
+      "topLeft": [
+        560,
+        160
+      ],
+      "topRight": [
+        725,
+        255
+      ],
+      "bottomRight": [
+        700,
+        390
+      ],
+      "bottomLeft": [
+        565,
+        405
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-5 M",
+      "box": [
+        290,
+        830,
+        705,
+        965
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand of lot board",
+      "box": [
+        440,
+        960,
+        670,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "black four-door sedan, parked",
+      "box": [
+        580,
+        645,
+        975,
+        1090
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan front, license plate",
+      "box": [
+        0,
+        715,
+        320,
+        1000
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "old dark pickup truck, parked",
+      "box": [
+        600,
+        700,
+        750,
+        840
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked far side",
+      "box": [
+        120,
+        738,
+        350,
+        835
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "flattened cardboard box on pavement",
+      "box": [
+        665,
+        1020,
+        815,
+        1105
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "person standing by shopfront",
+      "box": [
+        168,
+        728,
+        190,
+        760
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain projecting stone lintels and sills, simple flat",
+    "shades": "some",
+    "cornice": "simple projecting bracketed cornice, plain frieze",
+    "fireEscape": null,
+    "shopfront": [
+      "door",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "DELICATESSEN",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "DELICATESSEN",
+        "style": "other",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "LUNCHEONETTE & DELICATESSEN",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, weathered paint",
+    "rooftop": "chimney with pipe on roof"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

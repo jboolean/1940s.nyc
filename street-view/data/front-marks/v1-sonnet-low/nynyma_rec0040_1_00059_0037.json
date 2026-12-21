@@ -1,0 +1,108 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        242,
+        118
+      ],
+      "topRight": [
+        415,
+        228
+      ],
+      "bottomRight": [
+        434,
+        858
+      ],
+      "bottomLeft": [
+        250,
+        826
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "parked car",
+      "box": [
+        10,
+        808,
+        352,
+        992
+      ]
+    },
+    {
+      "what": "man holding lot board",
+      "box": [
+        316,
+        900,
+        490,
+        1150
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        262,
+        857,
+        468,
+        908
+      ]
+    },
+    {
+      "what": "horse and wagon",
+      "box": [
+        435,
+        700,
+        705,
+        922
+      ]
+    },
+    {
+      "what": "pedestrians",
+      "box": [
+        308,
+        788,
+        362,
+        860
+      ]
+    },
+    {
+      "what": "distant car",
+      "box": [
+        705,
+        785,
+        785,
+        866
+      ]
+    },
+    {
+      "what": "foreground car right",
+      "box": [
+        612,
+        740,
+        985,
+        1290
+      ]
+    },
+    {
+      "what": "foreground car hood",
+      "box": [
+        10,
+        1110,
+        705,
+        1470
+      ]
+    },
+    {
+      "what": "elevated railway",
+      "box": [
+        745,
+        440,
+        985,
+        740
+      ]
+    }
+  ]
+}

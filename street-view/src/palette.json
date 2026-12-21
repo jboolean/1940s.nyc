@@ -1,0 +1,49 @@
+{
+  "note": "Period colors, as sRGB in daylight. None has a cited source yet, so every entry is an assumption from the material's usual color, darkened by coal soot. A better source replaces an entry here, never in a building.",
+  "walls": {
+    "brick": [
+      "#6f4a3e",
+      "#7a4b3d",
+      "#654539",
+      "#80574a",
+      "#5c4640",
+      "#8a6350",
+      "#6d5145",
+      "#74433a",
+      "#59403a",
+      "#84604f"
+    ],
+    "brick-painted-light": ["#bdb5a2", "#b8b3a6", "#c2b89f"],
+    "brick-painted-mid": ["#8a6a5c", "#8d8474", "#94826e", "#7f6f66"],
+    "brick-painted-dark": ["#5a3f39", "#544b45", "#4d4642"],
+    "brick-light": ["#b39f80", "#a8967c", "#b0a289"],
+    "brownstone": ["#66503f", "#5e4a40", "#6e5748"],
+    "limestone": ["#b0a793", "#a9a08e"],
+    "terra-cotta": ["#cdbf9f"],
+    "cast-iron": ["#a79f8c"],
+    "stucco": ["#b5ac99", "#a89d89"],
+    "wood": ["#a89c84"],
+    "metal": ["#77807a"],
+    "concrete": ["#a7a294"]
+  },
+  "trim": {
+    "light": ["#d2c6a8", "#c8bfa8"],
+    "mid": ["#8c7360", "#7f7a66"],
+    "dark": ["#4d3a30", "#35443a"]
+  },
+  "storefront": [
+    "#3a4840",
+    "#4f3a35",
+    "#403d3a",
+    "#5a4a3a",
+    "#3c444c",
+    "#2f3330"
+  ],
+  "sign": ["#333c48", "#54332f", "#34423a", "#383532", "#8a7446", "#a39a86"],
+  "door": ["#3f2d23", "#4a382b", "#3a2c26"],
+  "sash": ["#d5ceb8", "#3a4a3e", "#4a3a2e"],
+  "glass": ["#64635f"],
+  "blind": ["#cbbf9f", "#b9b08f", "#8f9277"],
+  "iron": ["#33312f"],
+  "stone": ["#7d6f60", "#6e5d50", "#857a6b"]
+}

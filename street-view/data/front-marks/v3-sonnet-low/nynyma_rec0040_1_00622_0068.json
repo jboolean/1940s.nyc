@@ -1,0 +1,174 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        228,
+        328
+      ],
+      "topRight": [
+        515,
+        445
+      ],
+      "bottomRight": [
+        508,
+        872
+      ],
+      "bottomLeft": [
+        228,
+        893
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 622-68 M",
+      "box": [
+        225,
+        925,
+        525,
+        1000
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        350,
+        995,
+        532,
+        1468
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "tree",
+      "what": "young street tree, leafy, tree guard",
+      "box": [
+        20,
+        200,
+        290,
+        985
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "ornate low iron fence at sidewalk",
+      "box": [
+        15,
+        870,
+        272,
+        950
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area fence",
+      "box": [
+        230,
+        835,
+        512,
+        925
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "tree",
+      "what": "young street tree, sparse leaves",
+      "box": [
+        500,
+        470,
+        705,
+        930
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "horse-cart",
+      "what": "Hudson Laundry delivery wagon",
+      "box": [
+        812,
+        755,
+        948,
+        912
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "other",
+      "what": "horse pulling wagon",
+      "box": [
+        928,
+        810,
+        962,
+        885
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark car partly visible",
+      "box": [
+        952,
+        835,
+        992,
+        892
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in pavement",
+      "box": [
+        843,
+        1236,
+        876,
+        1254
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, small iron window guards on ground floor",
+    "shades": "some",
+    "cornice": "plain projecting moulded cornice, sloping roofline",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty brick, soot streaks",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

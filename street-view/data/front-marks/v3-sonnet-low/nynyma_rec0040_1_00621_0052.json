@@ -1,0 +1,174 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        260,
+        185
+      ],
+      "topRight": [
+        503,
+        322
+      ],
+      "bottomRight": [
+        503,
+        1005
+      ],
+      "bottomLeft": [
+        262,
+        990
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-52M",
+      "box": [
+        218,
+        1095,
+        680,
+        1200
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant in fedora and dark coat",
+      "box": [
+        430,
+        850,
+        980,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin board stand pole",
+      "box": [
+        440,
+        1200,
+        468,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, cropped at left edge",
+      "box": [
+        0,
+        1005,
+        100,
+        1440
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "dark object at bottom edge",
+      "box": [
+        95,
+        1355,
+        165,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in asphalt",
+      "box": [
+        150,
+        1268,
+        272,
+        1298
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan, parked",
+      "box": [
+        655,
+        975,
+        850,
+        1185
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "wrought-iron areaway fence and stoop railings",
+      "box": [
+        195,
+        995,
+        450,
+        1100
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in dark coat",
+      "box": [
+        655,
+        975,
+        705,
+        1080
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "distant pedestrian, dark clothes",
+      "box": [
+        725,
+        965,
+        760,
+        1040
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched windows with moulded hoods and projecting sills; carved doorway hood",
+    "shades": "some",
+    "cornice": "heavy bracketed cornice with carved modillions and frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained brownstone",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

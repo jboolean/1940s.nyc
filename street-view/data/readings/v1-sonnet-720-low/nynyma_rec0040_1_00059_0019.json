@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 36,
+    "rightPercent": 64,
+    "why": "Arrow Radio / Sakser State Bank building at center, pointer below it",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "industrial-sash",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "multi-pane",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SAKSER STATE BANK",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "ARROW RADIO",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ARROW",
+        "place": "projecting"
+      },
+      {
+        "text": "ARROW",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "limestone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Tall central window bank spans the upper two floors within a stone frame, with medallions flanking the name panel."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

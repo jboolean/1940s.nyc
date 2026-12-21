@@ -1,0 +1,141 @@
+{
+  "fronts": [
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        287,
+        375
+      ],
+      "topRight": [
+        637,
+        447
+      ],
+      "bottomRight": [
+        640,
+        1020
+      ],
+      "bottomLeft": [
+        277,
+        1022
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-9 M",
+      "box": [
+        355,
+        1078,
+        645,
+        1140
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark delivery truck, TATION New York",
+      "box": [
+        22,
+        765,
+        212,
+        1075
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan",
+      "box": [
+        275,
+        935,
+        597,
+        1055
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark coupe, rounded fenders",
+      "box": [
+        608,
+        942,
+        895,
+        1050
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain flat sills and simple lintels, brick, narrow windows",
+    "shades": "some",
+    "cornice": "simple brick parapet, crenellated at right",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "TENTS",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "TARPAULINS",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "CHAIRS",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "COVERS",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "83",
+        "style": "sans",
+        "place": "painted wall",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark grimy brick, weathered signs",
+    "rooftop": "penthouse structure, chimney, fire escape ladder to roof"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": null,
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

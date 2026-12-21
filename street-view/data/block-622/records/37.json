@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 622,
+  "lot": 37,
+  "address": null,
+  "status": "invented",
+  "sources": {
+    "photo": null,
+    "otherPhotos": [],
+    "readBy": null,
+    "photoWidth": null,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1818,
+    "pluto": 1818
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "style copied from lot 61"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 50,
+      "rightPercent": 77,
+      "why": "Rounded-bay five-storey front right of flat five-storey front",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "low"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "low"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "low"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": ""
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Wet street with some slush patches; overcast sky."
+    }
+  }
+}

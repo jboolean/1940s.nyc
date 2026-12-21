@@ -1,0 +1,129 @@
+import '@fontsource/goudy-bookletter-1911/400.css';
+import '@fontsource/josefin-sans/700.css';
+import '@fontsource/league-gothic/400.css';
+import '@fontsource/libre-caslon-text/700.css';
+import '@fontsource/libre-franklin/800.css';
+import '@fontsource/limelight/400.css';
+import '@fontsource/grand-hotel/400.css';
+import {
+  CanvasTexture,
+  Mesh,
+  MeshStandardMaterial,
+  PlaneGeometry,
+  SRGBColorSpace,
+} from 'three';
+import type { FrontLayout } from '../src/frontLayout.ts';
+import type { Look } from '../src/scene.ts';
+
+const PIXELS_PER_METER = 160;
+const MAX_PIXELS = 2048;
+const ANISOTROPY = 8;
+const OUT = { board: 0.13, painted: 0.012 };
+
+/** Open-license faces drawn from lettering of 1940 or earlier. */
+const FACES = {
+  serif: ['700 1px "Libre Caslon Text"', '400 1px "Goudy Bookletter 1911"'],
+  sans: [
+    '400 1px "League Gothic"',
+    '800 1px "Libre Franklin"',
+    '700 1px "Josefin Sans"',
+  ],
+  script: ['400 1px "Grand Hotel"'],
+  'raised letters': ['700 1px "Josefin Sans"', '400 1px "Limelight"'],
+  other: ['400 1px "League Gothic"', '700 1px "Libre Caslon Text"'],
+};
+/** Ink on dark and on light boards. */
+const INKS = {
+  dark: ['#e8dfc6', '#e6d9b0', '#d9b75c', '#eceae0'],
+  light: ['#23262b', '#6b231d', '#1f3350', '#26402f'],
+};
+const BOARDS = {
+  dark: ['#22282f', '#4a1f1a', '#1f3529', '#2a2624', '#1f2c44'],
+  light: ['#d8cfb8', '#cfc8b4', '#d9c98f'],
+};
+
+export const loadLettering = () =>
+  Promise.all(
+    Object.values(FACES)
+      .flat()
+      .map((face) => document.fonts.load(face.replace('1px', '40px')))
+  );
+
+const pick = <T>(choices: T[], seed: number) =>
+  choices[Math.abs(Math.floor(seed)) % choices.length]!;
+
+type Sign = FrontLayout['signs'][number];
+
+/** A lettered board, or letters painted straight on the wall. */
+export const addSign = (
+  { text, box: [left, top, right, bottom] }: Sign,
+  layout: FrontLayout,
+  look: Look,
+  seed: number
+) => {
+  const [wide, tall] = [right - left, bottom - top];
+  const lettering = look.lettering.find((entry) =>
+    entry.text.toUpperCase().includes(text.toUpperCase().slice(0, 8))
+  );
+  const isPainted =
+    lettering?.place === 'painted wall' ||
+    (!lettering && layout.columns.length === 0);
+  const ground = lettering?.ground ?? 'dark';
+  const scale = Math.min(PIXELS_PER_METER, MAX_PIXELS / wide);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(wide * scale);
+  canvas.height = Math.round(tall * scale);
+  const context = canvas.getContext('2d')!;
+  const ink = pick(INKS[ground], seed);
+  if (!isPainted) {
+    context.fillStyle = pick(BOARDS[ground], seed * 3);
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.strokeStyle = ink;
+    context.globalAlpha = 0.55;
+    context.lineWidth = 0.025 * scale;
+    const inset = 0.05 * scale;
+    context.strokeRect(
+      inset,
+      inset,
+      canvas.width - 2 * inset,
+      canvas.height - 2 * inset
+    );
+    context.globalAlpha = 1;
+  }
+  const face = pick(FACES[lettering?.style ?? 'other'], seed);
+  const size = canvas.height * 0.62;
+  context.font = face.replace('1px', `${size}px`);
+  const natural = context.measureText(text).width || 1;
+  const fit = Math.min(1.25, (canvas.width * 0.88) / natural);
+  context.fillStyle = ink;
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.translate(canvas.width / 2, canvas.height * 0.53);
+  context.scale(fit, Math.min(1, fit * 1.6));
+  if (lettering?.style === 'raised letters') {
+    context.shadowColor = 'rgba(0,0,0,0.7)';
+    context.shadowOffsetX = 0.03 * scale;
+    context.shadowOffsetY = 0.03 * scale;
+  }
+  context.fillText(text, 0, 0);
+
+  const map = new CanvasTexture(canvas);
+  map.colorSpace = SRGBColorSpace;
+  map.anisotropy = ANISOTROPY;
+  const mesh = new Mesh(
+    new PlaneGeometry(wide, tall),
+    new MeshStandardMaterial({
+      map,
+      transparent: isPainted,
+      opacity: isPainted ? 0.8 : 1,
+      roughness: 0.7,
+    })
+  );
+  mesh.position.set(
+    (left + right) / 2,
+    layout.wall[3] - (top + bottom) / 2,
+    isPainted ? OUT.painted : OUT.board
+  );
+  mesh.receiveShadow = true;
+  return mesh;
+};

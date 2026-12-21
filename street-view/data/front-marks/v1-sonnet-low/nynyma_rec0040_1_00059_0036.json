@@ -1,0 +1,99 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        437,
+        213
+      ],
+      "topRight": [
+        734,
+        292
+      ],
+      "bottomRight": [
+        746,
+        1042
+      ],
+      "bottomLeft": [
+        432,
+        985
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        95,
+        1005,
+        462,
+        1190
+      ]
+    },
+    {
+      "what": "pedestrians",
+      "box": [
+        440,
+        990,
+        660,
+        1125
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        555,
+        1070,
+        805,
+        1127
+      ]
+    },
+    {
+      "what": "man holding board",
+      "box": [
+        612,
+        1100,
+        815,
+        1500
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        710,
+        1005,
+        988,
+        1152
+      ]
+    },
+    {
+      "what": "car foreground",
+      "box": [
+        15,
+        1200,
+        470,
+        1500
+      ]
+    },
+    {
+      "what": "car right edge",
+      "box": [
+        850,
+        1150,
+        988,
+        1390
+      ]
+    },
+    {
+      "what": "horse cart",
+      "box": [
+        12,
+        850,
+        122,
+        1205
+      ]
+    }
+  ]
+}

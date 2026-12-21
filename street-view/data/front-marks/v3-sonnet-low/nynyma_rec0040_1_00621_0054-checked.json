@@ -1,0 +1,161 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        425,
+        68
+      ],
+      "topRight": [
+        617,
+        188
+      ],
+      "bottomRight": [
+        617,
+        890
+      ],
+      "bottomLeft": [
+        425,
+        897
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "black sedan, rear fender, bumper",
+      "box": [
+        0,
+        840,
+        312,
+        1450
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-54 M",
+      "box": [
+        368,
+        960,
+        818,
+        1050
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin pole holding board",
+      "box": [
+        588,
+        1050,
+        628,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, chrome grille, plate",
+      "box": [
+        768,
+        775,
+        985,
+        1035
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by stoop",
+      "box": [
+        505,
+        825,
+        540,
+        892
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash can beside stoop",
+      "box": [
+        765,
+        845,
+        800,
+        888
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence area railing",
+      "box": [
+        340,
+        760,
+        505,
+        900
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railing with newel posts",
+      "box": [
+        435,
+        725,
+        700,
+        895
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron stoop railing",
+      "box": [
+        20,
+        760,
+        310,
+        930
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Projecting bracketed hoods and stone sills; arched door hood with carved brackets",
+    "shades": "some",
+    "cornice": "Bracketed cornice with dentils, sloping down to the right",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dark soot-stained brownstone, worn stoop",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}
