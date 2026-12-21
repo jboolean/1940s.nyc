@@ -1,0 +1,108 @@
+{
+  "target": {
+    "leftPercent": 16,
+    "rightPercent": 84,
+    "why": "Low gas station with Sobol Bros signs spans the lot behind the board pointer",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 1,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SOBOL BROS",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "BRAKES-TIRES-RADIOS",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "ACCESSORIES MOBILUBRICATION BATTERIES",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Mobilgas",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Mobiloil",
+        "place": "painted-on-wall"
+      }
+    ],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "other": "One-storey service station with tall signboard fascia, fuel pumps in front and a small office at centre."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in hat and coat, woman in dark coat, suggesting cool weather."
+  }
+}

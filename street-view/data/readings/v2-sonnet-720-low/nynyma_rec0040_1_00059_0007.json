@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 10,
+    "rightPercent": 74,
+    "why": "Low garage with three bays, house numbers 121 and 119 on piers, pointer below",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 1,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "One-storey garage with three wide doors separated by brick piers and a sign panel above the middle door; gas pumps at the curb."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in heavy overcoat suggests cold weather."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        92,
+        352
+      ],
+      "topRight": [
+        497,
+        322
+      ],
+      "bottomRight": [
+        497,
+        1003
+      ],
+      "bottomLeft": [
+        92,
+        1008
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-2 M",
+      "box": [
+        140,
+        1055,
+        412,
+        1112
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for lot board",
+      "box": [
+        178,
+        1110,
+        350,
+        1472
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in cobbles",
+      "box": [
+        20,
+        1325,
+        152,
+        1358
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover",
+      "box": [
+        905,
+        1205,
+        972,
+        1224
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover",
+      "box": [
+        272,
+        1135,
+        360,
+        1150
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, light roof",
+      "box": [
+        335,
+        925,
+        785,
+        1095
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, rear view",
+      "box": [
+        18,
+        945,
+        275,
+        1088
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "street drain grate at curb",
+      "box": [
+        695,
+        1088,
+        820,
+        1102
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "short dark fire hydrant",
+      "box": [
+        768,
+        1000,
+        799,
+        1050
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain flat stone lintels and projecting sills, dark painted sashes",
+    "shades": "some",
+    "cornice": null,
+    "fireEscape": {
+      "bays": [
+        1
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "116",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "BUYS EMCO SELLS EVERYTHING",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "ART IN CO.",
+        "style": "sans",
+        "place": "painted wall",
+        "ground": "dark"
+      },
+      {
+        "text": "RADIOS MOTORS TOOLS CAMERAS GUNS",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "dark sooty brick, faded painted lettering",
+    "rooftop": "tall chimneys and antenna above roofline"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

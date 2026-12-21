@@ -1,0 +1,72 @@
+{
+  "photoFronts": [],
+  "sameBuilding": [],
+  "houses": [
+    {
+      "lot": 19,
+      "which": "the light-painted house with a fire escape directly left of the dark brick house; the pointer is under its right end",
+      "why": "The next lot's photo shows that the dark house is lot 18",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 21,
+      "which": "the dark brick house with the REPAIRS shop, directly left of the light-painted house; the pointer is under it",
+      "why": "The light house is lot 20 in its own photo",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 30,
+      "which": "the middle one of the three fronts of the long fire-escape building, with its own door and fire escape; not the one beside the garage",
+      "why": "The front beside the garage is lot 29",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 33,
+      "which": "only the right half of the dark corner building's six window columns: the three columns next to the corner",
+      "why": "Lots 33 and 34 share one building, each 25 feet wide",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 34,
+      "which": "only the left half of the dark building's six window columns, beside the light building; not the corner half",
+      "why": "Lots 33 and 34 share one building, each 25 feet wide",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 39,
+      "which": "only the left half of the light fire-escape building: its three window columns beside the darker building on the left",
+      "why": "Lots 38 and 39 are the two halves of one design; this lot is 19 feet wide",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 46,
+      "which": "the last of the dark three-storey houses, directly left of the tall brick building; it has a low door at street level behind an iron fence, and no stoop of its own. The stoop at its left edge belongs to the house next to it",
+      "why": "The camera and the map put it there",
+      "wrong": ["record"]
+    },
+    {
+      "lot": 47,
+      "which": "the second house from the tall brick building, with a stoop and a hooded door; not the last house beside the tall building, which has no stoop",
+      "why": "The last house is lot 46 in its own photo",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 54,
+      "which": "the house with a stoop and a hooded arched door directly left of the plain flat-topped house, in front of whose left edge the pointer stands",
+      "why": "The plain house is lot 53 in its own photo",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 55,
+      "which": "only the three window columns between the tall tenement and the arched stoop door; it has a small stone balcony over a low door at its left. The stoop and the arched door belong to the next house on the right",
+      "why": "The next lot's photo shows the stoop door in lot 54",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 56,
+      "which": "only the right half of the fire-escape tenement: the half with one fire escape beside the lower stoop house",
+      "why": "The tenement covers lots 56 and 57",
+      "wrong": ["front"]
+    }
+  ]
+}

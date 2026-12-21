@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "block": 59,
+  "lot": 31,
+  "address": "178 Greenwich Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00059_0031",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 37,
+      "rightPercent": 96,
+      "why": "Pointer below the large Brinkerhoff sign building; five storeys, matches height",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "none",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "BRONZE RAISED LETTER AND ELECTRIC SIGNS",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "BRASS & BRONZE WORKS INC.",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "BRINKERHOFF",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "APPROVED TECHNICAL APPARATUS CO.",
+          "place": "over-storefront"
+        },
+        {
+          "text": "TEST EQUIPMENT MANUFACTURER 57½ DEY ST. ENTRANCE ONE FLIGHT UP",
+          "place": "over-storefront"
+        },
+        {
+          "text": "CAST BRON",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "57½ DEY ST.",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "BRASS SIGNS",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "PUBLIC ADDRESS",
+          "place": "over-storefront"
+        },
+        {
+          "text": "RADIO REPAIRS",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Large painted sign bands span the facade between floors; a rooftop cyclone dust collector stands above the roof and the building is a corner on Dey Street."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Strong sunlight with long shadows from the elevated structure on cobbled street."
+    }
+  }
+}

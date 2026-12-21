@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 55,
+  "address": "60 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0055",
+    "otherPhotos": [
+      "nynyma_rec0040_1_00621_0055a"
+    ],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1866,
+    "pluto": 1866
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 44,
+      "rightPercent": 66,
+      "why": "Three window columns between tall tenement and arched stoop door, balcony at left",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "low"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "medium"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brownstone",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Small stone balustraded balcony over a low ground-floor door at the left; the stoop and arched door in view belong to the neighbour on the right."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": ""
+    }
+  }
+}

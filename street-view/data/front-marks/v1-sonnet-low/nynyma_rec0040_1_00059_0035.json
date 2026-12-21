@@ -1,0 +1,108 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        262,
+        213
+      ],
+      "topRight": [
+        502,
+        332
+      ],
+      "bottomRight": [
+        507,
+        975
+      ],
+      "bottomLeft": [
+        260,
+        1005
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "parked car",
+      "box": [
+        195,
+        950,
+        555,
+        1122
+      ]
+    },
+    {
+      "what": "parked car",
+      "box": [
+        545,
+        922,
+        770,
+        1100
+      ]
+    },
+    {
+      "what": "car DeSoto foreground",
+      "box": [
+        535,
+        845,
+        990,
+        1400
+      ]
+    },
+    {
+      "what": "person",
+      "box": [
+        265,
+        948,
+        322,
+        1003
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        48,
+        950,
+        110,
+        1090
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        10,
+        958,
+        50,
+        1078
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        297,
+        1095,
+        577,
+        1158
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        425,
+        1155,
+        470,
+        1480
+      ]
+    },
+    {
+      "what": "elevated railway",
+      "box": [
+        680,
+        540,
+        985,
+        860
+      ]
+    }
+  ]
+}

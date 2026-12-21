@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 44,
+    "rightPercent": 87,
+    "why": "Light building with deli and fire escape; 4 floors, 3 bays, beside darker 372",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "DELICATESSEN",
+        "place": "projecting"
+      },
+      {
+        "text": "HOFFMAN",
+        "place": "in-window"
+      },
+      {
+        "text": "Coca-Cola",
+        "place": "in-window"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Fire escape with balconies and ladders runs across the left bays; the entrance door sits at the left of the shopfront."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

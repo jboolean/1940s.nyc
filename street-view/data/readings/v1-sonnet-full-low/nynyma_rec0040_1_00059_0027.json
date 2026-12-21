@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 26,
+    "rightPercent": 62,
+    "why": "Five-story light building with Super Radio Outlet, number 65, above the pointer",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 6,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "medium"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SUPER RADIO OUTLET",
+        "place": "over-storefront"
+      },
+      {
+        "text": "MONY RADIO CO",
+        "place": "in-window"
+      },
+      {
+        "text": "SERVICE DEPT",
+        "place": "in-window"
+      },
+      {
+        "text": "CABINETS SETS PARTS",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Wide loft building with a sloped roof line stepping down to the right and several shopfronts at street level."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in suit and hat carrying papers, no coat"
+  }
+}

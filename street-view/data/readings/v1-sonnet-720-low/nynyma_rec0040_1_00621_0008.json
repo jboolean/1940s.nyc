@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 40,
+    "rightPercent": 70,
+    "why": "Pointer at 50% sits under the corner Thrift Shop building",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": 5,
+      "confidence": "low"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "THRIFT SHOP",
+        "place": "over-storefront"
+      },
+      {
+        "text": "THRIFT SHOP",
+        "place": "in-window"
+      },
+      {
+        "text": "DRINK",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "BEER",
+        "place": "painted-on-wall"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Corner building with a tall painted beer ad on the side street wall and lintels over each window."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

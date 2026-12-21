@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 73,
+  "address": "75 Charles Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0073",
+    "otherPhotos": [
+      "nynyma_rec0040_1_00621_0073a"
+    ],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1866,
+    "pluto": 1866
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 19,
+      "rightPercent": 51,
+      "why": "Board 73 points at the next house on the right; 75 is the stoop house left of it",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "High stoop with iron railings to a doorway under a carved hood; sunken basement window below."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Horse-drawn cart and parked car on the street."
+    }
+  }
+}

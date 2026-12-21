@@ -1,0 +1,109 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        205,
+        262
+      ],
+      "topRight": [
+        503,
+        152
+      ],
+      "bottomRight": [
+        527,
+        1003
+      ],
+      "bottomLeft": [
+        227,
+        980
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-77 M on tripod",
+      "box": [
+        208,
+        1005,
+        452,
+        1482
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light-colored four-door sedan, whitewall tires",
+      "box": [
+        585,
+        828,
+        1000,
+        1092
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence along basement areaway",
+      "box": [
+        655,
+        812,
+        950,
+        925
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence and stone balusters",
+      "box": [
+        28,
+        938,
+        300,
+        1012
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop iron handrails with newel posts",
+      "box": [
+        300,
+        805,
+        530,
+        1000
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched openings, plain stone sills, no hoods, smooth stucco wall",
+    "shades": "some",
+    "cornice": "bracketed cornice with modillions and dentils, sloping down leftward",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "stucco worn and stained, patchy surface",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        263,
+        138
+      ],
+      "topRight": [
+        485,
+        292
+      ],
+      "bottomRight": [
+        487,
+        908
+      ],
+      "bottomLeft": [
+        258,
+        952
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark sedan, bumper in foreground",
+      "box": [
+        692,
+        985,
+        1000,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-75 M",
+      "box": [
+        293,
+        950,
+        540,
+        1020
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand of lot board",
+      "box": [
+        342,
+        1010,
+        505,
+        1372
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light two-tone sedan, whitewalls",
+      "box": [
+        517,
+        820,
+        797,
+        980
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with posts along basement",
+      "box": [
+        80,
+        745,
+        520,
+        975
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark convertible sedan parked",
+      "box": [
+        792,
+        830,
+        912,
+        937
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "horse-cart",
+      "what": "horse-drawn wagon with horse",
+      "box": [
+        948,
+        810,
+        988,
+        902
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "standing man, light shirt",
+      "box": [
+        925,
+        845,
+        942,
+        897
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched projecting hoods, stone sills, simple lintels, painted white",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, continuous with row",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "painted brick, slightly grimy",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

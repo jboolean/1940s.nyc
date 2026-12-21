@@ -1,0 +1,112 @@
+[
+  {
+    "identifier": "nynyma_rec0040_1_00622_0061",
+    "lot": 61,
+    "address": "67 Perry Street",
+    "flag": null,
+    "lng": -74.0040775,
+    "lat": 40.7356315,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0062",
+    "lot": 62,
+    "address": "71 Perry Street",
+    "flag": null,
+    "lng": -74.0041749,
+    "lat": 40.7356177,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0063",
+    "lot": 63,
+    "address": "73 Perry Street",
+    "flag": null,
+    "lng": -74.0042435,
+    "lat": 40.7356068,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0064",
+    "lot": 64,
+    "address": "75 Perry Street",
+    "flag": null,
+    "lng": -74.0043192,
+    "lat": 40.7355875,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0065",
+    "lot": 65,
+    "address": "77 Perry Street",
+    "flag": null,
+    "lng": -74.0044094,
+    "lat": 40.7355821,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0066",
+    "lot": 66,
+    "address": "79 Perry Street",
+    "flag": null,
+    "lng": -74.004496,
+    "lat": 40.7355711,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0067",
+    "lot": 67,
+    "address": "81 Perry Street",
+    "flag": null,
+    "lng": -74.0045862,
+    "lat": 40.7355573,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0068",
+    "lot": 68,
+    "address": "83 Perry Street",
+    "flag": null,
+    "lng": -74.004648,
+    "lat": 40.735474,
+    "method": "geosearch",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0069",
+    "lot": 69,
+    "address": "85 Perry Street",
+    "flag": null,
+    "lng": -74.004727,
+    "lat": 40.7354722,
+    "method": "pluto",
+    "metersMoved": null,
+    "metersOutsideLot": 0
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0161",
+    "lot": 161,
+    "address": "69 Perry Street",
+    "flag": null,
+    "lng": -74.004098,
+    "lat": 40.735602,
+    "method": "geosearch",
+    "metersMoved": null,
+    "metersOutsideLot": null
+  }
+]

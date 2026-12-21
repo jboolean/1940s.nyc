@@ -1,0 +1,208 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        386,
+        212
+      ],
+      "topRight": [
+        618,
+        328
+      ],
+      "bottomRight": [
+        618,
+        1030
+      ],
+      "bottomLeft": [
+        380,
+        978
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        302,
+        98
+      ],
+      "topRight": [
+        372,
+        62
+      ],
+      "bottomRight": [
+        386,
+        212
+      ],
+      "bottomLeft": [
+        300,
+        150
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        0,
+        1200,
+        610,
+        1470
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in brown felt hat",
+      "box": [
+        590,
+        1355,
+        745,
+        1470
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 621-51M",
+      "box": [
+        285,
+        1090,
+        770,
+        1250
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin board stand pole",
+      "box": [
+        508,
+        1215,
+        525,
+        1440
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by areaway",
+      "box": [
+        502,
+        1028,
+        540,
+        1090
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can at stoop",
+      "box": [
+        732,
+        1025,
+        758,
+        1060
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by steps",
+      "box": [
+        893,
+        1000,
+        923,
+        1040
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "wrought iron areaway railing",
+      "box": [
+        5,
+        1000,
+        150,
+        1135
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "stoop railing, balusters, newel posts",
+      "box": [
+        375,
+        925,
+        620,
+        1090
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop railing and iron gate",
+      "box": [
+        615,
+        920,
+        810,
+        1060
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop balustrade, newel posts",
+      "box": [
+        800,
+        880,
+        980,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods on upper windows, bracketed sills, heavy arched door hood",
+    "shades": "some",
+    "cornice": "bracketed cornice below slate mansard roof",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained brownstone",
+    "rooftop": "slate mansard with arched dormers, antenna"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

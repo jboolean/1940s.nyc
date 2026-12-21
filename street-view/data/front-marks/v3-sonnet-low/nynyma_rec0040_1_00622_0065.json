@@ -1,0 +1,219 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        310,
+        240
+      ],
+      "topRight": [
+        448,
+        95
+      ],
+      "bottomRight": [
+        443,
+        928
+      ],
+      "bottomLeft": [
+        318,
+        958
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Perry Street",
+      "kind": "side-wall",
+      "topLeft": [
+        448,
+        92
+      ],
+      "topRight": [
+        628,
+        205
+      ],
+      "bottomRight": [
+        630,
+        213
+      ],
+      "bottomLeft": [
+        450,
+        380
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 622 - 65 M on tripod",
+      "box": [
+        178,
+        1000,
+        450,
+        1482
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "woodie station wagon, rounded fenders",
+      "box": [
+        398,
+        913,
+        746,
+        1097
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area fence with spikes",
+      "box": [
+        655,
+        960,
+        848,
+        1048
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cast-iron cover",
+      "box": [
+        635,
+        1165,
+        753,
+        1193
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "square patterned cover in road",
+      "box": [
+        140,
+        1190,
+        340,
+        1242
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "grate",
+      "what": "square cover near curb",
+      "box": [
+        75,
+        1355,
+        152,
+        1392
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe",
+      "box": [
+        18,
+        275,
+        90,
+        465
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with gate",
+      "box": [
+        328,
+        955,
+        408,
+        1002
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked far",
+      "box": [
+        42,
+        935,
+        152,
+        1003
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "tree",
+      "what": "small street tree, leafy",
+      "box": [
+        18,
+        800,
+        62,
+        935
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover at left edge",
+      "box": [
+        18,
+        1214,
+        46,
+        1238
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Segmental arched hoods, bracketed lintels, stone sills, tall narrow windows",
+    "shades": "some",
+    "cornice": "Bracketed projecting cornice with ornamental frieze",
+    "fireEscape": {
+      "bays": [
+        1,
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dark soot-stained brick, aged",
+    "rooftop": "Brick side wall rising above neighbor, chimney stack"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

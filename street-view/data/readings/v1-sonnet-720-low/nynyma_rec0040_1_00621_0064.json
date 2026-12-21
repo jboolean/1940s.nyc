@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 37,
+    "rightPercent": 55,
+    "why": "Pointer sits below the three-bay house right of the stoop house",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "low"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "hooded",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "low"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "medium"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Italianate rowhouse with iron railings at the areaway; the facade is partly in shadow."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in the foreground wears a heavy overcoat and hat."
+  }
+}

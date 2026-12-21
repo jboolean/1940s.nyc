@@ -1,0 +1,92 @@
+{
+  "target": {
+    "leftPercent": 17,
+    "rightPercent": 49,
+    "why": "Sign 59-23 M points at the central plain brick loft, left of the ornate block",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "low"
+    },
+    "bays": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "industrial-sash",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "many-light",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "medium"
+    },
+    "signs": [
+      {
+        "text": "RADIO STORES",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Right-edge fire escapes may belong to the adjoining ornate terra-cotta building; the 4-floor neighbour is at far left."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "rolled-up",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "1930s cars parked along the street"
+  }
+}

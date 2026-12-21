@@ -1,0 +1,108 @@
+{
+  "target": {
+    "leftPercent": 16,
+    "rightPercent": 84,
+    "why": "Pointer below one-storey Sobol Bros service station; low corner lot",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 1,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "fixed",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SOBOL BROS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "BRAKES-TIRES-RADIOS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ACCESSORIES Mobilubrication BATTERIES",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Mobilgas",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Mobiloil",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "other": "Low gas station with long sign band, gas pumps on open forecourt in front of it."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "men in coats and hats"
+  }
+}

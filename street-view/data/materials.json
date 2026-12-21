@@ -1,0 +1,133 @@
+{
+  "note": "Surfaces and skies from Poly Haven, all CC0. None shows anything that is younger than 1940. `meters` is the width of one repeat. Colors come from src/palette.json, so only the variation in each picture is used.",
+  "textures": [
+    {
+      "name": "brick",
+      "asset": "red_bricks_04",
+      "meters": 2.5,
+      "contrast": 0.6,
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/red_bricks_04",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_bricks_04/red_bricks_04_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "pressed-brick",
+      "asset": "red_brick",
+      "meters": 1.4,
+      "contrast": 0.7,
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/red_brick",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick/red_brick_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "stone",
+      "asset": "concrete_wall_008",
+      "meters": 2.71,
+      "contrast": 0.7,
+      "author": "Dario Barresi, Charlotte Baglioni",
+      "source": "https://polyhaven.com/a/concrete_wall_008",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "stucco",
+      "asset": "concrete_floor_02",
+      "meters": 2,
+      "contrast": 0.3,
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "asphalt",
+      "asset": "asphalt_02",
+      "meters": 3,
+      "contrast": 1,
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "asphalt-wear",
+      "asset": "aerial_asphalt_01",
+      "meters": 30,
+      "contrast": 1,
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/aerial_asphalt_01",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_asphalt_01/aerial_asphalt_01_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_asphalt_01/aerial_asphalt_01_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_asphalt_01/aerial_asphalt_01_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "flagstone",
+      "asset": "concrete_floor_worn_001",
+      "meters": 3,
+      "contrast": 0.8,
+      "author": "Dimitrios Savva, Rico Cilliers",
+      "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg"
+      }
+    },
+    {
+      "name": "block",
+      "asset": "square_cobblestone",
+      "meters": 2,
+      "contrast": 1,
+      "author": "Sơn Nguyễn",
+      "source": "https://polyhaven.com/a/square_cobblestone",
+      "license": "CC0",
+      "files": {
+        "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/square_cobblestone/square_cobblestone_diff_2k.jpg",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/square_cobblestone/square_cobblestone_nor_gl_2k.jpg",
+        "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/square_cobblestone/square_cobblestone_rough_2k.jpg"
+      }
+    }
+  ],
+  "skies": [
+    {
+      "name": "kloofendal_28d_misty_puresky",
+      "author": "Greg Zaal, Jenelle van Heerden",
+      "source": "https://polyhaven.com/a/kloofendal_28d_misty_puresky",
+      "license": "CC0",
+      "file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_28d_misty_puresky_4k.hdr"
+    },
+    {
+      "name": "kloofendal_38d_partly_cloudy_puresky",
+      "author": "Greg Zaal, Jarod Guest",
+      "source": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+      "license": "CC0",
+      "file": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_38d_partly_cloudy_puresky_4k.hdr"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "photoFronts": [],
+  "sameBuilding": [],
+  "houses": [
+    {
+      "lot": 62,
+      "which": "only the right half of the light double front: the three window columns with hooded windows, from the arched door with the stoop to the taller building. The left half with the bay window is another house",
+      "why": "The left half is lot 63 in its own photo",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 161,
+      "which": "the flat five-storey front directly right of the lower three-storey house, three window columns wide; not the one with the rounded bay",
+      "why": "Lot 161 touches lot 62 on the map, and the rounded front is lot 61",
+      "wrong": ["record", "front"]
+    },
+    {
+      "lot": 61,
+      "which": "the five-storey front with the rounded bay, right of the flat five-storey front",
+      "why": "Lot 61 is the second front from the three-storey houses",
+      "wrong": ["record", "front"]
+    }
+  ]
+}

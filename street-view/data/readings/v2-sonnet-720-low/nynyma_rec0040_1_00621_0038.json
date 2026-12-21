@@ -1,0 +1,92 @@
+{
+  "target": {
+    "leftPercent": 21,
+    "rightPercent": 61,
+    "why": "Board pointer sits below wide light fire-escape building with Prime Meat shop",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 4,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "arched",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "PRIME MEAT",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "other": "Zigzag fire escape with ladders across the front; cloth awning over shop."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "open",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "men in heavy coats and caps"
+  }
+}

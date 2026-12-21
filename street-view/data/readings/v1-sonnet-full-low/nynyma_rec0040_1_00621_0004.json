@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 32,
+    "rightPercent": 59,
+    "why": "Pointer sits below low Socony garage with shaped parapet, number 544 on door",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 2,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "fixed",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "roofline": {
+      "value": "shaped-parapet",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SOBOL BROS. SOCONY",
+        "place": "projecting"
+      },
+      {
+        "text": "Mobilgas",
+        "place": "projecting"
+      },
+      {
+        "text": "AUTO REPAIRING",
+        "place": "over-storefront"
+      },
+      {
+        "text": "RUBY'S AUTO REPAIRS IGNITION & BRAKES",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Low garage with Spanish-style shaped parapet, large arched garage opening at right and dark doors; Lion Beer billboard is on the taller neighbour's side wall."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "clear sunny sky, strong shadows"
+  }
+}

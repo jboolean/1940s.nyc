@@ -1,0 +1,198 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        515,
+        85
+      ],
+      "topRight": [
+        698,
+        205
+      ],
+      "bottomRight": [
+        700,
+        930
+      ],
+      "bottomLeft": [
+        520,
+        915
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-40M",
+      "box": [
+        480,
+        962,
+        785,
+        1024
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        590,
+        1022,
+        740,
+        1482
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "flat rectangular street grate",
+      "box": [
+        675,
+        1027,
+        805,
+        1048
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "two-wheel cart, cloth-covered goods",
+      "box": [
+        483,
+        875,
+        606,
+        965
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "standing man in dark coat, hat",
+      "box": [
+        580,
+        838,
+        617,
+        925
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s sedan, parked",
+      "box": [
+        627,
+        845,
+        822,
+        945
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat beside car",
+      "box": [
+        718,
+        845,
+        754,
+        960
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "produce cart with goods",
+      "box": [
+        818,
+        862,
+        892,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, parked far",
+      "box": [
+        878,
+        833,
+        976,
+        922
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in white apron, walking",
+      "box": [
+        922,
+        828,
+        968,
+        935
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "ornate curved-arm street lamp, globe",
+      "box": [
+        925,
+        188,
+        980,
+        375
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "simple flat lintels and stone sills, two-over-two sash windows",
+    "shades": "some",
+    "cornice": "projecting bracketed cornice, plain frieze",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "REAL ESTATE",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "sooty brick, dirty storefront",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

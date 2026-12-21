@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 30,
+    "rightPercent": 68,
+    "why": "Board 621-22M sits beside the tall brick block; addressed building is the one with Locksmith and Repairs shopfronts.",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "LOCKSMITH",
+        "place": "over-storefront"
+      },
+      {
+        "text": "REPAIRS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "WIRED",
+        "place": "in-window"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "high"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "other": "Neighbour at left is a taller, narrower brick front with a grocery sign; the addressed block is the flat-fronted row to its right."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

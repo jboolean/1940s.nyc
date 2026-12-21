@@ -1,0 +1,245 @@
+{
+  "fronts": [
+    {
+      "street": "Washington Street",
+      "kind": "street",
+      "topLeft": [
+        10,
+        348
+      ],
+      "topRight": [
+        348,
+        326
+      ],
+      "bottomRight": [
+        348,
+        1046
+      ],
+      "bottomLeft": [
+        10,
+        1020
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        348,
+        326
+      ],
+      "topRight": [
+        550,
+        505
+      ],
+      "bottomRight": [
+        495,
+        1048
+      ],
+      "bottomLeft": [
+        348,
+        1046
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in hat and dark overcoat",
+      "box": [
+        918,
+        803,
+        985,
+        1440
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan, rear view",
+      "box": [
+        612,
+        898,
+        952,
+        1282
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 59-40 M",
+      "box": [
+        304,
+        1094,
+        514,
+        1138
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        333,
+        1138,
+        495,
+        1440
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "blurred dark moving car",
+      "box": [
+        0,
+        1040,
+        145,
+        1222
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "old dark sedan parked, spare wheel",
+      "box": [
+        105,
+        995,
+        307,
+        1115
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "curved-arm street lamp, globe",
+      "box": [
+        198,
+        707,
+        255,
+        1000
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light vintage car, distant",
+      "box": [
+        525,
+        995,
+        650,
+        1068
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "dark delivery truck, distant",
+      "box": [
+        600,
+        945,
+        690,
+        1060
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian near shop corner",
+      "box": [
+        290,
+        993,
+        315,
+        1050
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian at storefront",
+      "box": [
+        400,
+        990,
+        430,
+        1050
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian by far doorway",
+      "box": [
+        500,
+        1000,
+        520,
+        1048
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Arched tower windows; ornamented panels, lintels and sills between floors",
+    "shades": "some",
+    "cornice": "Bracketed cornice; tall domed corner tower with pediment",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "corner entrance",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "RITE RADIO STORES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "RITE RADIO STORES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "CORTLANDT WATCHES",
+        "style": "other",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "Sooty stone; dirty upper walls",
+    "rooftop": "Domed tower with finial at corner"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

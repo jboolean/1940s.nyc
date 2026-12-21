@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 53.5,
+    "rightPercent": 67,
+    "why": "Pointer sits under this narrow stoop house; width and neighbours fit",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 2,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brownstone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Arched entrance at the top of a high stoop with iron balustrade; an arched window sits beside the basement entrance."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

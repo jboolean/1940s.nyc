@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 34,
+    "rightPercent": 53,
+    "why": "Flat five-storey front right of lower arched-window house, three window columns",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "low"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "hooded",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "medium"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Tall narrow windows with moulded surrounds; entrance with columns and iron-railed stoop at street level."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man wears overcoat and hat; wet street."
+  }
+}

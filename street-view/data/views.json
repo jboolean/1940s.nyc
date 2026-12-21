@@ -1,0 +1,7 @@
+{
+  "note": "The fixed views that every change is judged from. A query is what follows the ? in the viewer's address.",
+  "views": [
+    { "name": "621-perry-west", "query": "block=621&eye=3.6,1.7,-41.5&toward=33,2.3,-49.5&fov=60" },
+    { "name": "621-perry-stoops", "query": "block=621&eye=26.5,1.6,-44.2&toward=30.6,3.4,-36&fov=60" }
+  ]
+}

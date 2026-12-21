@@ -1,0 +1,300 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        460,
+        197
+      ],
+      "topRight": [
+        703,
+        265
+      ],
+      "bottomRight": [
+        680,
+        925
+      ],
+      "bottomLeft": [
+        392,
+        897
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        190,
+        435
+      ],
+      "topRight": [
+        460,
+        197
+      ],
+      "bottomRight": [
+        392,
+        897
+      ],
+      "bottomLeft": [
+        195,
+        893
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-24 M",
+      "box": [
+        307,
+        905,
+        688,
+        1008
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "board stand, thin pole, tripod legs",
+      "box": [
+        372,
+        1010,
+        550,
+        1478
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant in fedora and dark coat",
+      "box": [
+        540,
+        898,
+        978,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "green post lamp, street signs",
+      "box": [
+        736,
+        760,
+        770,
+        1032
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in street",
+      "box": [
+        722,
+        1200,
+        790,
+        1228
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "rectangular street drain grate",
+      "box": [
+        38,
+        1103,
+        95,
+        1132
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "flat grate in pavement",
+      "box": [
+        58,
+        1020,
+        148,
+        1034
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "man standing at shop front",
+      "box": [
+        644,
+        866,
+        668,
+        930
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in hat on sidewalk",
+      "box": [
+        924,
+        868,
+        976,
+        1020
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "dark metal can on corner",
+      "box": [
+        826,
+        942,
+        856,
+        998
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "small fire hydrant",
+      "box": [
+        244,
+        912,
+        262,
+        944
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence along sidewalk",
+      "box": [
+        148,
+        878,
+        312,
+        932
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "old dark delivery truck",
+      "box": [
+        64,
+        842,
+        146,
+        906
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "Esso gas station sign",
+      "box": [
+        14,
+        794,
+        68,
+        826
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "one-way arrow signs on pole",
+      "box": [
+        722,
+        808,
+        788,
+        850
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone sills and lintels, tall two-over-two sash windows",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, projecting",
+    "fireEscape": {
+      "bays": [
+        1,
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "CLEANER · TAILOR · FURRIER",
+        "style": "sans",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "TAILORS",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      },
+      {
+        "text": "FURRIERS",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      },
+      {
+        "text": "CLEANERS",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "weathered light paint, soot stains on brick",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

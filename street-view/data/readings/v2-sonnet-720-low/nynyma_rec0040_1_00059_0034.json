@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 42,
+    "rightPercent": 65,
+    "why": "Board pointer sits below Modell's sign building, with cornice, right of fire-escape building",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "Modell's",
+        "place": "projecting"
+      },
+      {
+        "text": "Home of MIRACLE values",
+        "place": "projecting"
+      },
+      {
+        "text": "SUBWAY",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "other": "Large projecting Modell's sign covers part of the upper front; elevated railway structure stands just to the right."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "Bright sun with hard shadows; a pedestrian wears a heavy dark coat."
+  }
+}

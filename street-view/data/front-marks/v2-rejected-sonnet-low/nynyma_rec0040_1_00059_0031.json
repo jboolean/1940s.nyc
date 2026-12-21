@@ -1,0 +1,90 @@
+{
+  "fronts": [
+    {
+      "street": "Greenwich Street",
+      "kind": "street",
+      "topLeft": [
+        370,
+        257
+      ],
+      "topRight": [
+        943,
+        235
+      ],
+      "bottomRight": [
+        975,
+        1040
+      ],
+      "bottomLeft": [
+        362,
+        1048
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        455,
+        988,
+        798,
+        1113
+      ]
+    },
+    {
+      "what": "truck",
+      "box": [
+        840,
+        955,
+        988,
+        1130
+      ]
+    },
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        209,
+        1068,
+        469,
+        1480
+      ]
+    },
+    {
+      "what": "elevated railway",
+      "box": [
+        12,
+        28,
+        355,
+        1135
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        12,
+        980,
+        88,
+        1075
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        195,
+        985,
+        228,
+        1060
+      ]
+    },
+    {
+      "what": "fire escape",
+      "box": [
+        270,
+        340,
+        352,
+        830
+      ]
+    }
+  ]
+}

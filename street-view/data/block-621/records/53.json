@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 53,
+  "address": "64 Perry Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0053",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1866,
+    "pluto": 1866
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 33,
+      "rightPercent": 57.5,
+      "why": "Pointer sits at right edge of flat-faced three-window house between cornice neighbours",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "residential",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brownstone",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "other": "Arched parlor-floor doorway with a double stoop and iron railings; plain smooth-faced front with no window hoods."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "man in overcoat and hat"
+    }
+  }
+}

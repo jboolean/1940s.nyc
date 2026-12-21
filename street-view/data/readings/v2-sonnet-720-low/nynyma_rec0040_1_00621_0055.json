@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 44,
+    "rightPercent": 65,
+    "why": "Pointer sits at the 3-floor stoop house right of the 5-floor tenement",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "hooded",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brownstone",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Stoop with iron railings and balustrade; the entrance may sit left of the arched door at the neighbour."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

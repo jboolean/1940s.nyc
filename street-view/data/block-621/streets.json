@@ -1,0 +1,41 @@
+{
+  "source": "Widths between buildings measured on the 1930 atlas; facing buildings from the city's footprints. `acrossBlock` is a block whose photographed lots line the other side.",
+  "streets": [
+    {
+      "name": "Hudson Street",
+      "width": 30,
+      "sidewalk": 5.5,
+      "paving": "asphalt",
+      "facing": "footprints"
+    },
+    {
+      "name": "Perry Street",
+      "width": 15.5,
+      "sidewalk": 3.6,
+      "paving": "asphalt",
+      "facing": "footprints",
+      "acrossBlock": 622
+    },
+    {
+      "name": "Charles Street",
+      "width": 15.5,
+      "sidewalk": 3.6,
+      "paving": "asphalt",
+      "facing": "footprints"
+    },
+    {
+      "name": "Bleecker Street",
+      "width": 18,
+      "sidewalk": 4,
+      "paving": "asphalt",
+      "facing": "footprints"
+    },
+    {
+      "name": "West 4 Street",
+      "width": 15.5,
+      "sidewalk": 3.6,
+      "paving": "asphalt",
+      "facing": "footprints"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 29,
+    "rightPercent": 72,
+    "why": "Middle dark brick three-storey house between stucco left and lighter brick right",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 2,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "6-over-6",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Door at ground level on left with iron areaway railing in front; plain stone lintels and sills."
+  },
+  "photo": {
+    "snow": "some",
+    "trees": "bare",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Wet slushy street suggests winter."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        200,
+        92
+      ],
+      "topRight": [
+        507,
+        240
+      ],
+      "bottomRight": [
+        507,
+        900
+      ],
+      "bottomLeft": [
+        200,
+        868
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        37,
+        840,
+        306,
+        1065
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        370,
+        975,
+        625,
+        1037
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        415,
+        958,
+        588,
+        1447
+      ]
+    },
+    {
+      "what": "horse and cart",
+      "box": [
+        815,
+        775,
+        1000,
+        945
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 38,
+    "rightPercent": 84,
+    "why": "Tall blank brick block behind the storefront; board sits near the right edge",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "low"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "low"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "medium"
+    },
+    "signs": [
+      {
+        "text": "BOBOL BROS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ACCESSORIES Mobilubrication BATTERIES",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "other": "Upper windows are hidden; only the blank side wall above the shopfront shows."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

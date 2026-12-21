@@ -1,0 +1,182 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        318,
+        490
+      ],
+      "topRight": [
+        557,
+        408
+      ],
+      "bottomRight": [
+        557,
+        1000
+      ],
+      "bottomLeft": [
+        318,
+        985
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-4 M",
+      "box": [
+        342,
+        1050,
+        615,
+        1112
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        390,
+        1108,
+        500,
+        1475
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark two-door sedan, parked",
+      "box": [
+        648,
+        945,
+        965,
+        1130
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, spare tire",
+      "box": [
+        335,
+        953,
+        642,
+        1070
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark coupe, parked",
+      "box": [
+        136,
+        962,
+        347,
+        1082
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "gas pump with globe",
+      "box": [
+        195,
+        938,
+        235,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "man walking, dark coat",
+      "box": [
+        52,
+        955,
+        85,
+        1032
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "standing figure, light coat",
+      "box": [
+        83,
+        945,
+        105,
+        1012
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "small dark car, partly hidden",
+      "box": [
+        18,
+        965,
+        60,
+        1015
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "flat stone lintels and projecting sills, simple, two-over-two sash",
+    "shades": "some",
+    "cornice": "plain low projecting cornice with parapet",
+    "fireEscape": {
+      "bays": [
+        2,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "AUTO SUPPLIES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "weathered painted brick, patches and dirt",
+    "rooftop": "water tank structure and antenna on roof"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": null,
+    "light": "overcast",
+    "shadows": null
+  }
+}

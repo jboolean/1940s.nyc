@@ -1,0 +1,174 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        553,
+        258
+      ],
+      "topRight": [
+        657,
+        306
+      ],
+      "bottomRight": [
+        657,
+        792
+      ],
+      "bottomLeft": [
+        553,
+        768
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-47 M",
+      "box": [
+        362,
+        892,
+        783,
+        975
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        568,
+        975,
+        650,
+        1475
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "grate",
+      "what": "square street grate in road",
+      "box": [
+        665,
+        1065,
+        830,
+        1097
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe",
+      "box": [
+        598,
+        432,
+        658,
+        866
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by stoop",
+      "box": [
+        345,
+        828,
+        379,
+        880
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with stoop balustrades",
+      "box": [
+        5,
+        690,
+        600,
+        895
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area fence",
+      "box": [
+        620,
+        765,
+        860,
+        842
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "ash can near fence",
+      "box": [
+        810,
+        812,
+        842,
+        838
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "small fire hydrant",
+      "box": [
+        845,
+        812,
+        860,
+        840
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant pedestrian",
+      "box": [
+        938,
+        785,
+        950,
+        800
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, narrow rectangular windows",
+    "shades": "some",
+    "cornice": "simple bracketed cornice, sloping with street",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty brownstone, darkened with soot",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

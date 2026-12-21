@@ -1,0 +1,48 @@
+{
+  "name": "fourtiesnyc-street-view",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds a street-level 1940 New York from the tax photos",
+  "type": "module",
+  "engines": {
+    "node": "^24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "start": "vite"
+  },
+  "dependencies": {
+    "@fontsource/goudy-bookletter-1911": "^5.3.1",
+    "@fontsource/grand-hotel": "^5.3.1",
+    "@fontsource/josefin-sans": "^5.3.1",
+    "@fontsource/league-gothic": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1",
+    "@fontsource/limelight": "^5.3.1",
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "@turf/turf": "^7.5.1",
+    "fastest-levenshtein": "^1.0.16",
+    "ml-levenberg-marquardt": "^5.1.0",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5"
+  }
+}

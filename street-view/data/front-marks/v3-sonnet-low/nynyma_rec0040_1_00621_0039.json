@@ -1,0 +1,190 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        388,
+        205
+      ],
+      "topRight": [
+        700,
+        22
+      ],
+      "bottomRight": [
+        705,
+        1005
+      ],
+      "bottomLeft": [
+        388,
+        985
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-39M",
+      "box": [
+        292,
+        1035,
+        680,
+        1122
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant holding board, hat, dark coat",
+      "box": [
+        487,
+        865,
+        982,
+        1500
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in cap and jacket standing",
+      "box": [
+        150,
+        960,
+        222,
+        1170
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark box delivery truck",
+      "box": [
+        198,
+        900,
+        472,
+        1068
+      ],
+      "side": "road",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        80,
+        945,
+        192,
+        1042
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, front fender visible",
+      "box": [
+        5,
+        1005,
+        77,
+        1115
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan far left",
+      "box": [
+        8,
+        948,
+        82,
+        1012
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron areaway railing",
+      "box": [
+        620,
+        985,
+        803,
+        1045
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "crates and baskets of produce",
+      "box": [
+        545,
+        990,
+        650,
+        1042
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with keystones, projecting stone sills",
+    "shades": "some",
+    "cornice": "heavy bracketed cornice with dentils",
+    "fireEscape": {
+      "bays": [
+        1,
+        3
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window",
+      "produce market"
+    ],
+    "lettering": [
+      {
+        "text": "SALVATORE'S PRIME MEAT MARKET",
+        "style": "serif",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "MEAT-POULTRY FRUITS",
+        "style": "sans",
+        "place": "awning",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "soot-stained light brick, grimy",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

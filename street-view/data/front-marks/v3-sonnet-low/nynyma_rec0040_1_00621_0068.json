@@ -1,0 +1,148 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        405,
+        243
+      ],
+      "topRight": [
+        662,
+        410
+      ],
+      "bottomRight": [
+        660,
+        893
+      ],
+      "bottomLeft": [
+        405,
+        915
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-68 M",
+      "box": [
+        293,
+        930,
+        666,
+        1005
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand with pointer",
+      "box": [
+        465,
+        1005,
+        575,
+        1475
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe, tall pole",
+      "box": [
+        256,
+        322,
+        340,
+        960
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with gate, areaway",
+      "box": [
+        4,
+        798,
+        255,
+        930
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop iron railings and newel posts",
+      "box": [
+        405,
+        755,
+        610,
+        910
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence, tall gate",
+      "box": [
+        565,
+        795,
+        725,
+        893
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop railings, small stairs",
+      "box": [
+        695,
+        775,
+        860,
+        890
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "grate",
+      "what": "small square street grate",
+      "box": [
+        838,
+        1003,
+        890,
+        1018
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Projecting lintels with bracket hoods, stone sills, some arched tops",
+    "shades": "some",
+    "cornice": "Heavy bracketed cornice with dentils and paneled frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dirty brick, soot staining, worn stoop",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

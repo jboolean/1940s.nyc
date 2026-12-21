@@ -1,0 +1,171 @@
+{
+  "fronts": [
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        415,
+        122
+      ],
+      "topRight": [
+        650,
+        302
+      ],
+      "bottomRight": [
+        642,
+        885
+      ],
+      "bottomLeft": [
+        433,
+        885
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in dark overcoat, back turned",
+      "box": [
+        765,
+        1010,
+        970,
+        1350
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "large pale delivery truck rear, lettering",
+      "box": [
+        738,
+        10,
+        985,
+        1025
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 59-34 M on stand",
+      "box": [
+        450,
+        948,
+        750,
+        1460
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light-coloured four-door sedan, parked",
+      "box": [
+        12,
+        825,
+        552,
+        1120
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "old dark sedan or taxi, far",
+      "box": [
+        562,
+        825,
+        777,
+        985
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "elevated",
+      "what": "elevated railway structure and station",
+      "box": [
+        640,
+        370,
+        775,
+        800
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "street lamp with globe",
+      "box": [
+        596,
+        753,
+        620,
+        835
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "subway entrance sign",
+      "box": [
+        515,
+        860,
+        600,
+        915
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, simple flat heads, tall double-hung windows",
+    "shades": "none",
+    "cornice": "bracketed cornice with dentils, sloping deep profile",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "Modell's Atlas Radio",
+        "style": "script",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "The Home of MIRACLE values",
+        "style": "sans",
+        "place": "panel",
+        "ground": "dark"
+      },
+      {
+        "text": "Modell's",
+        "style": "script",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "sooty brick, dirty upper wall",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": null,
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "target": {
+    "leftPercent": 44,
+    "rightPercent": 60,
+    "why": "Pointer sits below this narrow building; deli sign and storefront fit 21 feet",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 2,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "DELICATESSEN",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "other": "Edges are uncertain because the fire escapes cross the party walls of several similar narrow buildings."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": ""
+  }
+}

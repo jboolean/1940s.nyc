@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 30,
+    "rightPercent": 58,
+    "why": "Pointer below three-storey brick corner building; right neighbour one-storey garage",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 2,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "medium"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "medium"
+    },
+    "signs": [
+      {
+        "text": "STERN BROS. AUTO REPAIRS BRAKES MOTOR TUNE-UP GREASING",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Gulfpride",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "GULF DEALER",
+        "place": "projecting"
+      },
+      {
+        "text": "PRESTONE",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "low"
+    },
+    "other": "Wide windowless right side wall covered with large painted advertisements and two rooftop tanks."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "pedestrian in long coat; low sun with long shadows"
+  }
+}

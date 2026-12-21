@@ -1,0 +1,311 @@
+import {
+  BufferGeometry,
+  Float32BufferAttribute,
+  Group,
+  MathUtils,
+  Matrix4,
+  Mesh,
+  Path,
+  Shape,
+  ShapeGeometry,
+  SRGBColorSpace,
+  TextureLoader,
+  Vector3,
+} from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { projectToPhoto, type Point } from '../src/camera.ts';
+import { fireEscapeOf } from '../src/fireEscape.ts';
+import type { FrontLayout } from '../src/frontLayout.ts';
+import type { PlanPoint } from '../src/planMath.ts';
+import type { Look, SceneFront } from '../src/scene.ts';
+import { stoopOf, type Stoop } from '../src/stoop.ts';
+import {
+  addFireEscape,
+  addWindow,
+  facade,
+  openingsOf,
+  outline,
+  type Opening,
+} from './facade.ts';
+import { litPhoto } from './litPhoto.ts';
+import { box, Pieces } from './pieces.ts';
+import { addFence, addRails, addStoop, stoopSteps } from './stoops.ts';
+
+/** How far the photographed openings lie behind the wall, in metres. */
+const RECESS = {
+  window: 0.12,
+  'basement-window': 0.12,
+  door: 0.28,
+  'garage-door': 0.15,
+  'show-window': 0.14,
+};
+const DRAWN_REVEAL = 0.2;
+const CURVE_STEPS = 8;
+const CORNICE_DEPTH = 0.45;
+const ANISOTROPY = 12;
+
+const loader = new TextureLoader();
+
+const loadTexture = (id: string, version: 'photo' | 'stoop') => {
+  const texture = loader.load(`/fronts/${id}.${version}.jpg`);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = ANISOTROPY;
+  return texture;
+};
+
+type Place = { left: PlanPoint; right: PlanPoint; normal: PlanPoint };
+
+/** Places a front's own axes (right, up, out) in the scene. */
+export const frontMatrix = ({ left, right, normal }: Place) => {
+  const width = Math.hypot(right[0] - left[0], right[1] - left[1]) || 1;
+  return new Matrix4()
+    .makeBasis(
+      new Vector3(
+        (right[0] - left[0]) / width,
+        0,
+        (right[1] - left[1]) / width
+      ),
+      new Vector3(0, 1, 0),
+      new Vector3(normal[0], 0, normal[1])
+    )
+    .setPosition(left[0], 0, left[1]);
+};
+
+type Corner = [x: number, y: number, z: number, u: number, v: number];
+
+/** A flat four-sided face; corners run anticlockwise as seen from outside. */
+const quad = (corners: [Corner, Corner, Corner, Corner]) => {
+  const geometry = new BufferGeometry();
+  geometry.setAttribute(
+    'position',
+    new Float32BufferAttribute(
+      corners.flatMap(([x, y, z]) => [x, y, z]),
+      3
+    )
+  );
+  geometry.setAttribute(
+    'uv',
+    new Float32BufferAttribute(
+      corners.flatMap(([, , , u, v]) => [u, v]),
+      2
+    )
+  );
+  geometry.setIndex([0, 1, 2, 0, 2, 3]);
+  geometry.computeVertexNormals();
+  return geometry;
+};
+
+/**
+ * The wall wearing its photo. The windows and doors are set back and wear the
+ * photo too, unless they are to be drawn.
+ */
+const skin = (layout: FrontLayout, look: Look, drawsWindows: boolean) => {
+  const [, , width, height] = layout.wall;
+  const wall = new Shape()
+    .moveTo(0, 0)
+    .lineTo(width, 0)
+    .lineTo(width, height)
+    .lineTo(0, height)
+    .closePath();
+  const walls: BufferGeometry[] = [];
+  const panes: BufferGeometry[] = [];
+  const u = (x: number) => x / width;
+  const v = (y: number) => y / height;
+  const drawn: Opening[] = [];
+  for (const opening of openingsOf(layout, look)) {
+    const { left, right, bottom, top, kind } = opening;
+    const isDrawn = drawsWindows && kind.endsWith('window');
+    const depth = isDrawn ? DRAWN_REVEAL : RECESS[kind];
+    const flat = isDrawn ? opening : { ...opening, arch: 0 };
+    wall.holes.push(outline(new Path(), flat));
+    const at = (x: number, y: number, z: number): Corner => [
+      x,
+      y,
+      z,
+      u(x),
+      v(y),
+    ];
+    if (isDrawn) drawn.push(opening);
+    else {
+      panes.push(
+        quad([
+          at(left, bottom, -depth),
+          at(right, bottom, -depth),
+          at(right, top, -depth),
+          at(left, top, -depth),
+        ])
+      );
+    }
+    // The reveals repeat the wall just outside the opening.
+    const OUT = 0.05;
+    const reveal = (
+      a: [number, number],
+      b: [number, number],
+      shiftX: number,
+      shiftY: number
+    ) => {
+      const corner = ([x, y]: [number, number], z: number): Corner => [
+        x,
+        y,
+        z,
+        u(x + shiftX),
+        v(y + shiftY),
+      ];
+      walls.push(
+        quad([corner(a, 0), corner(a, -depth), corner(b, -depth), corner(b, 0)])
+      );
+    };
+    reveal([left, bottom], [left, top], -OUT, 0);
+    reveal([right, top], [right, bottom], OUT, 0);
+    reveal([left, top], [right, top], 0, OUT);
+    reveal([right, bottom], [left, bottom], 0, -OUT);
+  }
+  const face = new ShapeGeometry(wall, CURVE_STEPS);
+  const uv = face.getAttribute('uv');
+  for (let index = 0; index < uv.count; index += 1) {
+    uv.setXY(index, u(uv.getX(index)), v(uv.getY(index)));
+  }
+  walls.push(face);
+  if (layout.cornice) {
+    const top = height - layout.cornice[0];
+    const bottom = height - layout.cornice[1];
+    panes.push(
+      quad([
+        [0, bottom, CORNICE_DEPTH * 0.6, 0, v(bottom)],
+        [width, bottom, CORNICE_DEPTH * 0.6, 1, v(bottom)],
+        [width, top, CORNICE_DEPTH, 1, v(top)],
+        [0, top, CORNICE_DEPTH, 0, v(top)],
+      ])
+    );
+  }
+  const joined = (pieces: BufferGeometry[]) =>
+    mergeGeometries(pieces.map((piece) => piece.toNonIndexed()));
+  return {
+    walls: joined(walls),
+    panes: panes.length > 0 ? joined(panes) : null,
+    drawn,
+  };
+};
+
+/**
+ * The 3D steps, wearing the photo of the real ones. Every corner looks up its
+ * own place in the photo, so only faces that the camera saw may use it.
+ */
+const photographedSteps = (
+  stoop: Stoop,
+  {
+    pose,
+    crop: [left, top, right, bottom],
+  }: NonNullable<NonNullable<SceneFront['photo']>['stoop']>
+) => {
+  const steps = mergeGeometries(
+    stoopSteps(stoop).map((step) => step.toNonIndexed())
+  );
+  const position = steps.getAttribute('position');
+  const normal = steps.getAttribute('normal');
+  const uv = steps.getAttribute('uv');
+  const seen: number[] = [];
+  const unseen: number[] = [];
+  for (let face = 0; face < position.count; face += 3) {
+    const point = new Vector3().fromBufferAttribute(position, face);
+    const toCamera = new Vector3(pose.across, pose.eyeHeight, pose.away).sub(
+      point
+    );
+    const faces =
+      toCamera.dot(new Vector3().fromBufferAttribute(normal, face)) > 0;
+    (faces ? seen : unseen).push(face, face + 1, face + 2);
+  }
+  for (let index = 0; index < position.count; index += 1) {
+    const [x, y]: Point = projectToPhoto(
+      pose,
+      [position.getX(index), position.getY(index)],
+      position.getZ(index)
+    );
+    uv.setXY(
+      index,
+      Math.min(1, Math.max(0, (x - left) / (right - left))),
+      1 - Math.min(1, Math.max(0, (y - top) / (bottom - top)))
+    );
+  }
+  const only = (indices: number[]) => {
+    const part = steps.clone();
+    part.setIndex(indices);
+    return part;
+  };
+  return { seen: only(seen), unseen: only(unseen) };
+};
+
+const wearPhoto = (front: SceneFront, look: Look, seed: number) => {
+  const { layout, stoop: seenStoop, isSoft } = front.photo!;
+  const [, , width, height] = layout.wall;
+  const group = new Group();
+  const { walls, panes, drawn } = skin(layout, look, isSoft);
+  const photo = loadTexture(front.id, 'photo');
+  group.add(
+    new Mesh(walls, litPhoto(photo, { material: look.material, width, height }))
+  );
+  if (panes) group.add(new Mesh(panes, litPhoto(photo)));
+
+  const pieces = new Pieces();
+  let turn = seed;
+  const random = () => MathUtils.seededRandom((turn += 1));
+  drawn.forEach((opening) => addWindow(pieces, opening, look, random));
+  const fireEscape = fireEscapeOf(layout);
+  if (fireEscape) addFireEscape(pieces, fireEscape, look.colors.iron);
+  const trim = look.colors.trim;
+  if (layout.cornice) {
+    const bottom = height - layout.cornice[1];
+    pieces.add(
+      'paint',
+      trim,
+      box([0, height - 0.04, 0], [width, height, CORNICE_DEPTH]),
+      box([0, bottom, 0], [0.02, height, CORNICE_DEPTH * 0.8]),
+      box([width - 0.02, bottom, 0], [width, height, CORNICE_DEPTH * 0.8]),
+      box([0, bottom, 0], [width, bottom + 0.02, CORNICE_DEPTH * 0.6])
+    );
+  }
+  const stoop = stoopOf(layout);
+  if (stoop && seenStoop) {
+    const { seen, unseen } = photographedSteps(stoop, seenStoop);
+    group.add(new Mesh(seen, litPhoto(loadTexture(front.id, 'stoop'))));
+    pieces.add('stucco', look.colors.stone, unseen);
+    addRails(pieces, stoop, look.colors.iron);
+  } else if (stoop) {
+    addStoop(pieces, stoop, look);
+  }
+  if (look.fence && front.street) {
+    addFence(pieces, width, stoop, look.colors.iron);
+  }
+  group.add(pieces.build());
+  group.traverse((object) => {
+    object.castShadow = true;
+    object.receiveShadow = true;
+  });
+  return group;
+};
+
+export type FrontVersion = 'kit' | 'photo';
+
+/** Both versions of a front; each is built when it is first shown. */
+export const buildFront = (front: SceneFront, look: Look, seed: number) => {
+  const holder = new Group();
+  holder.applyMatrix4(frontMatrix(front));
+  const built = new Map<FrontVersion, Group>();
+  return {
+    holder,
+    show: (wanted: FrontVersion) => {
+      const version = front.photo ? wanted : 'kit';
+      if (!built.has(version)) {
+        const group =
+          version === 'photo'
+            ? wearPhoto(front, look, seed)
+            : facade(front.layout, look, seed, front.street === null);
+        built.set(version, group);
+        holder.add(group);
+      }
+      built.forEach((group, key) => {
+        group.visible = key === version;
+      });
+    },
+  };
+};

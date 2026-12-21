@@ -1,0 +1,145 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        437,
+        125
+      ],
+      "topRight": [
+        690,
+        310
+      ],
+      "bottomRight": [
+        705,
+        885
+      ],
+      "bottomLeft": [
+        430,
+        830
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-37M",
+      "box": [
+        337,
+        1125,
+        865,
+        1280
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "open-back produce delivery truck, canvas",
+      "box": [
+        95,
+        968,
+        575,
+        1290
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark old sedan, partly visible",
+      "box": [
+        840,
+        1060,
+        975,
+        1335
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway railing with posts",
+      "box": [
+        680,
+        1070,
+        760,
+        1135
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark parked car behind truck",
+      "box": [
+        555,
+        1080,
+        685,
+        1150
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "iron railing at basement stairs",
+      "box": [
+        50,
+        1100,
+        105,
+        1185
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with projecting sills, dark painted frames",
+    "shades": "some",
+    "cornice": "bracketed cornice with mansard roof and dormers",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "PIANOS RADIO",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "PLAYER PIANOS & RADIO",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "PIANOS PIANOS",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark soot-stained brick",
+    "rooftop": "mansard slate roof with dormer windows"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

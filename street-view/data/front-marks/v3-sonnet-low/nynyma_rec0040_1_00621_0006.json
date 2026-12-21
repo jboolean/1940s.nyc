@@ -1,0 +1,169 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        335,
+        145
+      ],
+      "topRight": [
+        646,
+        122
+      ],
+      "bottomRight": [
+        655,
+        820
+      ],
+      "bottomLeft": [
+        335,
+        830
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number board 621 - 6 M on tripod",
+      "box": [
+        373,
+        848,
+        777,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, front view, parked",
+      "box": [
+        0,
+        825,
+        200,
+        1128
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark stake truck, rear view",
+      "box": [
+        705,
+        330,
+        977,
+        975
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "gray four-door sedan, parked",
+      "box": [
+        20,
+        768,
+        283,
+        884
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "woman in dark coat",
+      "box": [
+        488,
+        746,
+        518,
+        838
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "woman in dark coat",
+      "box": [
+        458,
+        750,
+        487,
+        830
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat",
+      "box": [
+        428,
+        750,
+        455,
+        832
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing at edge",
+      "box": [
+        0,
+        760,
+        26,
+        800
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Stone lintels and projecting sills on plain rectangular windows",
+    "shades": "some",
+    "cornice": "Simple projecting bracketed cornice, slopes with street",
+    "fireEscape": {
+      "bays": [
+        1,
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "Silver Hat Cleaners",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": true,
+    "wear": "Dirty brick, shadowed by fire escape",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

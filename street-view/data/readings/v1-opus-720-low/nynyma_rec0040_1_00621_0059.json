@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 43,
+    "rightPercent": 66,
+    "why": "Pointer below stucco mansard house; left neighbour three-storey brick",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "medium"
+    },
+    "windowHead": {
+      "value": "arched",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "mansard",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "residential",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "other": "Segmental-arched windows, arched doorway hood, dormers in slate mansard, iron stoop railings."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "1940 New York World's Fair licence plate"
+  }
+}

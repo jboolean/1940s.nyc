@@ -1,0 +1,275 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        440,
+        228
+      ],
+      "topRight": [
+        565,
+        35
+      ],
+      "bottomRight": [
+        565,
+        885
+      ],
+      "bottomLeft": [
+        452,
+        850
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "assistant holding lot-number board arm",
+      "box": [
+        620,
+        545,
+        975,
+        1490
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "lot-number board 621-31 M",
+      "box": [
+        288,
+        968,
+        628,
+        1042
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand",
+      "box": [
+        365,
+        1035,
+        560,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in coat walking away",
+      "box": [
+        82,
+        842,
+        132,
+        960
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "woman in dark coat standing",
+      "box": [
+        461,
+        837,
+        493,
+        930
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat with cane",
+      "box": [
+        356,
+        838,
+        388,
+        918
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence along areaway",
+      "box": [
+        520,
+        840,
+        760,
+        895
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked",
+      "box": [
+        128,
+        853,
+        187,
+        925
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan behind",
+      "box": [
+        52,
+        852,
+        102,
+        918
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan distant",
+      "box": [
+        180,
+        851,
+        228,
+        897
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "fire zone no parking sign",
+      "box": [
+        299,
+        870,
+        328,
+        955
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe",
+      "box": [
+        108,
+        540,
+        168,
+        940
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "distant street lamp",
+      "box": [
+        286,
+        770,
+        302,
+        880
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "distant crook lamp",
+      "box": [
+        248,
+        732,
+        270,
+        850
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "distant pedestrian",
+      "box": [
+        27,
+        862,
+        42,
+        898
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "gas-pump",
+      "what": "distant gas pump",
+      "box": [
+        293,
+        828,
+        312,
+        880
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "elevated",
+      "what": "elevated railway structure",
+      "box": [
+        0,
+        800,
+        50,
+        860
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "flat stone lintels and sills, some arched heads",
+    "shades": "some",
+    "cornice": "bracketed cornice with pediment",
+    "fireEscape": {
+      "bays": [
+        1
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "soot-darkened brick",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

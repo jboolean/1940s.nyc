@@ -1,0 +1,155 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        441,
+        296
+      ],
+      "topRight": [
+        592,
+        135
+      ],
+      "bottomRight": [
+        601,
+        938
+      ],
+      "bottomLeft": [
+        444,
+        928
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-20M",
+      "box": [
+        327,
+        930,
+        680,
+        1008
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        400,
+        1005,
+        642,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "goods",
+      "what": "newspaper rack and Evening Journal sign",
+      "box": [
+        655,
+        845,
+        760,
+        950
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "white bottle-shaped object on sidewalk",
+      "box": [
+        508,
+        893,
+        548,
+        940
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "Hoffman sign board on sidewalk",
+      "box": [
+        558,
+        910,
+        596,
+        938
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "standing pedestrian, dark clothes",
+      "box": [
+        12,
+        885,
+        36,
+        946
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "distant pedestrian",
+      "box": [
+        50,
+        890,
+        66,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, tall double-hung windows",
+    "shades": "some",
+    "cornice": "plain flat projecting cornice, stepped upward at left",
+    "fireEscape": {
+      "bays": [
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "DELICATESSEN",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty painted brick, soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

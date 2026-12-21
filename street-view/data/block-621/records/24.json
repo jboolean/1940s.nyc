@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "block": 621,
+  "lot": 24,
+  "address": "368 Bleecker Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00621_0024",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "nyc-footprint"
+  },
+  "years": {
+    "footprint": 1900,
+    "pluto": 1900
+  },
+  "differsFromToday": [],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 18,
+      "rightPercent": 70,
+      "why": "Light corner building above the cleaner/tailor shop, pointer below it; darker neighbour right",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "CLEANER - TAILOR - FURRIER",
+          "place": "over-storefront"
+        },
+        {
+          "text": "TAILORS",
+          "place": "in-window"
+        },
+        {
+          "text": "FURRIERS",
+          "place": "in-window"
+        },
+        {
+          "text": "CLEANERS",
+          "place": "in-window"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Corner building with a long side wall on the left street carrying fire escapes; the front has a shop with a signband."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Men wear heavy coats and hats, suggesting cold weather."
+    }
+  }
+}

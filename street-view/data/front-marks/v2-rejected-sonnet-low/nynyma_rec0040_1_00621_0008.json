@@ -1,0 +1,120 @@
+{
+  "fronts": [
+    {
+      "street": "Hudson Street",
+      "kind": "street",
+      "topLeft": [
+        365,
+        114
+      ],
+      "topRight": [
+        705,
+        135
+      ],
+      "bottomRight": [
+        702,
+        780
+      ],
+      "bottomLeft": [
+        372,
+        783
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "side street",
+      "kind": "side-wall",
+      "topLeft": [
+        177,
+        312
+      ],
+      "topRight": [
+        365,
+        114
+      ],
+      "bottomRight": [
+        372,
+        783
+      ],
+      "bottomLeft": [
+        195,
+        792
+      ],
+      "confidence": "low"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "lamp post with traffic signal",
+      "box": [
+        445,
+        455,
+        532,
+        800
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        308,
+        722,
+        334,
+        798
+      ]
+    },
+    {
+      "what": "pedestrian",
+      "box": [
+        483,
+        710,
+        514,
+        798
+      ]
+    },
+    {
+      "what": "parked car right foreground",
+      "box": [
+        495,
+        668,
+        977,
+        1100
+      ]
+    },
+    {
+      "what": "parked cars left",
+      "box": [
+        5,
+        728,
+        205,
+        800
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        255,
+        865,
+        688,
+        952
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        400,
+        950,
+        600,
+        1485
+      ]
+    },
+    {
+      "what": "hydrant and trash cans",
+      "box": [
+        595,
+        732,
+        635,
+        782
+      ]
+    }
+  ]
+}

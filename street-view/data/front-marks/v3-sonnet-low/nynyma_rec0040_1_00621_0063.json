@@ -1,0 +1,161 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        415,
+        105
+      ],
+      "topRight": [
+        603,
+        212
+      ],
+      "bottomRight": [
+        597,
+        768
+      ],
+      "bottomLeft": [
+        415,
+        752
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-63M",
+      "box": [
+        360,
+        853,
+        645,
+        912
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        458,
+        910,
+        640,
+        1390
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cast-iron cover",
+      "box": [
+        588,
+        1178,
+        740,
+        1220
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in road",
+      "box": [
+        598,
+        926,
+        680,
+        942
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with newel posts, balusters",
+      "box": [
+        30,
+        755,
+        320,
+        890
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron area fence with stone posts",
+      "box": [
+        320,
+        738,
+        660,
+        850
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence and gates at synagogue",
+      "box": [
+        650,
+        745,
+        870,
+        835
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "walking person dark coat",
+      "box": [
+        912,
+        768,
+        938,
+        830
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "walking person dark coat",
+      "box": [
+        890,
+        770,
+        912,
+        828
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Shallow arched hoods, projecting sills, segmental heads on upper windows",
+    "shades": "some",
+    "cornice": "Bracketed cornice with dentils and paneled frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dirty brick, partly in shadow",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

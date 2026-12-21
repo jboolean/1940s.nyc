@@ -1,0 +1,200 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        148,
+        760
+      ],
+      "topRight": [
+        643,
+        752
+      ],
+      "bottomRight": [
+        643,
+        1003
+      ],
+      "bottomLeft": [
+        150,
+        1000
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-5 M on stand",
+      "box": [
+        403,
+        997,
+        633,
+        1420
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "car hood and fender, foreground",
+      "box": [
+        20,
+        1125,
+        190,
+        1330
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "truck",
+      "what": "dark truck front, right edge",
+      "box": [
+        886,
+        875,
+        998,
+        1130
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat and hat",
+      "box": [
+        573,
+        910,
+        617,
+        1022
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "gas pump with round globe",
+      "box": [
+        286,
+        893,
+        316,
+        1000
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "gas pump with round globe",
+      "box": [
+        242,
+        895,
+        274,
+        1000
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        86,
+        985,
+        116,
+        1055
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "short posts bollards",
+      "box": [
+        62,
+        990,
+        138,
+        1056
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "lamp",
+      "what": "tall pole with oval Gulf sign, arm lamps",
+      "box": [
+        543,
+        560,
+        682,
+        1020
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "auto accessories display stand",
+      "box": [
+        622,
+        935,
+        692,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "partly visible figure at left edge",
+      "box": [
+        20,
+        900,
+        45,
+        990
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": null,
+    "shades": "none",
+    "cornice": null,
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [
+      {
+        "text": "TIRES",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      },
+      {
+        "text": "119",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, large dark garage doors",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

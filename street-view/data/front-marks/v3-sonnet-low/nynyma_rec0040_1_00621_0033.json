@@ -1,0 +1,225 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        30,
+        277
+      ],
+      "topRight": [
+        558,
+        205
+      ],
+      "bottomRight": [
+        553,
+        882
+      ],
+      "bottomLeft": [
+        10,
+        858
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        558,
+        205
+      ],
+      "topRight": [
+        850,
+        405
+      ],
+      "bottomRight": [
+        760,
+        900
+      ],
+      "bottomLeft": [
+        553,
+        882
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-33M",
+      "box": [
+        237,
+        938,
+        607,
+        1022
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black tripod stand for board",
+      "box": [
+        400,
+        1015,
+        480,
+        1485
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        386,
+        850,
+        410,
+        912
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat standing",
+      "box": [
+        640,
+        833,
+        672,
+        918
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man standing beside lamp post",
+      "box": [
+        670,
+        826,
+        694,
+        915
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "lamp post with street signs",
+      "box": [
+        676,
+        760,
+        698,
+        920
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark 1940s sedan parked",
+      "box": [
+        907,
+        846,
+        980,
+        914
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "flat rectangular cover in road",
+      "box": [
+        662,
+        1025,
+        795,
+        1050
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence around areaway",
+      "box": [
+        612,
+        825,
+        720,
+        880
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "white bollard at curb",
+      "box": [
+        743,
+        896,
+        758,
+        932
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Segmental arched heads with projecting hood moulds and stone sills",
+    "shades": "some",
+    "cornice": "Heavy bracketed cornice with dentils below slate mansard and dormers",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window",
+      "corner show window"
+    ],
+    "lettering": [
+      {
+        "text": "DANIEL REEVES",
+        "style": "serif",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "DANIEL REEVES",
+        "style": "serif",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "19",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      },
+      {
+        "text": "CARPENTER",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "Dirty brick, sooty cornice",
+    "rooftop": "Mansard roof with dormers, chimney stack, antenna"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

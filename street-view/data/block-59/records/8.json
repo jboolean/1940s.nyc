@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "block": 59,
+  "lot": 8,
+  "address": "122 West Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00059_0008",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "15 feet per bay is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 30,
+      "rightPercent": 58,
+      "why": "Pointer sits below the 3-storey brick front with Gulf sign and fire escape",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 2,
+        "confidence": "medium"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "low"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "garage",
+        "confidence": "medium"
+      },
+      "signs": [
+        {
+          "text": "STERN BROS.",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "AUTO REPAIRS",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "MOTOR TUNE-UP",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "GULF",
+          "place": "projecting"
+        },
+        {
+          "text": "Gulfpride",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "BRAKES",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "GREASING",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "PRESTONE",
+          "place": "in-window"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "low"
+      },
+      "other": "Corner-like building with tall blank side wall facing right carrying a large painted Gulf advertisement; two roof water tanks behind."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Pedestrians in dark coats, strong low sun and long shadows."
+    }
+  }
+}

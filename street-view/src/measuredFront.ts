@@ -1,0 +1,160 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { readJson } from './block.ts';
+import type { Building } from './buildings.ts';
+import type { Box, FrontLayout } from './frontLayout.ts';
+import type { FrontPose } from './camera.ts';
+import { blockDir } from './paths.ts';
+import type { MeasuredSecondFace } from './secondFace.ts';
+
+/** A front measured in its own photo, by step 8. */
+export type MeasuredFront = {
+  lot: number;
+  identifier: string;
+  street: string;
+  /** The front's true width, from the map. */
+  width: number;
+  height: number;
+  pose: FrontPose;
+  /** The front within the pose's plane, before scaling to the true width. */
+  wall: Box;
+  /** Scaled to the true width, with the front's top left corner as zero. */
+  layout: FrontLayout;
+  /** A face beside the front that the same photo shows. */
+  second: MeasuredSecondFace | null;
+};
+
+/** The camera, in metres true to the front's size and from its foot. */
+export const settledPose = ({
+  pose,
+  wall: [left, top, right, bottom],
+  width,
+  height,
+}: Pick<MeasuredFront, 'pose' | 'wall' | 'width' | 'height'>): FrontPose => {
+  const scale = width / (right - left);
+  return {
+    ...pose,
+    across: (pose.across - left) * scale,
+    away: pose.away * scale,
+    eyeHeight:
+      ((pose.eyeHeight - (pose.height - bottom)) * height) / (bottom - top),
+    height,
+  };
+};
+
+export const measuredFrontFile = (block: number, lot: number) =>
+  path.join(blockDir(block), 'fronts', `${lot}.json`);
+
+export const readMeasuredFront = async (block: number, lot: number) => {
+  const file = measuredFrontFile(block, lot);
+  return existsSync(file) ? readJson<MeasuredFront>(file) : null;
+};
+
+export const photographedFront = ({ fronts }: Building) =>
+  fronts.find(({ photographed }) => photographed);
+
+/** Share of the front's foot that something hides. */
+const hiddenFoot = ({ wall, obstacles }: FrontLayout, at: number) => {
+  const [left, , right] = wall;
+  const STEP = 0.1;
+  let hidden = 0;
+  let steps = 0;
+  for (let x = left; x < right; x += STEP) {
+    steps += 1;
+    if (
+      obstacles.some(
+        ({ box }) => x > box[0] && x < box[2] && at > box[1] && at < box[3]
+      )
+    ) {
+      hidden += 1;
+    }
+  }
+  return hidden / steps;
+};
+
+/** Looks just above the marked foot. */
+const FOOT_REACH_METERS = -0.3;
+const MAX_HIDDEN_FOOT = 0.5;
+const MAX_HEIGHT_ERROR = 0.3;
+
+/** Windows this much nearer to one edge suggest that the other is wrong. */
+const UNEVEN_MARGINS_METERS = 0.7;
+
+/** The marked side edges, and a pair that leaves the windows centred. */
+const sideEdges = ({ wall, columns }: FrontLayout): [number, number][] => {
+  const [left, , right] = wall;
+  const marked: [number, number] = [left, right];
+  const first = columns[0];
+  const last = columns.at(-1);
+  if (!first || !last) return [marked];
+  const [before, after] = [first[0] - left, right - last[1]];
+  if (Math.abs(before - after) < UNEVEN_MARGINS_METERS) return [marked];
+  const margin = Math.min(before, after);
+  return [marked, [first[0] - margin, last[1] + margin]];
+};
+
+/**
+ * The wall's edges. The foot can come from the marks or from the camera
+ * position. Where cars hide it, the lower one is right, because a car is
+ * easily taken for the foot. Otherwise the edges that give the front its
+ * likely height, at its true width, are right.
+ */
+export const settleWall = (
+  layout: FrontLayout,
+  pose: FrontPose,
+  width: number,
+  likelyHeight: number
+): Box => {
+  const [, top, , marked] = layout.wall;
+  const hidden =
+    hiddenFoot(layout, marked + FOOT_REACH_METERS) > MAX_HIDDEN_FOOT;
+  const feet = hidden ? [Math.max(marked, pose.height)] : [marked, pose.height];
+  const error = ([left, , right, foot]: Box) =>
+    Math.abs(((foot - top) * width) / (right - left) - likelyHeight);
+  return sideEdges(layout)
+    .flatMap(([left, right]) =>
+      feet.map((foot): Box => [left, top, right, foot])
+    )
+    .toSorted((a, b) => error(a) - error(b))[0]!;
+};
+
+/**
+ * The city's roof height keeps a row's cornices level. It is used unless the
+ * photo disagrees so much that the building must have changed.
+ */
+export const settleHeight = (measured: number, known: number | null) =>
+  known && Math.abs(measured / known - 1) < MAX_HEIGHT_ERROR ? known : measured;
+
+/** Scales a layout to the front's true size, from the wall's corner. */
+export const normalizeLayout = (
+  layout: FrontLayout,
+  wall: Box,
+  width: number,
+  height: number
+): FrontLayout => {
+  const [left, top, right, bottom] = wall;
+  const scale = width / (right - left);
+  const x = (value: number) => (value - left) * scale;
+  const y = (value: number) => ((value - top) * height) / (bottom - top);
+  const box = ([a, b, c, d]: Box): Box => [x(a), y(b), x(c), y(d)];
+  return {
+    wall: [0, 0, width, height],
+    columns: layout.columns.map(([a, b]) => [x(a), x(b)]),
+    rows: layout.rows.map(([a, b]) => [y(a), y(b)]),
+    cornice: layout.cornice && [y(layout.cornice[0]), y(layout.cornice[1])],
+    groundFloor: layout.groundFloor.map((part) => ({
+      ...part,
+      box: box(part.box),
+    })),
+    signs: layout.signs.map((sign) => ({ ...sign, box: box(sign.box) })),
+    fireEscape: layout.fireEscape && {
+      box: box(layout.fireEscape.box),
+      platforms: layout.fireEscape.platforms.map(y),
+    },
+    stoop: layout.stoop && { box: box(layout.stoop.box) },
+    obstacles: layout.obstacles.map((obstacle) => ({
+      ...obstacle,
+      box: box(obstacle.box),
+    })),
+  };
+};

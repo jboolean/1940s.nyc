@@ -1,0 +1,161 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        22,
+        318
+      ],
+      "topRight": [
+        612,
+        200
+      ],
+      "bottomRight": [
+        596,
+        1052
+      ],
+      "bottomLeft": [
+        70,
+        940
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 622-62M",
+      "box": [
+        110,
+        1185,
+        580,
+        1300
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan front, chrome bumper",
+      "box": [
+        0,
+        1210,
+        112,
+        1385
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "person in brimmed hat, top view",
+      "box": [
+        730,
+        1360,
+        960,
+        1490
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate cast-iron area railing",
+      "box": [
+        500,
+        1085,
+        800,
+        1200
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "stone baluster balustrade with posts",
+      "box": [
+        230,
+        1065,
+        510,
+        1160
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railing and steps",
+      "box": [
+        130,
+        940,
+        360,
+        1140
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence left of stoop",
+      "box": [
+        0,
+        1045,
+        135,
+        1105
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "white sack or bag by steps",
+      "box": [
+        250,
+        1118,
+        277,
+        1157
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "street-sign",
+      "what": "post with sign, board stand",
+      "box": [
+        322,
+        1285,
+        352,
+        1490
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Arched windows with molded hoods and stone sills; arched door with hood",
+    "shades": "most",
+    "cornice": "Bracketed cornice with dentils and round medallions",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "Dirty stone front, some patched areas",
+    "rooftop": "Brick chimney, mansard roof with dormers, antenna"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

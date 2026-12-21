@@ -1,0 +1,187 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        349,
+        352
+      ],
+      "topRight": [
+        590,
+        262
+      ],
+      "bottomRight": [
+        602,
+        1135
+      ],
+      "bottomLeft": [
+        351,
+        1093
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark vintage sedan, front view",
+      "box": [
+        85,
+        1265,
+        475,
+        1405
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "lot-number board 622 - 63M",
+      "box": [
+        125,
+        1160,
+        692,
+        1272
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        5,
+        1100,
+        300,
+        1265
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark hydrant or post, foreground",
+      "box": [
+        5,
+        1235,
+        105,
+        1440
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark station wagon, parked",
+      "box": [
+        65,
+        1028,
+        350,
+        1155
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark car partly visible, left edge",
+      "box": [
+        0,
+        1020,
+        70,
+        1100
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing with newel posts",
+      "box": [
+        640,
+        1060,
+        985,
+        1155
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "low iron fence along areaway",
+      "box": [
+        335,
+        1045,
+        500,
+        1100
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can",
+      "box": [
+        357,
+        1076,
+        388,
+        1121
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing by stoop",
+      "box": [
+        248,
+        1005,
+        272,
+        1050
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "goods",
+      "what": "white sack by stoop",
+      "box": [
+        637,
+        1110,
+        665,
+        1148
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched or flat-headed windows, plain stone sills, no hoods on upper floors",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, stepped down from neighbour",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "stained brownstone, patched stucco on ground floor",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

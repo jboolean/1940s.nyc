@@ -1,0 +1,120 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        303,
+        432
+      ],
+      "topRight": [
+        574,
+        270
+      ],
+      "bottomRight": [
+        588,
+        1014
+      ],
+      "bottomLeft": [
+        306,
+        1002
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "West Street side wall",
+      "kind": "side-wall",
+      "topLeft": [
+        580,
+        272
+      ],
+      "topRight": [
+        870,
+        382
+      ],
+      "bottomRight": [
+        870,
+        905
+      ],
+      "bottomLeft": [
+        590,
+        1014
+      ],
+      "confidence": "low"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "man walking",
+      "box": [
+        406,
+        924,
+        446,
+        1020
+      ]
+    },
+    {
+      "what": "car left",
+      "box": [
+        30,
+        927,
+        243,
+        1055
+      ]
+    },
+    {
+      "what": "car right foreground",
+      "box": [
+        668,
+        885,
+        1000,
+        1140
+      ]
+    },
+    {
+      "what": "car behind",
+      "box": [
+        730,
+        902,
+        892,
+        992
+      ]
+    },
+    {
+      "what": "lot-number board and stand",
+      "box": [
+        340,
+        1003,
+        592,
+        1470
+      ]
+    },
+    {
+      "what": "pole",
+      "box": [
+        585,
+        600,
+        606,
+        1017
+      ]
+    },
+    {
+      "what": "hydrant",
+      "box": [
+        218,
+        970,
+        236,
+        998
+      ]
+    },
+    {
+      "what": "person distant",
+      "box": [
+        237,
+        942,
+        253,
+        988
+      ]
+    }
+  ]
+}

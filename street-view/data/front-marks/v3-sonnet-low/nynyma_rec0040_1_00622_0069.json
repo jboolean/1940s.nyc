@@ -1,0 +1,135 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        293,
+        228
+      ],
+      "topRight": [
+        722,
+        98
+      ],
+      "bottomRight": [
+        716,
+        930
+      ],
+      "bottomLeft": [
+        300,
+        898
+      ],
+      "confidence": "high"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark sedan, front fender, headlight",
+      "box": [
+        0,
+        915,
+        162,
+        1150
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 622-69M",
+      "box": [
+        211,
+        935,
+        668,
+        1068
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin stand pole of board",
+      "box": [
+        420,
+        1060,
+        448,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "tree",
+      "what": "young bare tree with guard",
+      "box": [
+        150,
+        420,
+        290,
+        945
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "tree",
+      "what": "bare tree, branches over right building",
+      "box": [
+        880,
+        130,
+        985,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with scroll pattern",
+      "box": [
+        305,
+        845,
+        670,
+        940
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "tall black iron fence, right house",
+      "box": [
+        665,
+        805,
+        980,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills, flat, projecting slightly",
+    "shades": "some",
+    "cornice": "simple projecting cornice with small brackets",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark painted brick, some dirt",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

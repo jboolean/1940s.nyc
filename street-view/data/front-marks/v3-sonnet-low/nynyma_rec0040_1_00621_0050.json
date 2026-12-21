@@ -1,0 +1,187 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        520,
+        268
+      ],
+      "topRight": [
+        657,
+        335
+      ],
+      "bottomRight": [
+        657,
+        910
+      ],
+      "bottomLeft": [
+        520,
+        885
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-50M",
+      "box": [
+        400,
+        995,
+        860,
+        1095
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin pole stand with handle",
+      "box": [
+        612,
+        1085,
+        642,
+        1478
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark car, wheel and hood edge",
+      "box": [
+        800,
+        1190,
+        980,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in sidewalk",
+      "box": [
+        280,
+        1073,
+        385,
+        1097
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by stoop",
+      "box": [
+        540,
+        940,
+        580,
+        997
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can by stoop",
+      "box": [
+        708,
+        950,
+        742,
+        985
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can",
+      "box": [
+        818,
+        925,
+        848,
+        968
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can",
+      "box": [
+        930,
+        920,
+        952,
+        958
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "person seated on stoop",
+      "box": [
+        684,
+        785,
+        720,
+        855
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate iron stoop railing",
+      "box": [
+        5,
+        880,
+        220,
+        1060
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron balustrade stoop railings",
+      "box": [
+        330,
+        850,
+        760,
+        990
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched ground-floor windows; upper windows with molded hoods and sills",
+    "shades": "some",
+    "cornice": "bracketed cornice with dormered mansard roof above",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot-stained brownstone, some darkened windows",
+    "rooftop": "mansard roof with dormer windows"
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

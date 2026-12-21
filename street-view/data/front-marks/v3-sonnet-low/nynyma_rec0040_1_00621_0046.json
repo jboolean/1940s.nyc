@@ -1,0 +1,174 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        400,
+        125
+      ],
+      "topRight": [
+        555,
+        208
+      ],
+      "bottomRight": [
+        555,
+        778
+      ],
+      "bottomLeft": [
+        400,
+        792
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-46 M",
+      "box": [
+        303,
+        880,
+        747,
+        1005
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        518,
+        1005,
+        562,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp, globe, iron post",
+      "box": [
+        333,
+        285,
+        404,
+        900
+      ],
+      "side": "near",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, partly visible",
+      "box": [
+        943,
+        780,
+        980,
+        905
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in sidewalk",
+      "box": [
+        40,
+        930,
+        92,
+        946
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area fence",
+      "box": [
+        488,
+        752,
+        910,
+        855
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "ash-can",
+      "what": "metal ash can",
+      "box": [
+        748,
+        810,
+        785,
+        842
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "short fire hydrant",
+      "box": [
+        782,
+        812,
+        799,
+        846
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in long overcoat walking",
+      "box": [
+        849,
+        765,
+        872,
+        837
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing near stoop",
+      "box": [
+        853,
+        728,
+        870,
+        768
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched windows with projecting hoods and bracketed sills",
+    "shades": "some",
+    "cornice": "bracketed cornice with modillions and a frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot staining on brownstone",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

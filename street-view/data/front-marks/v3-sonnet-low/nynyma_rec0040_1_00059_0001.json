@@ -1,0 +1,244 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        148,
+        345
+      ],
+      "topRight": [
+        440,
+        288
+      ],
+      "bottomRight": [
+        437,
+        1025
+      ],
+      "bottomLeft": [
+        135,
+        1010
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Cortlandt Street",
+      "kind": "street",
+      "topLeft": [
+        440,
+        288
+      ],
+      "topRight": [
+        810,
+        510
+      ],
+      "bottomRight": [
+        850,
+        885
+      ],
+      "bottomLeft": [
+        437,
+        1025
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 59-1 M",
+      "box": [
+        140,
+        1062,
+        440,
+        1122
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "assistant crouching holding board stand",
+      "box": [
+        195,
+        1100,
+        525,
+        1465
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "short dark fire hydrant",
+      "box": [
+        155,
+        1005,
+        185,
+        1058
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "light sedan, spare wheel on rear",
+      "box": [
+        15,
+        945,
+        115,
+        1075
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "bus",
+      "what": "blurred streamlined city bus",
+      "box": [
+        838,
+        897,
+        990,
+        1040
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "lamp",
+      "what": "tall lamp post with sign",
+      "box": [
+        653,
+        875,
+        672,
+        1048
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian in dark coat",
+      "box": [
+        703,
+        940,
+        735,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "round sign on small stand",
+      "box": [
+        708,
+        980,
+        732,
+        1045
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark hydrant by bus",
+      "box": [
+        810,
+        983,
+        832,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "tall flagpole on roof",
+      "box": [
+        768,
+        150,
+        800,
+        410
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "flat brick lintels and projecting sills, plain rectangular openings",
+    "shades": "some",
+    "cornice": "bracketed projecting cornice with dentils and paneled frieze",
+    "fireEscape": {
+      "bays": [
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "pilaster",
+      "show window",
+      "show window",
+      "recessed door",
+      "pilaster",
+      "recessed door",
+      "show windows",
+      "pilaster"
+    ],
+    "lettering": [
+      {
+        "text": "HUGHES & O'CONNELL 115",
+        "style": "serif",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "HUGHES & O'CONNELL CAFE & RESTAURANT",
+        "style": "serif",
+        "place": "band",
+        "ground": "dark"
+      },
+      {
+        "text": "HOTEL",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "BAR-GRILL",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      },
+      {
+        "text": "STEAKS",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "grimy brick, dark soot under cornice",
+    "rooftop": "chimneys and a tall flagpole on roof"
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

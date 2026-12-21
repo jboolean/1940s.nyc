@@ -1,0 +1,168 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        100,
+        510
+      ],
+      "topRight": [
+        480,
+        235
+      ],
+      "bottomRight": [
+        578,
+        1030
+      ],
+      "bottomLeft": [
+        118,
+        1012
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark two-door sedan, parked",
+      "box": [
+        8,
+        1038,
+        138,
+        1195
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board 621-78M",
+      "box": [
+        165,
+        1092,
+        622,
+        1195
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "board pole held by hand",
+      "box": [
+        368,
+        1185,
+        442,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "box": [
+        108,
+        987,
+        302,
+        1092
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railings and areaway fence",
+      "box": [
+        598,
+        880,
+        985,
+        1095
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence and low balustrade",
+      "box": [
+        285,
+        910,
+        550,
+        1065
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "standing group of pedestrians",
+      "box": [
+        52,
+        955,
+        125,
+        1030
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "pedestrian standing near corner",
+      "box": [
+        8,
+        965,
+        30,
+        1015
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in roadway",
+      "box": [
+        385,
+        1080,
+        415,
+        1092
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched brick hoods, stone sills, projecting lintels on upper floors",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, mansard dormers at left",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [
+      {
+        "text": "85",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, darkened surface",
+    "rooftop": "tall brick chimney, mansard roof with dormers"
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

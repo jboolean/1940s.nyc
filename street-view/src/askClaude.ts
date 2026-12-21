@@ -1,0 +1,133 @@
+import { spawn } from 'node:child_process';
+import { appendFile } from 'node:fs/promises';
+import { text } from 'node:stream/consumers';
+import { z } from 'zod';
+import { usageLogFile } from './paths.ts';
+
+const ATTEMPTS = 2;
+
+type ClaudeResult = {
+  type: 'result';
+  is_error: boolean;
+  result: string;
+  duration_ms: number;
+  modelUsage: Record<string, unknown>;
+  usage: {
+    input_tokens: number;
+    cache_creation_input_tokens: number;
+    cache_read_input_tokens: number;
+    output_tokens: number;
+  };
+};
+
+/** The call itself was refused, for example at a usage limit. */
+export class CallRefusedError extends Error {}
+
+type Job<T> = {
+  model: string;
+  effort: string;
+  systemPrompt: string;
+  jpeg: Buffer;
+  context: string;
+  answer: z.ZodType<T>;
+  /** Written to the usage log with the tokens. */
+  log: { purpose: string; identifier: string; size: string | number };
+};
+
+/**
+ * One headless call with the image in the message. The model gets no tools,
+ * settings, project files or saved session, which keeps the overhead small.
+ */
+const call = async <T>({
+  model,
+  effort,
+  systemPrompt,
+  jpeg,
+  context,
+}: Job<T>): Promise<ClaudeResult> => {
+  const child = spawn(
+    'claude',
+    [
+      '--print',
+      '--verbose',
+      '--input-format=stream-json',
+      '--output-format=stream-json',
+      `--model=${model}`,
+      `--effort=${effort}`,
+      `--system-prompt=${systemPrompt}`,
+      '--tools=',
+      '--safe-mode',
+      '--strict-mcp-config',
+      '--disable-slash-commands',
+      '--no-session-persistence',
+    ],
+    { stdio: ['pipe', 'pipe', 'inherit'] }
+  );
+  const source = {
+    type: 'base64',
+    media_type: 'image/jpeg',
+    data: jpeg.toString('base64'),
+  };
+  child.stdin.end(
+    JSON.stringify({
+      type: 'user',
+      message: {
+        role: 'user',
+        content: [
+          { type: 'image', source },
+          { type: 'text', text: context },
+        ],
+      },
+    }) + '\n'
+  );
+  const output = await text(child.stdout);
+  const result = output
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as ClaudeResult | { type: 'other' })
+    .find((message) => message.type === 'result');
+  if (!result || result.is_error) {
+    throw new CallRefusedError(result?.result ?? 'claude returned no result');
+  }
+  return result;
+};
+
+const parseAnswer = <T>(answer: z.ZodType<T>, result: string) => {
+  try {
+    const json = result.slice(result.indexOf('{'), result.lastIndexOf('}') + 1);
+    return answer.safeParse(JSON.parse(json));
+  } catch {
+    return null;
+  }
+};
+
+/** Asks once more if the answer breaks the schema; null if both do. */
+export const askClaude = async <T>(job: Job<T>): Promise<T | null> => {
+  const { model, effort, answer, log } = job;
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
+    const { result, usage, duration_ms, modelUsage } = await call(job);
+    const parsed = parseAnswer(answer, result);
+    await appendFile(
+      usageLogFile,
+      JSON.stringify({
+        ...log,
+        model,
+        effort,
+        models: Object.keys(modelUsage),
+        attempt,
+        valid: parsed?.success ?? false,
+        input: usage.input_tokens,
+        cacheWrite: usage.cache_creation_input_tokens,
+        cacheRead: usage.cache_read_input_tokens,
+        output: usage.output_tokens,
+        seconds: Math.round(duration_ms / 1000),
+        at: new Date().toISOString(),
+      }) + '\n'
+    );
+    if (parsed?.success) return parsed.data;
+    console.error(
+      `${log.identifier}: invalid answer. ${parsed?.error ? z.prettifyError(parsed.error) : result}`
+    );
+  }
+  return null;
+};

@@ -1,0 +1,117 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        237,
+        412
+      ],
+      "topRight": [
+        410,
+        237
+      ],
+      "bottomRight": [
+        468,
+        1088
+      ],
+      "bottomLeft": [
+        290,
+        1085
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "obstacles": [
+    {
+      "what": "car",
+      "box": [
+        203,
+        1047,
+        333,
+        1130
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        100,
+        1050,
+        198,
+        1112
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        38,
+        1045,
+        105,
+        1082
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        540,
+        1040,
+        752,
+        1152
+      ]
+    },
+    {
+      "what": "car",
+      "box": [
+        288,
+        1095,
+        828,
+        1395
+      ]
+    },
+    {
+      "what": "lot-number board",
+      "box": [
+        168,
+        1163,
+        648,
+        1262
+      ]
+    },
+    {
+      "what": "board arrow",
+      "box": [
+        415,
+        1103,
+        468,
+        1168
+      ]
+    },
+    {
+      "what": "board stand",
+      "box": [
+        395,
+        1260,
+        418,
+        1470
+      ]
+    },
+    {
+      "what": "lamp post",
+      "box": [
+        78,
+        880,
+        105,
+        1070
+      ]
+    },
+    {
+      "what": "person",
+      "box": [
+        805,
+        1300,
+        975,
+        1480
+      ]
+    }
+  ]
+}

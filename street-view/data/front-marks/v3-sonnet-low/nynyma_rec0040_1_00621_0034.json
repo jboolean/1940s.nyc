@@ -1,0 +1,160 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        368,
+        258
+      ],
+      "topRight": [
+        985,
+        85
+      ],
+      "bottomRight": [
+        985,
+        830
+      ],
+      "bottomLeft": [
+        368,
+        826
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant on curb",
+      "box": [
+        186,
+        855,
+        232,
+        947
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-34 M",
+      "box": [
+        300,
+        880,
+        690,
+        955
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin tripod stand for board",
+      "box": [
+        475,
+        955,
+        610,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing at basement",
+      "box": [
+        3,
+        825,
+        200,
+        915
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark overcoat standing",
+      "box": [
+        654,
+        752,
+        686,
+        843
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "small hydrant on far curb",
+      "box": [
+        749,
+        805,
+        774,
+        849
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in roadway",
+      "box": [
+        640,
+        1320,
+        720,
+        1360
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Arched stone hoods, projecting lintels and sills on upper windows",
+    "shades": "some",
+    "cornice": "Heavy bracketed cornice over mansard with dormers",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "recessed door",
+      "show window",
+      "corner show window"
+    ],
+    "lettering": [
+      {
+        "text": "DANIEL REEVES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "DANIEL REEVES",
+        "style": "sans",
+        "place": "band",
+        "ground": "light"
+      },
+      {
+        "text": "19c",
+        "style": "other",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dark soot-stained brick",
+    "rooftop": "Slate mansard with arched dormers"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

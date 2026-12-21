@@ -1,0 +1,148 @@
+{
+  "fronts": [
+    {
+      "street": "Perry Street",
+      "kind": "street",
+      "topLeft": [
+        262,
+        262
+      ],
+      "topRight": [
+        612,
+        200
+      ],
+      "bottomRight": [
+        600,
+        1090
+      ],
+      "bottomLeft": [
+        255,
+        1000
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark sedan, chrome bumper, partial",
+      "box": [
+        0,
+        1210,
+        112,
+        1385
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "black lot-number board, white digits 622-62M",
+      "box": [
+        110,
+        1185,
+        580,
+        1300
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "board stand pole",
+      "box": [
+        326,
+        1285,
+        352,
+        1485
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person in fedora hat, top view",
+      "box": [
+        735,
+        1360,
+        975,
+        1485
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "ornate cast-iron area fence",
+      "box": [
+        500,
+        1090,
+        800,
+        1195
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "stone baluster balustrade with gate",
+      "box": [
+        255,
+        1065,
+        505,
+        1160
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence, left house",
+      "box": [
+        0,
+        1045,
+        110,
+        1105
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "white paper bag on pavement",
+      "box": [
+        250,
+        1118,
+        276,
+        1158
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods on top floor, bracketed cornices, stone sills, arched heads",
+    "shades": "most",
+    "cornice": "deep bracketed cornice with dentils and round medallions",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty stone, stained stucco, patched paint",
+    "rooftop": "brick chimney, penthouse structure, antenna"
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "overcast",
+    "shadows": null
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        218,
+        418
+      ],
+      "topRight": [
+        652,
+        212
+      ],
+      "bottomRight": [
+        654,
+        1088
+      ],
+      "bottomLeft": [
+        205,
+        1022
+      ],
+      "confidence": "medium"
+    },
+    {
+      "street": "Charles Street",
+      "kind": "side-wall",
+      "topLeft": [
+        652,
+        195
+      ],
+      "topRight": [
+        978,
+        352
+      ],
+      "bottomRight": [
+        978,
+        590
+      ],
+      "bottomLeft": [
+        654,
+        705
+      ],
+      "confidence": "low"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-27M",
+      "box": [
+        213,
+        1112,
+        670,
+        1205
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "assistant holding board, hand visible",
+      "box": [
+        440,
+        1310,
+        500,
+        1410
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan foreground",
+      "box": [
+        320,
+        1080,
+        978,
+        1500
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark hat, car window",
+      "box": [
+        845,
+        960,
+        978,
+        1200
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing in dark coat",
+      "box": [
+        845,
+        998,
+        885,
+        1085
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "street-sign",
+      "what": "fire zone no parking sign on pole",
+      "box": [
+        222,
+        1205,
+        268,
+        1450
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "two-wheeled gas pump cart",
+      "box": [
+        370,
+        1000,
+        430,
+        1068
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "two-wheeled cart with pump",
+      "box": [
+        310,
+        940,
+        368,
+        1060
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in long coat and hat",
+      "box": [
+        225,
+        958,
+        268,
+        1062
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "Esso pump on sidewalk",
+      "box": [
+        320,
+        940,
+        365,
+        1058
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "Esso hanging oval sign",
+      "box": [
+        258,
+        795,
+        372,
+        882
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "people by stoop",
+      "box": [
+        68,
+        955,
+        135,
+        1040
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "baby carriage",
+      "box": [
+        120,
+        985,
+        175,
+        1035
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "stone bollard at curb",
+      "box": [
+        592,
+        1048,
+        610,
+        1085
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "Stone lintels and sills, flat; multi-pane tall windows",
+    "shades": "none",
+    "cornice": "Brick corbel frieze with stepped crenellated parapet",
+    "fireEscape": null,
+    "shopfront": [
+      "door",
+      "show window",
+      "large garage door"
+    ],
+    "lettering": [
+      {
+        "text": "GARAGE",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "PERRY ABINGDON",
+        "style": "sans",
+        "place": "blade",
+        "ground": "dark"
+      },
+      {
+        "text": "Esso Colonial Dealer",
+        "style": "sans",
+        "place": "blade",
+        "ground": "light"
+      },
+      {
+        "text": "GARAGE",
+        "style": "sans",
+        "place": "window",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": "Dirty brick, soot staining",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

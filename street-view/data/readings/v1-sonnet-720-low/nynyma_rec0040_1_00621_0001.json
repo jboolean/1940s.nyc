@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 52,
+    "rightPercent": 84,
+    "why": "Pointer sits over right section of the one-story Sobol Bros gas station",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 1,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "none",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "garage",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SOBOL BROS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "ACCESSORIES Mobilubrication BATTERIES",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Mobilgas",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Mobiloil",
+        "place": "painted-on-wall"
+      }
+    ],
+    "wallMaterial": {
+      "value": "stucco",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "other": "Low one-story gas station with a wide sign band, open pump area in front, and tall blank brick wall of a neighbour behind."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "People in dark coats and a hat suggest cool weather."
+  }
+}

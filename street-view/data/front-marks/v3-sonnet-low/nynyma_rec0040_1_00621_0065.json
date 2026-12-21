@@ -1,0 +1,122 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        425,
+        185
+      ],
+      "topRight": [
+        610,
+        292
+      ],
+      "bottomRight": [
+        612,
+        880
+      ],
+      "bottomLeft": [
+        425,
+        868
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "dark four-door sedan, rear view",
+      "box": [
+        0,
+        695,
+        510,
+        1420
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-65 M",
+      "box": [
+        390,
+        925,
+        760,
+        1032
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for lot board",
+      "box": [
+        570,
+        1030,
+        650,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop and area railings",
+      "box": [
+        340,
+        800,
+        650,
+        945
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with stone posts",
+      "box": [
+        650,
+        830,
+        870,
+        925
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "tall iron fence at church",
+      "box": [
+        850,
+        830,
+        980,
+        900
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "curved bracketed hoods, projecting sills, arched door hood with carved pilasters",
+    "shades": "some",
+    "cornice": "heavy bracketed cornice with modillions and paneled frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dark soot on brick, worn stoop",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

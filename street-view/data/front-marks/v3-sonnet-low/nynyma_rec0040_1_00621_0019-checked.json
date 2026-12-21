@@ -1,0 +1,130 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        318,
+        245
+      ],
+      "topRight": [
+        488,
+        128
+      ],
+      "bottomRight": [
+        488,
+        915
+      ],
+      "bottomLeft": [
+        312,
+        893
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-19M on stand",
+      "box": [
+        235,
+        880,
+        640,
+        1470
+      ],
+      "side": "road",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "goods",
+      "what": "newspaper stand with magazines, Evening Journal",
+      "box": [
+        332,
+        818,
+        405,
+        925
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "wooden crate on sidewalk",
+      "box": [
+        120,
+        928,
+        157,
+        958
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "small light hydrant",
+      "box": [
+        207,
+        893,
+        220,
+        910
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "standing figure in dark coat",
+      "box": [
+        8,
+        845,
+        30,
+        892
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain stone lintels and sills on painted brick, shallow",
+    "shades": "some",
+    "cornice": "simple bracketed cornice, stepped parapet",
+    "fireEscape": {
+      "bays": [
+        1,
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4
+      ]
+    },
+    "shopfront": [
+      "recessed door",
+      "show window",
+      "newsstand opening"
+    ],
+    "lettering": [
+      {
+        "text": "Coca-Cola",
+        "style": "script",
+        "place": "blade",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "painted brick grimy, peeling paint",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "fronts": [
+    {
+      "street": "West 4 Street",
+      "kind": "street",
+      "topLeft": [
+        432,
+        150
+      ],
+      "topRight": [
+        650,
+        365
+      ],
+      "bottomRight": [
+        665,
+        858
+      ],
+      "bottomLeft": [
+        437,
+        905
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-59M",
+      "box": [
+        450,
+        918,
+        775,
+        1010
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for board",
+      "box": [
+        548,
+        1010,
+        720,
+        1485
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan rear view",
+      "box": [
+        765,
+        740,
+        982,
+        1085
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron area railing with newel posts",
+      "box": [
+        250,
+        835,
+        480,
+        935
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railing and fence",
+      "box": [
+        480,
+        820,
+        810,
+        915
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched and segmental heads with projecting sills, dormers with pediments",
+    "shades": "some",
+    "cornice": "bracketed mansard with dormers, slate roof",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "dirty brick, weathered stone-colored stucco",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

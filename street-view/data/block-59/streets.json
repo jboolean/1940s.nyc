@@ -1,0 +1,50 @@
+{
+  "source": "Street widths printed on the 1930 atlas: Dey 80 ft, Cortlandt 90 ft west of Washington and 70 ft east of it, Washington 50 ft, Greenwich 65 ft. West Street and the sidewalks are measured on it. `beside` names another street of the same part of the block, where one street has two widths.",
+  "streets": [
+    {
+      "name": "Dey Street",
+      "width": 24.4,
+      "sidewalk": 4.2,
+      "paving": "block",
+      "facing": "row"
+    },
+    {
+      "name": "Cortlandt Street",
+      "beside": "West Street",
+      "width": 27.4,
+      "sidewalk": 4.6,
+      "paving": "block",
+      "facing": "row"
+    },
+    {
+      "name": "Cortlandt Street",
+      "beside": "Greenwich Street",
+      "width": 21.3,
+      "sidewalk": 4.6,
+      "paving": "block",
+      "facing": "row"
+    },
+    {
+      "name": "Washington Street",
+      "width": 15.2,
+      "sidewalk": 3,
+      "paving": "block",
+      "facing": "row"
+    },
+    {
+      "name": "Greenwich Street",
+      "width": 19.8,
+      "sidewalk": 4,
+      "paving": "block",
+      "facing": "row",
+      "elevatedRailway": true
+    },
+    {
+      "name": "West Street",
+      "width": 70,
+      "sidewalk": 4.5,
+      "paving": "block",
+      "facing": "pier"
+    }
+  ]
+}

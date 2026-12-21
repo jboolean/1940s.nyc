@@ -1,0 +1,222 @@
+{
+  "fronts": [
+    {
+      "street": "West Street",
+      "kind": "street",
+      "topLeft": [
+        421,
+        768
+      ],
+      "topRight": [
+        641,
+        755
+      ],
+      "bottomRight": [
+        641,
+        1012
+      ],
+      "bottomLeft": [
+        421,
+        1002
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "car",
+      "what": "car fender and headlamp, foreground",
+      "box": [
+        20,
+        1125,
+        190,
+        1335
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "lot-number board 59-5 M on tripod stand",
+      "box": [
+        403,
+        998,
+        633,
+        1418
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in cobbles",
+      "box": [
+        298,
+        1362,
+        355,
+        1385
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "truck",
+      "what": "dark truck front, grille and wheel",
+      "box": [
+        886,
+        925,
+        1000,
+        1132
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        86,
+        985,
+        116,
+        1055
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "other",
+      "what": "short bollard post",
+      "box": [
+        62,
+        990,
+        76,
+        1053
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "short bollard post",
+      "box": [
+        116,
+        985,
+        138,
+        1056
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat and hat",
+      "box": [
+        573,
+        910,
+        618,
+        1022
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "tall pole, round Sunoco-style sign, arms",
+      "box": [
+        543,
+        560,
+        685,
+        1015
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "medium"
+    },
+    {
+      "type": "goods",
+      "what": "auto accessories display outside shop",
+      "box": [
+        622,
+        935,
+        692,
+        1028
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "gas-pump",
+      "what": "gasoline pump with round globe",
+      "box": [
+        240,
+        893,
+        275,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "gas-pump",
+      "what": "gasoline pump with round globe",
+      "box": [
+        285,
+        892,
+        318,
+        1000
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "person at left edge",
+      "box": [
+        20,
+        900,
+        42,
+        990
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": null,
+    "shades": "none",
+    "cornice": "plain brick parapet with simple stringcourse",
+    "fireEscape": null,
+    "shopfront": [
+      "wide garage door"
+    ],
+    "lettering": [
+      {
+        "text": "119",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "dirty brick, dark worn garage door",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the camera"
+  }
+}

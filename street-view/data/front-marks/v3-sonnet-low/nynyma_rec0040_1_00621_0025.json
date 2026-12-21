@@ -1,0 +1,159 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        240,
+        570
+      ],
+      "topRight": [
+        690,
+        400
+      ],
+      "bottomRight": [
+        700,
+        895
+      ],
+      "bottomLeft": [
+        243,
+        893
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot number board 621-25 M",
+      "box": [
+        312,
+        900,
+        706,
+        990
+      ],
+      "side": null,
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "thin stand tripod",
+      "box": [
+        420,
+        975,
+        645,
+        1478
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "assistant's hand and sleeve holding board",
+      "box": [
+        705,
+        610,
+        978,
+        975
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "black iron area railing",
+      "box": [
+        598,
+        790,
+        730,
+        885
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "black iron railing along stoop",
+      "box": [
+        770,
+        790,
+        978,
+        945
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "pushcart",
+      "what": "two-wheeled hand cart",
+      "box": [
+        65,
+        845,
+        137,
+        895
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "standing pedestrian, dark clothes",
+      "box": [
+        20,
+        820,
+        45,
+        892
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "hydrant",
+      "what": "small hydrant near garage",
+      "box": [
+        218,
+        865,
+        247,
+        897
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain painted band around door; no hoods, simple stepped parapet frame",
+    "shades": "none",
+    "cornice": "stepped parapet with raised coping and panel recesses",
+    "fireEscape": null,
+    "shopfront": [
+      "narrow door",
+      "wide garage opening",
+      "recessed door"
+    ],
+    "lettering": [
+      {
+        "text": "WHOLESALE GROCERS",
+        "style": "sans",
+        "place": "panel",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": "stucco patched and stained, weathered",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

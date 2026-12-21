@@ -1,0 +1,187 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        403,
+        226
+      ],
+      "topRight": [
+        558,
+        336
+      ],
+      "bottomRight": [
+        558,
+        912
+      ],
+      "bottomLeft": [
+        403,
+        882
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "person",
+      "what": "man in fedora and dark coat",
+      "box": [
+        860,
+        565,
+        1000,
+        1500
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant with chain",
+      "box": [
+        735,
+        1020,
+        835,
+        1270
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "lot number board 621-67M",
+      "box": [
+        277,
+        940,
+        640,
+        1022
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "board",
+      "what": "tripod stand for board",
+      "box": [
+        425,
+        1020,
+        540,
+        1480
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in road",
+      "box": [
+        130,
+        1080,
+        265,
+        1107
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "grate",
+      "what": "square cover in road",
+      "box": [
+        303,
+        1195,
+        420,
+        1230
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark car, partly hidden",
+      "box": [
+        865,
+        905,
+        945,
+        1003
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "woman in dark coat standing",
+      "box": [
+        236,
+        820,
+        286,
+        962
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron fence with posts, front yard",
+      "box": [
+        408,
+        800,
+        622,
+        922
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron stoop railing and gate",
+      "box": [
+        5,
+        760,
+        230,
+        950
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "stoop railings, distant houses",
+      "box": [
+        590,
+        785,
+        870,
+        920
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "plain brick, stone lintels and sills, simple bracketed hoods on parlor floor",
+    "shades": "some",
+    "cornice": "bracketed cornice with dentils, sloping down with street",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "soot-darkened brick, shaded in shadow",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

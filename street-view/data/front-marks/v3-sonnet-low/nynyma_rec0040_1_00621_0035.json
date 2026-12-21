@@ -1,0 +1,145 @@
+{
+  "fronts": [
+    {
+      "street": "Bleecker Street",
+      "kind": "street",
+      "topLeft": [
+        372,
+        365
+      ],
+      "topRight": [
+        558,
+        292
+      ],
+      "bottomRight": [
+        580,
+        935
+      ],
+      "bottomLeft": [
+        376,
+        918
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "black lot-number board 621-35M on stand",
+      "box": [
+        220,
+        925,
+        650,
+        1480
+      ],
+      "side": null,
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark van truck, Thomas Ward sign",
+      "box": [
+        198,
+        823,
+        398,
+        962
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "truck",
+      "what": "dark delivery truck, John J. Felin",
+      "box": [
+        10,
+        855,
+        150,
+        985
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "man in light trousers standing",
+      "box": [
+        128,
+        890,
+        160,
+        975
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in roadway",
+      "box": [
+        670,
+        1022,
+        720,
+        1042
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "wooden crate on sidewalk",
+      "box": [
+        418,
+        925,
+        472,
+        948
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "other",
+      "what": "wooden plank at curb",
+      "box": [
+        0,
+        1048,
+        96,
+        1082
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "arched hoods with projecting sills, painted light",
+    "shades": "some",
+    "cornice": "bracketed projecting cornice, modest brackets",
+    "fireEscape": {
+      "bays": [
+        2
+      ],
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "shopfront": [],
+    "lettering": [],
+    "awnings": false,
+    "wear": "painted brick, grimy, some peeling",
+    "rooftop": null
+  },
+  "scene": {
+    "road": "asphalt over block",
+    "sidewalk": "concrete",
+    "light": "overcast",
+    "shadows": null
+  }
+}

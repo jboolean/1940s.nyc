@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 14,
+    "rightPercent": 84,
+    "why": "Corner hotel building at the pointer, Hughes & O'Connell storefront, cornice from edge to edge",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 4,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": 7,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": 2,
+      "confidence": "medium"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "high"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "HUGHES & O'CONNELL",
+        "place": "over-storefront"
+      },
+      {
+        "text": "115",
+        "place": "over-storefront"
+      },
+      {
+        "text": "HOTEL",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Corner building with a vertical HOTEL sign on the corner and a fire escape with balconies on the short street front; a metal canopy runs over the storefront."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Cobblestone street, a bus and a parked car, and a photographer in a heavy coat and hat."
+  }
+}
