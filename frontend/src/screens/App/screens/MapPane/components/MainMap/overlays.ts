@@ -14,7 +14,6 @@ const LAYER_IDS = [
   'atlas-1916',
   'atlas-1930',
   'atlas-1956',
-  'nyc-label',
   'lot-label',
   'block-label',
 ] as const;
@@ -55,9 +54,9 @@ const overlaysToLayers: { [overlay in OverlayId]: LayerId[] } = {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return
     return [...this['arial-1951']];
   },
-  'arial-1924': ['arial-1924', 'nyc-label'],
-  'arial-1951': ['arial-1951', 'nyc-label'],
-  district: ['district-1937', 'nyc-label'],
+  'arial-1924': ['arial-1924'],
+  'arial-1951': ['arial-1951'],
+  district: ['district-1937'],
   'atlas-1916': ['atlas-1916'],
   'atlas-1930': ['atlas-1930'],
   'atlas-1956': ['atlas-1956'],
@@ -109,19 +108,16 @@ export const installLayers = (
       bounds: MANHATTAN,
     },
     {
-      url: 'https://maps.nyc.gov/xyz/1.0.0/photo/1924/{z}/{x}/{y}.png8',
+      url: 'https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/Ortho_1924_Mosaic/MapServer/tile/{z}/{y}/{x}',
       targetId: 'arial-1924',
       attribution: '[1924] ' + NYC_ATTRIBUTION,
+      maxzoom: 18,
     },
     {
-      url: 'https://maps.nyc.gov/xyz/1.0.0/photo/1951/{z}/{x}/{y}.png8',
+      url: 'https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_1951/MapServer/tile/{z}/{y}/{x}',
       targetId: 'arial-1951',
       attribution: '[1951] ' + NYC_ATTRIBUTION,
-    },
-    {
-      url: 'https://maps.nyc.gov/xyz/1.0.0/carto/label-lt/{z}/{x}/{y}.png8',
-      targetId: 'nyc-label',
-      attribution: NYC_ATTRIBUTION,
+      maxzoom: 18,
     },
   ].forEach((mapSpec) => {
     map.addSource(mapSpec.targetId, {
