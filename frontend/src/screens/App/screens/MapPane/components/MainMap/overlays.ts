@@ -116,15 +116,17 @@ export const installLayers = (
       bounds: MANHATTAN,
     },
     {
-      url: 'https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/Ortho_1924_Mosaic/MapServer/tile/{z}/{y}/{x}',
+      url: 'https://maptiles.1940s.nyc/aerial-1924/{z}/{x}/{y}.webp',
       targetId: 'arial-1924',
       attribution: '[1924] ' + NYC_ATTRIBUTION,
+      minzoom: 8,
       maxzoom: 18,
     },
     {
-      url: 'https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_1951/MapServer/tile/{z}/{y}/{x}',
+      url: 'https://maptiles.1940s.nyc/aerial-1951/{z}/{x}/{y}.webp',
       targetId: 'arial-1951',
       attribution: '[1951] ' + NYC_ATTRIBUTION,
+      minzoom: 8,
       maxzoom: 18,
     },
   ].forEach((mapSpec) => {
@@ -136,6 +138,7 @@ export const installLayers = (
       ...(mapSpec.bounds
         ? { bounds: mapSpec.bounds as [number, number, number, number] }
         : {}),
+      ...(mapSpec.minzoom ? { minzoom: mapSpec.minzoom } : {}),
       ...(mapSpec.maxzoom ? { maxzoom: mapSpec.maxzoom } : {}),
     });
 
