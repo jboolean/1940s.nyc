@@ -18,6 +18,10 @@ const LAYER_IDS = [
   'block-label',
 ] as const;
 
+const AERIAL_LAYER_IDS: readonly string[] = ['arial-1924', 'arial-1951'];
+
+const LOWEST_STREET_NAME_LAYER = 'roads_labels_minor';
+
 type LayerId = typeof LAYER_IDS[number];
 export type OverlayId =
   | 'default-map'
@@ -82,6 +86,10 @@ export const installLayers = (
     fadeOverlays?: boolean;
   } = {}
 ): void => {
+  const aerialBeforeLayer = map.getLayer(LOWEST_STREET_NAME_LAYER)
+    ? LOWEST_STREET_NAME_LAYER
+    : photoLayer;
+
   [
     {
       url: 'https://nypl-tiles.1940s.nyc/1067/{z}/{x}/{y}.png',
@@ -140,7 +148,9 @@ export const installLayers = (
           visibility: 'none',
         },
       },
-      photoLayer
+      AERIAL_LAYER_IDS.includes(mapSpec.targetId)
+        ? aerialBeforeLayer
+        : photoLayer
     );
   });
 
@@ -173,6 +183,11 @@ export const setOverlay = (
     overlayIds,
     (overlayId) => overlaysToLayers[overlayId]
   );
+  map.setGlobalStateProperty(
+    'aerial',
+    visibleLayers.some((layerId) => AERIAL_LAYER_IDS.includes(layerId))
+  );
+
   const mapBounds = map.getBounds();
 
   // Convert the map bounds into a Turf polygon
