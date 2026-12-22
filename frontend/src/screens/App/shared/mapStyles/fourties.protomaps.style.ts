@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type {
+  ExpressionSpecification,
   StyleSpecification,
   VectorSourceSpecification,
 } from 'maplibre-gl';
@@ -8,6 +9,13 @@ function getOnce<T>(fn: () => Promise<T>): () => Promise<T> {
   let p: Promise<T> | null = null;
   return () => (p ??= fn());
 }
+
+const HIDDEN_ON_AERIAL: ExpressionSpecification = [
+  'case',
+  ['global-state', 'aerial'],
+  'none',
+  'visible',
+];
 
 export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
   // Without the version file the photo dots cannot be located, but the base map still works.
@@ -27,6 +35,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
   return {
     version: 8,
     metadata: { 'maputnik:renderer': 'mlgljs' },
+    state: { aerial: { default: false } },
     sources: {
       protomaps: {
         type: 'vector',
@@ -2480,9 +2489,19 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
           'text-size': 9,
         },
         paint: {
-          'text-color': '#0b1804',
-          'text-halo-color': '#ffffff',
-          'text-halo-width': 0,
+          'text-color': [
+            'case',
+            ['global-state', 'aerial'],
+            '#ffffff',
+            '#0b1804',
+          ],
+          'text-halo-color': [
+            'case',
+            ['global-state', 'aerial'],
+            '#000000',
+            '#ffffff',
+          ],
+          'text-halo-width': ['case', ['global-state', 'aerial'], 1.5, 0],
         },
       },
       {
@@ -2492,6 +2511,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
         'source-layer': 'water',
         filter: ['in', 'kind', 'sea', 'ocean', 'bay', 'strait', 'fjord'],
         layout: {
+          visibility: HIDDEN_ON_AERIAL,
           'text-font': ['News Gothic Std Oblique'],
           'text-field': [
             'case',
@@ -3097,7 +3117,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
           ],
           'text-letter-spacing': 0.1,
           'text-max-width': 8,
-          visibility: 'visible',
+          visibility: HIDDEN_ON_AERIAL,
         },
         paint: {
           'text-color': '#2f2927',
@@ -3113,6 +3133,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
         'source-layer': 'water',
         filter: ['in', 'kind', 'lake', 'water'],
         layout: {
+          visibility: HIDDEN_ON_AERIAL,
           'text-font': ['Spectral SC Light'],
           'text-field': [
             'case',
@@ -3775,9 +3796,19 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
           'text-letter-spacing': 0.3,
         },
         paint: {
-          'text-color': '#0b1804',
-          'text-halo-color': '#ffffff',
-          'text-halo-width': 0,
+          'text-color': [
+            'case',
+            ['global-state', 'aerial'],
+            '#ffffff',
+            '#0b1804',
+          ],
+          'text-halo-color': [
+            'case',
+            ['global-state', 'aerial'],
+            '#000000',
+            '#ffffff',
+          ],
+          'text-halo-width': ['case', ['global-state', 'aerial'], 1.5, 0],
         },
       },
       {
@@ -4504,7 +4535,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
             16,
           ],
           'text-transform': 'uppercase',
-          visibility: 'visible',
+          visibility: HIDDEN_ON_AERIAL,
         },
         paint: {
           'text-color': '#0b1804',
@@ -4519,6 +4550,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
         'source-layer': 'places',
         filter: ['==', 'kind', 'region'],
         layout: {
+          visibility: HIDDEN_ON_AERIAL,
           'symbol-sort-key': ['get', 'sort_key'],
           'text-field': [
             'step',
@@ -5200,7 +5232,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
             ['literal', ['center']],
           ],
           'text-radial-offset': 0.3,
-          visibility: 'visible',
+          visibility: HIDDEN_ON_AERIAL,
         },
         paint: {
           'text-color': '#0b1804',
@@ -5580,7 +5612,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
             ['literal', ['center']],
           ],
           'text-radial-offset': 0.3,
-          visibility: 'visible',
+          visibility: HIDDEN_ON_AERIAL,
         },
         paint: {
           'text-color': '#0b1804',
@@ -5595,6 +5627,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
         'source-layer': 'places',
         filter: ['==', 'kind', 'country'],
         layout: {
+          visibility: HIDDEN_ON_AERIAL,
           'symbol-sort-key': [
             'case',
             ['has', 'sort_key'],
