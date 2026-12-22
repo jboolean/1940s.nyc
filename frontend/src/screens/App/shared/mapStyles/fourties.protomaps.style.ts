@@ -2,6 +2,7 @@ import axios from 'axios';
 import type {
   ExpressionSpecification,
   StyleSpecification,
+  SymbolLayerSpecification,
   VectorSourceSpecification,
 } from 'maplibre-gl';
 
@@ -16,6 +17,12 @@ const HIDDEN_ON_AERIAL: ExpressionSpecification = [
   'none',
   'visible',
 ];
+
+const ROAD_LABEL_PAINT: SymbolLayerSpecification['paint'] = {
+  'text-color': ['case', ['global-state', 'aerial'], '#ffffff', '#0b1804'],
+  'text-halo-color': ['case', ['global-state', 'aerial'], '#000000', '#ffffff'],
+  'text-halo-width': ['case', ['global-state', 'aerial'], 1.5, 0],
+};
 
 export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
   // Without the version file the photo dots cannot be located, but the base map still works.
@@ -2488,21 +2495,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
           'text-letter-spacing': 0.2,
           'text-size': 9,
         },
-        paint: {
-          'text-color': [
-            'case',
-            ['global-state', 'aerial'],
-            '#ffffff',
-            '#0b1804',
-          ],
-          'text-halo-color': [
-            'case',
-            ['global-state', 'aerial'],
-            '#000000',
-            '#ffffff',
-          ],
-          'text-halo-width': ['case', ['global-state', 'aerial'], 1.5, 0],
-        },
+        paint: ROAD_LABEL_PAINT,
       },
       {
         id: 'water_label_ocean',
@@ -3795,21 +3788,7 @@ export const getStyle: () => Promise<StyleSpecification> = getOnce(async () => {
           'text-transform': 'uppercase',
           'text-letter-spacing': 0.3,
         },
-        paint: {
-          'text-color': [
-            'case',
-            ['global-state', 'aerial'],
-            '#ffffff',
-            '#0b1804',
-          ],
-          'text-halo-color': [
-            'case',
-            ['global-state', 'aerial'],
-            '#000000',
-            '#ffffff',
-          ],
-          'text-halo-width': ['case', ['global-state', 'aerial'], 1.5, 0],
-        },
+        paint: ROAD_LABEL_PAINT,
       },
       {
         id: 'pois',
