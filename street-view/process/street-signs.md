@@ -15,7 +15,7 @@ Tall lampposts had the humpback signs: [Forgotten New York](https://forgotten-ny
 - Each corner has a pair at right angles (same source). Our photos show one plate for each lamp; the other could be edge-on.
 - The arrow's shape, block capitals and rivets follow a photo by Weegee of two of them, sent by the owner (`weegee-one-way` in `data/sources.json`). The rivets sit in pairs beside the pole; how many a real one had is not certain.
 - On a lamp the arrow hangs from the name sign on two iron straps and clears the pole (lots 10 and 39). On the short post its middle is bolted across the pole; the bands that hold it there are assumed.
-- No two hang alike. The owner looked at many pictures: signs were turned on their poles, crooked and bent. Each gets its own small turn and tilt, and about one arrow in three is bent. The amounts are guesses.
+- No two hang alike. The owner looked at many pictures: signs were turned on their poles, crooked and bent. Each gets its own small turn and tilt, and about one arrow in three is bent, in a smooth curve along its length, never folded across. The amounts are guesses.
 - A one-way arrow of the Police Department goes up only where a photo shows the way of traffic. Today's directions are no evidence.
 
 ## For a new block

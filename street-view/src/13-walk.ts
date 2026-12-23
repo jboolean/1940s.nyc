@@ -7,6 +7,7 @@ import path from 'node:path';
 import type { PerspectiveCamera } from 'three';
 import { findPlaces, isClear, solidsOf } from '../viewer/places.ts';
 import { readJson } from './block.ts';
+import { heightOn } from './ground.ts';
 import { openViewer } from './browser.ts';
 import { PHOTO_DIR, sceneFile } from './paths.ts';
 import type { PlanPoint } from './planMath.ts';
@@ -185,6 +186,7 @@ const testSteps = async () => {
 
 /** Clicks the ground where a place to stand is drawn. */
 const testGroundClick = async (scene: Scene) => {
+  const heightAt = heightOn(scene.ground);
   const places = findPlaces(scene);
   let tried = 0;
   for (let quarter = 0; quarter < 4; quarter += 1) {
@@ -193,12 +195,15 @@ const testGroundClick = async (scene: Scene) => {
       .filter((place) => apart(place, from) > 5 && apart(place, from) < 25)
       .toSorted((one, other) => apart(one, from) - apart(other, from));
     for (const place of near) {
-      const [x, y, depth] = await page.evaluate(([placeX, placeZ]) => {
-        const camera = window.testCamera;
-        const point = camera.position.clone().set(placeX!, 0, placeZ!);
-        const { x, y, z } = point.project(camera);
-        return [x, y, z] as const;
-      }, place);
+      const [x, y, depth] = await page.evaluate(
+        ([placeX, ground, placeZ]) => {
+          const camera = window.testCamera;
+          const point = camera.position.clone().set(placeX!, ground!, placeZ!);
+          const { x, y, z } = point.project(camera);
+          return [x, y, z] as const;
+        },
+        [place[0], heightAt(...place), place[1]]
+      );
       if (Math.abs(x) > 0.9 || Math.abs(y) > 0.9 || depth > 1) continue;
       tried += 1;
       await page.mouse.click(((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT);

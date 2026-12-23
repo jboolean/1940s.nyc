@@ -57,15 +57,15 @@ Each step takes a Manhattan tax block number. Run them in order.
 
 To place the street objects again without step 9, run `node src/place-objects.ts 621`. `node src/objects-db.ts` shows what is wanted; see [process/objects-wanted.md](process/objects-wanted.md).
 
-After every step 9, run `node src/check-scene.ts` and `node src/check-speed.ts`. Each exits 1 on a problem.
+After every step 9, run `node src/check-scene.ts`. It takes seconds and exits 1 on a problem.
 
 Step 4 usually fails the first time on a new block. It lists the lots that need tracing. Follow [process/trace-atlas.md](process/trace-atlas.md), then run it again.
 
-Before step 7, write `corrections.json` for the block, and before step 9 `streets.json` and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
+Before step 7, write `corrections.json` for the block, and before step 9 `streets.json`, sometimes `heights.json` ([process/lay-out-streets.md](process/lay-out-streets.md)), and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
 
 Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far.
 
-After any change to what the viewer draws, run `node src/check-speed.ts`. [process/keep-it-fast.md](process/keep-it-fast.md) has the limits and what to do above them.
+`node src/check-speed.ts` is slow and heavy. Run it once when a block is finished, or after a change that adds a lot to draw, not after every change. [process/keep-it-fast.md](process/keep-it-fast.md) has the limits and what to do above them.
 
 ## If a run stops
 
@@ -119,8 +119,7 @@ Next:
 5. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
 6. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
 7. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-8. Give the ground its slope, if the owner wants it. It is flat now. The city's [elevation points](https://data.cityofnewyork.us/d/9uxf-ng6q) give 48 ground heights around block 621, from 19 ft in the west to 28 ft in the east; the footprints carry a height for each building too. Around block 59 they are of today, after the World Trade Center was built, so an old map must give the heights there.
-9. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
+8. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
 ## Files
 
@@ -133,6 +132,7 @@ Next:
 | `data/block-N/records/LOT.json`            | one building record; the format is `BuildingRecord` in `src/schema.ts`    |
 | `data/block-N/corrections.json`            | facts about single lots that the sources get wrong, each with a reason    |
 | `data/block-N/streets.json`                | street widths, paving and what stands opposite                            |
+| `data/block-N/heights.json`                | street heights from the 1930 atlas, only where the ground has changed     |
 | `data/block-N/fronts/LOT.json`             | a measured front: camera position, edges, windows, signs                  |
 | `data/block-N/scene.json`                  | what the browser loads                                                    |
 | `data/front-marks/`, `data/front-layouts/` | raw answers from step 8                                                   |

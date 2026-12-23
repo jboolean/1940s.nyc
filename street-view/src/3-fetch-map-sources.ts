@@ -18,6 +18,8 @@ import type { Photo } from './types.ts';
 const ATLAS = 'manhattan-atlas-1930';
 /** Reaches the surrounding streets, since photo points sit inside their lots. */
 const MARGIN_METERS = 60;
+/** About 100 m. */
+const BEYOND_DEGREES = 0.001;
 
 const block = blockFromArgs();
 const photos = await readJson<Photo[]>(photosFile(block));
@@ -80,16 +82,26 @@ console.log(
 
 async function fetchCityData() {
   const area = `${north}, ${west}, ${south}, ${east}`;
+  // The ground is seen from further off than the houses are built.
+  const around = [
+    north + BEYOND_DEGREES,
+    west - BEYOND_DEGREES,
+    south - BEYOND_DEGREES,
+    east + BEYOND_DEGREES,
+  ].join(', ');
   const queries = {
     footprints: `https://data.cityofnewyork.us/resource/5zhs-2jue.geojson?${new URLSearchParams(
       { $where: `within_box(the_geom, ${area})`, $limit: '5000' }
+    )}`,
+    heights: `https://data.cityofnewyork.us/resource/9uxf-ng6q.geojson?${new URLSearchParams(
+      { $where: `within_box(the_geom, ${around})`, $limit: '20000' }
     )}`,
     pluto: `https://data.cityofnewyork.us/resource/64uk-42ks.json?${new URLSearchParams(
       { borough: 'MN', block: String(block), $limit: '5000' }
     )}`,
   };
   let count = 0;
-  for (const dataset of ['footprints', 'pluto'] as const) {
+  for (const dataset of ['footprints', 'heights', 'pluto'] as const) {
     if (await fetchOnce(queries[dataset], cityDataFile(block, dataset))) {
       count += 1;
     }

@@ -46,6 +46,7 @@ import {
   type Projections,
   withRoofLine,
 } from './photoFront.ts';
+import { layGround } from './layGround.ts';
 import { rowTones, type HouseInRow } from './rowTone.ts';
 import { clearCameras } from './photoCamera.ts';
 import { secondFaces, turnsAway } from './secondFace.ts';
@@ -1028,6 +1029,7 @@ const dressRow = (houses: HouseInRow[], fromBlock: number) =>
 
 const scene: Scene = {
   block,
+  ground: await layGround(block),
   parts: [],
   streets: [],
   buildings: [],

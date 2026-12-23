@@ -11,10 +11,11 @@ No model reads anything for this job. It is code, plus the few facts in `data/bl
 | Street sides of each part of the block                                                 | step 4 outlines, through `src/buildings.ts`                      |
 | Width between building lines, sidewalk, paving, what faces the block, elevated railway | the 1930 atlas, written by hand into `data/block-N/streets.json` |
 | Outlines and heights across the street                                                 | the city's footprints (`facing: footprints`)                     |
+| Heights of the ground                                                                  | the city's elevation points, from step 3, or `heights.json`      |
 
 ## Outputs
 
-`streets`, `parts` and `masses` in `data/block-N/scene.json`. The viewer draws them with `viewer/street.ts`, `ground.ts`, `bodies.ts`, `places.ts` and `light.ts`.
+`ground`, `streets`, `parts` and `masses` in `data/block-N/scene.json`. The viewer draws them with `viewer/street.ts`, `ground.ts`, `bodies.ts`, `places.ts` and `light.ts`.
 
 ## Steps and commands
 
@@ -33,6 +34,7 @@ Run in `street-view/`, with `STREET_VIEW_STORE` set.
 | It prints                                                       | What it usually means                                                                                                                                                                               |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `building … covers … of X Street`                               | the width of X in `streets.json` is more than the gap between the outlines. Lower it, and say so in `source`                                                                                        |
+| `… is too steep` / `stands … m off the sidewalk`                | a wrong height, or a building on a real hill that needs a stepped foot                                                                                                                              |
 | `mass at … covers … of X Street`                                | invented houses were not filtered; every list of masses must pass through `clearOfRoads` (`src/masses.ts`)                                                                                          |
 | `the place at … cannot be walked to`                            | something stands across a road                                                                                                                                                                      |
 | `… is in a wall` / `in the road`                                | a street object was placed wrongly (`src/streetItems.ts`)                                                                                                                                           |
@@ -62,6 +64,16 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 - Bare side walls are always brick, whatever the front is made of. They are built in 1.6 m squares and shaded unevenly: broad damp and soot, runs from the roof, dirt at the foot. This breaks up the repeat of the brick.
 - One sun, low in the west-south-west, from a photographed sky. A warm bounce light stands in for what the street and the walls opposite throw back.
 
+## How the ground slopes
+
+Step 9 lays the ground (`src/layGround.ts`) as a grid of heights, 10 m apart. `node src/lay-ground.ts N` does this alone on a finished block.
+
+- Usual case: the city's [elevation points](https://data.cityofnewyork.us/d/9uxf-ng6q), which step 3 fetches. Nothing to do by hand. A smooth sheet is laid through the spots on the ground; it prints how far it passes them by. Over 0.5 m, look for a wrong spot.
+- **Check whether the ground is still that of 1940.** The 1930 atlas prints the height of the street at many crossings, in feet and inches (`23.11` is 23 feet 11 inches). Compare three or four with the city's points. On block 621 they agree within about 2 feet. On block 59 today's ground is 5 to 10 feet higher, since the World Trade Center was built.
+- If they differ by more than 3 feet, write `data/block-N/heights.json` from the atlas. Copy the one of block 59. Mark points that you add yourself `assumed`. Where that file exists, the city's points are not used.
+
+Streets, sidewalks, painted wear, the elevated railway and the dark walls in slots bend with the ground (`ALONG_GROUND` in `viewer/still.ts`). Each building stands level, at the height of the street before the middle of its fronts. Its foundation shows where the street falls away (`viewer/footing.ts`). Street objects stand at the height of their own spot. In the address, `eye` and `toward` count from the ground below each.
+
 ## What was tried
 
 - Rows of houses continued from every street side with only a check against other outlines. They were laid across other streets, mostly by one part of the block over the next; the camera stood between walls.
@@ -83,8 +95,9 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 - The streets are straight lines. The footprints beyond a West Village block are not, so a far house may be dropped where the drawn road runs a little wrong.
 - Street widths are one figure for a whole side.
 - The check tests places and outlines, not looks. It does not see stoops of the far side reaching into a sidewalk, or the railway's columns.
+- A shop or door at the low end of a wide building stands a step above the sidewalk. In 1940 floors often followed the slope.
 - Pier numbers are invented; the 1930 atlas picture stops short of the piers. See [draw-fronts.md](draw-fronts.md).
-- West Street is 60 m from the block to the bulkhead line on the atlas. A road over 40 m wide gets a darker paved middle, flagged crossings at its ends and wet patches (`viewer/river.ts`), and lamps every 18 m. No rails, crates or barrels: none shows in the photos. Vehicles are not drawn yet.
+- West Street is 60 m from the block to the bulkhead line on the atlas. A road over 40 m wide gets a darker paved middle, and flagged crossings at its ends (`viewer/river.ts`), and lamps every 18 m. No rails, crates or barrels: none shows in the photos. Vehicles are not drawn yet.
 - The sun stands at 38 degrees, higher than in January, or the side streets would lie in shade all day.
 
 ## Tokens

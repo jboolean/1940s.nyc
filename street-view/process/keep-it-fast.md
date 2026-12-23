@@ -1,6 +1,6 @@
 # Job: keep the viewer fast
 
-Keeps every view of a block light enough for an ordinary laptop. Run it after a new block is built, and after any change to what the viewer draws.
+Keeps every view of a block light enough for an ordinary laptop. Run it once when a block is finished, or after a change that adds a lot to draw. Not after small changes: it is slow and heavy, and the owner asked for fewer runs.
 
 No model reads anything for this job. The check is code. The work was done by Claude Opus 5.6 working as an agent.
 
@@ -20,7 +20,7 @@ Counts on the screen, and exit code 1 above a limit. Nothing is saved.
 
 Run in `street-view/`, with `STREET_VIEW_STORE` set.
 
-1. `node src/check-speed.ts 59 621` (about a minute a block)
+1. `node src/check-speed.ts 59 621` (2 to 5 minutes a block without a GPU)
 2. `node src/12-take-views.ts N`, into a folder of its own (`STREET_VIEW_VIEWS`), before and after a change. Compare them side by side.
 3. `node src/13-walk.ts N`. It proves that clicks still find their building and that `F` and `B` still work.
 
@@ -68,6 +68,7 @@ New static things need nothing special: add them to a `Part` in `viewer/main.ts`
 
 ## Known mistakes
 
+- Not counted since the ground got its slopes, which cut roads and sidewalks into more triangles and add a foundation to each building.
 - Block 621 is near both limits. A denser block, or cars, will need far rows of simpler houses.
 - Cars are not drawn yet and are not in these counts.
 - Frame times have not been measured on a laptop. The limits are guesses. The owner's MacBook M1 runs both blocks smoothly, so on December 23, 2026 the limit for triangles was doubled to 4 million. Frame times on real computers should replace it.

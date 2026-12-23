@@ -171,6 +171,7 @@ export const litPhoto = (
     shader.uniforms.corner = { value: surroundings.corner };
     shader.uniforms.along = { value: surroundings.along };
     shader.uniforms.wallHeight = { value: surroundings.height };
+    shader.uniforms.wallBase = surroundings.base;
     if (grain) {
       shader.uniforms.grain = { value: grain.map };
       shader.uniforms.grainScale = {
@@ -190,6 +191,7 @@ export const litPhoto = (
         uniform vec2 corner;
         uniform vec2 along;
         uniform float wallHeight;
+        uniform float wallBase;
         float lumaOf(vec3 color) {
           return dot(color, vec3(0.2126, 0.7152, 0.0722));
         }
@@ -235,7 +237,7 @@ export const litPhoto = (
         vec3 place = cameraPosition + (vec4(-vViewPosition, 0.0) * viewMatrix).xyz;
         vec2 spot = clamp(vec2(
           dot(place.xz - corner, along) / dot(along, along),
-          place.y / wallHeight
+          (place.y - wallBase) / wallHeight
         ), 0.0, 1.0);
         vec3 fill = mix(
           mix(around[0], around[1], spot.x),

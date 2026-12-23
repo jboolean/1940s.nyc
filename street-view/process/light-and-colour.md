@@ -46,7 +46,7 @@ The better way is to take the photo's own light out first, as far as possible: e
 - In black and white, sunlit walls are the same before and after. Only shade may be deeper.
 - On a white wall no large area has equal red, green and blue. The sunlit side is warmer than the shaded side of the same building.
 - No wall looks painted yellow or blue. If someone names the tint at first sight, it is too strong.
-- `node src/check-speed.ts` still passes.
+- `node src/check-speed.ts` passes at the end of the block.
 
 Test views: 90 Cortlandt Street (block 59, lot 1), white, with a sunlit and a shaded face: `block=59&eye=-88,1.7,10&toward=-64,6.5,-1&fov=62` and `block=59&eye=-70,1.7,14&toward=-50,5,4&fov=62`.
 

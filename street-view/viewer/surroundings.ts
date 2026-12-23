@@ -21,6 +21,8 @@ export type Surroundings = {
   corner: Vector2;
   along: Vector2;
   height: number;
+  /** How high its foot stands. */
+  base: { value: number };
 };
 
 /** Pixels each way. Only the average counts. */
@@ -43,6 +45,7 @@ export const surroundingsOf = ({ left, right, height }: Wall): Surroundings => {
     corner: new Vector2(...left),
     along,
     height,
+    base: { value: 0 },
   };
 };
 
@@ -64,8 +67,10 @@ export const lookAround = (
   const camera = new PerspectiveCamera(FIELD, 1, 0.1, 400);
   const pixels = new Uint16Array(SIZE * SIZE * 4);
   const found = walls.map(({ surroundings, normal: [x, z] }) => {
-    const { corner, along, height } = surroundings;
-    const heights = [LOW_METERS, Math.max(LOW_METERS, height * HIGH_SHARE)];
+    const { corner, along, height, base } = surroundings;
+    const heights = [LOW_METERS, Math.max(LOW_METERS, height * HIGH_SHARE)].map(
+      (up) => up + base.value
+    );
     return heights.flatMap((up) =>
       SIDES.map((side) => {
         camera.position.set(

@@ -7,6 +7,7 @@ import {
   type PerspectiveCamera,
 } from 'three';
 import type { PlanPoint } from '../src/planMath.ts';
+import type { HeightAt } from './still.ts';
 
 export type Mode = 'step' | 'walk';
 
@@ -39,6 +40,7 @@ export const makeMovement = (
   const ring = new RingGeometry(0.42, 0.55, RING_COUNT).rotateX(-Math.PI / 2);
   let mode: Mode = 'step';
   let places: PlanPoint[] = [];
+  let heightAt: HeightAt = () => 0;
   let canStand: (point: PlanPoint) => boolean = () => true;
   let yaw = 0;
   let pitch = 0;
@@ -52,7 +54,7 @@ export const makeMovement = (
   const glideTo = ([x, z]: PlanPoint) => {
     glide = {
       from: camera.position.clone(),
-      to: new Vector3(x, EYE, z),
+      to: new Vector3(x, heightAt(x, z) + EYE, z),
       elapsed: 0,
     };
   };
@@ -120,14 +122,19 @@ export const makeMovement = (
     get mode() {
       return mode;
     },
-    setBlock: (nextPlaces: PlanPoint[], ground: typeof canStand) => {
+    setBlock: (
+      nextPlaces: PlanPoint[],
+      ground: typeof canStand,
+      heights: HeightAt
+    ) => {
+      heightAt = heights;
       places = nextPlaces;
       canStand = ground;
       glide = null;
       markers.clear();
       for (const [x, z] of places) {
         const marker = new Mesh(ring, material);
-        marker.position.set(x, 0.03, z);
+        marker.position.set(x, heightAt(x, z) + 0.03, z);
         markers.add(marker);
       }
     },
@@ -178,7 +185,7 @@ export const makeMovement = (
       if (canStand([x + move.x, z])) camera.position.x += move.x;
       if (canStand([camera.position.x, z + move.z]))
         camera.position.z += move.z;
-      camera.position.y = EYE;
+      camera.position.y = heightAt(camera.position.x, camera.position.z) + EYE;
     },
   };
 };

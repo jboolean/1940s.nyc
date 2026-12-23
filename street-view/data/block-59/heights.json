@@ -1,0 +1,44 @@
+{
+  "source": "Street heights printed at the crossings of the 1930 atlas, in feet and inches. Today's ground is 5 to 10 feet higher, since the World Trade Center was built, so the city's file is not used here.",
+  "points": [
+    { "crossing": "West | Dey", "pixel": [607, 591], "feet": 4, "inches": 0 },
+    {
+      "crossing": "West | Cortlandt",
+      "pixel": [422, 1290],
+      "feet": 4,
+      "inches": 0
+    },
+    {
+      "crossing": "Washington | Dey",
+      "pixel": [1190, 906],
+      "feet": 6,
+      "inches": 3
+    },
+    {
+      "crossing": "Greenwich | Dey",
+      "pixel": [1789, 1290],
+      "feet": 11,
+      "inches": 2
+    },
+    {
+      "crossing": "Greenwich | Fulton",
+      "pixel": [1912, 676],
+      "feet": 9,
+      "inches": 7
+    },
+    {
+      "crossing": "river edge of West, at Dey",
+      "pixel": [95, 553],
+      "feet": 4,
+      "inches": 0,
+      "assumed": true
+    },
+    {
+      "crossing": "river edge of West, at Cortlandt",
+      "pixel": [0, 1075],
+      "feet": 4,
+      "inches": 0,
+      "assumed": true
+    }
+  ]
+}

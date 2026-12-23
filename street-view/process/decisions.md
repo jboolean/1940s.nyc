@@ -6,6 +6,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 - A walkable, plausible street view of New York in **January 1940**, made from the 1940 tax photos. Sunny, dry streets. Snow may come later as a setting.
 - "More Google Street View than Mario Kart", and "better than a 90s video game". It is not a game.
+- The ground has its real slopes: "We definitely need elevation data, or it's not New York." Use a ready data file first; an old map only where the ground has changed since.
 - Two things have to come out of the pilot: working code, and a process that can later cover the whole city. The second counts as much as the first.
 - The process must be **much cheaper** than the first build, which ran all night.
 - It must **learn** from every block: new shapes, objects, landmarks, odd things, and its own mistakes. See [learn.md](learn.md).
@@ -16,14 +17,18 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - One photo gives several faces of several buildings, blank side walls with painted advertisements included. Walls are rarely plain rectangles: follow crowns, steps, curves and things that stick out.
 - No invented or generic signs. Never show half a word of a sign that is partly hidden.
 - What stands in front of a building must not be pressed flat into its wall.
-- Paving comes from the photos.
+- One corner photo should give both its faces. Try, even when a sign or banner is hard to read.
+- Paving comes from the photos: 544 Hudson Street stands on stone block in its photo, and got asphalt.
 
 ## How to work
 
+- Small expert agents side by side, each with one job sheet. Not one long line of work.
 - One agent for each photo, in one conversation, with several questions. Never two agents for one photo.
-- Prefer one pass with a better model to many loops.
+- Prefer one pass with a better model to many loops. Name models by their short name, such as `sonnet`, so that the newest is used.
 - Keep everything that was read, and push it: [keep-everything.md](keep-everything.md).
 - A tester who built nothing checks each block. The owner cannot check everything.
+- This chat is not a record. Anyone must be able to start from [START-HERE.md](../START-HERE.md) alone.
+- Run the speed check seldom: once for a finished block, not after small changes.
 - Tell the owner when a tested version of good quality exists, not at every step.
 
 - Keep track of every source, for a credits page later and so that agents can fetch from it again: [sources.md](sources.md).
@@ -32,6 +37,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 - Colour by default, with a switch to black and white. Colours may be slightly brighter than in the first version, but carefully: almost everything in it is brown.
 - Photos give brightness only. Hue comes from our guessed colours and from the light around: sun, sky, and what the surroundings reflect. A white building must not look plain grey. See [light-and-colour.md](light-and-colour.md). Shadows stay where the photos have them. The light should be dramatic and colourful.
+- Do not make the scene poorer to save triangles. The owner found the structures "incredibly simple" and the limit too low; it runs smoothly on a MacBook M1. See [keep-it-fast.md](keep-it-fast.md).
 - Stepping from point to point by default, with free walking as an option. A sky.
 
 ## Street objects
@@ -40,7 +46,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - Trees come first. Traffic lights are wanted.
 - **Buy nothing for now.** The first cars, made by hand, were turned down. The proposal in [vehicle-models.md](vehicle-models.md) is on hold.
 - Street signs help people find their way, so they stay, but they must be good. No thin invented signs. See [street-signs.md](street-signs.md).
-- Signs must hang from something that could hold them, have some thickness, and hang a little differently each time: "it seems like they hung them any which way that they wanted".
+- Signs must hang from something that could hold them, have some thickness, and hang a little differently each time: "it seems like they hung them any which way that they wanted". Bent ones curve along their length, not across it. Rivets show.
 - No puddles on West Street: the owner took them for "weird splotches", and the day is dry.
 
 ## By-products

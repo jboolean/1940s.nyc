@@ -11,18 +11,19 @@ Read, in this order:
 
 ## State on 23 December 2026
 
-**Building is paused by the owner.** Do not start the work under "Next" in the README before the owner says so. Improving these documents is fine.
+**Building is paused by the owner.** The next step is to rebuild blocks 621 and 59 from these sheets alone, with fresh agents, to prove that the factory works. Do not start it, or the work under "Next" in the README, before the owner says so. Improving these documents is fine.
 
 - Blocks 621 and 59 can be walked. They were made by the **old** way: steps 6 to 9 as the code has them.
 - The last test failed: the views scored 3.1 and 3.2 of 5. The walk, the scene and the speed passed. 42 building faces are drawn although a photo shows the building. The owner found the same faults: 544 and 550 Hudson Street, 122 West Street.
 - The **new** way is written and tried, but no step runs it: three questions for each photo in one conversation ([process/read-walls.md](process/read-walls.md)). On 11 hard photos about 35 of 40 walls came out right. It costs about $0.11 a photo. The scripts are in [trials](trials/README.md), the answers in `data/photo-readings`.
 - The learning step ([process/learn.md](process/learn.md)) is an instruction for an agent. It has not run on a whole block.
 - Object records work ([process/objects-wanted.md](process/objects-wanted.md)). 21 photos of blocks 59 and 621 were not read for objects; `node src/place-objects.ts 621` lists them.
+- Known before the rebuild: with the steps as they are, it would repeat the old faults of photo fronts. Items 1 to 3 under "Next" in the README (reading every wall, building true shapes, paving from the photos) have to be coded first, as its first part.
 - Saving every full answer (`src/askClaude.ts`) is written but has not met a real photo yet.
 - Block 1049, Columbus Circle, was read as a test of hard shapes. It is not built. It has no map data yet.
 - `data/hard-photos.json` holds the test set. No script checks it; an agent compares by eye.
 
-The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). It shows the build with rich light and real street signs of December 23, 2026. Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
+The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). It shows the build with rich light, real street signs and sloping ground of December 23, 2026. Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
 
 Every step worth showing goes into [build-log](build-log/README.md) with a picture. The owner may write a blog post from it.
 

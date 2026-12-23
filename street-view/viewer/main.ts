@@ -14,10 +14,12 @@ import { N8AOPass } from 'n8ao';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
+import { baseOf, heightOn } from '../src/ground.ts';
 import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
 import { makeFilmPass } from './filmPass.ts';
+import { footing } from './footing.ts';
 import { buildFront, type FrontVersion } from './fronts.ts';
 import { lightWorld } from './light.ts';
 import { richLight } from './litPhoto.ts';
@@ -31,6 +33,7 @@ import {
   disposeStill,
   makeStill,
   showFine,
+  type HeightAt,
   type Part,
   type Still,
 } from './still.ts';
@@ -129,6 +132,7 @@ const movement = makeMovement(camera, canvas, (event) => {
 world.add(movement.markers);
 
 let shown: Scene | undefined;
+let heightAt: HeightAt = () => 0;
 let version: FrontVersion = query.get('fronts') === 'kit' ? 'kit' : 'photo';
 /** What F never changes: streets, bodies and the fronts without a photo. */
 let base: Still | undefined;
@@ -148,6 +152,7 @@ const showFronts = () => {
     photographed.forEach(({ show }) => show(version));
     const still = makeStill(
       photographed.map(({ part }) => part),
+      heightAt,
       shadow.isFar
     );
     world.add(still.drawn, still.casters);
@@ -185,6 +190,7 @@ const showBlock = async (block: number) => {
     await sceneFiles[`../data/block-${block}/scene.json`]!();
   const started = performance.now();
   shown = scene;
+  heightAt = heightOn(scene.ground);
   for (const still of [base, ...switched.values()]) {
     if (still) disposeStill(still);
   }
@@ -196,12 +202,11 @@ const showBlock = async (block: number) => {
     ),
     ...scene.masses,
   ];
-  const parts: Part[] = [
-    { object: buildStreets(scene) },
-    { object: roofThings(scene.masses) },
-  ];
+  const parts: Part[] = [{ object: buildStreets(scene, heightAt) }];
   for (const building of scene.buildings) {
     const { rings, height, fronts, look } = building;
+    const base = baseOf(heightAt, fronts, rings);
+    parts.push({ object: footing({ rings, fronts }), building, base });
     for (const ring of rings) {
       for (const object of buildBody(
         ring,
@@ -210,7 +215,7 @@ const showBlock = async (block: number) => {
         look.colors.wall,
         solids
       )) {
-        parts.push({ object, building });
+        parts.push({ object, building, base });
       }
     }
     for (const front of fronts) {
@@ -219,7 +224,8 @@ const showBlock = async (block: number) => {
         look,
         seeded(front.id) * 1000
       );
-      const part = { object: holder, building };
+      surroundings.base.value = base;
+      const part = { object: holder, building, base };
       if (front.photo) {
         const wall = { surroundings, normal: front.normal };
         photographed.push({ part, show, wall });
@@ -229,23 +235,29 @@ const showBlock = async (block: number) => {
       }
     }
   }
-  for (const { ring, height, look, fronts } of scene.masses) {
+  for (const mass of scene.masses) {
+    const { ring, height, look, fronts } = mass;
+    const base = baseOf(heightAt, fronts, [ring]);
+    parts.push({ object: roofThings([mass]), base });
+    if (!look.isPier) {
+      parts.push({ object: footing({ rings: [ring], fronts }), base });
+    }
     // A pier shed builds its own sides and roof, out over the water.
     for (const object of look.isPier
       ? []
       : buildBody(ring, height, fronts, look.colors.wall, solids)) {
-      parts.push({ object });
+      parts.push({ object, base });
     }
     for (const front of fronts) {
       const { holder, show } = buildFront(front, look, seeded(front.id) * 1000);
       show('kit');
-      parts.push({ object: holder });
+      parts.push({ object: holder, base });
     }
   }
-  base = makeStill(parts, shadow.isFar);
+  base = makeStill(parts, heightAt, shadow.isFar);
   world.add(base.drawn, base.casters);
   showFronts();
-  movement.setBlock(findPlaces(scene), makeGround(scene));
+  movement.setBlock(findPlaces(scene), makeGround(scene), heightAt);
   panel.hidden = true;
   document.querySelectorAll('#blocks button').forEach((button) => {
     button.setAttribute(
@@ -270,8 +282,11 @@ const standAt = (scene: Scene, lotName: string | null) => {
     query.get(name)?.split(',').map(Number)
   );
   if (eye?.length === 3 && toward?.length === 3) {
-    const position = new Vector3(...eye);
-    movement.stand(position, new Vector3(...toward).sub(position));
+    // Their heights count from the ground at each spot.
+    const [position, target] = [eye, toward].map(
+      ([x, y, z]) => new Vector3(x!, y! + heightAt(x!, z!), z!)
+    );
+    movement.stand(position!, target!.sub(position!));
     return;
   }
   const withCamera = scene.buildings.filter(({ camera: spot }) => spot);
@@ -281,9 +296,18 @@ const standAt = (scene: Scene, lotName: string | null) => {
     ) ??
     withCamera.find(({ fronts }) => fronts.some(({ photo }) => photo)) ??
     withCamera[0]!;
-  const { position, direction } = isPhotoView
-    ? start.camera!
-    : viewOf(scene, start);
+  const { position, direction } = structuredClone(
+    isPhotoView ? start.camera! : viewOf(scene, start)
+  );
+  const [x, y, z] = position;
+  const base = baseOf(heightAt, start.fronts, start.rings);
+  const ground = heightAt(x, z);
+  // The photo was measured from its building's own foot.
+  if (isPhotoView) position[1] = y + base;
+  else {
+    position[1] = y + ground;
+    direction[1] += base - ground;
+  }
   movement.stand(new Vector3(...position), new Vector3(...direction));
 };
 

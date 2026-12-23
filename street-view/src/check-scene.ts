@@ -3,6 +3,7 @@
  * Usage: node src/check-scene.ts [block ...]
  * Prints what is wrong and exits 1.
  */
+import { baseOf, heightOn } from './ground.ts';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { findPlaces, isClear, makeGround, solidsOf } from '../viewer/places.ts';
@@ -287,6 +288,50 @@ const checkCameras = (scene: Scene) => {
   });
 };
 
+/** Metres up for each metre along; Manhattan's steepest streets have less. */
+const STEEPEST = 0.12;
+/** What a foundation or a ground floor can take up, in metres. */
+const MOST_STEP = 1.2;
+
+/** A wrong spot in the heights shows as a cliff or a house in a pit. */
+const checkGround = ({ ground, streets, buildings }: Scene) => {
+  const heightAt = heightOn(ground);
+  const cliffs = streets.flatMap(({ name, left, right }) => {
+    const length = Math.hypot(right[0] - left[0], right[1] - left[1]);
+    const steps = Math.ceil(length / 10);
+    const heights = Array.from({ length: steps + 1 }, (_, step) =>
+      heightAt(
+        left[0] + ((right[0] - left[0]) * step) / steps,
+        left[1] + ((right[1] - left[1]) * step) / steps
+      )
+    );
+    const steepest = Math.max(
+      ...heights
+        .slice(1)
+        .map((height, step) => Math.abs(height - heights[step]!))
+    );
+    return steepest / (length / steps) > STEEPEST
+      ? [`${name} is too steep: look for a wrong height`]
+      : [];
+  });
+  const pits = buildings.flatMap(({ lots, fronts, rings }) => {
+    const base = baseOf(heightAt, fronts, rings);
+    const off = Math.max(
+      0,
+      ...fronts
+        .filter(({ street }) => street)
+        .flatMap(({ left, right }) => [left, right])
+        .map((end) => Math.abs(heightAt(...end) - base))
+    );
+    return off > MOST_STEP
+      ? [
+          `lot ${lots.join(', ')} stands ${off.toFixed(1)} m off the sidewalk at one end`,
+        ]
+      : [];
+  });
+  return [...cliffs, ...pits];
+};
+
 const everyBlock = async () => {
   const names = await readdir(path.dirname(blockDir(1)));
   const blocks = names.flatMap(
@@ -305,6 +350,7 @@ const asked = process.argv.slice(2).map(Number);
 for (const block of asked.length > 0 ? asked : await everyBlock()) {
   const scene = await readJson<Scene>(sceneFile(block));
   const problems = [
+    ...checkGround(scene),
     ...checkRoads(scene),
     ...checkPlaces(scene),
     ...checkItems(scene),

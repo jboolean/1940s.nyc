@@ -36,6 +36,7 @@ import {
 import { surface } from './materials.ts';
 import { buildItem, VEHICLES } from './props.ts';
 import { river, wideRoad } from './river.ts';
+import { ALONG_GROUND, type HeightAt } from './still.ts';
 
 /** Off until there are period models; the scene data keeps their places. */
 const SHOW_VEHICLES = false;
@@ -307,9 +308,10 @@ const manholes = (street: SceneStreet) => {
   return [mesh];
 };
 
-export const buildStreets = (scene: Scene) => {
+export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
   const { parts, streets, buildings, masses, items } = scene;
   const group = new Group();
+  group.userData.lies = ALONG_GROUND;
   group.add(buildSlitWalls(findSlits(scene)));
   const paving = streets.every((street) => street.paving === 'block')
     ? 'block'
@@ -443,13 +445,19 @@ export const buildStreets = (scene: Scene) => {
     }
     group.add(...manholes(street));
     if (width > WIDE_STREET) group.add(wideRoad(street, -CURB));
-    if (facesRiver(street)) group.add(river(scene, street, -CURB));
+    if (facesRiver(street)) {
+      const water = river(scene, street, -CURB);
+      water.userData.lies = heightAt(...axes.at(length / 2, width));
+      group.add(water);
+    }
     if (elevatedRailway) group.add(railway(street, streets));
   }
   for (const item of items) {
     if (!SHOW_VEHICLES && VEHICLES.includes(item.type)) continue;
     const built = buildItem(item);
-    if (built) group.add(built);
+    if (!built) continue;
+    built.userData.lies = heightAt(...item.at);
+    group.add(built);
   }
   return group;
 };

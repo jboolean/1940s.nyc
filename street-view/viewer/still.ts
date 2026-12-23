@@ -12,6 +12,7 @@ import {
   type Material,
   type Object3D,
 } from 'three';
+import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import type { SceneBuilding } from '../src/scene.ts';
 import { sunDirection } from './light.ts';
 import type { Size } from './pieces.ts';
@@ -27,12 +28,34 @@ const SMALL_SQUARE = 24;
 /** Bars further off than this are thinner than a third of a pixel. */
 const FINE_REACH = 95;
 
-export type Part = { object: Object3D; building?: SceneBuilding };
+export type Part = {
+  object: Object3D;
+  building?: SceneBuilding;
+  /** How high the ground is where it stands; it stays level. */
+  base?: number;
+};
+
+export type HeightAt = (x: number, z: number) => number;
+
+/** `userData.lies` of what bends with the ground instead of standing on it. */
+export const ALONG_GROUND = 'along the ground';
+/** Metres between the corners of what bends. */
+const BENDS_EVERY = 4;
+const cutToBend = new TessellateModifier(BENDS_EVERY, 24);
+
+/** A number to stand level at that height, or that it follows the ground. */
+type Lies = number | typeof ALONG_GROUND;
+const liesOf = (object: Object3D | null, base: number): Lies =>
+  object ? (object.userData.lies ?? liesOf(object.parent, base)) : base;
 
 /** What is drawn, and the plain shapes that throw its shadows. */
 export type Still = { drawn: Group; casters: Group };
 
-type Entry = { mesh: Mesh; building: SceneBuilding | undefined };
+type Entry = {
+  mesh: Mesh;
+  building: SceneBuilding | undefined;
+  lift: HeightAt;
+};
 
 /** The building of each stretch of a joined mesh's triangles. */
 type Owners = { from: number; building: SceneBuilding | undefined }[];
@@ -62,7 +85,7 @@ const join = (entries: Entry[], names: string[]) => {
     const point = new Vector3();
     const turned = new Matrix3();
     let next = 0;
-    for (const { mesh } of entries) {
+    for (const { mesh, lift } of entries) {
       const { index, attributes } = mesh.geometry as BufferGeometry;
       const source = attributes[name]!;
       const count = trianglesOf(mesh.geometry) * 3;
@@ -74,7 +97,10 @@ const join = (entries: Entry[], names: string[]) => {
           values[next + 1] = source.getY(at);
         } else {
           point.fromBufferAttribute(source, at);
-          if (name === 'position') point.applyMatrix4(mesh.matrixWorld);
+          if (name === 'position') {
+            point.applyMatrix4(mesh.matrixWorld);
+            point.y += lift(point.x, point.z);
+          }
           if (name === 'normal') point.applyNormalMatrix(turned);
           point.toArray(values, next);
         }
@@ -95,7 +121,7 @@ const joinCasters = (entries: Entry[], sun: Vector3) => {
   const corners: number[] = [];
   const [a, b, c] = [new Vector3(), new Vector3(), new Vector3()];
   const [ab, ac] = [new Vector3(), new Vector3()];
-  for (const { mesh } of entries) {
+  for (const { mesh, lift } of entries) {
     const { index, attributes } = mesh.geometry as BufferGeometry;
     const count = trianglesOf(mesh.geometry) * 3;
     for (let corner = 0; corner < count; corner += 3) {
@@ -104,6 +130,7 @@ const joinCasters = (entries: Entry[], sun: Vector3) => {
         point
           .fromBufferAttribute(attributes.position!, at)
           .applyMatrix4(mesh.matrixWorld);
+        point.y += lift(point.x, point.z);
       }
       ab.subVectors(b, a);
       if (ab.cross(ac.subVectors(c, a)).dot(sun) >= 0) continue;
@@ -143,6 +170,7 @@ export const buildingAt = ({
  */
 export const makeStill = (
   parts: Part[],
+  heightAt: HeightAt,
   isFar: (frustum: Frustum | FrustumArray) => boolean
 ): Still => {
   const byMaterial = new Map<string, Entry[]>();
@@ -153,10 +181,14 @@ export const makeStill = (
     else map.set(key, [entry]);
   };
   const [box, middle] = [new Box3(), new Vector3()];
-  for (const { object, building } of parts) {
+  for (const { object, building, base = 0 } of parts) {
     object.updateMatrixWorld(true);
     object.traverse((mesh) => {
       if (!(mesh instanceof Mesh) || !isShown(mesh)) return;
+      const lies = liesOf(mesh, base);
+      if (lies === ALONG_GROUND) {
+        mesh.geometry = cutToBend.modify(mesh.geometry as BufferGeometry);
+      }
       const geometry = mesh.geometry as BufferGeometry;
       if (trianglesOf(geometry) === 0) return;
       geometry.computeBoundingBox();
@@ -165,7 +197,8 @@ export const makeStill = (
       const squareOf = (size: number) =>
         [middle.x, middle.z].map((at) => Math.floor(at / size)).join();
       const material = mesh.material as Material;
-      const entry = { mesh, building };
+      const lift = lies === ALONG_GROUND ? heightAt : () => lies;
+      const entry = { mesh, building, lift };
       put(
         byMaterial,
         `${material.id}|${squareOf(SQUARE)}|${mesh.receiveShadow}|${mesh.renderOrder}|${isFine(mesh)}`,

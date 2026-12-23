@@ -87,3 +87,9 @@ Three image models then redrew the tracings and added the missing letters. All t
 Its outlines became a small file, and code sets any street name with it, at no cost per sign. The one-way arrows point the way the photos show. Their shape, cut-corner capitals and rivets were redrawn after a photo by Weegee that the owner sent. The first ones looked glued on, with a tip just touching the pole; now each hangs on straps or bands, as in the tax photos, and no two hang alike.
 
 ![The signs in the scene](pictures/16-signs-in-place.jpg)
+
+## Hills
+
+The ground was perfectly flat until the owner asked. For the West Village, the city's own survey points gave the slope. For Radio Row they are useless: the World Trade Center raised the ground by 5 to 10 feet. But the 1930 atlas prints the height of the street at its crossings, in feet and inches. Dey Street now climbs 7 feet from the river side to the elevated railway.
+
+![Dey Street from West Street, and Perry Street from Bleecker](pictures/17-slopes.jpg)

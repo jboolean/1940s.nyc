@@ -1,4 +1,5 @@
 import type { FrontPose } from './camera.ts';
+import type { GroundGrid } from './ground.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { ColorBasis, FrontColors } from './palette.ts';
 import type { PlanPoint } from './planMath.ts';
@@ -111,6 +112,8 @@ export type StreetSign = {
 
 export type Scene = {
   block: number;
+  /** How high the ground lies. Buildings and objects are placed on it. */
+  ground: GroundGrid;
   /** The street lines around each part of the block. */
   parts: PlanPoint[][];
   streets: SceneStreet[];

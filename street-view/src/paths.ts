@@ -23,6 +23,10 @@ export const PROCESS_DIR = path.join(PROJECT_DIR, 'process');
 export const blockDir = (block: number) =>
   path.join(PROJECT_DIR, 'data', `block-${block}`);
 
+/** Street heights from the 1930 atlas, only where the ground has changed. */
+export const heightsFile = (block: number) =>
+  path.join(blockDir(block), 'heights.json');
+
 /** What the photos show of the block's street signs. */
 export const streetSignsFile = (block: number) =>
   path.join(blockDir(block), 'street-signs.json');
@@ -65,8 +69,10 @@ export const atlasImageFile = (block: number) =>
 export const atlasOriginFile = (block: number) =>
   path.join(STORE_DIR, 'atlas', `${block}.json`);
 
-export const cityDataFile = (block: number, dataset: 'footprints' | 'pluto') =>
-  path.join(STORE_DIR, 'city', `${block}-${dataset}.json`);
+export const cityDataFile = (
+  block: number,
+  dataset: 'footprints' | 'pluto' | 'heights'
+) => path.join(STORE_DIR, 'city', `${block}-${dataset}.json`);
 
 export const atlasTraceFile = (block: number) =>
   path.join(blockDir(block), 'atlas-trace.json');

@@ -27,7 +27,7 @@
     "id": "atlas-1930",
     "name": "1930 land book of Manhattan, joined as map tiles",
     "status": "used",
-    "usedFor": "Lots, outlines of lost buildings, street widths, house numbers",
+    "usedFor": "Lots, outlines of lost buildings, street widths, house numbers, street heights at crossings",
     "page": "https://1940s.nyc",
     "fetch": "https://maptiles.1940s.nyc/manhattan-atlas-1930/webp-lossy-hi/{z}/{x}/{y}.webp",
     "step": "3",
@@ -46,6 +46,18 @@
     "license": "not checked",
     "credit": "Building footprints: City of New York, NYC Open Data",
     "limits": "Many years are estimates. Can include rear extensions built after 1940"
+  },
+  {
+    "id": "elevation-points",
+    "name": "NYC elevation points",
+    "status": "used",
+    "usedFor": "The slope of the ground",
+    "page": "https://data.cityofnewyork.us/d/9uxf-ng6q",
+    "fetch": "https://data.cityofnewyork.us/resource/9uxf-ng6q.geojson",
+    "step": "3",
+    "license": "not checked",
+    "credit": "Elevation points: City of New York, NYC Open Data",
+    "limits": "Today's ground. Wrong where it was raised or dug since 1940, as around the World Trade Center. sub_code 300000 is ground, 302000 is roofs"
   },
   {
     "id": "pluto",
