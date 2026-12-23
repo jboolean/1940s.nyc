@@ -1,2 +1,11 @@
 node_modules
 site
+
+# Photos and other large files never go into Git
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.hdr
+*.zip
+store

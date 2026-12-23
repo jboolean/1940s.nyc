@@ -45,7 +45,8 @@ These hold until the owner changes them. Add each new one here on the day it is 
 ## Never, without asking the owner
 
 - Write to the production database. Reading is allowed.
-- Download a photo a second time.
+- Download a photo a second time onto the same machine. A new machine fetches what it needs from the originals, which are safe in S3.
+- Commit original photos, or other large files. There are terabytes of photos. Large data that has to be kept goes to S3, once the owner has given access; Git is for records and code.
 - Ask Google Street View for pictures. Its terms rule out this use.
 - Buy anything, or raise a subscription.
 - Open a pull request, or publish anything where others can see it.
@@ -55,4 +56,4 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 - Build or buy, for each type of object.
 - Rights: commercial use of the tax photos may need a contract with the Municipal Archives. To settle before a public launch.
-- A lasting place for photos, apart from Git.
+- Access to S3 for large data. Nothing needs it yet: whatever is not in Git can be downloaded or made again.

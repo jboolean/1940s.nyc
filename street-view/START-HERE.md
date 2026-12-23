@@ -29,11 +29,11 @@ The owner looks at a private page, [New York, January 1940](https://claude.ai/ar
 All work is on the branch `claude/admiring-margulis-109993-u5ur45`. It is not in `master`.
 
 1. Check out that branch, use Node 24, and run `npm install` in this folder.
-2. Get the store. It holds the photos, and they must not be downloaded again. Ask the owner for two archives: `1940s-street-view.zip` (blocks 59, 621 and 622, with maps and fronts) and `photos-block-1049.zip` (20 photos, for `photos/full`). Unpack them and set `STREET_VIEW_STORE` to the folder that holds `photos`.
-3. If surfaces are missing, run step 10. If photo fronts are missing, run step 14 once and then step 9 for each block; it takes a few minutes.
+2. Choose a folder for the store, outside the repository, and set `STREET_VIEW_STORE` to it. There is nothing to ask the owner for.
+3. Fill it. For blocks 59, 621 and 622 run step 2 (photos) and step 3 (maps). Then once step 10 (surfaces) and step 14 (windows), then step 9 for blocks 59 and 621. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
 4. Check: `npm test`, `node src/check-scene.ts 621`, then `npm start`.
 
-In a cloud session, the network must allow `photos.1940s.nyc` and `api.1940s.nyc` for new photos. Step 1 needs the database, which a cloud session cannot reach; for block 1049 the list came from `https://api.1940s.nyc/photos/<identifier>` instead, one photo record for each lot. The trials with other models also needed `huggingface.co` and its download hosts; the factory does not.
+In a cloud session, the network must allow `photos.1940s.nyc`, `maptiles.1940s.nyc`, `data.cityofnewyork.us` and `dl.polyhaven.org` for these downloads, and `api.1940s.nyc` for new blocks. Step 1 needs the database, which a cloud session cannot reach; for block 1049 the list came from `https://api.1940s.nyc/photos/<identifier>` instead, one photo record for each lot. The trials with other models also needed `huggingface.co` and its download hosts; the factory does not.
 
 Commands run in this folder. A cloud machine can vanish at any time: commit and push after every step.
 

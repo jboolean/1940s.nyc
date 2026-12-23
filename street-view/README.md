@@ -31,7 +31,7 @@ Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of th
 - `psql`, and an AWS login that can read the production database settings (step 1 only)
 - `claude`, logged in (steps 6 and 8)
 
-Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_VIEW_STORE` to move everything, or `STREET_VIEW_PHOTOS` to move only the photos. Keep the store. Each photo is downloaded once, ever, and a second copy of the store means a second download.
+Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_VIEW_STORE` to move everything, or `STREET_VIEW_PHOTOS` to move only the photos. Each machine downloads a photo once and keeps it. Never commit photos: the originals are safe in S3.
 
 ## Steps
 
