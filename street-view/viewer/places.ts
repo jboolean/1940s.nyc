@@ -47,14 +47,41 @@ export const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
     }),
 ];
 
+/** The box round each outline, so that most are passed over at once. */
+const boxes = new WeakMap<PlanPoint[], [number, number, number, number]>();
+const boxOf = (ring: PlanPoint[]) => {
+  let box = boxes.get(ring);
+  if (!box) {
+    const [xs, zs] = [0, 1].map((axis) => ring.map((point) => point[axis]!));
+    box = [
+      Math.min(...xs!),
+      Math.min(...zs!),
+      Math.max(...xs!),
+      Math.max(...zs!),
+    ];
+    boxes.set(ring, box);
+  }
+  return box;
+};
+
 export const isClear = (
   solids: PlanPoint[][],
   [x, z]: PlanPoint,
   reach: number
-) =>
-  [[0, 0] as const, ...ringsAround(reach)].every(([dx, dz]) =>
-    solids.every((ring) => !inside([x + dx, z + dz], ring))
+) => {
+  const near = solids.filter((ring) => {
+    const [left, top, right, bottom] = boxOf(ring);
+    return (
+      x + reach >= left &&
+      x - reach <= right &&
+      z + reach >= top &&
+      z - reach <= bottom
+    );
+  });
+  return [[0, 0] as const, ...ringsAround(reach)].every(([dx, dz]) =>
+    near.every((ring) => !inside([x + dx, z + dz], ring))
   );
+};
 
 /** Where to stand, and which way to look, to see a building's front. */
 export const viewOf = (

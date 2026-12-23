@@ -3,6 +3,8 @@ import type { SceneStreet } from './scene.ts';
 
 const SAME_CORNER_METERS = 1.5;
 const USUAL_CROSSING_METERS = 18;
+const RIVER_SLANT_METERS = 8;
+
 /** Whether the far side of a street is the river's, with its pier sheds. */
 export const facesRiver = (street: SceneStreet) =>
   (street as SceneStreet & { facing?: string }).facing === 'pier';
@@ -65,7 +67,8 @@ export const streetReach = (
       (isNear(other.left, corner) || isNear(other.right, corner))
   );
   if (river && !facesRiver(street)) {
-    return { meters: river.width, isOpen: false };
+    // Streets meet the river at a slant, so it stops a little short of it.
+    return { meters: river.width - RIVER_SLANT_METERS, isOpen: false };
   }
   const gaps = streets.flatMap((other) => {
     if (

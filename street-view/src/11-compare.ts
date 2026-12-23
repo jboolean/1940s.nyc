@@ -11,12 +11,16 @@ const WIDTH = 640;
 const HEIGHT = 960;
 
 const block = blockFromArgs();
-const only = process.argv.slice(3).map(Number);
+/** Lots, such as 73, or 622-61 for a lot of a neighbouring block. */
+const only = process.argv.slice(3);
+let isOpen = false;
 const { buildings } = await readJson<Scene>(sceneFile(block));
 const viewer = await openViewer(WIDTH, HEIGHT);
-for (const { lots, photo, fronts } of buildings) {
+for (const { block: ownBlock, lots, photo, fronts } of buildings) {
   const lot = lots[0]!;
-  if (only.length > 0 && !only.includes(lot)) continue;
+  const name = `${ownBlock}-${lot}`;
+  const names = ownBlock === block ? [String(lot), name] : [name];
+  if (only.length > 0 && !names.some((own) => only.includes(own))) continue;
   if (!photo || !fronts.some((front) => front.photo)) continue;
   const pictures: Buffer[] = [
     await sharp(photoFile(photo))
@@ -24,12 +28,12 @@ for (const { lots, photo, fronts } of buildings) {
       .toBuffer(),
   ];
   for (const version of ['kit', 'photo']) {
-    await viewer.open(
-      `block=${block}&lot=${lot}&view=photo&fronts=${version}&color=on`
-    );
+    const query = `block=${block}&lot=${name}&view=photo&fronts=${version}&color=on`;
+    await (isOpen ? viewer.look(query) : viewer.open(query));
+    isOpen = true;
     pictures.push(Buffer.from(await viewer.page.screenshot()));
   }
-  const file = compareImageFile(block, lot);
+  const file = compareImageFile(ownBlock, lot);
   await mkdir(path.dirname(file), { recursive: true });
   await sharp({
     create: {

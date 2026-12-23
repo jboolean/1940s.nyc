@@ -169,14 +169,15 @@ const showBlock = async (block: number) => {
       String((button as HTMLElement).dataset.block === String(block))
     );
   });
-  standAt(scene, Number(query.get('lot')) || null);
+  standAt(scene, query.get('lot'));
 };
 
 /**
  * Stands where a lot's photo was taken from; without one, before the first
  * photographed building. A fixed view gives `eye` and `toward` instead.
+ * A lot of a neighbouring block is written with its block, as in 622-61.
  */
-const standAt = (scene: Scene, lot: number | null) => {
+const standAt = (scene: Scene, lotName: string | null) => {
   const [eye, toward] = ['eye', 'toward'].map((name) =>
     query.get(name)?.split(',').map(Number)
   );
@@ -187,7 +188,9 @@ const standAt = (scene: Scene, lot: number | null) => {
   }
   const photographed = scene.buildings.filter(({ camera: spot }) => spot);
   const start =
-    photographed.find(({ lots }) => lots[0] === lot) ?? photographed[0]!;
+    photographed.find(({ block, lots }) =>
+      [String(lots[0]), `${block}-${lots[0]}`].includes(lotName ?? '')
+    ) ?? photographed[0]!;
   const { position, direction } = isPhotoView
     ? start.camera!
     : viewOf(scene, start);
@@ -287,7 +290,8 @@ if (isStill) {
     document.body.dataset.ready = 'no';
     query = new URLSearchParams((event as CustomEvent<string>).detail);
     resize();
-    standAt(shown!, null);
+    setVersion(query.get('fronts') === 'kit' ? 'kit' : 'photo');
+    standAt(shown!, query.get('lot'));
     void drawSettled().then(() => {
       document.body.dataset.ready = 'yes';
     });
