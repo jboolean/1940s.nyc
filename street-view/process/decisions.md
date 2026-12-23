@@ -64,6 +64,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 - Allowed for hopeless fronts only: "if we have a good threshold for what is hopeless and a budget. Like we can only use this on a small percentage of photos." Block 289 is "a particularly bad block"; the budget counts for the whole city.
 - The model must not flatten signs that stick out, and must take away everything in front of the building, so that the wall is seen clean.
+- Nano Banana was only an example. Other models, or cheaper batch variants, may be tried when this grows, so the model must be easy to swap.
 - Such a front is marked as partly invented, and its lettering is checked against the photo.
 
 ## By-products
