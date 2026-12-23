@@ -21,7 +21,7 @@
     "step": "1",
     "license": "Own data of this project",
     "credit": null,
-    "limits": "Locations are weakest where blocks were demolished. Step 1 reads the database; the address here gives one record at a time"
+    "limits": "Locations are weakest where blocks were demolished. Step 1 reads the database, or a SQLite copy of it; the address here gives only one record at a time"
   },
   {
     "id": "atlas-1930",

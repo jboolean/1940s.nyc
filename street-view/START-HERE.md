@@ -33,7 +33,11 @@ All work is on the branch `claude/admiring-margulis-109993-u5ur45`. It is not in
 3. Fill it. For blocks 59, 621 and 622 run step 2 (photos) and step 3 (maps). Then once step 10 (surfaces) and step 14 (windows), then step 9 for blocks 59 and 621. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
 4. Check: `npm test`, `node src/check-scene.ts 621`, then `npm start`.
 
-In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `ENOTFOUND`. The network must allow `photos.1940s.nyc`, `maptiles.1940s.nyc`, `data.cityofnewyork.us` and `dl.polyhaven.org` for these downloads, and `api.1940s.nyc` for new blocks. Step 1 needs the database, which a cloud session cannot reach; for block 1049 the list came from `https://api.1940s.nyc/photos/<identifier>` instead, one photo record for each lot. The trials with other models also needed `huggingface.co` and its download hosts; the factory does not.
+In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `ENOTFOUND`. The network must allow `photos.1940s.nyc`, `maptiles.1940s.nyc`, `data.cityofnewyork.us` and `dl.polyhaven.org` for these downloads, and `api.1940s.nyc` for new blocks.
+
+**The photo database.** A cloud session cannot reach the real one yet. Ask the owner for the SQLite copy, `fourtiesnyc-production-2026-12-23.sqlite` (374 MB), keep it outside the repository, and set `STREET_VIEW_DB` to it. Step 1 then reads it, and any block can be listed in full. Do not list a block through the website's API: that finds only the lots you think of asking for. The copy has two tables, `photos` and `effective_geocodes`. Its column `owner`, for the 1980s photos, holds names of people: never export or commit it.
+
+The trials with other models also needed `huggingface.co` and its download hosts; the factory does not.
 
 Commands run in this folder. A cloud machine can vanish at any time: commit and push after every step.
 

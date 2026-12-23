@@ -9,3 +9,5 @@ site
 *.hdr
 *.zip
 store
+*.sqlite
+*.db

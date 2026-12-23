@@ -216,6 +216,18 @@
     "locationMethod": "geosearch"
   },
   {
+    "identifier": "nynyma_rec0040_1_01049_0062a",
+    "block": 1049,
+    "lot": 62,
+    "address": "922 9 Avenue",
+    "buildingNumberStart": "922",
+    "buildingNumberEnd": "922",
+    "street": "9 Avenue",
+    "lng": -73.984427,
+    "lat": 40.768654,
+    "locationMethod": "geosearch"
+  },
+  {
     "identifier": "nynyma_rec0040_1_01049_0063",
     "block": 1049,
     "lot": 63,
