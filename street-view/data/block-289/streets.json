@@ -1,0 +1,42 @@
+{
+  "source": "Widths between building lines and sidewalks measured on the 1930 atlas. North of Bayard Street and east of Florence Place lies the open plaza of the Manhattan Bridge. Elevated tracks are drawn on the Bowery (Third Avenue line) and Division Street (Second Avenue line).",
+  "streets": [
+    {
+      "name": "Bowery",
+      "width": 22,
+      "sidewalk": 4.6,
+      "paving": "block",
+      "facing": "row",
+      "elevatedRailway": true
+    },
+    {
+      "name": "Bayard Street",
+      "width": 17,
+      "sidewalk": 4.2,
+      "paving": "block",
+      "facing": "open"
+    },
+    {
+      "name": "Chrystie Street",
+      "width": 14.7,
+      "sidewalk": 3.6,
+      "paving": "block",
+      "facing": "row"
+    },
+    {
+      "name": "Division Street",
+      "width": 15.6,
+      "sidewalk": 3.6,
+      "paving": "block",
+      "facing": "row",
+      "elevatedRailway": true
+    },
+    {
+      "name": "Florence Place",
+      "width": 15,
+      "sidewalk": 3.6,
+      "paving": "block",
+      "facing": "open"
+    }
+  ]
+}

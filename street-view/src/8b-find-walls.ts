@@ -16,7 +16,7 @@ import { photoFile } from './photoStore.ts';
 import { inside } from './planMath.ts';
 import type { Photo } from './types.ts';
 import { readWalls } from './wallReading.ts';
-import { findWalls, projectFace, type MapFace } from './wallViews.ts';
+import { findWalls, roofFits, projectFace, type MapFace } from './wallViews.ts';
 
 /**
  * Finds every wall of every photo on the map, so that step 9 can use each
@@ -73,6 +73,7 @@ const shareOf = (shown: Point[], width: number, foot: number, top: number) => {
 
 const faces = await mapFaces(all);
 const cameras = await knownCameras(all);
+const doubtful = new Set<FaceView>();
 const found = new Map<string, FaceView[]>();
 const lost: string[] = [];
 const unread: string[] = [];
@@ -167,6 +168,7 @@ for (const from of [block, ...across]) {
           median(topsOf(shown, face.width))
         ),
       };
+      if (face.street && !roofFits(wall, pose, face)) doubtful.add(view);
       found.set(key, [...(found.get(key) ?? []), view]);
     }
     pictures.push(
@@ -196,7 +198,10 @@ const heightOf = (face: MapFace, views: FaceView[]) => {
 };
 
 const records = faces.map((face): FaceRecord => {
-  const views = found.get(face.key) ?? [];
+  const all = found.get(face.key) ?? [];
+  // A view with its roof at the wrong height counts only if it is the only one.
+  const sound = all.filter((view) => !doubtful.has(view));
+  const views = sound.length > 0 ? sound : all;
   const { height, isMeasured } = heightOf(face, views);
   const { key, street, width, foot, left, right, normal } = face;
   return {

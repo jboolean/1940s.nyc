@@ -101,7 +101,8 @@ type StreetData = {
   width: number;
   sidewalk: number;
   paving: SceneStreet['paving'];
-  facing: 'row' | 'pier' | 'footprints';
+  /** What lines the other side; nothing on an open square. */
+  facing: 'row' | 'pier' | 'footprints' | 'open';
   elevatedRailway?: boolean;
   /** Another street that this stretch meets, where the width changes. */
   beside?: string;
@@ -113,9 +114,16 @@ const READER = { model: 'sonnet', effort: 'low' };
 /**
  * Below these, a view adds nothing to a face: no pixel shows, or hardly any of
  * the wall. Every better one is used, however coarse. A face is drawn only if
- * no photo shows it.
+ * no photo shows it, or if in the best one (pixels a metre) windows run into
+ * streaks.
  */
-const LEAST = { pixels: 9, share: 0.12, bareShare: 0.3 };
+const LEAST = {
+  best: 16,
+  pixels: 9,
+  share: 0.12,
+  bareShare: 0.3,
+  bareShown: 0.25,
+};
 /** A front laid out in its own photo is kept, unless another is so much better. */
 const MUCH_BETTER = 2.2;
 /** More views than this of one face only add seams. */
@@ -456,8 +464,11 @@ const faceRecords = new Map(
 if (faceRecords.size === 0)
   throw new Error(`Run step 8b first: node src/8b-find-walls.ts ${block}`);
 
+const isClear = (record: FaceRecord | undefined) =>
+  record?.views.some(({ pixels }) => pixels >= LEAST.best) ?? false;
+
 const usefulViews = (record: FaceRecord | undefined) =>
-  (record?.views ?? [])
+  (isClear(record) ? record!.views : [])
     .filter(
       ({ pixels, share }) =>
         pixels >= LEAST.pixels &&
@@ -936,11 +947,15 @@ const layersOf = async (
     layerOf(view, face, height, top, taken, fit);
   let base = first;
   const layers: Layer[] = [];
+  const isEmpty = ({ usable }: Layer) =>
+    !face.street &&
+    usable.reduce((sum, value) => sum + (value === 255 ? 1 : 0), 0) <
+      usable.length * LEAST.bareShown;
   let shown = views;
   if (!base) {
     const [best, second] = views;
     base = best ? await flatten(best) : null;
-    if (!base) return [];
+    if (!base || isEmpty(base)) return [];
     shown = views.slice(1);
     // A photo that cuts off the roof cannot tell how high the wall is.
     if (best!.cut.includes('top') && second && !second.cut.includes('top')) {
@@ -1350,7 +1365,9 @@ const plain = clearOfRoads(
           inventRow(street, 'row', true).filter(
             ({ ring }) => !touchesAny(ring, real)
           )
-        : inventRow(street, street.facing)
+        : street.facing === 'open'
+          ? []
+          : inventRow(street, street.facing)
     ),
     ...footprints,
   ],

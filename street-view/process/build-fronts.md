@@ -6,13 +6,19 @@ How the drawn fronts look is a job of its own: [draw-fronts.md](draw-fronts.md).
 
 Run by `src/9-build-scene.ts`. It is code only. No model is called and nothing is downloaded. The agent's job is to look at the result and to find the cause of what is wrong.
 
-## Rules that the code does not follow yet
+## Every face from all its photos
 
-The owner's rule is that every building with a photo wears it. The limits under "Is the photo good enough?" and "A second face" below reject too many: 47 of 138 faces on the first two blocks are drawn, 42 of them on buildings that have a photo. When step 9 is next changed:
+A face wears the photos that show it, own photo or not (`layersOf` in `src/9-build-scene.ts`). Up to four are used:
 
-- Walls, shapes, protrusions and holes follow [read-walls.md](read-walls.md). A wall ends at its true outline and is not made a rectangle.
-- A limit on sharpness or on how much shows picks the best of several photos. It never turns a wall with a photo into a drawn one.
-- Hanging signs become boards that stand out from the wall. They are no longer flat.
+1. The best view is flattened, and what stands before the wall is cut out along its outline (`src/wallLayers.ts`).
+2. The other views are moved until they match it, and fill its holes (`src/alignLayers.ts`). One that does not match is left out.
+3. Holes that are left are filled with the same wall: like parts beside them, or its rhythm of windows carried on (`src/mendLayer.ts`). A painted wall is not, because its lettering would be doubled.
+4. The last holes take the light around them (`src/closeHoles.ts`).
+5. The wall ends at its true roof line (`crownOf`). Hanging signs become thin boards that wear their own picture (`src/hangingSigns.ts`).
+
+A face is drawn only if no photo shows it, and then without lettering. Paving follows the photos, not `streets.json`, once two photos agree (`src/paving.ts`).
+
+The numbered list below is how a front with a step 8 measurement is made. It comes first, and the other photos fill what it lacks.
 
 ## Inputs
 

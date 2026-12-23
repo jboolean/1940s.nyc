@@ -46,7 +46,8 @@ Each step takes a Manhattan tax block number. Run them in order.
 | 5. Place the photos                   | `node src/5-resolve-locations.ts 621`    | no photo is `UNRESOLVED`                                                |
 | 6. Read the photos                    | `node src/6-read-photos.ts 621`          | no photo is listed as having no valid reading                           |
 | 7. Build the records                  | `node src/7-build-records.ts 621`        | it prints one record per photographed lot                               |
-| 8. Measure the fronts                 | `node src/8-measure-fronts.ts 621 73 74` | it prints a line for each lot; leave the lots out to do the whole block |
+| 8. Measure the fronts (optional)      | `node src/8-measure-fronts.ts 621 73 74` | it prints a line for each lot; leave the lots out to do the whole block |
+| 8b. Find every wall on the map        | `node src/8b-find-walls.ts 621`          | it prints how many street fronts the photos show                        |
 | 9. Build the scene                    | `node src/9-build-scene.ts 621`          | it prints how much of each photo front is photo                         |
 | 10. Make the street surfaces          | `node src/10-make-surfaces.ts`           | it prints the count; sources and licenses are in `data/materials.json`  |
 | 11. Compare with the photos           | `node src/11-compare.ts 621 73`          | it prints the pictures: photo, drawn, photo front                       |
@@ -61,7 +62,7 @@ After every step 9, run `node src/check-scene.ts`. It takes seconds and exits 1 
 
 Step 4 usually fails the first time on a new block. It lists the lots that need tracing. Follow [process/trace-atlas.md](process/trace-atlas.md), then run it again.
 
-Before step 7, write `corrections.json` for the block, and before step 9 `streets.json`, sometimes `heights.json` ([process/lay-out-streets.md](process/lay-out-streets.md)), and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
+Before step 7, write `corrections.json` for the block if a source is wrong. It also names a side of the block (`sideStreets`) that no photo's address names. Before step 9 write `streets.json`, sometimes `heights.json` ([process/lay-out-streets.md](process/lay-out-streets.md)), and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
 
 Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far.
 
@@ -82,21 +83,21 @@ If a usage limit stops step 6 or 8, the finished answers are already saved.
 
 A block passes through these jobs. Each sheet is meant for an agent with no context, and several can work side by side if each keeps to its own files.
 
-| Job                                                                                | Sheet                                                  |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Trace the atlas                                                                    | [trace-atlas.md](process/trace-atlas.md)               |
-| Read the photos                                                                    | [read-photo.md](process/read-photo.md)                 |
-| Read every wall, thing and business in a photo (prompts tested, not yet in a step) | [read-walls.md](process/read-walls.md)                 |
-| Measure the fronts                                                                 | [measure-front.md](process/measure-front.md)           |
-| Build the photo fronts                                                             | [build-fronts.md](process/build-fronts.md)             |
-| Draw fronts, shops and invented buildings                                          | [draw-fronts.md](process/draw-fronts.md)               |
-| Lay out the streets                                                                | [lay-out-streets.md](process/lay-out-streets.md)       |
-| Light and colour on photo walls (planned)                                          | [light-and-colour.md](process/light-and-colour.md)     |
-| Street objects                                                                     | [street-accessories.md](process/street-accessories.md) |
-| Vehicle models                                                                     | [vehicle-models.md](process/vehicle-models.md)         |
-| Keep it fast                                                                       | [keep-it-fast.md](process/keep-it-fast.md)             |
-| Test the block, by an agent that built none of it                                  | [test-block.md](process/test-block.md)                 |
-| Learn from the block, at the end of each one                                       | [learn.md](process/learn.md)                           |
+| Job                                               | Sheet                                                  |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Trace the atlas                                   | [trace-atlas.md](process/trace-atlas.md)               |
+| Read the photos                                   | [read-photo.md](process/read-photo.md)                 |
+| Read every wall, thing and business in a photo    | [read-walls.md](process/read-walls.md)                 |
+| Measure the fronts                                | [measure-front.md](process/measure-front.md)           |
+| Build the photo fronts                            | [build-fronts.md](process/build-fronts.md)             |
+| Draw fronts, shops and invented buildings         | [draw-fronts.md](process/draw-fronts.md)               |
+| Lay out the streets                               | [lay-out-streets.md](process/lay-out-streets.md)       |
+| Light and colour on photo walls (planned)         | [light-and-colour.md](process/light-and-colour.md)     |
+| Street objects                                    | [street-accessories.md](process/street-accessories.md) |
+| Vehicle models                                    | [vehicle-models.md](process/vehicle-models.md)         |
+| Keep it fast                                      | [keep-it-fast.md](process/keep-it-fast.md)             |
+| Test the block, by an agent that built none of it | [test-block.md](process/test-block.md)                 |
+| Learn from the block, at the end of each one      | [learn.md](process/learn.md)                           |
 
 [Keep everything](process/keep-everything.md): save every answer whole, mark what is not used instead of deleting it, and push after every step.
 
@@ -106,20 +107,17 @@ The order that worked: street layout and photo fronts first, then drawn fronts a
 
 ## Where the work stands
 
-Paused by the owner. See [START-HERE.md](START-HERE.md).
+See [START-HERE.md](START-HERE.md).
 
 Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `scene.json` until models are chosen.
 
 Next:
 
-1. Write the step that runs [process/read-walls.md](process/read-walls.md), with its code checks, and try it on `data/hard-photos.json`. Judge flat walls only, before any scene is built.
-2. Change step 9 to build the shapes and protrusions of that sheet, and to stop drawing buildings that have a photo.
-3. Fix the paving from the photos.
-4. Separate brightness from hue on photo walls, and give the light a colour: [process/light-and-colour.md](process/light-and-colour.md).
-5. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-6. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
-7. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-8. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
+1. Separate brightness from hue on photo walls, and give the light a colour: [process/light-and-colour.md](process/light-and-colour.md).
+2. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
+3. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
+4. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+5. Run a new neighborhood with fresh agents, from these sheets alone, and measure the tokens per block.
 
 ## Files
 

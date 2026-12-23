@@ -277,6 +277,7 @@ export const fillFrom = async (
 
 const DEVIATION = { meters: 0.4, over: 0.8, most: 5, least: 0.55 };
 const SIMPLE = 0.12;
+const SLANTED_END = 2;
 /** Steps of the outline left out at each end, and evened out all along. */
 const CORNER = 6;
 const SMOOTH = 5;
@@ -356,6 +357,9 @@ export const crownOf = async (
     .toSorted((a, b) => worthOf(b) - worthOf(a));
   if (!best) return null;
   const stretch = stretchOf(best, width, height);
+  // A photo that puts the whole roof elsewhere cannot tell its outline.
+  const middle = roofIn(best, width);
+  if (!middle || Math.abs((middle * stretch) / height - 1) > 0.05) return null;
   const seen = topAlong(best.shown, width).map((top) =>
     top === null
       ? height
@@ -371,6 +375,14 @@ export const crownOf = async (
     const at = Math.min(inner.length - 1, Math.max(0, index - CORNER));
     return median(inner.slice(Math.max(0, at - SMOOTH), at + SMOOTH + 1));
   });
+  // The end of an outline often slants over the corner of the house.
+  for (const ends of [tops, null]) {
+    const line = ends ?? tops.toReversed();
+    const until = line.findIndex((top) => top > height - DEVIATION.meters);
+    if (until > 0 && until * STEP_METERS < SLANTED_END)
+      for (let index = 0; index < until; index += 1)
+        tops[ends ? index : tops.length - 1 - index] = height;
+  }
   if (await isSky(best, tops, height, stretch))
     tops.forEach((top, index) => (tops[index] = Math.min(top, height)));
   const off = tops.filter((top) => Math.abs(top - height) > DEVIATION.meters);

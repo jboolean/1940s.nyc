@@ -1,0 +1,17 @@
+{
+  "photoFronts": [],
+  "houses": [],
+  "sameBuilding": [],
+  "sideStreets": [
+    {
+      "lots": [41, 47],
+      "street": "Bayard Street",
+      "why": "Printed on the 1930 atlas. The photos of this part have addresses on Chrystie and Division Streets only."
+    },
+    {
+      "lots": [46],
+      "street": "Florence Place",
+      "why": "Printed on the 1930 atlas."
+    }
+  ]
+}

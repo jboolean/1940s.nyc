@@ -109,14 +109,30 @@ const standingIn1940 = (features as Footprint[]).filter(
     Number(properties.construction_year) <= SCENE_YEAR
 );
 
+/**
+ * One or two old buildings cannot tell where the atlas lies. The blocks around
+ * have old ones too, and they are on the same sheet.
+ */
+const ENOUGH_TO_ALIGN = 8;
+const ATLAS_YEAR = 1930;
+const forAligning =
+  standingIn1940.length >= ENOUGH_TO_ALIGN
+    ? standingIn1940
+    : (features as Footprint[]).filter(
+        ({ properties }) =>
+          properties.feature_code === BUILDING_FEATURE_CODE &&
+          Number(properties.construction_year) > 0 &&
+          Number(properties.construction_year) <= ATLAS_YEAR
+      );
+
 const atlasOrigin = await readJson<[number, number]>(atlasOriginFile(block));
 /** Null when no building of the period survives to align the atlas with. */
 const atlasShift =
-  standingIn1940.length > 0
+  forAligning.length > 0
     ? await alignAtlas(
         atlasImageFile(block),
         atlasOrigin,
-        standingIn1940.map(({ geometry }) => geometry)
+        forAligning.map(({ geometry }) => geometry)
       )
     : null;
 const [shiftX, shiftY] = atlasShift ?? [0, 0];

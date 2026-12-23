@@ -32,12 +32,20 @@ export const buildingKey = ({ block, building }: BlockBuilding) =>
 export const frontKey = (of: BlockBuilding, street: string) =>
   `${buildingKey(of)}-${slug(street)}`;
 
+/** A height measured in one photo that is this far off the floors is wrong. */
+const MAX_OFF_FLOORS = 1.5;
+
 /** The height of a building before its photo is flattened. */
-export const likelyHeight = async ({ block, building }: BlockBuilding) =>
-  (await readMeasuredFront(block, building.lots[0]!))?.height ??
-  (building.outline.roofHeightFeet
-    ? building.outline.roofHeightFeet * FEET_TO_METERS
-    : estimateHeight(building.record.reading.building));
+export const likelyHeight = async ({ block, building }: BlockBuilding) => {
+  if (building.outline.roofHeightFeet)
+    return building.outline.roofHeightFeet * FEET_TO_METERS;
+  const byFloors = estimateHeight(building.record.reading.building);
+  const measured = (await readMeasuredFront(block, building.lots[0]!))?.height;
+  return measured &&
+    Math.max(measured / byFloors, byFloors / measured) < MAX_OFF_FLOORS
+    ? measured
+    : byFloors;
+};
 
 const minus = (a: PlanPoint, b: PlanPoint): PlanPoint => [
   a[0] - b[0],

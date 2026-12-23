@@ -2,7 +2,17 @@
 
 Reads one tax photo once and takes everything from it: every wall of every building, whatever its shape, what sticks out from the walls, what stands before them, the paving, and the businesses.
 
-It is meant to replace the marking of step 8 ([measure-front.md](measure-front.md)), which knows one rectangular front for each photo, and part of step 6. **The prompts are tested. No step in `src/` runs them yet**, so blocks 59 and 621 still come from the old way.
+Step 6 (`src/6-read-photos.ts`) runs it on every photo of a block. Step 8b (`src/8b-find-walls.ts`) finds which wall of the map each wall in a photo is, and step 9 builds every face from all photos that show it. The older marking of step 8 ([measure-front.md](measure-front.md)) is still used where a block has it, because it lays out windows more exactly. A new block does not need it.
+
+## Which wall of the map is it?
+
+A photo's camera is worked out from its walls, then every wall is laid against the faces on the map (`src/wallViews.ts`). The code turns down a match when:
+
+- the roof in the photo is much lower or higher than the building can be (`roofFits`). This catches a row of houses that was read as one wall and squeezed onto one narrow house;
+- the wall is in the photo as a street front and on the map as a hidden side, or the other way round, unless nothing else fits;
+- the best photo of the face has under 16 pixels a metre. Windows run into streaks there, so the face is drawn.
+
+Heights: a height from the city's file comes first, then the measured one if it is within 1.5 times of what the floors make, then the floors.
 
 ## One photo, one thread
 

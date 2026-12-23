@@ -21,7 +21,7 @@ No model reads anything for this job. It is code, plus the few facts in `data/bl
 
 Run in `street-view/`, with `STREET_VIEW_STORE` set.
 
-1. Write `data/block-N/streets.json`. Take each width from the atlas, and the paving from the photos, never by guess: see "Paving" in [read-walls.md](read-walls.md). Hudson Street on block 621 is stone block in the photos but asphalt in the file. `facing` is `row` (invented houses), `pier` (sheds) or `footprints` (real outlines).
+1. Write `data/block-N/streets.json`. Take each width from the atlas, and the paving from the photos, never by guess: see "Paving" in [read-walls.md](read-walls.md). Hudson Street on block 621 is stone block in the photos but asphalt in the file. `facing` is `row` (invented houses), `pier` (sheds) `footprints` (real outlines) or `open` (a square, with nothing on it).
 2. `node src/9-build-scene.ts N`
 3. `node src/check-scene.ts N`
 4. Fix what it prints, and build again. See below.

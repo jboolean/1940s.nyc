@@ -2,7 +2,7 @@ import type { FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { readJson } from './block.ts';
-import { readCorrections } from './corrections.ts';
+import { readCorrections, type Corrections } from './corrections.ts';
 import { outlinesFile, photosFile, recordsDir } from './paths.ts';
 import {
   distanceBetween,
@@ -42,7 +42,9 @@ export type StreetSide = Side & { street: string };
 const nameSides = (
   sides: Side[],
   rings: PlanPoint[][][],
-  streets: (string | null)[]
+  streets: (string | null)[],
+  lots: number[],
+  given: NonNullable<Corrections['sideStreets']>
 ): StreetSide[] => {
   const votes = sides.flatMap((side, index) => {
     const names = rings.flatMap((lotRings, lot) =>
@@ -59,6 +61,15 @@ const nameSides = (
     if (!named.has(index) && ![...named.values()].includes(street)) {
       named.set(index, street);
     }
+  }
+  for (const { lots: along, street } of given) {
+    const at = along.map((lot) => lots.indexOf(lot));
+    if (at.includes(-1) || [...named.values()].includes(street)) continue;
+    const index = sides.findIndex(
+      (side, which) =>
+        !named.has(which) && at.every((lot) => findFront(rings[lot]!, side))
+    );
+    if (index >= 0) named.set(index, street);
   }
   return sides.flatMap((side, index) => {
     const street = named.get(index);
@@ -104,7 +115,11 @@ export const readBuildings = async (block: number, from?: Project) => {
     FeatureCollection<Polygon | MultiPolygon, Outline>
   >(outlinesFile(block));
   const photos = await readJson<Photo[]>(photosFile(block));
-  const { photoFronts, sameBuilding } = await readCorrections(block);
+  const {
+    photoFronts,
+    sameBuilding,
+    sideStreets = [],
+  } = await readCorrections(block);
   const coordinates = features.flatMap((lot) => polygonsOf(lot)[0]![0]!);
   const middle = [0, 1].map(
     (axis) =>
@@ -123,7 +138,13 @@ export const readBuildings = async (block: number, from?: Project) => {
         ({ properties: { lot } }) =>
           photos.find((photo) => photo.lot === lot)?.street ?? null
       );
-      const sides = nameSides(findSides(rings.flat()), rings, streets);
+      const sides = nameSides(
+        findSides(rings.flat()),
+        rings,
+        streets,
+        lots.map(({ properties }) => properties.lot),
+        sideStreets
+      );
 
       const buildings: Building[] = [];
       for (const [index, { properties: outline }] of lots.entries()) {

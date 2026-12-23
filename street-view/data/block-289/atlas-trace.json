@@ -1,0 +1,511 @@
+{
+  "block": 289,
+  "origin": [79041024, 100923648],
+  "tracedBy": "an agent, by hand",
+  "lots": [
+    {
+      "lot": 1,
+      "ring": [
+        [380, 1516],
+        [322, 1630],
+        [483, 1616],
+        [498, 1527]
+      ],
+      "frontageFeet": 47.4,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 3,
+      "ring": [
+        [409, 1460],
+        [380, 1516],
+        [498, 1527],
+        [508, 1494]
+      ],
+      "frontageFeet": 23.4,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 4,
+      "ring": [
+        [436, 1406],
+        [409, 1460],
+        [508, 1494],
+        [526, 1441]
+      ],
+      "frontageFeet": 22.4,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 5,
+      "ring": [
+        [461, 1355],
+        [436, 1406],
+        [526, 1441],
+        [622, 1474],
+        [641, 1431]
+      ],
+      "frontageFeet": 21.0,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 6,
+      "ring": [
+        [494, 1292],
+        [461, 1355],
+        [641, 1431],
+        [669, 1440],
+        [683, 1371],
+        [662, 1361]
+      ],
+      "frontageFeet": 26.3,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 7,
+      "ring": [
+        [531, 1219],
+        [494, 1292],
+        [662, 1361],
+        [701, 1289]
+      ],
+      "frontageFeet": 30.3,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 8,
+      "ring": [
+        [574, 1138],
+        [531, 1219],
+        [706, 1291],
+        [749, 1211],
+        [734, 1204]
+      ],
+      "frontageFeet": 34
+    },
+    {
+      "lot": 9,
+      "ring": [
+        [611, 1064],
+        [574, 1138],
+        [734, 1204],
+        [762, 1128]
+      ],
+      "frontageFeet": 30.6,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 10,
+      "ring": [
+        [640, 1006],
+        [611, 1064],
+        [812, 1147],
+        [841, 1088]
+      ],
+      "frontageFeet": 24.0,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 11,
+      "ring": [
+        [676, 934],
+        [640, 1006],
+        [788, 1068],
+        [813, 990]
+      ],
+      "frontageFeet": 29.8,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 12,
+      "ring": [
+        [708, 874],
+        [676, 934],
+        [813, 990],
+        [872, 1016],
+        [897, 947]
+      ],
+      "frontageFeet": 25.2,
+      "note": "The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 13,
+      "ring": [
+        [740, 811],
+        [708, 874],
+        [897, 947],
+        [921, 887]
+      ],
+      "frontageFeet": 26.2,
+      "stories": "2S",
+      "note": "The rear part on Bayard Street is marked 4BS. The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 14,
+      "ring": [
+        [921, 887],
+        [973, 911],
+        [931, 1016],
+        [878, 1000]
+      ],
+      "frontageFeet": 20,
+      "stories": "3BS"
+    },
+    {
+      "lot": 15,
+      "ring": [
+        [973, 911],
+        [1052, 942],
+        [1012, 1049],
+        [931, 1016]
+      ],
+      "frontageFeet": 33.6,
+      "stories": "5S"
+    },
+    {
+      "lot": 16,
+      "ring": [
+        [1052, 942],
+        [1102, 963],
+        [1068, 1058],
+        [1016, 1037]
+      ],
+      "frontageFeet": 20,
+      "stories": "3BS"
+    },
+    {
+      "lot": 17,
+      "ring": [
+        [1102, 963],
+        [1153, 984],
+        [1116, 1078],
+        [1068, 1058]
+      ],
+      "frontageFeet": 20,
+      "stories": "3BS"
+    },
+    {
+      "lot": 18,
+      "ring": [
+        [1153, 984],
+        [1205, 1007],
+        [1171, 1098],
+        [1116, 1078]
+      ],
+      "frontageFeet": 20,
+      "stories": "3BS"
+    },
+    {
+      "lot": 19,
+      "ring": [
+        [1205, 1007],
+        [1252, 1026],
+        [1218, 1117],
+        [1171, 1098]
+      ],
+      "frontageFeet": 22,
+      "stories": "3BS"
+    },
+    {
+      "lot": 20,
+      "ring": [
+        [1252, 1026],
+        [1419, 1095],
+        [1391, 1168],
+        [1225, 1100]
+      ],
+      "frontageFeet": 66.9,
+      "stories": "3S",
+      "note": "Three small buildings, 17, 19 and 19\u00bd. The corner one is printed as frame. The printed length of the front is not legible, so it was measured on the map."
+    },
+    {
+      "lot": 21,
+      "ring": [
+        [1391, 1168],
+        [1368, 1229],
+        [1201, 1160],
+        [1218, 1120],
+        [1305, 1156],
+        [1311, 1137]
+      ],
+      "frontageFeet": 22,
+      "stories": "3BS"
+    },
+    {
+      "lot": 22,
+      "ring": [
+        [1317, 1358],
+        [1368, 1229],
+        [1201, 1160],
+        [999, 1077],
+        [977, 1139],
+        [1177, 1221],
+        [1151, 1289]
+      ],
+      "frontageFeet": 50,
+      "stories": "3S",
+      "note": "7 is a garage of one storey, 5 has three."
+    },
+    {
+      "lot": 24,
+      "ring": [
+        [1284, 1441],
+        [1317, 1358],
+        [1259, 1336],
+        [1227, 1419]
+      ],
+      "frontageFeet": 33,
+      "stories": "5S"
+    },
+    {
+      "lot": 25,
+      "ring": [
+        [1181, 1547],
+        [1249, 1545],
+        [1284, 1441],
+        [1227, 1419]
+      ],
+      "frontageFeet": 26.6,
+      "stories": "4S"
+    },
+    {
+      "lot": 26,
+      "ring": [
+        [1112, 1552],
+        [1181, 1547],
+        [1227, 1419],
+        [1259, 1336],
+        [1197, 1308],
+        [1174, 1366]
+      ],
+      "frontageFeet": 26.6,
+      "stories": "5S"
+    },
+    {
+      "lot": 27,
+      "ring": [
+        [1061, 1557],
+        [1112, 1552],
+        [1174, 1366],
+        [1128, 1348],
+        [1120, 1367]
+      ],
+      "frontageFeet": 17.2,
+      "stories": "5S"
+    },
+    {
+      "lot": 28,
+      "ring": [
+        [1019, 1561],
+        [1061, 1557],
+        [1120, 1367],
+        [1084, 1352],
+        [1074, 1381]
+      ],
+      "frontageFeet": 17.2,
+      "stories": "5S"
+    },
+    {
+      "lot": 29,
+      "ring": [
+        [972, 1567],
+        [1019, 1561],
+        [1074, 1381],
+        [1036, 1366],
+        [1025, 1390]
+      ],
+      "frontageFeet": 17.6,
+      "stories": "5S"
+    },
+    {
+      "lot": 30,
+      "ring": [
+        [909, 1574],
+        [972, 1567],
+        [1025, 1390],
+        [967, 1367],
+        [924, 1517]
+      ],
+      "frontageFeet": 25.8,
+      "stories": "5S"
+    },
+    {
+      "lot": 31,
+      "ring": [
+        [839, 1582],
+        [909, 1574],
+        [920, 1517],
+        [971, 1321],
+        [1000, 1231],
+        [938, 1208],
+        [922, 1300],
+        [862, 1515]
+      ],
+      "frontageFeet": 26.9,
+      "stories": "6S"
+    },
+    {
+      "lot": 32,
+      "ring": [
+        [773, 1589],
+        [839, 1582],
+        [857, 1519],
+        [879, 1425],
+        [820, 1408]
+      ],
+      "frontageFeet": 25,
+      "stories": "4S"
+    },
+    {
+      "lot": 33,
+      "ring": [
+        [696, 1595],
+        [773, 1589],
+        [820, 1408],
+        [833, 1350],
+        [766, 1331]
+      ],
+      "frontageFeet": 27.6,
+      "stories": "4S"
+    },
+    {
+      "lot": 35,
+      "ring": [
+        [660, 1600],
+        [696, 1595],
+        [766, 1331],
+        [729, 1321],
+        [691, 1462]
+      ],
+      "frontageFeet": 13.9,
+      "stories": "4S"
+    },
+    {
+      "lot": 36,
+      "ring": [
+        [621, 1604],
+        [660, 1600],
+        [691, 1462],
+        [656, 1462],
+        [648, 1500]
+      ],
+      "frontageFeet": 15.9,
+      "stories": "4S"
+    },
+    {
+      "lot": 37,
+      "ring": [
+        [488, 1616],
+        [621, 1604],
+        [648, 1500],
+        [587, 1482],
+        [576, 1510],
+        [518, 1492]
+      ],
+      "frontageFeet": 50.2,
+      "stories": "5S"
+    },
+    {
+      "lot": 40,
+      "ring": [
+        [1489, 1271],
+        [1455, 1357],
+        [1511, 1379],
+        [1541, 1378],
+        [1597, 1374],
+        [1592, 1314]
+      ],
+      "frontageFeet": 33.8,
+      "stories": "2S",
+      "note": "A rear part of four storeys."
+    },
+    {
+      "lot": 41,
+      "ring": [
+        [1538, 1145],
+        [1494, 1258],
+        [1638, 1320],
+        [1652, 1288],
+        [1708, 1309],
+        [1738, 1230]
+      ],
+      "frontageFeet": 43,
+      "stories": "5S",
+      "note": "6 storeys on Bayard Street."
+    },
+    {
+      "lot": 46,
+      "ring": [
+        [1821, 1495],
+        [1988, 1479],
+        [1918, 1302],
+        [1839, 1273],
+        [1807, 1358]
+      ],
+      "frontageFeet": 65.7,
+      "stories": "6BS"
+    },
+    {
+      "lot": 47,
+      "ring": [
+        [1681, 1507],
+        [1821, 1495],
+        [1807, 1358],
+        [1839, 1273],
+        [1738, 1230],
+        [1701, 1322],
+        [1663, 1350]
+      ],
+      "frontageFeet": 50.6,
+      "stories": "6S"
+    },
+    {
+      "lot": 49,
+      "ring": [
+        [1611, 1512],
+        [1681, 1507],
+        [1663, 1350],
+        [1592, 1314],
+        [1597, 1374]
+      ],
+      "frontageFeet": 28,
+      "stories": "6S"
+    },
+    {
+      "lot": 50,
+      "ring": [
+        [1551, 1517],
+        [1611, 1512],
+        [1597, 1374],
+        [1541, 1378],
+        [1542, 1418]
+      ],
+      "frontageFeet": 22,
+      "stories": "5S"
+    },
+    {
+      "lot": 51,
+      "ring": [
+        [1490, 1522],
+        [1551, 1517],
+        [1542, 1418],
+        [1479, 1425]
+      ],
+      "frontageFeet": 25,
+      "stories": "5S"
+    },
+    {
+      "lot": 52,
+      "ring": [
+        [1390, 1528],
+        [1490, 1522],
+        [1479, 1425],
+        [1457, 1426],
+        [1475, 1368],
+        [1455, 1357]
+      ],
+      "frontageFeet": 34,
+      "stories": "5S"
+    }
+  ]
+}

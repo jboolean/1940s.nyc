@@ -39,7 +39,8 @@ FROM (
     a.address,
     p.bldg_number_start AS "buildingNumberStart",
     p.bldg_number_end AS "buildingNumberEnd",
-    p.street_name AS street,
+    -- The Bowery has no "Street" in its name.
+    CASE p.street_name WHEN 'Bowery Street' THEN 'Bowery' ELSE p.street_name END AS street,
     g.lng_lat[0] AS lng,
     g.lng_lat[1] AS lat,
     g.method AS "locationMethod"

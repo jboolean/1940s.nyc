@@ -49,6 +49,11 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - Signs must hang from something that could hold them, have some thickness, and hang a little differently each time: "it seems like they hung them any which way that they wanted". Bent ones curve along their length, not across it. Rivets show.
 - No puddles on West Street: the owner took them for "weird splotches", and the day is dry.
 
+## The rebuild
+
+- The owner gave the go-ahead: "Encode the rules and prove that these blocks can be built with the rules. If successful, try block 289 as a challenge." Block 289 lies between the Bowery, Bayard, Chrystie and Division Streets.
+- The speed check runs once for a finished block, not after every change.
+
 ## By-products
 
 - **A log with pictures of how this was built**, for a blog post at the end: [build-log](../build-log/README.md). Add to it whenever a step gives something worth showing.

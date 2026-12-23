@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { readJson } from './block.ts';
 import type { Box } from './frontLayout.ts';
@@ -40,12 +41,22 @@ export type Corrections = {
   /** Lots under one roof that keep a front each; the first gives the height. */
   sameHeight?: { lots: number[]; why: string }[];
   openLots?: OpenLot[];
+  /**
+   * The street along a side of the block that no photo's address names, with
+   * lots that all stand on it.
+   */
+  sideStreets?: { lots: number[]; street: string; why: string }[];
   /** Fronts marked too high, with the metres from there down to the roof. */
   roofLines?: { lot: number; drop: number; why: string }[];
 };
 
-export const readCorrections = (block: number) =>
-  readJson<Corrections>(path.join(blockDir(block), 'corrections.json'));
+/** A new block has no corrections yet. */
+export const readCorrections = async (block: number): Promise<Corrections> => {
+  const file = path.join(blockDir(block), 'corrections.json');
+  return existsSync(file)
+    ? readJson<Corrections>(file)
+    : { photoFronts: [], houses: [], sameBuilding: [] };
+};
 
 /** Answers about a corrected lot are saved apart from the first ones. */
 export const answerName = (identifier: string, isChecked: boolean) =>

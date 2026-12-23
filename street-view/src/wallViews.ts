@@ -320,6 +320,31 @@ const MIN_SCORE = 0.2;
 /** So much of a second house has to lie in the wall that holds both. */
 const MIN_SHARED = 0.7;
 
+/** A roof this much off what the floors of a house allow is of another wall. */
+const ROOF = { low: 0.68, high: 1.5, share: 0.3 };
+const AT_EDGE = 45;
+
+/**
+ * Whether a wall would come out as high as the house is. A row of houses that
+ * was read as one wall fits the width of one house, but not its height.
+ */
+export const roofFits = (wall: Wall, pose: FrontPose, face: MapFace) => {
+  const points = wall.outline.flatMap(([u, v]) => {
+    const at = toWall(pose, [u, v]);
+    const isAtEdge = v < AT_EDGE || u < AT_EDGE || u > GRID_WIDTH - AT_EDGE;
+    return at ? [{ up: at[1], isAtEdge }] : [];
+  });
+  const top = Math.max(...points.map(({ up }) => up));
+  // Where the photo ends below the roof, nothing tells how high it is.
+  const isRoof = points.some(
+    ({ up, isAtEdge }) => !isAtEdge && up > top * 0.85
+  );
+  return !(
+    (isRoof && top < face.height * ROOF.low) ||
+    top > face.height * ROOF.high
+  );
+};
+
 /** Finds the walls of one photo on the map. Each wall is given to one face. */
 const pairUp = (
   walls: { wall: Wall; samples: Point[] }[],
@@ -359,6 +384,7 @@ const pairUp = (
         Math.sqrt(filled) *
         (1 - tilt / 2) *
         (1 - reach / 300) *
+        (face.street && !roofFits(wall, pose, face) ? ROOF.share : 1) *
         (isKind ? 1 : WRONG_KIND[wall.kind === 'front' ? 'front' : 'side']);
       return [{ wall, face, score, filled, covered }];
     });

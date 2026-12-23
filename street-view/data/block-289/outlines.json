@@ -4,461 +4,1964 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "MultiPolygon",
+        "type": "Polygon",
         "coordinates": [
           [
             [
-              [
-                -73.994994412543,
-                40.715304485951
-              ],
-              [
-                -73.995040933057,
-                40.715289388203
-              ],
-              [
-                -73.995095318016,
-                40.715271738726
-              ],
-              [
-                -73.995097720554,
-                40.715270958986
-              ],
-              [
-                -73.995154704484,
-                40.715252466713
-              ],
-              [
-                -73.995221310359,
-                40.71523084914
-              ],
-              [
-                -73.995224979256,
-                40.715229658817
-              ],
-              [
-                -73.995243516227,
-                40.71526272813
-              ],
-              [
-                -73.995293519739,
-                40.715246500283
-              ],
-              [
-                -73.995308950482,
-                40.715274028617
-              ],
-              [
-                -73.995316160978,
-                40.715281110525
-              ],
-              [
-                -73.995334196824,
-                40.715288487338
-              ],
-              [
-                -73.995351831433,
-                40.71529640714
-              ],
-              [
-                -73.995361348723,
-                40.715301081173
-              ],
-              [
-                -73.995369036403,
-                40.715304856423
-              ],
-              [
-                -73.995385783332,
-                40.715313822577
-              ],
-              [
-                -73.995402045,
-                40.715323291194
-              ],
-              [
-                -73.995417795371,
-                40.715333247865
-              ],
-              [
-                -73.995433010778,
-                40.71534367458
-              ],
-              [
-                -73.995447667552,
-                40.715354556928
-              ],
-              [
-                -73.995461738473,
-                40.715365875099
-              ],
-              [
-                -73.995475204607,
-                40.715377613782
-              ],
-              [
-                -73.995488042286,
-                40.715389751366
-              ],
-              [
-                -73.995500232574,
-                40.715402270739
-              ],
-              [
-                -73.995511755354,
-                40.71541515119
-              ],
-              [
-                -73.995522590507,
-                40.715428371105
-              ],
-              [
-                -73.995532723833,
-                40.715441910673
-              ],
-              [
-                -73.995538805926,
-                40.71543993699
-              ],
-              [
-                -73.995563952128,
-                40.715484796888
-              ],
-              [
-                -73.995558614464,
-                40.715486529265
-              ],
-              [
-                -73.995530395852,
-                40.715495687265
-              ],
-              [
-                -73.995510823243,
-                40.715460771013
-              ],
-              [
-                -73.99550643121,
-                40.715462196349
-              ],
-              [
-                -73.995505709264,
-                40.715462430454
-              ],
-              [
-                -73.995496945194,
-                40.715449569021
-              ],
-              [
-                -73.995494771317,
-                40.715446665691
-              ],
-              [
-                -73.995487518354,
-                40.715436981318
-              ],
-              [
-                -73.995479111529,
-                40.715426722373
-              ],
-              [
-                -73.995477444129,
-                40.715424687154
-              ],
-              [
-                -73.995466739085,
-                40.715412706342
-              ],
-              [
-                -73.995455418607,
-                40.715401057793
-              ],
-              [
-                -73.995443913458,
-                40.715390148555
-              ],
-              [
-                -73.99544350163,
-                40.715389758618
-              ],
-              [
-                -73.99543100709,
-                40.715378826826
-              ],
-              [
-                -73.995417952736,
-                40.71536828043
-              ],
-              [
-                -73.99540435987,
-                40.715358134738
-              ],
-              [
-                -73.995390250979,
-                40.71534840686
-              ],
-              [
-                -73.995375646179,
-                40.715339111206
-              ],
-              [
-                -73.995360569141,
-                40.715330262183
-              ],
-              [
-                -73.995345044715,
-                40.715321875103
-              ],
-              [
-                -73.995329096572,
-                40.715313960772
-              ],
-              [
-                -73.995312748378,
-                40.715306533598
-              ],
-              [
-                -73.995296027354,
-                40.715299604389
-              ],
-              [
-                -73.995278958352,
-                40.715293183951
-              ],
-              [
-                -73.995247172666,
-                40.715303499792
-              ],
-              [
-                -73.995199394111,
-                40.715319005502
-              ],
-              [
-                -73.99513717544,
-                40.71533919774
-              ],
-              [
-                -73.995076303574,
-                40.715358952353
-              ],
-              [
-                -73.994993464379,
-                40.715385836223
-              ],
-              [
-                -73.994987225168,
-                40.715399593951
-              ],
-              [
-                -73.99498507554,
-                40.715405041045
-              ],
-              [
-                -73.994981723256,
-                40.715413531812
-              ],
-              [
-                -73.994976966928,
-                40.715427628195
-              ],
-              [
-                -73.994972965656,
-                40.715441859688
-              ],
-              [
-                -73.994969725359,
-                40.715456203777
-              ],
-              [
-                -73.994967251956,
-                40.71547063525
-              ],
-              [
-                -73.994965547817,
-                40.715485130692
-              ],
-              [
-                -73.994964617679,
-                40.715499667591
-              ],
-              [
-                -73.994964462726,
-                40.715514220734
-              ],
-              [
-                -73.994964919926,
-                40.715524966545
-              ],
-              [
-                -73.994965081778,
-                40.715528765805
-              ],
-              [
-                -73.99496647602,
-                40.715543280293
-              ],
-              [
-                -73.994968640721,
-                40.715557739884
-              ],
-              [
-                -73.9949715747,
-                40.715572119363
-              ],
-              [
-                -73.994975270858,
-                40.715586397117
-              ],
-              [
-                -73.994978185106,
-                40.715595657193
-              ],
-              [
-                -73.994979724463,
-                40.715600548833
-              ],
-              [
-                -73.994984928416,
-                40.715614551096
-              ],
-              [
-                -73.994990873252,
-                40.715628380493
-              ],
-              [
-                -73.994989798619,
-                40.715628647898
-              ],
-              [
-                -73.994986885985,
-                40.715629372682
-              ],
-              [
-                -73.995006664265,
-                40.715664717675
-              ],
-              [
-                -73.994978862102,
-                40.715673740481
-              ],
-              [
-                -73.994970396353,
-                40.715676487569
-              ],
-              [
-                -73.994962842342,
-                40.715657655765
-              ],
-              [
-                -73.994951661608,
-                40.715629779075
-              ],
-              [
-                -73.99494646839,
-                40.715614740323
-              ],
-              [
-                -73.994942003034,
-                40.715599566526
-              ],
-              [
-                -73.994938270271,
-                40.715584278397
-              ],
-              [
-                -73.994935276016,
-                40.715568897547
-              ],
-              [
-                -73.994933025003,
-                40.715553441988
-              ],
-              [
-                -73.994931518411,
-                40.715537935132
-              ],
-              [
-                -73.99493075979,
-                40.715522396791
-              ],
-              [
-                -73.994930749137,
-                40.715506847676
-              ],
-              [
-                -73.994930885458,
-                40.715503961546
-              ],
-              [
-                -73.99493148645,
-                40.715491308501
-              ],
-              [
-                -73.9949352026,
-                40.715460344612
-              ],
-              [
-                -73.994938175515,
-                40.715444961323
-              ],
-              [
-                -73.994941888103,
-                40.715429671719
-              ],
-              [
-                -73.994946333261,
-                40.715414495612
-              ],
-              [
-                -73.994951506255,
-                40.715399452812
-              ],
-              [
-                -73.994949680927,
-                40.715388911356
-              ],
-              [
-                -73.994949659634,
-                40.715388788886
-              ],
-              [
-                -73.994934614778,
-                40.715361949412
-              ],
-              [
-                -73.994986797297,
-                40.715345013993
-              ],
-              [
-                -73.994968747962,
-                40.715312814554
-              ],
-              [
-                -73.994994412543,
-                40.715304485951
-              ]
+              -73.99721145629883,
+              40.71424045249036
+            ],
+            [
+              -73.99728924036026,
+              40.71412456911118
+            ],
+            [
+              -73.99707332253456,
+              40.71413880041422
+            ],
+            [
+              -73.99705320596695,
+              40.71422927076959
+            ],
+            [
+              -73.99721145629883,
+              40.71424045249036
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 1,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": 1978,
+        "plutoFloors": 5,
+        "frontFeet": 47.4,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99717256426811,
+              40.71429737758522
+            ],
+            [
+              -73.99721145629883,
+              40.71424045249036
+            ],
+            [
+              -73.99705320596695,
+              40.71422927076959
+            ],
+            [
+              -73.99703979492188,
+              40.7142628159263
+            ],
+            [
+              -73.99717256426811,
+              40.71429737758522
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 3,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 23.4,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99713635444641,
+              40.71435226959488
+            ],
+            [
+              -73.99717256426811,
+              40.71429737758522
+            ],
+            [
+              -73.99703979492188,
+              40.7142628159263
+            ],
+            [
+              -73.99701565504074,
+              40.714316691445624
+            ],
+            [
+              -73.99713635444641,
+              40.71435226959488
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 4,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 22.4,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99710282683372,
+              40.71440411200688
+            ],
+            [
+              -73.99713635444641,
+              40.71435226959488
+            ],
+            [
+              -73.99701565504074,
+              40.714316691445624
+            ],
+            [
+              -73.99688690900803,
+              40.71428314631607
+            ],
+            [
+              -73.99686142802238,
+              40.71432685663306
+            ],
+            [
+              -73.99710282683372,
+              40.71440411200688
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 5,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 21,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99705857038498,
+              40.71446815257775
+            ],
+            [
+              -73.99710282683372,
+              40.71440411200688
+            ],
+            [
+              -73.99686142802238,
+              40.71432685663306
+            ],
+            [
+              -73.99682387709618,
+              40.71431770796444
+            ],
+            [
+              -73.99680510163307,
+              40.7143878477251
+            ],
+            [
+              -73.99683326482773,
+              40.714398012901675
+            ],
+            [
+              -73.99705857038498,
+              40.71446815257775
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 6,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 26.3,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9970089495182,
+              40.71454235824155
+            ],
+            [
+              -73.99705857038498,
+              40.71446815257775
+            ],
+            [
+              -73.99683326482773,
+              40.714398012901675
+            ],
+            [
+              -73.99678096175194,
+              40.71447120212719
+            ],
+            [
+              -73.9970089495182,
+              40.71454235824155
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 7,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 30.3,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99695128202438,
+              40.714624695936095
+            ],
+            [
+              -73.9970089495182,
+              40.71454235824155
+            ],
+            [
+              -73.9967742562294,
+              40.714469169094244
+            ],
+            [
+              -73.99671658873558,
+              40.71455049036406
+            ],
+            [
+              -73.99673670530319,
+              40.71455760597045
+            ],
+            [
+              -73.99695128202438,
+              40.714624695936095
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 8,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 34,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99690166115761,
+              40.71469991793839
+            ],
+            [
+              -73.99695128202438,
+              40.714624695936095
+            ],
+            [
+              -73.99673670530319,
+              40.71455760597045
+            ],
+            [
+              -73.99669915437698,
+              40.7146348610765
+            ],
+            [
+              -73.99690166115761,
+              40.71469991793839
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 9,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 30.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99686276912689,
+              40.714758875664565
+            ],
+            [
+              -73.99690166115761,
+              40.71469991793839
+            ],
+            [
+              -73.99663209915161,
+              40.71461554730839
+            ],
+            [
+              -73.9965932071209,
+              40.71467552162263
+            ],
+            [
+              -73.99686276912689,
+              40.714758875664565
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 10,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 24,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99681448936462,
+              40.7148320644934
+            ],
+            [
+              -73.99686276912689,
+              40.714758875664565
+            ],
+            [
+              -73.99666428565979,
+              40.71469585188639
+            ],
+            [
+              -73.9966307580471,
+              40.71477513985571
+            ],
+            [
+              -73.99681448936462,
+              40.7148320644934
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 11,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 29.8,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99677157402039,
+              40.71489305512264
+            ],
+            [
+              -73.99681448936462,
+              40.7148320644934
+            ],
+            [
+              -73.9966307580471,
+              40.71477513985571
+            ],
+            [
+              -73.99655163288116,
+              40.71474871054309
+            ],
+            [
+              -73.99651810526848,
+              40.7148188498497
+            ],
+            [
+              -73.99677157402039,
+              40.71489305512264
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 12,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 25.2,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": null,
+        "note": "The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99672865867615,
+              40.71495709522319
+            ],
+            [
+              -73.99677157402039,
+              40.71489305512264
+            ],
+            [
+              -73.99651810526848,
+              40.7148188498497
+            ],
+            [
+              -73.9964859187603,
+              40.71487984049104
+            ],
+            [
+              -73.99672865867615,
+              40.71495709522319
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 13,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 26.2,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "2S",
+        "note": "The rear part on Bayard Street is marked 4BS. The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9964859187603,
+              40.71487984049104
+            ],
+            [
+              -73.99641618132591,
+              40.71485544424121
+            ],
+            [
+              -73.99647250771523,
+              40.71474871054309
+            ],
+            [
+              -73.99654358625412,
+              40.71476497473672
+            ],
+            [
+              -73.9964859187603,
+              40.71487984049104
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 14,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 20,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99641618132591,
+              40.71485544424121
+            ],
+            [
+              -73.99631023406982,
+              40.71482393240528
+            ],
+            [
+              -73.99636387825012,
+              40.7147151656312
+            ],
+            [
+              -73.99647250771523,
+              40.71474871054309
+            ],
+            [
+              -73.99641618132591,
+              40.71485544424121
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 15,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 33.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99631023406982,
+              40.71482393240528
+            ],
+            [
+              -73.99624317884445,
+              40.71480258566925
+            ],
+            [
+              -73.9962887763977,
+              40.714706017015935
+            ],
+            [
+              -73.99635851383209,
+              40.714727363782934
+            ],
+            [
+              -73.99631023406982,
+              40.71482393240528
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 16,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 20,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99624317884445,
+              40.71480258566925
+            ],
+            [
+              -73.99617478251457,
+              40.714781238926356
+            ],
+            [
+              -73.99622440338135,
+              40.71468568675528
+            ],
+            [
+              -73.9962887763977,
+              40.714706017015935
+            ],
+            [
+              -73.99624317884445,
+              40.71480258566925
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 17,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 20,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99617478251457,
+              40.714781238926356
+            ],
+            [
+              -73.99610504508018,
+              40.71475785915249
+            ],
+            [
+              -73.99615064263344,
+              40.71466535648843
+            ],
+            [
+              -73.99622440338135,
+              40.71468568675528
+            ],
+            [
+              -73.99617478251457,
+              40.714781238926356
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 18,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 20,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99610504508018,
+              40.71475785915249
+            ],
+            [
+              -73.99604201316833,
+              40.71473854542006
+            ],
+            [
+              -73.99608761072159,
+              40.71464604272916
+            ],
+            [
+              -73.99615064263344,
+              40.71466535648843
+            ],
+            [
+              -73.99610504508018,
+              40.71475785915249
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 19,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 22,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99604201316833,
+              40.71473854542006
+            ],
+            [
+              -73.99581804871559,
+              40.714668406028856
+            ],
+            [
+              -73.9958555996418,
+              40.71459420050554
+            ],
+            [
+              -73.99607822299004,
+              40.7146633234614
+            ],
+            [
+              -73.99604201316833,
+              40.71473854542006
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 20,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 66.9,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3S",
+        "note": "Three small buildings, 17, 19 and 19½. The corner one is printed as frame. The printed length of the front is not legible, so it was measured on the map."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9958555996418,
+              40.71459420050554
+            ],
+            [
+              -73.99588644504547,
+              40.71453219308701
+            ],
+            [
+              -73.99611040949821,
+              40.71460233262172
+            ],
+            [
+              -73.99608761072159,
+              40.714642993187724
+            ],
+            [
+              -73.99597093462944,
+              40.714606398679436
+            ],
+            [
+              -73.9959628880024,
+              40.7146257124502
+            ],
+            [
+              -73.9958555996418,
+              40.71459420050554
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 21,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 22,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99595484137535,
+              40.71440106245435
+            ],
+            [
+              -73.99588644504547,
+              40.71453219308701
+            ],
+            [
+              -73.99611040949821,
+              40.71460233262172
+            ],
+            [
+              -73.99638131260872,
+              40.71468670326846
+            ],
+            [
+              -73.99641081690788,
+              40.71462367942196
+            ],
+            [
+              -73.9961425960064,
+              40.71454032521076
+            ],
+            [
+              -73.99617746472359,
+              40.71447120212719
+            ],
+            [
+              -73.99595484137535,
+              40.71440106245435
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 22,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 50,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "3S",
+        "note": "7 is a garage of one storey, 5 has three."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9959990978241,
+              40.714316691445624
+            ],
+            [
+              -73.99595484137535,
+              40.71440106245435
+            ],
+            [
+              -73.99603262543678,
+              40.71442342583633
+            ],
+            [
+              -73.99607554078102,
+              40.71433905485595
+            ],
+            [
+              -73.9959990978241,
+              40.714316691445624
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 24,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 33,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99613723158836,
+              40.71420894036335
+            ],
+            [
+              -73.99604603648186,
+              40.71421097340426
+            ],
+            [
+              -73.9959990978241,
+              40.714316691445624
+            ],
+            [
+              -73.99607554078102,
+              40.71433905485595
+            ],
+            [
+              -73.99613723158836,
+              40.71420894036335
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 25,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 26.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "4S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99622976779938,
+              40.714203857760836
+            ],
+            [
+              -73.99613723158836,
+              40.71420894036335
+            ],
+            [
+              -73.99607554078102,
+              40.71433905485595
+            ],
+            [
+              -73.99603262543678,
+              40.71442342583633
+            ],
+            [
+              -73.99611577391624,
+              40.714451888311615
+            ],
+            [
+              -73.99614661931992,
+              40.714392930313586
+            ],
+            [
+              -73.99622976779938,
+              40.714203857760836
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 26,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 26.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99629816412926,
+              40.71419877515792
+            ],
+            [
+              -73.99622976779938,
+              40.714203857760836
+            ],
+            [
+              -73.99614661931992,
+              40.714392930313586
+            ],
+            [
+              -73.99620831012726,
+              40.71441122762891
+            ],
+            [
+              -73.99621903896332,
+              40.71439191379592
+            ],
+            [
+              -73.99629816412926,
+              40.71419877515792
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 27,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 17.2,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99635449051857,
+              40.71419470907531
+            ],
+            [
+              -73.99629816412926,
+              40.71419877515792
+            ],
+            [
+              -73.99621903896332,
+              40.71439191379592
+            ],
+            [
+              -73.99626731872559,
+              40.71440716155927
+            ],
+            [
+              -73.99628072977066,
+              40.714377682546974
+            ],
+            [
+              -73.99635449051857,
+              40.71419470907531
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 28,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 17.2,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99641752243042,
+              40.714188609950924
+            ],
+            [
+              -73.99635449051857,
+              40.71419470907531
+            ],
+            [
+              -73.99628072977066,
+              40.714377682546974
+            ],
+            [
+              -73.99633169174194,
+              40.714392930313586
+            ],
+            [
+              -73.99634644389153,
+              40.714368533885335
+            ],
+            [
+              -73.99641752243042,
+              40.714188609950924
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 29,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 17.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99650201201439,
+              40.714181494305095
+            ],
+            [
+              -73.99641752243042,
+              40.714188609950924
+            ],
+            [
+              -73.99634644389153,
+              40.714368533885335
+            ],
+            [
+              -73.99642422795296,
+              40.71439191379592
+            ],
+            [
+              -73.99648189544678,
+              40.71423943597038
+            ],
+            [
+              -73.99650201201439,
+              40.714181494305095
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 30,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 25.8,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99659588932991,
+              40.71417336213752
+            ],
+            [
+              -73.99650201201439,
+              40.714181494305095
+            ],
+            [
+              -73.99648725986481,
+              40.71423943597038
+            ],
+            [
+              -73.99641886353493,
+              40.71443867359246
+            ],
+            [
+              -73.99637997150421,
+              40.714530160055915
+            ],
+            [
+              -73.99646311998367,
+              40.714553539909744
+            ],
+            [
+              -73.99648457765579,
+              40.71446002044518
+            ],
+            [
+              -73.99656504392624,
+              40.71424146901034
+            ],
+            [
+              -73.99659588932991,
+              40.71417336213752
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 31,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 26.9,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "6S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9966844022274,
+              40.71416624649007
+            ],
+            [
+              -73.99659588932991,
+              40.71417336213752
+            ],
+            [
+              -73.99657174944878,
+              40.71423740293034
+            ],
+            [
+              -73.99654224514961,
+              40.71433295574478
+            ],
+            [
+              -73.99662137031555,
+              40.71435023655828
+            ],
+            [
+              -73.9966844022274,
+              40.71416624649007
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 32,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 25,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "4S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99678766727448,
+              40.71416014736308
+            ],
+            [
+              -73.9966844022274,
+              40.71416624649007
+            ],
+            [
+              -73.99662137031555,
+              40.71435023655828
+            ],
+            [
+              -73.99660393595695,
+              40.71440919459412
+            ],
+            [
+              -73.99669378995895,
+              40.714428508422095
+            ],
+            [
+              -73.99678766727448,
+              40.71416014736308
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 33,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 27.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "4S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99683594703674,
+              40.71415506475683
+            ],
+            [
+              -73.99678766727448,
+              40.71416014736308
+            ],
+            [
+              -73.99669378995895,
+              40.714428508422095
+            ],
+            [
+              -73.99674341082573,
+              40.71443867359246
+            ],
+            [
+              -73.99679437279701,
+              40.714295344546954
+            ],
+            [
+              -73.99683594703674,
+              40.71415506475683
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 35,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 13.9,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "4S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99688825011253,
+              40.71415099867155
+            ],
+            [
+              -73.99683594703674,
+              40.71415506475683
+            ],
+            [
+              -73.99679437279701,
+              40.714295344546954
+            ],
+            [
+              -73.99684131145477,
+              40.714295344546954
+            ],
+            [
+              -73.99685204029083,
+              40.714256716808144
+            ],
+            [
+              -73.99688825011253,
+              40.71415099867155
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 36,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 15.9,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "4S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99706661701202,
+              40.71413880041422
+            ],
+            [
+              -73.99688825011253,
+              40.71415099867155
+            ],
+            [
+              -73.99685204029083,
+              40.714256716808144
+            ],
+            [
+              -73.99693384766579,
+              40.71427501416091
+            ],
+            [
+              -73.99694859981537,
+              40.714246551609996
+            ],
+            [
+              -73.9970263838768,
+              40.71426484896555
+            ],
+            [
+              -73.99706661701202,
+              40.71413880041422
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 37,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 50.2,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99572417140007,
+              40.714489499421006
+            ],
+            [
+              -73.99576976895332,
+              40.71440207897188
+            ],
+            [
+              -73.9956946671009,
+              40.71437971558273
+            ],
+            [
+              -73.99565443396568,
+              40.71438073210058
+            ],
+            [
+              -73.99557933211327,
+              40.71438479817182
+            ],
+            [
+              -73.9955860376358,
+              40.71444578921079
+            ],
+            [
+              -73.99572417140007,
+              40.714489499421006
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 40,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 33.8,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "2S",
+        "note": "A rear part of four storeys."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9956584572792,
+              40.71461758033688
+            ],
+            [
+              -73.99571746587753,
+              40.71450271413008
+            ],
+            [
+              -73.99552434682846,
+              40.71443969010941
+            ],
+            [
+              -73.99550557136536,
+              40.71447221864365
+            ],
+            [
+              -73.99543046951294,
+              40.71445087179485
+            ],
+            [
+              -73.99539023637772,
+              40.71453117657147
+            ],
+            [
+              -73.9956584572792,
+              40.71461758033688
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 41,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 43,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": "6 storeys on Bayard Street."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.9952789247036,
+              40.71426179940664
+            ],
+            [
+              -73.99505496025085,
+              40.714278063719206
+            ],
+            [
+              -73.99514883756638,
+              40.71445798741188
+            ],
+            [
+              -73.99525478482246,
+              40.714487466388604
+            ],
+            [
+              -73.9952977001667,
+              40.71440106245435
+            ],
+            [
+              -73.9952789247036,
+              40.71426179940664
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 46,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 65.7,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "6BS",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99546667933464,
+              40.714249601169605
+            ],
+            [
+              -73.9952789247036,
+              40.71426179940664
+            ],
+            [
+              -73.9952977001667,
+              40.71440106245435
+            ],
+            [
+              -73.99525478482246,
+              40.714487466388604
+            ],
+            [
+              -73.99539023637772,
+              40.71453117657147
+            ],
+            [
+              -73.99543985724449,
+              40.71443765707549
+            ],
+            [
+              -73.99549081921577,
+              40.71440919459412
+            ],
+            [
+              -73.99546667933464,
+              40.714249601169605
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 47,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 50.6,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "6S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99556055665016,
+              40.71424451857019
+            ],
+            [
+              -73.99546667933464,
+              40.714249601169605
+            ],
+            [
+              -73.99549081921577,
+              40.71440919459412
+            ],
+            [
+              -73.9955860376358,
+              40.71444578921079
+            ],
+            [
+              -73.99557933211327,
+              40.71438479817182
+            ],
+            [
+              -73.99556055665016,
+              40.71424451857019
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 49,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 28,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "6S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99564102292061,
+              40.71423943597038
+            ],
+            [
+              -73.99556055665016,
+              40.71424451857019
+            ],
+            [
+              -73.99557933211327,
+              40.71438479817182
+            ],
+            [
+              -73.99565443396568,
+              40.71438073210058
+            ],
+            [
+              -73.99565309286118,
+              40.71434007137442
+            ],
+            [
+              -73.99564102292061,
+              40.71423943597038
             ]
           ]
         ]
       },
       "properties": {
         "lot": 50,
-        "source": "nyc-footprint",
-        "buildingNumbers": [
-          "1087221"
-        ],
-        "footprintYear": 1915,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
         "plutoYearBuilt": 1915,
         "plutoFloors": null,
-        "frontFeet": null,
-        "roofHeightFeet": 71,
-        "groundElevationFeet": 63,
-        "atlasStories": null,
+        "frontFeet": 22,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99572283029556,
+              40.71423435337017
+            ],
+            [
+              -73.99564102292061,
+              40.71423943597038
+            ],
+            [
+              -73.99565309286118,
+              40.71434007137442
+            ],
+            [
+              -73.99573758244514,
+              40.71433295574478
+            ],
+            [
+              -73.99572283029556,
+              40.71423435337017
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 51,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 25,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
+        "note": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.99585694074631,
+              40.71422825424943
+            ],
+            [
+              -73.99572283029556,
+              40.71423435337017
+            ],
+            [
+              -73.99573758244514,
+              40.71433295574478
+            ],
+            [
+              -73.99576708674431,
+              40.7143319392262
+            ],
+            [
+              -73.99574294686317,
+              40.71439089727824
+            ],
+            [
+              -73.99576976895332,
+              40.71440207897188
+            ],
+            [
+              -73.99585694074631,
+              40.71422825424943
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "lot": 52,
+        "source": "atlas-1930",
+        "buildingNumbers": [],
+        "footprintYear": null,
+        "plutoYearBuilt": null,
+        "plutoFloors": null,
+        "frontFeet": 34,
+        "roofHeightFeet": null,
+        "groundElevationFeet": null,
+        "atlasStories": "5S",
         "note": null
       }
     }
   ],
   "atlasShiftPixels": [
-    -40,
-    60
+    4,
+    -4
   ]
 }

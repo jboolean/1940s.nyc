@@ -17,7 +17,8 @@ const photos = db
       p.identifier, p.block, p.lot, p.address,
       p.bldg_number_start AS buildingNumberStart,
       p.bldg_number_end AS buildingNumberEnd,
-      p.street_name AS street,
+      -- The Bowery has no "Street" in its name.
+      CASE p.street_name WHEN 'Bowery Street' THEN 'Bowery' ELSE p.street_name END AS street,
       g.lng, g.lat, g.method AS locationMethod
     FROM photos p LEFT JOIN effective_geocodes g USING (identifier)
     WHERE p.borough = 'Manhattan' AND p.collection = '1940'

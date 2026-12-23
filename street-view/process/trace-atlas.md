@@ -53,7 +53,7 @@ Then open the check image that step 4 names. Blue is traced and green is a city 
 
 - The atlas is about ten years older than the photos. Lots may have merged since. On block 59, the building at 81 Dey St is recorded as lot 10, and in its photo it also covers lots 11 to 14.
 - Lot numbers can change. Lot 7 on block 59 is printed as 6.
-- The atlas lies about 3.5 m from the true position near block 621. Step 4 measures and corrects this, so trace what is printed.
+- The atlas lies about 3.5 m from the true position near block 621. Step 4 measures and corrects this, so trace what is printed. It needs at least 8 old buildings that still stand. If the block has fewer, it uses those of the blocks around it: on block 289 one lone building had put the atlas 8 m off.
 
 ## Model
 
