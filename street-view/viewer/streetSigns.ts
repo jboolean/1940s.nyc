@@ -14,6 +14,7 @@ import {
   BufferGeometry,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import type { PlanPoint } from '../src/planMath.ts';
 import type { StreetSign } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
@@ -534,7 +535,7 @@ const block = (
 
 /**
  * No two hang alike: the owner's pictures show them turned on their poles,
- * crooked and bent. One arrow in three is bent, and none so far that it
+ * crooked and curved along their length. One arrow in three is bent, and none so far that it
  * points another way.
  */
 const wear = (seed: string) => {
@@ -546,13 +547,16 @@ const wear = (seed: string) => {
     turned: between('turned', 0.13),
     roll: between('roll', 0.075),
     bend: {
-      head: between('head', isBent ? 0.55 : 0.04),
-      tail: between('tail', isBent ? 0.4 : 0.04),
+      head: between('head', isBent ? 1.3 : 0.12),
+      tail: between('tail', isBent ? 1 : 0.12),
     },
   };
 };
 
 /** The Police Department's arrow, pointing along +x. */
+/** Cuts a sheet small enough to curve. */
+const FINE = new TessellateModifier(0.07, 6);
+
 const arrow = (pieces: Pieces, place: Place, seed: string) => {
   const { roll, bend } = wear(seed);
   /** Hangs a part of the arrow as crooked and bent as the arrow is. */
@@ -561,10 +565,10 @@ const arrow = (pieces: Pieces, place: Place, seed: string) => {
     part.translate(-HOLD.middle, -middle, 0);
     const position = part.getAttribute('position');
     for (let index = 0; index < position.count; index += 1) {
-      // Held in the middle, it is the ends that get bent.
-      const past = Math.max(0, Math.abs(position.getX(index)) - HOLD.apart / 2);
-      const isHead = position.getX(index) > 0;
-      const by = past * (isHead ? bend.head : bend.tail);
+      // Held in the middle, each end curves away along its length.
+      const x = position.getX(index);
+      const past = Math.max(0, Math.abs(x) - HOLD.apart / 2);
+      const by = past ** 2 * (x > 0 ? bend.head : bend.tail);
       position.setZ(index, position.getZ(index) + by);
     }
     part.rotateZ(roll).translate(HOLD.middle, middle, 0);
@@ -602,7 +606,7 @@ const arrow = (pieces: Pieces, place: Place, seed: string) => {
       block(context, 'DEPT.', [at(0.142), y + 0.012], [0.135, 0.028]);
     }
   });
-  pieces.add('paint', ARROW.ground, hang(rimOf(shape, thick)));
+  pieces.add('paint', ARROW.ground, hang(FINE.modify(rimOf(shape, thick))));
   for (const side of [-1, 1]) {
     for (const up of [-1, 1]) {
       const rivet = new SphereGeometry(0.0065, 8, 6)
@@ -616,7 +620,7 @@ const arrow = (pieces: Pieces, place: Place, seed: string) => {
     }
   }
   return lettered(
-    hang(twoFaces(shape, [width, height], thick, true)),
+    hang(FINE.modify(twoFaces(shape, [width, height], thick, true))),
     material
   );
 };
