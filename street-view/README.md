@@ -38,24 +38,25 @@ Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_V
 
 Each step takes a Manhattan tax block number. Run them in order.
 
-| Step                                  | Command                                  | Done when                                                               |
-| ------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
-| 1. List the block's photos            | `src/1-export-photos.sh 621`             | `data/block-621/photos.json` lists them                                 |
-| 2. Download the photos                | `node src/2-download-photos.ts 621`      | it prints the count in the store                                        |
-| 3. Fetch the 1930 atlas and city data | `node src/3-fetch-map-sources.ts 621`    | it prints the count of tiles                                            |
-| 4. Build the outlines                 | `node src/4-build-outlines.ts 621`       | it exits without a problem list, and the check image it names lines up  |
-| 5. Place the photos                   | `node src/5-resolve-locations.ts 621`    | no photo is `UNRESOLVED`                                                |
-| 6. Read the photos                    | `node src/6-read-photos.ts 621`          | no photo is listed as having no valid reading                           |
-| 7. Build the records                  | `node src/7-build-records.ts 621`        | it prints one record per photographed lot                               |
-| 8. Measure the fronts (optional)      | `node src/8-measure-fronts.ts 621 73 74` | it prints a line for each lot; leave the lots out to do the whole block |
-| 8b. Find every wall on the map        | `node src/8b-find-walls.ts 621`          | it prints how many street fronts the photos show                        |
-| 9. Build the scene                    | `node src/9-build-scene.ts 621`          | it prints how much of each photo front is photo                         |
-| 10. Make the street surfaces          | `node src/10-make-surfaces.ts`           | it prints the count; sources and licenses are in `data/materials.json`  |
-| 11. Compare with the photos           | `node src/11-compare.ts 621 73`          | it prints the pictures: photo, drawn, photo front                       |
-| 12. Take the fixed views              | `node src/12-take-views.ts 621`          | it prints a picture for each view                                       |
-| 13. Test the walk                     | `node src/13-walk.ts 621`                | it exits without a failed check                                         |
-| 14. Cut the stock of windows          | `node src/14-make-window-stock.ts`       | once for all blocks; needed before step 9 on a new store                |
-| 15. Pack the site                     | `node src/15-build-site.ts FOLDER`       | it prints the count; the folder can go on any web host                  |
+| Step                                  | Command                                                   | Done when                                                               |
+| ------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1. List the block's photos            | `src/1-export-photos.sh 621`                              | `data/block-621/photos.json` lists them                                 |
+| 2. Download the photos                | `node src/2-download-photos.ts 621`                       | it prints the count in the store                                        |
+| 3. Fetch the 1930 atlas and city data | `node src/3-fetch-map-sources.ts 621`                     | it prints the count of tiles                                            |
+| 4. Build the outlines                 | `node src/4-build-outlines.ts 621`                        | it exits without a problem list, and the check image it names lines up  |
+| 5. Place the photos                   | `node src/5-resolve-locations.ts 621`                     | no photo is `UNRESOLVED`                                                |
+| 6. Read the photos                    | `node src/6-read-photos.ts 621`                           | no photo is listed as having no valid reading                           |
+| 7. Build the records                  | `node src/7-build-records.ts 621`                         | it prints one record per photographed lot                               |
+| 8. Measure the fronts (optional)      | `node src/8-measure-fronts.ts 621 73 74`                  | it prints a line for each lot; leave the lots out to do the whole block |
+| 8b. Find every wall on the map        | `node src/8b-find-walls.ts 621`                           | it prints how many street fronts the photos show                        |
+| 8c. Make the hopeless fronts anew     | `node src/8c-restore-fronts.ts 289 <front ids> --limit 4` | each front is accepted or says why not. Costs money                     |
+| 9. Build the scene                    | `node src/9-build-scene.ts 621`                           | it prints how much of each photo front is photo                         |
+| 10. Make the street surfaces          | `node src/10-make-surfaces.ts`                            | it prints the count; sources and licenses are in `data/materials.json`  |
+| 11. Compare with the photos           | `node src/11-compare.ts 621 73`                           | it prints the pictures: photo, drawn, photo front                       |
+| 12. Take the fixed views              | `node src/12-take-views.ts 621`                           | it prints a picture for each view                                       |
+| 13. Test the walk                     | `node src/13-walk.ts 621`                                 | it exits without a failed check                                         |
+| 14. Cut the stock of windows          | `node src/14-make-window-stock.ts`                        | once for all blocks; needed before step 9 on a new store                |
+| 15. Pack the site                     | `node src/15-build-site.ts FOLDER`                        | it prints the count; the folder can go on any web host                  |
 
 To place the street objects again without step 9, run `node src/place-objects.ts 621`. `node src/objects-db.ts` shows what is wanted; see [process/objects-wanted.md](process/objects-wanted.md).
 

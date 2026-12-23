@@ -137,6 +137,17 @@ export const sceneFile = (block: number) =>
 export const frontImageFile = (id: string, version: 'photo' | 'stoop') =>
   path.join(STORE_DIR, 'fronts', `${id}.${version}.jpg`);
 
+/** Fronts that an image model made. Made from the photos, so never in Git. */
+export const restoredImageFile = (id: string, attempt?: number) =>
+  path.join(
+    STORE_DIR,
+    'restored',
+    attempt ? `${id}.${attempt}.jpg` : `${id}.jpg`
+  );
+
+/** One line for each picture asked of an image model, with cost and checks. */
+export const restoredLogFile = path.join(PROJECT_DIR, 'data', 'restored.jsonl');
+
 /** Downloaded surfaces and skies, with their sources and licenses. */
 export const materialsFile = path.join(PROJECT_DIR, 'data', 'materials.json');
 

@@ -310,5 +310,17 @@
     "license": "not checked: terms of the model for its output",
     "credit": null,
     "limits": "Made once, for $0.24. Some letters and figures are invented in the style of the rest"
+  },
+  {
+    "id": "image-model",
+    "name": "An image model, asked through OpenRouter",
+    "status": "used",
+    "usedFor": "Straight-on pictures of hopeless fronts, partly invented (step 8c)",
+    "page": "https://openrouter.ai",
+    "fetch": "https://openrouter.ai/api/v1/chat/completions",
+    "step": "8c",
+    "license": "not checked",
+    "credit": null,
+    "limits": "Invents windows, ladders and words. Every answer is checked and marked partly invented. Costs money; within a budget"
   }
 ]
