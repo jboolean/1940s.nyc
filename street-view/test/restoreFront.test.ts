@@ -20,8 +20,9 @@ test('the budget stops at the city and the block limit', () => {
   assert.equal(refusal([line('a')], 289, 'a', 'm', 1), null);
   assert.match(refusal([line('a')], 289, 'b', 'm', 1)!, /limit of 1/);
   assert.match(refusal([line('a', true)], 289, 'a', 'm', 1)!, /already/);
-  assert.match(refusal([line('a'), line('a')], 289, 'a', 'm', 1)!, /twice/);
+  assert.match(refusal([line('a'), line('a')], 289, 'a', 'm', 1)!, /2 times/);
   assert.equal(refusal([line('a'), line('a')], 289, 'a', 'other', 1), null);
+  assert.equal(refusal([line('a'), line('a')], 289, 'a', 'm', 1, 3), null);
   const full = Array.from({ length: CITY_LIMIT }, (_, i) => line(`${i}`));
   assert.match(refusal(full, 1, 'b', 'm', 9)!, /city/);
 });
@@ -36,7 +37,6 @@ test('words with letters missing are not allowed words', () => {
 
 test('only what matters fails an answer', () => {
   const check = {
-    columnsSource: 5,
     columns: 4,
     storeys: 5,
     words: ['Hotel', 'BRRYNEL'],
@@ -46,7 +46,8 @@ test('only what matters fails an answer', () => {
     madeUp: [],
   };
   const unsure = { storeys: { value: 6, sure: false }, columns: null };
-  assert.deepEqual(judge(check, unsure, ['HOTEL']), {
+  const counted = { columns: 5, storeys: null };
+  assert.deepEqual(judge(check, unsure, ['HOTEL'], counted), {
     problems: [
       '4 columns, the photo shows 5',
       'words not read: BRRYNEL',
@@ -55,8 +56,13 @@ test('only what matters fails an answer', () => {
     notes: ['5 storeys, record 6', 'wire'],
   });
   const sure = { storeys: { value: 6, sure: true }, columns: null };
-  const fine = { ...check, columnsSource: null, words: [], large: [] };
-  assert.deepEqual(judge(fine, sure, []).problems, ['5 storeys, record 6']);
+  const fine = { ...check, words: [], large: [] };
+  const none = { columns: null, storeys: null };
+  assert.deepEqual(judge(fine, sure, [], none).problems, [
+    '5 storeys, record 6',
+  ]);
+  const photo = { columns: null, storeys: 5 };
+  assert.deepEqual(judge(fine, sure, [], photo).problems, []);
 });
 
 test('sky and sidewalk are cut off', () => {
@@ -81,4 +87,8 @@ test('words go away with the sign that sticks out', () => {
     ['BELMONT', 'HOTEL', 'STORE', 'TO', 'LET']
   );
   assert.deepEqual(flatWords('CHINESE LAUNDRY', ['CHINESE LAUNDRY']), []);
+  assert.deepEqual(
+    flatWords('KEE HONG NOODLE MFG CO', ['NEE HING NOODLE MFG CO']),
+    []
+  );
 });

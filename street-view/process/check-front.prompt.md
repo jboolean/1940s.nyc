@@ -5,11 +5,10 @@ The right picture is not meant to be a true copy. It has to be a believable clea
 Answer with JSON only:
 
 {
-  "columnsSource": the number of window columns of this one building in the left picture. Follow the sills and lintels of the upper floors into the distance, up to where the next building begins, and count. Columns seen only as slivers count. null if you cannot tell,
   "columns": window columns across the upper floors in the right picture,
   "storeys": storeys in the right picture, the ground floor included,
   "words": every word or number you can read in the right picture, spelled exactly as drawn, garbled ones too. Leave out marks in which no letter can be made out,
-  "large": each thing of these kinds in the right picture that is more than a trifle, about half a window or bigger: a sign that sticks out from the wall, a person, a vehicle, a pole, the elevated railway, a fire escape or balcony. A sign flat on the wall is not one. [] if none,
+  "large": each thing of these kinds in the right picture that is more than a trifle, about half a window or bigger: a sign that sticks out from the wall, a person, a vehicle, a pole, the elevated railway, a fire escape or balcony. A sign that sticks out in the left picture but is drawn flat on the wall in the right one counts too: name it. A sign that is flat on the wall in both does not. [] if none,
   "small": everything else left standing before the wall in the right picture, such as thin wires, boards standing on the sidewalk, railings, buckets, hydrants, lamps, awning bars, and any of the kinds above that are smaller than that. [] if none,
   "straightOn": false if the right picture is still seen at an angle,
   "madeUp": short notes on things in the right picture that the left one contradicts or does not show

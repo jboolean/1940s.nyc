@@ -22,6 +22,8 @@ export type Restored = {
   model: string;
   attempt: number;
   cost: number;
+  /** What was counted in the photo before the picture was asked for. */
+  counted?: Counted;
   /** What the check saw, or null if it could not be made. */
   checks: Check | null;
   /** What counts against it, and what is only worth knowing. */
@@ -41,12 +43,13 @@ export const refusal = (
   block: number,
   front: string,
   model: string,
-  blockLimit: number
+  blockLimit: number,
+  attempts = ATTEMPTS
 ): string | null => {
   const tries = log.filter((line) => line.front === front);
   if (tries.some((line) => line.accepted)) return 'already made';
-  if (tries.filter((line) => line.model === model).length >= ATTEMPTS) {
-    return 'failed the check twice';
+  if (tries.filter((line) => line.model === model).length >= attempts) {
+    return `failed the check ${attempts} times`;
   }
   if (log.length >= CITY_LIMIT) return 'the city budget is used up';
   const fronts = new Set(
@@ -85,15 +88,25 @@ export const flatWords = (
     const key = words.join(' ');
     const times = (seen.get(key) ?? 0) + 1;
     seen.set(key, times);
-    const on = signs.filter((sign) =>
-      words.every((word) => sign.includes(word))
-    ).length;
+    // Two readings of one long sign seldom agree on every word.
+    const on = signs.filter((sign) => {
+      const shared = words.filter((word) => sign.includes(word)).length;
+      return (
+        shared === words.length || (shared >= 3 && shared > words.length / 2)
+      );
+    }).length;
     return times > on ? words : [];
   });
 };
 
+/** Counts in the photo; null where it cannot tell. */
+export const Counted = z.object({
+  columns: z.number().nullable().catch(null),
+  storeys: z.number().nullable().catch(null),
+});
+export type Counted = z.infer<typeof Counted>;
+
 export const Check = z.object({
-  columnsSource: z.number().nullable().catch(null),
   columns: z.number(),
   storeys: z.number(),
   words: z.array(z.coerce.string()),
@@ -112,20 +125,26 @@ export type Counts = { storeys: Count; columns: Count };
  * A made front has to be believable and contradict nothing that is known. It
  * need not be a true copy, so much is only noted.
  */
-export const judge = (check: Check, records: Counts, words: string[]) => {
+export const judge = (
+  check: Check,
+  records: Counts,
+  words: string[],
+  counted: Counted
+) => {
   const problems: string[] = [];
   const notes: string[] = [];
-  const { storeys, columns } = records;
-  if (storeys && check.storeys !== storeys.value) {
-    (storeys.sure ? problems : notes).push(
-      `${check.storeys} storeys, record ${storeys.value}`
-    );
-  }
-  const counted = check.columnsSource;
-  if (counted !== null && check.columns !== counted) {
-    problems.push(`${check.columns} columns, the photo shows ${counted}`);
-  } else if (counted === null && columns && check.columns !== columns.value) {
-    notes.push(`${check.columns} columns, record ${columns.value}`);
+  // Where the photo can be counted, it wins over the record.
+  for (const name of ['storeys', 'columns'] as const) {
+    const [got, seen, record] = [check[name], counted[name], records[name]];
+    if (seen !== null) {
+      if (got !== seen)
+        problems.push(`${got} ${name}, the photo shows ${seen}`);
+    } else if (record && got !== record.value) {
+      // Unsure records and all column counts from records are only noted.
+      (name === 'storeys' && record.sure ? problems : notes).push(
+        `${got} ${name}, record ${record.value}`
+      );
+    }
   }
   const wrong = wordsOf(check.words).filter((word) => !words.includes(word));
   if (wrong.length) problems.push(`words not read: ${wrong.join(' ')}`);

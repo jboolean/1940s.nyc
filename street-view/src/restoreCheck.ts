@@ -2,11 +2,12 @@ import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { askClaude } from './askClaude.ts';
 import { promptFile } from './paths.ts';
-import { Check } from './restoreFront.ts';
+import { Check, Counted } from './restoreFront.ts';
 
 /*
- * Lets a second model say what a made picture shows. What counts against it
- * is decided in restoreFront.ts.
+ * Lets a second model count in the photo before a picture is made, and say
+ * what the made picture shows. What counts against it is decided in
+ * restoreFront.ts.
  */
 
 /** The checker reads both pictures at this height. */
@@ -48,7 +49,19 @@ export const checkPicture = async (
     effort: 'low',
     systemPrompt: await readFile(promptFile('check-front'), 'utf8'),
     jpeg: await sideBySide(photo, wall),
-    context: 'Describe the right picture and count in both.',
+    context: 'Describe the right picture.',
     answer: Check,
     log: { purpose: 'restore-check', identifier, size: CHECK_HEIGHT },
+  });
+
+/** What can be counted in the photo, on which the wall is outlined. */
+export const countPhoto = async (marked: Buffer, identifier: string) =>
+  askClaude({
+    model: 'sonnet',
+    effort: 'low',
+    systemPrompt: await readFile(promptFile('count-front'), 'utf8'),
+    jpeg: marked,
+    context: 'Count on the outlined building.',
+    answer: Counted,
+    log: { purpose: 'restore-count', identifier, size: 'crop' },
   });

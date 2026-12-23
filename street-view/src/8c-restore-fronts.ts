@@ -20,7 +20,7 @@ import {
   sceneFile,
   wallsFile,
 } from './paths.ts';
-import { checkPicture } from './restoreCheck.ts';
+import { checkPicture, countPhoto } from './restoreCheck.ts';
 import { photoFile } from './photoStore.ts';
 import {
   ATTEMPTS,
@@ -32,6 +32,7 @@ import {
   wallRows,
   wordsOf,
   type Check,
+  type Counted,
   type Counts,
   type Restored,
 } from './restoreFront.ts';
@@ -44,7 +45,8 @@ import type { WallView } from './wallViews.ts';
  * answer are apart, so that a batch service can take the asking's place.
  *
  *   node src/8c-restore-fronts.ts 289 289-4-bowery ... --limit 4
- *     [--model <OpenRouter name>] [--max-cost 1] [--recheck] [--dry-run]
+ *     [--model <OpenRouter name>] [--max-cost 1] [--attempts 2] [--parallel 1]
+ *     [--recheck] [--dry-run]
  */
 
 const PHOTO_SIDE = 1500;
@@ -126,7 +128,7 @@ type Front = Awaited<ReturnType<typeof readFront>>;
  * The facts as sentences, and the counts to compare answers with. A count is
  * sure if a person corrected it or the reader was certain of it.
  */
-const factsOf = ({ record, floors }: Front) => {
+const factsOf = ({ record, floors }: Front, counted: Counted) => {
   const building = record?.reading.building;
   const facts: string[] = [];
   const counts: Counts = { storeys: null, columns: null };
@@ -146,12 +148,23 @@ const factsOf = ({ record, floors }: Front) => {
     );
     if (name) counts[name] = { value: said.value as number, sure };
   };
-  add(
-    floors ? { value: floors, confidence: 'high' } : building?.floors,
-    (n) => `${n} storeys, the ground floor included`,
-    'storeys'
-  );
-  add(building?.bays, (n) => `${n} window columns`, 'columns');
+  // What was counted in the photo wins over the record.
+  const seen = (value: number | null) =>
+    value === null ? undefined : { value, confidence: 'high' };
+  const sayStoreys = (n: number) => `${n} storeys, the ground floor included`;
+  const sayColumns = (n: number) => `${n} window columns`;
+  const storeys = floors ? seen(floors) : building?.floors;
+  if (counted.storeys === null) add(storeys, sayStoreys, 'storeys');
+  else add(seen(counted.storeys), sayStoreys);
+  if (counted.columns === null) add(building?.bays, sayColumns, 'columns');
+  else add(seen(counted.columns), sayColumns);
+  // The record's counts are still kept, to note where they differ.
+  if (counted.storeys !== null && storeys?.value) {
+    counts.storeys = {
+      value: storeys.value,
+      sure: storeys.confidence === 'high',
+    };
+  }
   add(building?.groundFloor, (kind) => `ground floor: ${kind}`);
   add(building?.cornice, (kind) => `cornice: ${kind}`);
   add(building?.windowHead, (kind) => `window heads: ${kind}`);
@@ -171,12 +184,27 @@ const cutPhoto = async (identifier: string, wall: Wall) => {
   };
   const [left, across] = range(0, width, GRID_WIDTH);
   const [top, down] = range(1, height, GRID_HEIGHT);
-  return sharp(file)
+  const { data: photo, info } = await sharp(file)
     .extract({ left, top, width: across, height: down })
     .resize(PHOTO_SIDE, PHOTO_SIDE, { fit: 'inside' })
     .greyscale()
     .jpeg({ quality: 92 })
+    .toBuffer({ resolveWithObject: true });
+  // A copy with the wall outlined, so that the counting is of this building.
+  const points = wall.outline
+    .map(([x, y]) => {
+      const u = (x / GRID_WIDTH) * width - left;
+      const v = (y / GRID_HEIGHT) * height - top;
+      return `${(u / across) * info.width},${(v / down) * info.height}`;
+    })
+    .join(' ');
+  const line = `<svg width="${info.width}" height="${info.height}"><polygon points="${points}" fill="none" stroke="red" stroke-width="3"/></svg>`;
+  const marked = await sharp(photo)
+    .toColourspace('srgb')
+    .composite([{ input: Buffer.from(line) }])
+    .jpeg({ quality: 92 })
     .toBuffer();
+  return { photo, marked };
 };
 
 /** The wall roughly straightened by the camera that step 8b found. */
@@ -206,11 +234,19 @@ const drawCanvas = async ({ face, view, height }: Front) => {
   return { ...layout, jpeg };
 };
 
-/** All that is needed to ask for a front and to judge what comes back. */
-const prepare = async (block: number, id: string) => {
+/**
+ * All that is needed to ask for a front and to judge what comes back. The
+ * photo is counted first, unless that was done before or is not wanted.
+ */
+const prepare = async (block: number, id: string, known?: Counted) => {
   const front = await readFront(block, id);
-  const { facts, counts } = factsOf(front);
-  const photo = await cutPhoto(front.view.identifier, front.wall);
+  const { photo, marked } = await cutPhoto(front.view.identifier, front.wall);
+  const counted = known ??
+    (await countPhoto(marked, front.view.identifier)) ?? {
+      columns: null,
+      storeys: null,
+    };
+  const { facts, counts } = factsOf(front, counted);
   const layout = await drawCanvas(front);
   const prompt = (await readFile(promptFile('restore-front'), 'utf8'))
     .replace('{{width}}', front.face.width.toFixed(1))
@@ -222,7 +258,7 @@ const prepare = async (block: number, id: string) => {
     pictures: [photo, layout.jpeg],
     shape: layout.shape,
   };
-  return { block, id, front, counts, photo, layout, request };
+  return { block, id, front, counted, counts, photo, layout, request };
 };
 type Job = Awaited<ReturnType<typeof prepare>>;
 
@@ -281,7 +317,7 @@ const WIDENED = 'the wall was widened or moved';
 
 /** What the check says of a wall, and what follows from it. */
 const verdict = async (job: Job, wall: Buffer) => {
-  const { counts, photo, front } = job;
+  const { counts, counted, photo, front } = job;
   let checks: Check | null = null;
   try {
     checks = await checkPicture(photo, wall, front.view.identifier);
@@ -290,7 +326,7 @@ const verdict = async (job: Job, wall: Buffer) => {
     return { checks, problems, notes: [] };
   }
   return checks
-    ? { checks, ...judge(checks, counts, front.words) }
+    ? { checks, ...judge(checks, counts, front.words, counted) }
     : { checks, problems: ['the check gave no answer'], notes: [] };
 };
 
@@ -327,6 +363,7 @@ const collect = async (
     model,
     attempt,
     cost,
+    counted: job.counted,
     checks,
     problems,
     notes,
@@ -352,6 +389,10 @@ const { values, positionals } = parseArgs({
     model: { type: 'string', default: DEFAULT_IMAGE_MODEL },
     /** How many fronts of the block may be made so, earlier runs counted. */
     limit: { type: 'string' },
+    /** How often a front may be asked for, earlier runs counted. */
+    attempts: { type: 'string', default: String(ATTEMPTS) },
+    /** How many fronts are made at once. */
+    parallel: { type: 'string', default: '1' },
     /** The most that this run may spend, in dollars. */
     'max-cost': { type: 'string', default: '1' },
     /** Saves the pictures that would be sent, and prints the prompt. Free. */
@@ -365,6 +406,8 @@ const ids = positionals.slice(1);
 const { model } = values;
 const limit = Number(values.limit);
 const maxCost = Number(values['max-cost']);
+const attempts = Number(values.attempts);
+const parallel = Math.max(1, Number(values.parallel) || 1);
 if (
   !ids.length ||
   (!values.recheck && !values['dry-run'] && !Number.isInteger(limit)) ||
@@ -386,7 +429,11 @@ const recheck = async () => {
       (line) => line.block === block && line.front === id
     );
     if (!lines.length) continue;
-    const job = await prepare(block, id);
+    const job = await prepare(
+      block,
+      id,
+      lines.findLast((line) => line.counted)?.counted
+    );
     let best: { notes: number; wall: Buffer; attempt: number } | null = null;
     for (const line of lines) {
       const file = restoredImageFile(id, line.attempt);
@@ -395,7 +442,8 @@ const recheck = async () => {
       const { checks, problems, notes } = await verdict(job, wall);
       if (line.problems.includes(WIDENED)) problems.push(WIDENED);
       const accepted = problems.length === 0;
-      Object.assign(line, { checks, problems, notes, accepted });
+      const { counted } = job;
+      Object.assign(line, { counted, checks, problems, notes, accepted });
       console.log(
         `${id}: attempt ${line.attempt}, ${accepted ? 'passes' : problems.join('; ')}`
       );
@@ -422,7 +470,8 @@ if (values.recheck) {
 
 if (values['dry-run']) {
   for (const id of ids) {
-    const { request } = await prepare(block, id);
+    const nothing = { columns: null, storeys: null };
+    const { request } = await prepare(block, id, nothing);
     await mkdir(path.dirname(restoredImageFile(id)), { recursive: true });
     for (const [index, jpeg] of request.pictures.entries()) {
       await sharp(jpeg).toFile(
@@ -434,31 +483,60 @@ if (values['dry-run']) {
   process.exit(0);
 }
 
-let spent = 0;
-let dearest = 0.1;
-// One after another: the budget is counted from the log, and OpenRouter
-// refuses calls that together could pass the credit.
+// The budgets are settled before anything runs beside anything else: which
+// fronts may be asked for at all, and before each picture what may be spent.
+const admitted: Restored[] = [];
+const queue: string[] = [];
 for (const id of ids) {
-  for (let turn = 1; turn <= ATTEMPTS; turn += 1) {
+  const log = [...(await readLog()), ...admitted];
+  const reason = refusal(log, block, id, model, limit, attempts);
+  if (reason) console.log(`${id}: ${reason}`);
+  else {
+    queue.push(id);
+    admitted.push({ block, front: id, model, accepted: false } as Restored);
+  }
+}
+
+let spent = 0;
+let asked = 0;
+let dearest = 0.07;
+
+const make = async (id: string) => {
+  let job: Job | null = null;
+  for (;;) {
     const log = await readLog();
-    const reason =
-      spent + dearest > maxCost
-        ? `the run's limit of $${maxCost} is reached`
-        : refusal(log, block, id, model, limit);
-    if (reason) {
-      console.log(`${id}: ${reason}`);
-      break;
+    const reason = refusal(log, block, id, model, limit, attempts);
+    if (reason) return console.log(`${id}: ${reason}`);
+    job ??= await prepare(block, id);
+    if (spent + (asked + 1) * dearest > maxCost) {
+      return console.log(`${id}: the run's limit of $${maxCost} is reached`);
     }
     const attempt = log.filter((line) => line.front === id).length + 1;
-    const job = await prepare(block, id);
-    const answer = await askImageModel(model, job.request);
+    asked += 1;
+    let answer: PictureAnswer;
+    try {
+      answer = await askImageModel(model, job.request);
+    } finally {
+      asked -= 1;
+    }
+    spent += answer.cost;
+    dearest = Math.max(dearest, answer.cost);
     const line = await collect(job, answer, model, attempt);
-    spent += line.cost;
-    dearest = Math.max(line.cost, 0.05);
     console.log(
       `${id}: attempt ${attempt}, $${line.cost.toFixed(3)}, ${line.accepted ? 'accepted' : line.problems.join('; ')}`
     );
-    if (line.accepted) break;
+    if (line.accepted) return;
   }
-}
+};
+
+await Promise.all(
+  Array.from({ length: parallel }, async () => {
+    for (let id = queue.shift(); id; id = queue.shift()) {
+      // One front that fails, for want of credit say, leaves the others.
+      await make(id).catch((error: Error) =>
+        console.log(`${id}: ${error.message}`)
+      );
+    }
+  })
+);
 console.log(`spent $${spent.toFixed(3)}`);
