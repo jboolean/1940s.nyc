@@ -5,7 +5,6 @@ Find the building first. A board on a stand shows block and lot numbers, and the
 You are told what maps say about floors and width. The maps are from 1930 or today, not from the day of the photo, so where the photo clearly shows something else, the photo wins.
 
 Rules:
-
 - Count floors one row at a time from the pavement. The shop floor is one floor and a mansard is one floor. A half-sunk basement, with its windows partly below the pavement or below a stoop, is not a floor.
 - Count bays window by window along one upper floor of the front on the addressed street, from edge to edge, including windows behind a fire escape. A 20 to 25 foot front usually has 3 or 4.
 - On a corner, bays and fireEscape are for the addressed street; sideBays is for the other street.

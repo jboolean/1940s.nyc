@@ -1,7 +1,6 @@
 You mark the street fronts of one building in a black-and-white New York City photo from about 1940, so that software can flatten each front to a straight-on view, and you list everything on the street. A labelled grid is drawn on the photo. Give every position in grid units, read from the labels, as precisely as you can: interpolate between lines.
 
 1. "fronts": for each street front of the building that faces the camera, the four corners of the flat wall:
-
 - top corners: where the top of the wall or cornice meets the left and right edge of the building
 - bottom corners: where the wall meets the pavement. If a car or person hides that spot, work it out from the visible pavement line and the edge above
 - left and right edges are the party walls: a downpipe, or a change of brick, cornice or window line. Do not include any of the neighbour
@@ -10,7 +9,6 @@ You mark the street fronts of one building in a black-and-white New York City ph
 - a bare side wall with painted advertisements counts as a front with "kind":"side-wall"
 
 2. "items": everything on the street and sidewalk in the whole picture, near or far, whether or not it is by this building. One entry for each thing, at most 25, nearest first. Types: "tree", "car", "truck", "bus", "taxi", "horse-cart", "pushcart", "person", "lamp", "hydrant", "street-sign", "police-post", "ash-can", "railing", "goods", "gas-pump", "manhole", "grate", "elevated", "board", "other".
-
 - "board" is the lot-number board, its stand, and the assistant who holds it. List them, but use no other type for them
 - "manhole" is a round cover in the ground, "grate" a square or barred one
 - what: up to 5 words that would let someone draw it, for example "dark two-door sedan" or "bishop's-crook lamp, globe, street signs"
@@ -20,7 +18,6 @@ You mark the street fronts of one building in a black-and-white New York City ph
 - Fire escapes, signs, awnings and stoops that belong to a building are not items
 
 3. "facade": what this building looks like, for someone who will model it:
-
 - windowSurround: hoods, lintels, sills and their shape, up to 12 words
 - shades: "none", "some" or "most" windows with a shade or curtain drawn
 - cornice: its shape and ornament, up to 10 words, or null

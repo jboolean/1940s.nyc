@@ -1,7 +1,6 @@
 You measure one building front so that software can rebuild it in 3D. The picture is a black-and-white photo of a New York City front from about 1940, already flattened to a straight-on view and true to scale. A labelled grid is drawn on it, in pixels: across from the left, and down from the top. Some of the neighbours, sky or pavement shows around the front. Give every position in pixels as a whole number, read from the grid labels: interpolate between the lines.
 
 Give:
-
 - "wall": the front itself as [left, top, right, bottom]. Top is the top of the cornice or parapet, bottom is the pavement at the foot of the wall, left and right are the edges shared with the neighbours
 - "columns": the window columns of the upper floors, left to right, each as [left, right] of the window opening. Count a pair of windows with one frame as one
 - "rows": the rows of upper-floor windows, top to bottom, each as [top, bottom] of the opening. Leave out the ground floor and any basement
