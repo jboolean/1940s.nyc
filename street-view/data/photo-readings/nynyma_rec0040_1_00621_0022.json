@@ -1,0 +1,1019 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "corner grocery building",
+            "kind": "side",
+            "shape": "flat",
+            "outline": [
+              [
+                3,
+                425
+              ],
+              [
+                25,
+                405
+              ],
+              [
+                50,
+                392
+              ],
+              [
+                52,
+                882
+              ],
+              [
+                3,
+                880
+              ]
+            ],
+            "level": [
+              [
+                [
+                  5,
+                  590
+                ],
+                [
+                  48,
+                  562
+                ]
+              ],
+              [
+                [
+                  5,
+                  710
+                ],
+                [
+                  48,
+                  696
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  49,
+                  400
+                ],
+                [
+                  51,
+                  875
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 2,
+            "building": "corner grocery building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                50,
+                394
+              ],
+              [
+                60,
+                379
+              ],
+              [
+                115,
+                384
+              ],
+              [
+                153,
+                388
+              ],
+              [
+                208,
+                397
+              ],
+              [
+                210,
+                500
+              ],
+              [
+                213,
+                881
+              ],
+              [
+                52,
+                882
+              ]
+            ],
+            "level": [
+              [
+                [
+                  66,
+                  500
+                ],
+                [
+                  208,
+                  505
+                ]
+              ],
+              [
+                [
+                  58,
+                  677
+                ],
+                [
+                  208,
+                  678
+                ]
+              ],
+              [
+                [
+                  55,
+                  759
+                ],
+                [
+                  145,
+                  761
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  55,
+                  400
+                ],
+                [
+                  55,
+                  875
+                ]
+              ],
+              [
+                [
+                  190,
+                  535
+                ],
+                [
+                  191,
+                  750
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right"
+            ],
+            "lettering": "GROCERY"
+          },
+          {
+            "id": 3,
+            "building": "light brick house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                192,
+                297
+              ],
+              [
+                275,
+                203
+              ],
+              [
+                292,
+                208
+              ],
+              [
+                298,
+                235
+              ],
+              [
+                307,
+                740
+              ],
+              [
+                307,
+                886
+              ],
+              [
+                217,
+                880
+              ],
+              [
+                208,
+                312
+              ]
+            ],
+            "level": [
+              [
+                [
+                  194,
+                  303
+                ],
+                [
+                  290,
+                  215
+                ]
+              ],
+              [
+                [
+                  220,
+                  605
+                ],
+                [
+                  295,
+                  571
+                ]
+              ],
+              [
+                [
+                  215,
+                  755
+                ],
+                [
+                  305,
+                  737
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  208,
+                  320
+                ],
+                [
+                  217,
+                  875
+                ]
+              ],
+              [
+                [
+                  296,
+                  300
+                ],
+                [
+                  306,
+                  860
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "…CHERMER · TAILOR · FURRIER"
+          },
+          {
+            "id": 4,
+            "building": "light brick house",
+            "kind": "side",
+            "shape": "flat",
+            "outline": [
+              [
+                292,
+                208
+              ],
+              [
+                378,
+                229
+              ],
+              [
+                379,
+                240
+              ],
+              [
+                336,
+                268
+              ],
+              [
+                334,
+                284
+              ],
+              [
+                300,
+                312
+              ]
+            ],
+            "level": [],
+            "upright": [
+              [
+                [
+                  292,
+                  215
+                ],
+                [
+                  299,
+                  305
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "bottom"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 5,
+            "building": "brick row house left",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                300,
+                313
+              ],
+              [
+                334,
+                285
+              ],
+              [
+                336,
+                268
+              ],
+              [
+                384,
+                233
+              ],
+              [
+                416,
+                231
+              ],
+              [
+                440,
+                897
+              ],
+              [
+                307,
+                885
+              ]
+            ],
+            "level": [
+              [
+                [
+                  310,
+                  425
+                ],
+                [
+                  417,
+                  381
+                ]
+              ],
+              [
+                [
+                  316,
+                  700
+                ],
+                [
+                  432,
+                  675
+                ]
+              ],
+              [
+                [
+                  308,
+                  752
+                ],
+                [
+                  436,
+                  722
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  302,
+                  320
+                ],
+                [
+                  309,
+                  880
+                ]
+              ],
+              [
+                [
+                  417,
+                  240
+                ],
+                [
+                  439,
+                  890
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": null
+          },
+          {
+            "id": 6,
+            "building": "brick row house middle",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                416,
+                231
+              ],
+              [
+                478,
+                184
+              ],
+              [
+                480,
+                162
+              ],
+              [
+                540,
+                108
+              ],
+              [
+                553,
+                108
+              ],
+              [
+                556,
+                122
+              ],
+              [
+                606,
+                93
+              ],
+              [
+                618,
+                140
+              ],
+              [
+                648,
+                897
+              ],
+              [
+                440,
+                897
+              ]
+            ],
+            "level": [
+              [
+                [
+                  448,
+                  358
+                ],
+                [
+                  603,
+                  260
+                ]
+              ],
+              [
+                [
+                  455,
+                  690
+                ],
+                [
+                  620,
+                  649
+                ]
+              ],
+              [
+                [
+                  440,
+                  722
+                ],
+                [
+                  640,
+                  680
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  417,
+                  240
+                ],
+                [
+                  439,
+                  890
+                ]
+              ],
+              [
+                [
+                  610,
+                  110
+                ],
+                [
+                  645,
+                  890
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "272 WAGNER'S MEAT MARKET 272"
+          },
+          {
+            "id": 7,
+            "building": "brick row house right",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                606,
+                93
+              ],
+              [
+                661,
+                20
+              ],
+              [
+                975,
+                20
+              ],
+              [
+                975,
+                904
+              ],
+              [
+                648,
+                897
+              ]
+            ],
+            "level": [
+              [
+                [
+                  649,
+                  229
+                ],
+                [
+                  932,
+                  69
+                ]
+              ],
+              [
+                [
+                  666,
+                  642
+                ],
+                [
+                  950,
+                  575
+                ]
+              ],
+              [
+                [
+                  655,
+                  710
+                ],
+                [
+                  975,
+                  639
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  611,
+                  110
+                ],
+                [
+                  646,
+                  890
+                ]
+              ],
+              [
+                [
+                  851,
+                  25
+                ],
+                [
+                  877,
+                  570
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "top"
+            ],
+            "lettering": "LOCKSMITH LAMPS WIRED REPAIRS"
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "cornice",
+            "wall": 3,
+            "outline": [
+              [
+                191,
+                298
+              ],
+              [
+                276,
+                203
+              ],
+              [
+                292,
+                207
+              ],
+              [
+                290,
+                240
+              ],
+              [
+                272,
+                247
+              ],
+              [
+                230,
+                285
+              ],
+              [
+                208,
+                312
+              ],
+              [
+                199,
+                307
+              ]
+            ],
+            "out": 0.6,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 7,
+            "outline": [
+              [
+                927,
+                178
+              ],
+              [
+                975,
+                153
+              ],
+              [
+                975,
+                600
+              ],
+              [
+                955,
+                600
+              ],
+              [
+                953,
+                470
+              ],
+              [
+                945,
+                300
+              ],
+              [
+                932,
+                250
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "chimney",
+            "wall": 2,
+            "outline": [
+              [
+                115,
+                362
+              ],
+              [
+                153,
+                366
+              ],
+              [
+                153,
+                389
+              ],
+              [
+                115,
+                384
+              ]
+            ],
+            "out": 1.2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "stair head",
+            "wall": 5,
+            "outline": [
+              [
+                378,
+                229
+              ],
+              [
+                394,
+                176
+              ],
+              [
+                461,
+                192
+              ],
+              [
+                440,
+                208
+              ],
+              [
+                412,
+                233
+              ],
+              [
+                383,
+                232
+              ]
+            ],
+            "out": 2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "other",
+            "wall": 2,
+            "outline": [
+              [
+                117,
+                305
+              ],
+              [
+                121,
+                305
+              ],
+              [
+                117,
+                381
+              ],
+              [
+                113,
+                381
+              ]
+            ],
+            "out": 3,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                262,
+                765
+              ],
+              [
+                299,
+                763
+              ],
+              [
+                299,
+                786
+              ],
+              [
+                263,
+                788
+              ]
+            ],
+            "out": 0.6,
+            "facing": "along",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "lot board on stand",
+            "outline": [
+              [
+                291,
+                937
+              ],
+              [
+                529,
+                937
+              ],
+              [
+                529,
+                904
+              ],
+              [
+                554,
+                880
+              ],
+              [
+                579,
+                904
+              ],
+              [
+                579,
+                942
+              ],
+              [
+                756,
+                949
+              ],
+              [
+                754,
+                1038
+              ],
+              [
+                532,
+                1031
+              ],
+              [
+                533,
+                1225
+              ],
+              [
+                540,
+                1310
+              ],
+              [
+                531,
+                1318
+              ],
+              [
+                532,
+                1415
+              ],
+              [
+                555,
+                1475
+              ],
+              [
+                545,
+                1475
+              ],
+              [
+                524,
+                1430
+              ],
+              [
+                505,
+                1475
+              ],
+              [
+                495,
+                1475
+              ],
+              [
+                519,
+                1410
+              ],
+              [
+                521,
+                1312
+              ],
+              [
+                512,
+                1305
+              ],
+              [
+                519,
+                1225
+              ],
+              [
+                521,
+                1030
+              ],
+              [
+                292,
+                1025
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "dark object cut off at right edge",
+            "outline": [
+              [
+                966,
+                915
+              ],
+              [
+                975,
+                905
+              ],
+              [
+                975,
+                1080
+              ],
+              [
+                962,
+                1060
+              ],
+              [
+                960,
+                1030
+              ],
+              [
+                970,
+                990
+              ],
+              [
+                962,
+                940
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": []
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": null,
+            "lettering": "GROCERY",
+            "full": "GROCERY",
+            "trade": "grocery store",
+            "wall": 2,
+            "number": null,
+            "at": [
+              112,
+              756
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "CLEANER·TAILOR·FURRIER",
+            "full": "CLEANER TAILOR FURRIER",
+            "trade": "cleaner, tailor and furrier",
+            "wall": 3,
+            "number": null,
+            "at": [
+              255,
+              756
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "C??A? / REPAIR?",
+            "full": "REPAIR",
+            "trade": "repair shop",
+            "wall": 5,
+            "number": null,
+            "at": [
+              372,
+              763
+            ],
+            "sure": "low"
+          },
+          {
+            "name": "WAGNER'S MEAT MARKET",
+            "lettering": "WAGNER'S·MEAT MARKET· / 37?",
+            "full": "WAGNER'S MEAT MARKET",
+            "trade": "meat market",
+            "wall": 6,
+            "number": "372",
+            "at": [
+              553,
+              742
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "LOCKSMITH / LAMPS WIRED / REPAIRS",
+            "full": "LOCKSMITH LAMPS WIRED REPAIRS",
+            "trade": "locksmith, lamp wiring and repair shop",
+            "wall": 7,
+            "number": null,
+            "at": [
+              760,
+              718
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

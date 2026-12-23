@@ -80,6 +80,9 @@ export const atlasTraceFile = (block: number) =>
 export const outlineCheckFile = (block: number) =>
   path.join(STORE_DIR, 'checks', `${block}-outlines.png`);
 
+export const promptFile = (job: string) =>
+  path.join(PROCESS_DIR, `${job}.prompt.md`);
+
 export const readPromptFile = path.join(PROCESS_DIR, 'read-photo.prompt.md');
 
 /** One line per model call: what it was for and the tokens it used. */
@@ -114,6 +117,14 @@ export const frontLayoutFile = (reader: string, identifier: string) =>
 
 export const streetsFile = (block: number) =>
   path.join(blockDir(block), 'streets.json');
+
+/** Which walls on the map each photo shows, from step 8b. */
+export const wallsFile = (block: number) =>
+  path.join(blockDir(block), 'walls.json');
+
+/** Photos with the walls that were found in them drawn in. */
+export const wallCheckFile = (block: number, sheet: number) =>
+  path.join(STORE_DIR, 'checks', `${block}-walls-${sheet}.jpg`);
 
 export const sceneFile = (block: number) =>
   path.join(blockDir(block), 'scene.json');

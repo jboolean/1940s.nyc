@@ -1,0 +1,1289 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "radio shop",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                12,
+                400
+              ],
+              [
+                111,
+                427
+              ],
+              [
+                277,
+                473
+              ],
+              [
+                271,
+                700
+              ],
+              [
+                263,
+                880
+              ],
+              [
+                262,
+                1042
+              ],
+              [
+                12,
+                1045
+              ]
+            ],
+            "level": [
+              [
+                [
+                  14,
+                  409
+                ],
+                [
+                  275,
+                  479
+                ]
+              ],
+              [
+                [
+                  12,
+                  838
+                ],
+                [
+                  262,
+                  855
+                ]
+              ],
+              [
+                [
+                  12,
+                  884
+                ],
+                [
+                  260,
+                  895
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  29,
+                  455
+                ],
+                [
+                  22,
+                  810
+                ]
+              ],
+              [
+                [
+                  276,
+                  485
+                ],
+                [
+                  263,
+                  870
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": "…SPEAKER …SERVICE … …TOTONE RADIO CO"
+          },
+          {
+            "id": 2,
+            "building": "Super Radio Outlet",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                282,
+                362
+              ],
+              [
+                450,
+                418
+              ],
+              [
+                618,
+                476
+              ],
+              [
+                616,
+                700
+              ],
+              [
+                617,
+                1030
+              ],
+              [
+                262,
+                1038
+              ],
+              [
+                263,
+                880
+              ],
+              [
+                271,
+                700
+              ],
+              [
+                277,
+                473
+              ]
+            ],
+            "level": [
+              [
+                [
+                  284,
+                  372
+                ],
+                [
+                  616,
+                  485
+                ]
+              ],
+              [
+                [
+                  289,
+                  709
+                ],
+                [
+                  605,
+                  757
+                ]
+              ],
+              [
+                [
+                  283,
+                  845
+                ],
+                [
+                  605,
+                  869
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  281,
+                  375
+                ],
+                [
+                  265,
+                  860
+                ]
+              ],
+              [
+                [
+                  614,
+                  490
+                ],
+                [
+                  615,
+                  870
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "65 … SUPER RADIO OUTLET; …VICE DEPT …LOW PRICES; … DEPARTMENT … REPAIRING; …N FREE; …CABINETS · SETS · PHONOGRAPH…; MONT RADIO CO HARDWARE"
+          },
+          {
+            "id": 3,
+            "building": "Super Radio Outlet",
+            "kind": "side",
+            "shape": "flat",
+            "outline": [
+              [
+                108,
+                417
+              ],
+              [
+                277,
+                359
+              ],
+              [
+                283,
+                362
+              ],
+              [
+                277,
+                473
+              ],
+              [
+                111,
+                427
+              ]
+            ],
+            "level": [],
+            "upright": [
+              [
+                [
+                  278,
+                  366
+                ],
+                [
+                  274,
+                  465
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "bottom"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 4,
+            "building": "Buff & Buff",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                618,
+                562
+              ],
+              [
+                648,
+                568
+              ],
+              [
+                649,
+                561
+              ],
+              [
+                710,
+                574
+              ],
+              [
+                710,
+                592
+              ],
+              [
+                745,
+                599
+              ],
+              [
+                746,
+                1025
+              ],
+              [
+                617,
+                1029
+              ]
+            ],
+            "level": [
+              [
+                [
+                  630,
+                  770
+                ],
+                [
+                  741,
+                  784
+                ]
+              ],
+              [
+                [
+                  629,
+                  884
+                ],
+                [
+                  743,
+                  889
+                ]
+              ],
+              [
+                [
+                  630,
+                  668
+                ],
+                [
+                  733,
+                  689
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  618,
+                  575
+                ],
+                [
+                  617,
+                  950
+                ]
+              ],
+              [
+                [
+                  743,
+                  610
+                ],
+                [
+                  746,
+                  930
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "BUFF & BUFF MFG. CO. ENGINEERING & SURVEYING INSTRUMENTS; ADVANCE ENGINEERING COMPANY"
+          },
+          {
+            "id": 5,
+            "building": "brick house at right",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                745,
+                599
+              ],
+              [
+                878,
+                637
+              ],
+              [
+                884,
+                850
+              ],
+              [
+                890,
+                1020
+              ],
+              [
+                746,
+                1024
+              ]
+            ],
+            "level": [
+              [
+                [
+                  746,
+                  607
+                ],
+                [
+                  877,
+                  644
+                ]
+              ],
+              [
+                [
+                  765,
+                  780
+                ],
+                [
+                  871,
+                  795
+                ]
+              ],
+              [
+                [
+                  767,
+                  898
+                ],
+                [
+                  873,
+                  903
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  746,
+                  615
+                ],
+                [
+                  747,
+                  930
+                ]
+              ],
+              [
+                [
+                  877,
+                  645
+                ],
+                [
+                  887,
+                  940
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "…FIRE EQUIPMENT"
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "awning",
+            "wall": 1,
+            "outline": [
+              [
+                12,
+                884
+              ],
+              [
+                120,
+                889
+              ],
+              [
+                260,
+                896
+              ],
+              [
+                258,
+                909
+              ],
+              [
+                120,
+                904
+              ],
+              [
+                12,
+                901
+              ]
+            ],
+            "out": 0.6,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                468,
+                884
+              ],
+              [
+                495,
+                882
+              ],
+              [
+                496,
+                915
+              ],
+              [
+                468,
+                917
+              ]
+            ],
+            "out": 0.9,
+            "facing": "along",
+            "text": null
+          },
+          {
+            "type": "flat sign",
+            "wall": 2,
+            "outline": [
+              [
+                337,
+                899
+              ],
+              [
+                381,
+                900
+              ],
+              [
+                381,
+                926
+              ],
+              [
+                337,
+                925
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "…VICE DEPT …LOW PRICES"
+          },
+          {
+            "type": "flat sign",
+            "wall": 2,
+            "outline": [
+              [
+                402,
+                900
+              ],
+              [
+                439,
+                901
+              ],
+              [
+                438,
+                927
+              ],
+              [
+                402,
+                926
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "… DEPARTMENT …RT REPAIRING"
+          },
+          {
+            "type": "flat sign",
+            "wall": 2,
+            "outline": [
+              [
+                463,
+                915
+              ],
+              [
+                497,
+                915
+              ],
+              [
+                497,
+                932
+              ],
+              [
+                463,
+                931
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "…N FREE"
+          },
+          {
+            "type": "other",
+            "wall": 1,
+            "outline": [
+              [
+                12,
+                434
+              ],
+              [
+                51,
+                389
+              ],
+              [
+                54,
+                384
+              ],
+              [
+                59,
+                386
+              ],
+              [
+                55,
+                392
+              ],
+              [
+                13,
+                440
+              ]
+            ],
+            "out": 1.5,
+            "facing": null,
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "lamp post with street signs",
+            "outline": [
+              [
+                877,
+                18
+              ],
+              [
+                925,
+                18
+              ],
+              [
+                982,
+                45
+              ],
+              [
+                983,
+                119
+              ],
+              [
+                925,
+                85
+              ],
+              [
+                921,
+                70
+              ],
+              [
+                942,
+                575
+              ],
+              [
+                955,
+                590
+              ],
+              [
+                950,
+                610
+              ],
+              [
+                962,
+                645
+              ],
+              [
+                956,
+                665
+              ],
+              [
+                976,
+                700
+              ],
+              [
+                966,
+                725
+              ],
+              [
+                978,
+                1325
+              ],
+              [
+                990,
+                1345
+              ],
+              [
+                984,
+                1443
+              ],
+              [
+                900,
+                1438
+              ],
+              [
+                899,
+                1335
+              ],
+              [
+                910,
+                1315
+              ],
+              [
+                884,
+                720
+              ],
+              [
+                874,
+                700
+              ],
+              [
+                897,
+                640
+              ],
+              [
+                884,
+                625
+              ],
+              [
+                897,
+                585
+              ],
+              [
+                881,
+                70
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "type": "parked coupe",
+            "outline": [
+              [
+                77,
+                1042
+              ],
+              [
+                93,
+                1015
+              ],
+              [
+                120,
+                1006
+              ],
+              [
+                157,
+                1004
+              ],
+              [
+                175,
+                985
+              ],
+              [
+                215,
+                979
+              ],
+              [
+                255,
+                988
+              ],
+              [
+                275,
+                1012
+              ],
+              [
+                318,
+                1030
+              ],
+              [
+                333,
+                1055
+              ],
+              [
+                314,
+                1060
+              ],
+              [
+                300,
+                1077
+              ],
+              [
+                280,
+                1062
+              ],
+              [
+                170,
+                1060
+              ],
+              [
+                150,
+                1080
+              ],
+              [
+                130,
+                1065
+              ],
+              [
+                88,
+                1076
+              ],
+              [
+                77,
+                1056
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "parked sedan",
+            "outline": [
+              [
+                352,
+                1045
+              ],
+              [
+                368,
+                1022
+              ],
+              [
+                410,
+                1012
+              ],
+              [
+                432,
+                988
+              ],
+              [
+                480,
+                985
+              ],
+              [
+                525,
+                992
+              ],
+              [
+                545,
+                1025
+              ],
+              [
+                563,
+                1052
+              ],
+              [
+                545,
+                1055
+              ],
+              [
+                535,
+                1072
+              ],
+              [
+                515,
+                1058
+              ],
+              [
+                435,
+                1058
+              ],
+              [
+                415,
+                1076
+              ],
+              [
+                395,
+                1062
+              ],
+              [
+                360,
+                1072
+              ],
+              [
+                353,
+                1058
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "type": "parked sedan",
+            "outline": [
+              [
+                555,
+                1040
+              ],
+              [
+                568,
+                1013
+              ],
+              [
+                598,
+                1008
+              ],
+              [
+                610,
+                990
+              ],
+              [
+                655,
+                987
+              ],
+              [
+                698,
+                993
+              ],
+              [
+                710,
+                1025
+              ],
+              [
+                725,
+                1048
+              ],
+              [
+                707,
+                1052
+              ],
+              [
+                695,
+                1068
+              ],
+              [
+                680,
+                1052
+              ],
+              [
+                622,
+                1052
+              ],
+              [
+                605,
+                1070
+              ],
+              [
+                590,
+                1058
+              ],
+              [
+                560,
+                1064
+              ]
+            ],
+            "hides": [
+              2,
+              4
+            ]
+          },
+          {
+            "type": "parked car",
+            "outline": [
+              [
+                722,
+                1030
+              ],
+              [
+                735,
+                1015
+              ],
+              [
+                800,
+                1012
+              ],
+              [
+                812,
+                995
+              ],
+              [
+                840,
+                996
+              ],
+              [
+                857,
+                1022
+              ],
+              [
+                870,
+                1038
+              ],
+              [
+                862,
+                1058
+              ],
+              [
+                845,
+                1062
+              ],
+              [
+                830,
+                1052
+              ],
+              [
+                735,
+                1058
+              ],
+              [
+                722,
+                1048
+              ]
+            ],
+            "hides": [
+              4,
+              5
+            ]
+          },
+          {
+            "type": "car cut off behind lamp post",
+            "outline": [
+              [
+                838,
+                1090
+              ],
+              [
+                860,
+                1080
+              ],
+              [
+                862,
+                1042
+              ],
+              [
+                885,
+                1038
+              ],
+              [
+                887,
+                1015
+              ],
+              [
+                897,
+                1005
+              ],
+              [
+                900,
+                1140
+              ],
+              [
+                888,
+                1138
+              ],
+              [
+                884,
+                1112
+              ],
+              [
+                838,
+                1105
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "type": "man walking with hat",
+            "outline": [
+              [
+                776,
+                953
+              ],
+              [
+                792,
+                955
+              ],
+              [
+                796,
+                975
+              ],
+              [
+                810,
+                995
+              ],
+              [
+                802,
+                1045
+              ],
+              [
+                797,
+                1090
+              ],
+              [
+                795,
+                1130
+              ],
+              [
+                783,
+                1125
+              ],
+              [
+                782,
+                1095
+              ],
+              [
+                779,
+                1135
+              ],
+              [
+                768,
+                1132
+              ],
+              [
+                764,
+                1070
+              ],
+              [
+                750,
+                1060
+              ],
+              [
+                745,
+                1090
+              ],
+              [
+                733,
+                1088
+              ],
+              [
+                746,
+                1045
+              ],
+              [
+                750,
+                1000
+              ],
+              [
+                772,
+                973
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "type": "lot board on tripod stand",
+            "outline": [
+              [
+                338,
+                1102
+              ],
+              [
+                443,
+                1105
+              ],
+              [
+                458,
+                1075
+              ],
+              [
+                472,
+                1108
+              ],
+              [
+                598,
+                1117
+              ],
+              [
+                596,
+                1171
+              ],
+              [
+                467,
+                1163
+              ],
+              [
+                455,
+                1350
+              ],
+              [
+                482,
+                1468
+              ],
+              [
+                449,
+                1400
+              ],
+              [
+                410,
+                1468
+              ],
+              [
+                444,
+                1385
+              ],
+              [
+                461,
+                1161
+              ],
+              [
+                335,
+                1153
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": []
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "…OTONE RADIO CO",
+            "lettering": "…OTONE RADIO C?",
+            "full": "RADIO CO",
+            "trade": "radio shop",
+            "wall": 1,
+            "number": null,
+            "at": [
+              125,
+              857
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": null,
+            "lettering": "…SPEAKER / …SERVICE",
+            "full": "SPEAKER SERVICE",
+            "trade": "loudspeaker service",
+            "wall": 1,
+            "number": null,
+            "at": [
+              125,
+              695
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": "SUPER RADIO OUTLET",
+            "lettering": "65 DEY ST / SUPER RADIO OUTLET / …VICE DEP'T …LOW PRICES / …CE DEPARTMENT …PERT REPAIRING / SUPER RADIO … SETS·CABINETS / 65·CABINETS·SETS·PARTS·65 / EXPERT RADIO REPAIRS",
+            "full": "DEY ST SUPER RADIO OUTLET SERVICE DEP'T LOW PRICES DEPARTMENT EXPERT REPAIRING SETS CABINETS PARTS EXPERT RADIO REPAIRS",
+            "trade": "radio sets, cabinets, parts and repair shop",
+            "wall": 2,
+            "number": "65",
+            "at": [
+              440,
+              884
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "MONT RADIO CO",
+            "lettering": "MONT RADIO CO & HARDWARE",
+            "full": "MONT RADIO CO & HARDWARE",
+            "trade": "radio and hardware firm",
+            "wall": 2,
+            "number": null,
+            "at": [
+              429,
+              798
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "BUFF & BUFF MFG. CO.",
+            "lettering": "BUFF & BUFF MFG. CO. / ENGINEERING & SURVEYING INSTRUMENTS",
+            "full": "BUFF & BUFF MFG. CO. ENGINEERING & SURVEYING INSTRUMENTS",
+            "trade": "engineering and surveying instrument maker",
+            "wall": 4,
+            "number": null,
+            "at": [
+              680,
+              787
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "ADVANCE ENGINEERING COMPANY",
+            "lettering": "ADVANCE ENGINEERING COMPANY / ARMSTRONG STEAM TRAPS / JOHNSON STEAM & AIR SPECIALTIES",
+            "full": "ADVANCE ENGINEERING COMPANY ARMSTRONG STEAM TRAPS JOHNSON STEAM & AIR SPECIALTIES",
+            "trade": "steam traps and steam and air specialties",
+            "wall": 4,
+            "number": null,
+            "at": [
+              688,
+              900
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "CAM?… / CINE EQUIPMENT",
+            "full": "CINE EQUIPMENT",
+            "trade": "camera and cine equipment shop",
+            "wall": 5,
+            "number": null,
+            "at": [
+              858,
+              970
+            ],
+            "sure": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

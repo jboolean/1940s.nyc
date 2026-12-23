@@ -6,6 +6,7 @@ import { answerName } from './corrections.ts';
 import { readingFile } from './paths.ts';
 import { photoContext, type LotPhotos } from './photoContext.ts';
 import { PROMPT_VERSION, readPhoto, type Reader } from './readPhoto.ts';
+import { CONVERSATION_READER } from './readConversation.ts';
 import { Reading } from './schema.ts';
 
 const CALLS_AT_ONCE = 4;
@@ -18,8 +19,11 @@ export const recordAnswerName = ({ photo, house }: LotPhotos) =>
   answerName(photo.identifier, house?.wrong.includes('record') ?? false);
 
 export const savedReading = async (reader: Reader, identifier: string) => {
-  const file = readingFile(readerName(reader), identifier);
-  if (!existsSync(file)) return null;
+  const file = [
+    readingFile(readerName(reader), identifier),
+    readingFile(CONVERSATION_READER, identifier),
+  ].find(existsSync);
+  if (!file) return null;
   return Reading.safeParse(await readJson(file)).data ?? null;
 };
 

@@ -1,0 +1,1638 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "bicycle shop house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                18,
+                358
+              ],
+              [
+                90,
+                372
+              ],
+              [
+                177,
+                388
+              ],
+              [
+                172,
+                600
+              ],
+              [
+                168,
+                800
+              ],
+              [
+                167,
+                940
+              ],
+              [
+                18,
+                940
+              ]
+            ],
+            "level": [
+              [
+                [
+                  20,
+                  388
+                ],
+                [
+                  172,
+                  414
+                ]
+              ],
+              [
+                [
+                  92,
+                  642
+                ],
+                [
+                  141,
+                  647
+                ]
+              ],
+              [
+                [
+                  90,
+                  778
+                ],
+                [
+                  141,
+                  781
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  97,
+                  440
+                ],
+                [
+                  90,
+                  775
+                ]
+              ],
+              [
+                [
+                  144,
+                  447
+                ],
+                [
+                  138,
+                  777
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": "…ICYCLES / MOTORCYCLES"
+          },
+          {
+            "id": 2,
+            "building": "Eagle Radio building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                178,
+                295
+              ],
+              [
+                255,
+                312
+              ],
+              [
+                330,
+                330
+              ],
+              [
+                400,
+                345
+              ],
+              [
+                476,
+                364
+              ],
+              [
+                474,
+                385
+              ],
+              [
+                478,
+                600
+              ],
+              [
+                483,
+                800
+              ],
+              [
+                486,
+                940
+              ],
+              [
+                166,
+                945
+              ],
+              [
+                170,
+                700
+              ],
+              [
+                174,
+                450
+              ]
+            ],
+            "level": [
+              [
+                [
+                  181,
+                  305
+                ],
+                [
+                  473,
+                  373
+                ]
+              ],
+              [
+                [
+                  195,
+                  411
+                ],
+                [
+                  456,
+                  461
+                ]
+              ],
+              [
+                [
+                  193,
+                  650
+                ],
+                [
+                  458,
+                  676
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  175,
+                  390
+                ],
+                [
+                  169,
+                  780
+                ]
+              ],
+              [
+                [
+                  474,
+                  390
+                ],
+                [
+                  481,
+                  780
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "BEGINNER… OUR SPECIALTY / TRANSMITTERS RECEIVERS RADIO PARTS TUBES / Eagle… / RADIO REPAIRING / SHORT WAVE KITS SOUND SYSTEMS AMPLIFIERS TUNERS"
+          },
+          {
+            "id": 3,
+            "building": "Sakser State Bank",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                477,
+                405
+              ],
+              [
+                500,
+                407
+              ],
+              [
+                518,
+                404
+              ],
+              [
+                535,
+                416
+              ],
+              [
+                600,
+                431
+              ],
+              [
+                672,
+                443
+              ],
+              [
+                686,
+                455
+              ],
+              [
+                701,
+                456
+              ],
+              [
+                708,
+                600
+              ],
+              [
+                714,
+                750
+              ],
+              [
+                718,
+                935
+              ],
+              [
+                486,
+                935
+              ],
+              [
+                481,
+                700
+              ]
+            ],
+            "level": [
+              [
+                [
+                  502,
+                  487
+                ],
+                [
+                  683,
+                  519
+                ]
+              ],
+              [
+                [
+                  502,
+                  605
+                ],
+                [
+                  686,
+                  628
+                ]
+              ],
+              [
+                [
+                  497,
+                  814
+                ],
+                [
+                  712,
+                  820
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  501,
+                  487
+                ],
+                [
+                  502,
+                  718
+                ]
+              ],
+              [
+                [
+                  682,
+                  520
+                ],
+                [
+                  690,
+                  730
+                ]
+              ],
+              [
+                [
+                  488,
+                  740
+                ],
+                [
+                  491,
+                  920
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "SAKSER STATE BANK / ARROW RADIO / 82 RADIO REPAIRING / AMATEUR & EXPERIMENTAL SUPPLIES / Replacement Parts / SETS & CONSOLES 82 / ARROW / SETS KITS SHORT WAVE / ARROW"
+          },
+          {
+            "id": 4,
+            "building": "Terminal Radio building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                701,
+                375
+              ],
+              [
+                800,
+                398
+              ],
+              [
+                900,
+                428
+              ],
+              [
+                988,
+                455
+              ],
+              [
+                988,
+                940
+              ],
+              [
+                718,
+                940
+              ],
+              [
+                712,
+                700
+              ],
+              [
+                706,
+                550
+              ]
+            ],
+            "level": [
+              [
+                [
+                  703,
+                  412
+                ],
+                [
+                  988,
+                  483
+                ]
+              ],
+              [
+                [
+                  724,
+                  596
+                ],
+                [
+                  973,
+                  638
+                ]
+              ],
+              [
+                [
+                  720,
+                  806
+                ],
+                [
+                  848,
+                  810
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  704,
+                  450
+                ],
+                [
+                  716,
+                  800
+                ]
+              ],
+              [
+                [
+                  817,
+                  475
+                ],
+                [
+                  823,
+                  612
+                ]
+              ],
+              [
+                [
+                  944,
+                  503
+                ],
+                [
+                  951,
+                  635
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right"
+            ],
+            "lettering": "TERMINAL RADIO CORP. / RADIO SPECIAL…"
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "chimney",
+            "wall": null,
+            "outline": [
+              [
+                107,
+                218
+              ],
+              [
+                130,
+                200
+              ],
+              [
+                149,
+                204
+              ],
+              [
+                149,
+                300
+              ],
+              [
+                134,
+                312
+              ],
+              [
+                133,
+                338
+              ],
+              [
+                109,
+                325
+              ]
+            ],
+            "out": 3,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "flag",
+            "wall": 3,
+            "outline": [
+              [
+                569,
+                208
+              ],
+              [
+                575,
+                208
+              ],
+              [
+                576,
+                218
+              ],
+              [
+                575,
+                222
+              ],
+              [
+                581,
+                423
+              ],
+              [
+                576,
+                423
+              ],
+              [
+                571,
+                222
+              ],
+              [
+                569,
+                217
+              ]
+            ],
+            "out": 8,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 2,
+            "outline": [
+              [
+                178,
+                294
+              ],
+              [
+                476,
+                364
+              ],
+              [
+                474,
+                386
+              ],
+              [
+                466,
+                383
+              ],
+              [
+                465,
+                373
+              ],
+              [
+                190,
+                312
+              ],
+              [
+                188,
+                327
+              ],
+              [
+                179,
+                325
+              ]
+            ],
+            "out": 0.4,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 4,
+            "outline": [
+              [
+                665,
+                381
+              ],
+              [
+                716,
+                371
+              ],
+              [
+                988,
+                451
+              ],
+              [
+                988,
+                482
+              ],
+              [
+                860,
+                447
+              ],
+              [
+                702,
+                412
+              ],
+              [
+                667,
+                420
+              ]
+            ],
+            "out": 0.7,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                18,
+                590
+              ],
+              [
+                48,
+                587
+              ],
+              [
+                47,
+                602
+              ],
+              [
+                30,
+                615
+              ],
+              [
+                46,
+                632
+              ],
+              [
+                46,
+                640
+              ],
+              [
+                18,
+                665
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                18,
+                733
+              ],
+              [
+                43,
+                732
+              ],
+              [
+                43,
+                780
+              ],
+              [
+                30,
+                783
+              ],
+              [
+                18,
+                784
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "other",
+            "wall": 2,
+            "outline": [
+              [
+                178,
+                654
+              ],
+              [
+                236,
+                660
+              ],
+              [
+                244,
+                678
+              ],
+              [
+                262,
+                697
+              ],
+              [
+                226,
+                696
+              ],
+              [
+                178,
+                692
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": "BEGINNER… OUR SPECIALTY"
+          },
+          {
+            "type": "sign frame",
+            "wall": 2,
+            "outline": [
+              [
+                236,
+                659
+              ],
+              [
+                478,
+                684
+              ],
+              [
+                478,
+                716
+              ],
+              [
+                380,
+                706
+              ],
+              [
+                300,
+                698
+              ],
+              [
+                258,
+                696
+              ],
+              [
+                258,
+                690
+              ],
+              [
+                470,
+                709
+              ],
+              [
+                470,
+                690
+              ],
+              [
+                238,
+                667
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                353,
+                745
+              ],
+              [
+                375,
+                734
+              ],
+              [
+                398,
+                731
+              ],
+              [
+                407,
+                740
+              ],
+              [
+                408,
+                798
+              ],
+              [
+                398,
+                812
+              ],
+              [
+                398,
+                843
+              ],
+              [
+                363,
+                845
+              ],
+              [
+                362,
+                818
+              ],
+              [
+                354,
+                800
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "EAGLE RADIO / RADIO REPAIRING"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                611,
+                740
+              ],
+              [
+                625,
+                729
+              ],
+              [
+                640,
+                724
+              ],
+              [
+                655,
+                730
+              ],
+              [
+                665,
+                735
+              ],
+              [
+                664,
+                772
+              ],
+              [
+                611,
+                776
+              ]
+            ],
+            "out": 1.4,
+            "facing": "along",
+            "text": "ARROW RADIO"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 4,
+            "outline": [
+              [
+                776,
+                715
+              ],
+              [
+                838,
+                706
+              ],
+              [
+                839,
+                748
+              ],
+              [
+                777,
+                753
+              ]
+            ],
+            "out": 1.4,
+            "facing": "along",
+            "text": "TERMINAL RADIO"
+          }
+        ],
+        "free": [
+          {
+            "type": "parked sedan",
+            "outline": [
+              [
+                18,
+                938
+              ],
+              [
+                55,
+                934
+              ],
+              [
+                75,
+                908
+              ],
+              [
+                100,
+                899
+              ],
+              [
+                150,
+                899
+              ],
+              [
+                195,
+                908
+              ],
+              [
+                232,
+                925
+              ],
+              [
+                255,
+                955
+              ],
+              [
+                275,
+                968
+              ],
+              [
+                283,
+                988
+              ],
+              [
+                240,
+                995
+              ],
+              [
+                233,
+                1012
+              ],
+              [
+                215,
+                1018
+              ],
+              [
+                196,
+                1008
+              ],
+              [
+                188,
+                995
+              ],
+              [
+                160,
+                995
+              ],
+              [
+                130,
+                962
+              ],
+              [
+                100,
+                956
+              ],
+              [
+                18,
+                955
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "parked sedan",
+            "outline": [
+              [
+                296,
+                968
+              ],
+              [
+                320,
+                932
+              ],
+              [
+                370,
+                926
+              ],
+              [
+                410,
+                898
+              ],
+              [
+                470,
+                887
+              ],
+              [
+                530,
+                887
+              ],
+              [
+                570,
+                903
+              ],
+              [
+                595,
+                935
+              ],
+              [
+                618,
+                970
+              ],
+              [
+                580,
+                980
+              ],
+              [
+                572,
+                998
+              ],
+              [
+                552,
+                1004
+              ],
+              [
+                535,
+                990
+              ],
+              [
+                405,
+                990
+              ],
+              [
+                395,
+                1005
+              ],
+              [
+                372,
+                1008
+              ],
+              [
+                355,
+                992
+              ],
+              [
+                298,
+                992
+              ]
+            ],
+            "hides": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "parked coupe",
+            "outline": [
+              [
+                590,
+                930
+              ],
+              [
+                620,
+                922
+              ],
+              [
+                640,
+                898
+              ],
+              [
+                680,
+                894
+              ],
+              [
+                710,
+                902
+              ],
+              [
+                730,
+                922
+              ],
+              [
+                760,
+                938
+              ],
+              [
+                770,
+                958
+              ],
+              [
+                752,
+                965
+              ],
+              [
+                745,
+                980
+              ],
+              [
+                728,
+                980
+              ],
+              [
+                718,
+                968
+              ],
+              [
+                640,
+                972
+              ],
+              [
+                632,
+                990
+              ],
+              [
+                618,
+                990
+              ],
+              [
+                610,
+                955
+              ]
+            ],
+            "hides": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "parked car",
+            "outline": [
+              [
+                766,
+                932
+              ],
+              [
+                790,
+                920
+              ],
+              [
+                815,
+                912
+              ],
+              [
+                828,
+                894
+              ],
+              [
+                855,
+                891
+              ],
+              [
+                862,
+                940
+              ],
+              [
+                855,
+                955
+              ],
+              [
+                850,
+                972
+              ],
+              [
+                825,
+                975
+              ],
+              [
+                815,
+                962
+              ],
+              [
+                770,
+                962
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "type": "car in foreground",
+            "outline": [
+              [
+                18,
+                958
+              ],
+              [
+                60,
+                960
+              ],
+              [
+                120,
+                968
+              ],
+              [
+                155,
+                985
+              ],
+              [
+                163,
+                1040
+              ],
+              [
+                195,
+                1062
+              ],
+              [
+                213,
+                1082
+              ],
+              [
+                216,
+                1112
+              ],
+              [
+                235,
+                1115
+              ],
+              [
+                238,
+                1150
+              ],
+              [
+                253,
+                1175
+              ],
+              [
+                248,
+                1188
+              ],
+              [
+                234,
+                1168
+              ],
+              [
+                200,
+                1165
+              ],
+              [
+                170,
+                1190
+              ],
+              [
+                160,
+                1255
+              ],
+              [
+                120,
+                1275
+              ],
+              [
+                50,
+                1282
+              ],
+              [
+                18,
+                1270
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "blurred person walking",
+            "outline": [
+              [
+                880,
+                740
+              ],
+              [
+                900,
+                690
+              ],
+              [
+                925,
+                692
+              ],
+              [
+                955,
+                740
+              ],
+              [
+                935,
+                770
+              ],
+              [
+                955,
+                860
+              ],
+              [
+                988,
+                890
+              ],
+              [
+                988,
+                1390
+              ],
+              [
+                950,
+                1385
+              ],
+              [
+                915,
+                1355
+              ],
+              [
+                910,
+                1250
+              ],
+              [
+                860,
+                1215
+              ],
+              [
+                850,
+                1100
+              ],
+              [
+                855,
+                960
+              ],
+              [
+                848,
+                840
+              ],
+              [
+                870,
+                790
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "type": "person on sidewalk",
+            "outline": [
+              [
+                353,
+                886
+              ],
+              [
+                360,
+                883
+              ],
+              [
+                367,
+                887
+              ],
+              [
+                372,
+                905
+              ],
+              [
+                372,
+                927
+              ],
+              [
+                353,
+                927
+              ],
+              [
+                351,
+                905
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "type": "person on sidewalk",
+            "outline": [
+              [
+                710,
+                883
+              ],
+              [
+                718,
+                880
+              ],
+              [
+                724,
+                888
+              ],
+              [
+                730,
+                900
+              ],
+              [
+                729,
+                918
+              ],
+              [
+                712,
+                918
+              ],
+              [
+                708,
+                900
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "type": "lot board on tripod stand",
+            "outline": [
+              [
+                269,
+                1014
+              ],
+              [
+                531,
+                998
+              ],
+              [
+                534,
+                1050
+              ],
+              [
+                408,
+                1058
+              ],
+              [
+                410,
+                1270
+              ],
+              [
+                425,
+                1320
+              ],
+              [
+                498,
+                1406
+              ],
+              [
+                492,
+                1410
+              ],
+              [
+                417,
+                1325
+              ],
+              [
+                433,
+                1435
+              ],
+              [
+                410,
+                1325
+              ],
+              [
+                314,
+                1432
+              ],
+              [
+                309,
+                1428
+              ],
+              [
+                400,
+                1300
+              ],
+              [
+                398,
+                1060
+              ],
+              [
+                269,
+                1064
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "parked car at right edge",
+            "outline": [
+              [
+                950,
+                878
+              ],
+              [
+                975,
+                872
+              ],
+              [
+                988,
+                880
+              ],
+              [
+                988,
+                968
+              ],
+              [
+                960,
+                968
+              ],
+              [
+                950,
+                950
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Woolworth Building tower in the distance",
+            "why": "Famous skyline tower behind the street; no wall listed for it.",
+            "outline": [
+              [
+                756,
+                398
+              ],
+              [
+                757,
+                330
+              ],
+              [
+                763,
+                310
+              ],
+              [
+                772,
+                318
+              ],
+              [
+                780,
+                285
+              ],
+              [
+                791,
+                240
+              ],
+              [
+                800,
+                268
+              ],
+              [
+                815,
+                300
+              ],
+              [
+                830,
+                303
+              ],
+              [
+                840,
+                345
+              ],
+              [
+                842,
+                401
+              ]
+            ],
+            "landmark": "Woolworth Building"
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": null,
+            "lettering": "…ICYCLES / MOTORCYCLES / MOTORCYCLES BICYCLES",
+            "full": "BICYCLES / MOTORCYCLES / MOTORCYCLES BICYCLES",
+            "trade": "bicycle and motorcycle shop",
+            "wall": 1,
+            "number": null,
+            "at": [
+              75,
+              812
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Eagle Radio",
+            "lettering": "EAGLE RADIO / Eag…s \"BUY WITH S…\" / TRANSMITTERS RECEIVERS RADIO PARTS TUBES / TEST & P.A. EQUIPMENT / AMATEUR EQUIPMENT / SHORT WAVE KITS SOUND SYSTEMS AMPLIFIERS TUNERS / RADIO REPAIRING / RADIO PARTS / FREE MEMBER… BEGINNE… OUR SPECIALTY",
+            "full": "EAGLE RADIO / BUY WITH / TRANSMITTERS RECEIVERS RADIO PARTS TUBES / TEST & P.A. EQUIPMENT / AMATEUR EQUIPMENT / SHORT WAVE KITS SOUND SYSTEMS AMPLIFIERS TUNERS / RADIO REPAIRING / RADIO PARTS / BEGINNER OUR SPECIALTY",
+            "trade": "radio parts, amateur equipment and repair shop",
+            "wall": 2,
+            "number": "84",
+            "at": [
+              378,
+              775
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Arrow Radio",
+            "lettering": "ARROW RADIO / ARROW RADIO INC / AMATEUR & EXPERIMENTAL SUPPLIES / Replacement Parts / RADIO REPAIRING / SETS & CONSOLES / SETS & KITS SHORT WAVE / ARROW",
+            "full": "ARROW RADIO / ARROW RADIO INC / AMATEUR & EXPERIMENTAL SUPPLIES / Replacement Parts / RADIO REPAIRING / SETS & CONSOLES / SETS & KITS SHORT WAVE / ARROW",
+            "trade": "radio supplies, parts, sets and repair shop",
+            "wall": 3,
+            "number": "82",
+            "at": [
+              638,
+              750
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Sakser State Bank",
+            "lettering": "SAKSER STATE BANK",
+            "full": "SAKSER STATE BANK",
+            "trade": "bank",
+            "wall": 3,
+            "number": null,
+            "at": [
+              592,
+              458
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Terminal Radio Corp.",
+            "lettering": "TERMINAL RADIO CORP / TERMINAL RADIO CORP.",
+            "full": "TERMINAL RADIO CORP / TERMINAL RADIO CORP",
+            "trade": "radio shop",
+            "wall": 4,
+            "number": null,
+            "at": [
+              787,
+              823
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "SHORT… RAD… SPECIA…",
+            "full": "SHORT RADIO",
+            "trade": "radio shop",
+            "wall": 4,
+            "number": null,
+            "at": [
+              972,
+              820
+            ],
+            "sure": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "cream five-story",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                17,
+                72
+              ],
+              [
+                150,
+                130
+              ],
+              [
+                282,
+                183
+              ],
+              [
+                280,
+                196
+              ],
+              [
+                269,
+                198
+              ],
+              [
+                258,
+                330
+              ],
+              [
+                248,
+                560
+              ],
+              [
+                237,
+                800
+              ],
+              [
+                232,
+                985
+              ],
+              [
+                17,
+                985
+              ]
+            ],
+            "level": [
+              [
+                [
+                  17,
+                  90
+                ],
+                [
+                  269,
+                  192
+                ]
+              ],
+              [
+                [
+                  99,
+                  517
+                ],
+                [
+                  244,
+                  546
+                ]
+              ],
+              [
+                [
+                  17,
+                  762
+                ],
+                [
+                  232,
+                  784
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  269,
+                  200
+                ],
+                [
+                  232,
+                  950
+                ]
+              ],
+              [
+                [
+                  105,
+                  175
+                ],
+                [
+                  96,
+                  420
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": "…UTLET 65 / 65 · CABINETS · SETS · PARTS · 65 / MONT RADIO / EXPERT RADIO REPAIRS"
+          },
+          {
+            "id": 2,
+            "building": "Buff & Buff building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                269,
+                303
+              ],
+              [
+                306,
+                316
+              ],
+              [
+                306,
+                329
+              ],
+              [
+                326,
+                333
+              ],
+              [
+                328,
+                312
+              ],
+              [
+                350,
+                316
+              ],
+              [
+                431,
+                350
+              ],
+              [
+                430,
+                371
+              ],
+              [
+                448,
+                378
+              ],
+              [
+                455,
+                374
+              ],
+              [
+                485,
+                385
+              ],
+              [
+                473,
+                995
+              ],
+              [
+                248,
+                990
+              ],
+              [
+                250,
+                600
+              ]
+            ],
+            "level": [
+              [
+                [
+                  270,
+                  611
+                ],
+                [
+                  465,
+                  651
+                ]
+              ],
+              [
+                [
+                  266,
+                  778
+                ],
+                [
+                  460,
+                  791
+                ]
+              ],
+              [
+                [
+                  277,
+                  512
+                ],
+                [
+                  460,
+                  545
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  269,
+                  330
+                ],
+                [
+                  250,
+                  960
+                ]
+              ],
+              [
+                [
+                  485,
+                  390
+                ],
+                [
+                  473,
+                  940
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "BUFF & BUFF MFG. CO. ENGINEERING & SURVEYING INSTRUMENTS / BUFF LEVELS / BUFF TRANSITS / ARMSTRONG STEAM TRAPS / ADVANCE ENGINEERING COMPANY / JOHNSON STEAM & AIR SPECIALTIES"
+          },
+          {
+            "id": 3,
+            "building": "brick four-story with lintels",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                485,
+                385
+              ],
+              [
+                600,
+                427
+              ],
+              [
+                702,
+                468
+              ],
+              [
+                700,
+                990
+              ],
+              [
+                473,
+                995
+              ]
+            ],
+            "level": [
+              [
+                [
+                  497,
+                  434
+                ],
+                [
+                  696,
+                  499
+                ]
+              ],
+              [
+                [
+                  506,
+                  812
+                ],
+                [
+                  680,
+                  833
+                ]
+              ],
+              [
+                [
+                  488,
+                  872
+                ],
+                [
+                  660,
+                  884
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  702,
+                  475
+                ],
+                [
+                  700,
+                  860
+                ]
+              ],
+              [
+                [
+                  486,
+                  400
+                ],
+                [
+                  474,
+                  940
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "CAMERAS · ACCESSORIES"
+          },
+          {
+            "id": 4,
+            "building": "far brick building at right",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                702,
+                610
+              ],
+              [
+                800,
+                596
+              ],
+              [
+                987,
+                573
+              ],
+              [
+                987,
+                850
+              ],
+              [
+                702,
+                880
+              ]
+            ],
+            "level": [
+              [
+                [
+                  702,
+                  620
+                ],
+                [
+                  987,
+                  585
+                ]
+              ],
+              [
+                [
+                  738,
+                  725
+                ],
+                [
+                  955,
+                  710
+                ]
+              ],
+              [
+                [
+                  738,
+                  829
+                ],
+                [
+                  955,
+                  820
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  752,
+                  660
+                ],
+                [
+                  753,
+                  722
+                ]
+              ],
+              [
+                [
+                  936,
+                  642
+                ],
+                [
+                  939,
+                  708
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "bottom"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "cornice",
+            "wall": 1,
+            "outline": [
+              [
+                17,
+                72
+              ],
+              [
+                150,
+                130
+              ],
+              [
+                282,
+                183
+              ],
+              [
+                280,
+                197
+              ],
+              [
+                150,
+                148
+              ],
+              [
+                17,
+                94
+              ]
+            ],
+            "out": 0.5,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 4,
+            "outline": [
+              [
+                702,
+                610
+              ],
+              [
+                800,
+                596
+              ],
+              [
+                987,
+                573
+              ],
+              [
+                987,
+                595
+              ],
+              [
+                800,
+                617
+              ],
+              [
+                702,
+                630
+              ]
+            ],
+            "out": 0.5,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "awning",
+            "wall": 1,
+            "outline": [
+              [
+                52,
+                796
+              ],
+              [
+                140,
+                803
+              ],
+              [
+                232,
+                812
+              ],
+              [
+                231,
+                828
+              ],
+              [
+                140,
+                821
+              ],
+              [
+                50,
+                812
+              ]
+            ],
+            "out": 0.4,
+            "facing": "street",
+            "text": "65 · CABINETS · SETS · PARTS · 65"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 1,
+            "outline": [
+              [
+                50,
+                699
+              ],
+              [
+                66,
+                703
+              ],
+              [
+                64,
+                735
+              ],
+              [
+                48,
+                732
+              ]
+            ],
+            "out": 0.6,
+            "facing": "along",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "parked sedan, large, foreground",
+            "outline": [
+              [
+                376,
+                1232
+              ],
+              [
+                392,
+                1220
+              ],
+              [
+                414,
+                1228
+              ],
+              [
+                436,
+                1150
+              ],
+              [
+                470,
+                1137
+              ],
+              [
+                505,
+                1070
+              ],
+              [
+                545,
+                1010
+              ],
+              [
+                580,
+                985
+              ],
+              [
+                620,
+                950
+              ],
+              [
+                660,
+                885
+              ],
+              [
+                720,
+                850
+              ],
+              [
+                840,
+                828
+              ],
+              [
+                987,
+                835
+              ],
+              [
+                987,
+                1455
+              ],
+              [
+                850,
+                1450
+              ],
+              [
+                700,
+                1420
+              ],
+              [
+                660,
+                1430
+              ],
+              [
+                520,
+                1365
+              ],
+              [
+                420,
+                1300
+              ],
+              [
+                380,
+                1260
+              ]
+            ],
+            "hides": [
+              3,
+              4
+            ]
+          },
+          {
+            "type": "parked sedan, dark, left",
+            "outline": [
+              [
+                15,
+                950
+              ],
+              [
+                40,
+                932
+              ],
+              [
+                75,
+                923
+              ],
+              [
+                160,
+                922
+              ],
+              [
+                205,
+                932
+              ],
+              [
+                220,
+                960
+              ],
+              [
+                228,
+                990
+              ],
+              [
+                250,
+                1010
+              ],
+              [
+                268,
+                1022
+              ],
+              [
+                258,
+                1033
+              ],
+              [
+                220,
+                1035
+              ],
+              [
+                210,
+                1060
+              ],
+              [
+                180,
+                1062
+              ],
+              [
+                165,
+                1045
+              ],
+              [
+                115,
+                1048
+              ],
+              [
+                50,
+                1038
+              ],
+              [
+                15,
+                1035
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "parked coupe, middle",
+            "outline": [
+              [
+                285,
+                1018
+              ],
+              [
+                298,
+                995
+              ],
+              [
+                320,
+                975
+              ],
+              [
+                375,
+                968
+              ],
+              [
+                400,
+                945
+              ],
+              [
+                450,
+                940
+              ],
+              [
+                510,
+                945
+              ],
+              [
+                535,
+                965
+              ],
+              [
+                553,
+                992
+              ],
+              [
+                530,
+                1010
+              ],
+              [
+                512,
+                1040
+              ],
+              [
+                450,
+                1045
+              ],
+              [
+                405,
+                1040
+              ],
+              [
+                390,
+                1060
+              ],
+              [
+                368,
+                1048
+              ],
+              [
+                365,
+                1035
+              ],
+              [
+                300,
+                1032
+              ]
+            ],
+            "hides": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "lot board with numbers",
+            "outline": [
+              [
+                219,
+                1061
+              ],
+              [
+                343,
+                1066
+              ],
+              [
+                344,
+                1047
+              ],
+              [
+                359,
+                1030
+              ],
+              [
+                375,
+                1050
+              ],
+              [
+                374,
+                1069
+              ],
+              [
+                519,
+                1076
+              ],
+              [
+                516,
+                1136
+              ],
+              [
+                216,
+                1122
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "lot board tripod stand",
+            "outline": [
+              [
+                361,
+                1126
+              ],
+              [
+                371,
+                1127
+              ],
+              [
+                362,
+                1270
+              ],
+              [
+                352,
+                1405
+              ],
+              [
+                366,
+                1470
+              ],
+              [
+                355,
+                1470
+              ],
+              [
+                346,
+                1425
+              ],
+              [
+                322,
+                1470
+              ],
+              [
+                312,
+                1470
+              ],
+              [
+                343,
+                1405
+              ],
+              [
+                352,
+                1270
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "street lamp post with curved bracket",
+            "outline": [
+              [
+                872,
+                828
+              ],
+              [
+                873,
+                725
+              ],
+              [
+                884,
+                710
+              ],
+              [
+                900,
+                708
+              ],
+              [
+                910,
+                720
+              ],
+              [
+                909,
+                742
+              ],
+              [
+                915,
+                750
+              ],
+              [
+                913,
+                765
+              ],
+              [
+                904,
+                765
+              ],
+              [
+                901,
+                750
+              ],
+              [
+                905,
+                740
+              ],
+              [
+                903,
+                720
+              ],
+              [
+                890,
+                716
+              ],
+              [
+                880,
+                728
+              ],
+              [
+                881,
+                828
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "type": "car fender, bottom left corner",
+            "outline": [
+              [
+                17,
+                1322
+              ],
+              [
+                50,
+                1335
+              ],
+              [
+                110,
+                1380
+              ],
+              [
+                165,
+                1430
+              ],
+              [
+                198,
+                1470
+              ],
+              [
+                17,
+                1470
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "car edge at left border",
+            "outline": [
+              [
+                17,
+                1150
+              ],
+              [
+                28,
+                1165
+              ],
+              [
+                33,
+                1200
+              ],
+              [
+                28,
+                1240
+              ],
+              [
+                17,
+                1255
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "small dark object at bottom",
+            "outline": [
+              [
+                218,
+                1470
+              ],
+              [
+                222,
+                1445
+              ],
+              [
+                236,
+                1432
+              ],
+              [
+                246,
+                1440
+              ],
+              [
+                244,
+                1455
+              ],
+              [
+                268,
+                1470
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": []
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Mont Radio",
+            "lettering": "MONT RADIO / …UTLET / 65 · CABINETS · SETS · PARTS · 65 / EXPERT RADIO REPAIRS / …ERY PRICES / 65",
+            "full": "MONT RADIO / OUTLET / 65 CABINETS SETS PARTS 65 / EXPERT RADIO REPAIRS / PRICES / 65",
+            "trade": "radio shop selling sets, cabinets, parts, repairs",
+            "wall": 1,
+            "number": "65",
+            "at": [
+              140,
+              812
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": "Buff & Buff Mfg. Co.",
+            "lettering": "BUFF & BUFF MFG. CO. / ENGINEERING & SURVEYING INSTRUMENTS / BUFF LEVELS / BUFF TRANSITS",
+            "full": "BUFF & BUFF MFG. CO. / ENGINEERING & SURVEYING INSTRUMENTS / BUFF LEVELS / BUFF TRANSITS",
+            "trade": "engineering and surveying instruments",
+            "wall": 2,
+            "number": null,
+            "at": [
+              368,
+              643
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Advance Engineering Company",
+            "lettering": "ADVANCE ENGINEERING COMPANY / ARMSTRONG STEAM TRAPS / JOHNSON STEAM & AIR SPECIALTIES",
+            "full": "ADVANCE ENGINEERING COMPANY / ARMSTRONG STEAM TRAPS / JOHNSON STEAM & AIR SPECIALTIES",
+            "trade": "steam traps and steam and air specialties",
+            "wall": 2,
+            "number": null,
+            "at": [
+              362,
+              808
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "…MERAS & ACCESSORIES",
+            "full": "CAMERAS & ACCESSORIES",
+            "trade": "camera and accessories shop",
+            "wall": 3,
+            "number": null,
+            "at": [
+              530,
+              914
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

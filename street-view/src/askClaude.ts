@@ -8,7 +8,7 @@ import { answersFile, usageLogFile } from './paths.ts';
 
 const ATTEMPTS = 2;
 
-type ClaudeResult = {
+export type ClaudeResult = {
   type: 'result';
   is_error: boolean;
   result: string;
@@ -36,6 +36,34 @@ type Job<T> = {
   log: { purpose: string; identifier: string; size: string | number };
 };
 
+export const claudeArgs = (
+  model: string,
+  effort: string,
+  systemPrompt: string
+) => [
+  '--print',
+  '--verbose',
+  '--input-format=stream-json',
+  '--output-format=stream-json',
+  `--model=${model}`,
+  `--effort=${effort}`,
+  `--system-prompt=${systemPrompt}`,
+  '--tools=',
+  '--safe-mode',
+  '--strict-mcp-config',
+  '--disable-slash-commands',
+  '--no-session-persistence',
+];
+
+export const jpegBlock = (jpeg: Buffer) => ({
+  type: 'image',
+  source: {
+    type: 'base64',
+    media_type: 'image/jpeg',
+    data: jpeg.toString('base64'),
+  },
+});
+
 /**
  * One headless call with the image in the message. The model gets no tools,
  * settings, project files or saved session, which keeps the overhead small.
@@ -47,38 +75,15 @@ const call = async <T>({
   jpeg,
   context,
 }: Job<T>): Promise<ClaudeResult> => {
-  const child = spawn(
-    'claude',
-    [
-      '--print',
-      '--verbose',
-      '--input-format=stream-json',
-      '--output-format=stream-json',
-      `--model=${model}`,
-      `--effort=${effort}`,
-      `--system-prompt=${systemPrompt}`,
-      '--tools=',
-      '--safe-mode',
-      '--strict-mcp-config',
-      '--disable-slash-commands',
-      '--no-session-persistence',
-    ],
-    { stdio: ['pipe', 'pipe', 'inherit'] }
-  );
-  const source = {
-    type: 'base64',
-    media_type: 'image/jpeg',
-    data: jpeg.toString('base64'),
-  };
+  const child = spawn('claude', claudeArgs(model, effort, systemPrompt), {
+    stdio: ['pipe', 'pipe', 'inherit'],
+  });
   child.stdin.end(
     JSON.stringify({
       type: 'user',
       message: {
         role: 'user',
-        content: [
-          { type: 'image', source },
-          { type: 'text', text: context },
-        ],
+        content: [jpegBlock(jpeg), { type: 'text', text: context }],
       },
     }) + '\n'
   );
@@ -94,7 +99,7 @@ const call = async <T>({
   return result;
 };
 
-const parseAnswer = <T>(answer: z.ZodType<T>, result: string) => {
+export const parseAnswer = <T>(answer: z.ZodType<T>, result: string) => {
   try {
     const json = result.slice(result.indexOf('{'), result.lastIndexOf('}') + 1);
     return answer.safeParse(JSON.parse(json));
@@ -103,46 +108,69 @@ const parseAnswer = <T>(answer: z.ZodType<T>, result: string) => {
   }
 };
 
+/** Kept before anything is checked or left out: reading again costs money. */
+export const keepAnswer = async (
+  {
+    model,
+    effort,
+    log,
+  }: Pick<Job<unknown>, 'model' | 'effort'> & { log: Job<unknown>['log'] },
+  asked: { prompt: string; context: string; attempt: number },
+  {
+    result,
+    usage,
+    duration_ms,
+    modelUsage,
+  }: Pick<ClaudeResult, 'result' | 'usage' | 'duration_ms' | 'modelUsage'>,
+  valid: boolean
+) => {
+  const file = answersFile(log.identifier);
+  await mkdir(path.dirname(file), { recursive: true });
+  await appendFile(
+    file,
+    JSON.stringify({
+      at: new Date().toISOString(),
+      purpose: log.purpose,
+      reader: `${model}-${effort}`,
+      prompt: createHash('sha256')
+        .update(asked.prompt)
+        .digest('hex')
+        .slice(0, 12),
+      context: asked.context,
+      valid,
+      result,
+    }) + '\n'
+  );
+  await appendFile(
+    usageLogFile,
+    JSON.stringify({
+      ...log,
+      model,
+      effort,
+      models: Object.keys(modelUsage),
+      attempt: asked.attempt,
+      valid,
+      input: usage.input_tokens,
+      cacheWrite: usage.cache_creation_input_tokens,
+      cacheRead: usage.cache_read_input_tokens,
+      output: usage.output_tokens,
+      seconds: Math.round(duration_ms / 1000),
+      at: new Date().toISOString(),
+    }) + '\n'
+  );
+};
+
 /** Asks once more if the answer breaks the schema; null if both do. */
 export const askClaude = async <T>(job: Job<T>): Promise<T | null> => {
   const { model, effort, answer, log } = job;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     const { result, usage, duration_ms, modelUsage } = await call(job);
     const parsed = parseAnswer(answer, result);
-    // Kept before anything is checked or left out: reading again costs money.
-    const file = answersFile(log.identifier);
-    await mkdir(path.dirname(file), { recursive: true });
-    await appendFile(
-      file,
-      JSON.stringify({
-        at: new Date().toISOString(),
-        purpose: log.purpose,
-        reader: `${model}-${effort}`,
-        prompt: createHash('sha256')
-          .update(job.systemPrompt)
-          .digest('hex')
-          .slice(0, 12),
-        context: job.context,
-        valid: parsed?.success ?? false,
-        result,
-      }) + '\n'
-    );
-    await appendFile(
-      usageLogFile,
-      JSON.stringify({
-        ...log,
-        model,
-        effort,
-        models: Object.keys(modelUsage),
-        attempt,
-        valid: parsed?.success ?? false,
-        input: usage.input_tokens,
-        cacheWrite: usage.cache_creation_input_tokens,
-        cacheRead: usage.cache_read_input_tokens,
-        output: usage.output_tokens,
-        seconds: Math.round(duration_ms / 1000),
-        at: new Date().toISOString(),
-      }) + '\n'
+    await keepAnswer(
+      { model, effort, log },
+      { prompt: job.systemPrompt, context: job.context, attempt },
+      { result, usage, duration_ms, modelUsage },
+      parsed?.success ?? false
     );
     if (parsed?.success) return parsed.data;
     console.error(

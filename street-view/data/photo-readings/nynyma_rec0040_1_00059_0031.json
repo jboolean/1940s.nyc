@@ -1,0 +1,1141 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "Brinkerhoff",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                372,
+                259
+              ],
+              [
+                500,
+                242
+              ],
+              [
+                640,
+                225
+              ],
+              [
+                720,
+                228
+              ],
+              [
+                944,
+                236
+              ],
+              [
+                939,
+                250
+              ],
+              [
+                952,
+                462
+              ],
+              [
+                962,
+                620
+              ],
+              [
+                978,
+                850
+              ],
+              [
+                983,
+                1075
+              ],
+              [
+                361,
+                1057
+              ],
+              [
+                364,
+                850
+              ],
+              [
+                367,
+                600
+              ]
+            ],
+            "level": [
+              [
+                [
+                  376,
+                  395
+                ],
+                [
+                  942,
+                  375
+                ]
+              ],
+              [
+                [
+                  370,
+                  673
+                ],
+                [
+                  961,
+                  663
+                ]
+              ],
+              [
+                [
+                  390,
+                  897
+                ],
+                [
+                  826,
+                  899
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  373,
+                  285
+                ],
+                [
+                  362,
+                  1050
+                ]
+              ],
+              [
+                [
+                  423,
+                  293
+                ],
+                [
+                  417,
+                  797
+                ]
+              ],
+              [
+                [
+                  882,
+                  272
+                ],
+                [
+                  910,
+                  790
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "57½ DEY ST. BRINKERHOFF BRASS & BRONZE WORKS INC. BULLETINS SCREENS DIRECTORIES REFLECTORS NOVELTIES ENGRAVED BRASS SIGNS BRONZE RAISED LETTER and ELECTRIC SIGNS S E A A B CAST BRON… APPROVED TECHNICAL APPARATUS CO. TEST EQUIPMENT MANUFACTURER 57½ DEY ST. ENTRANCE ONE FLIGHT UP PUBLIC ADDRESS ReoRadio PARTS·KITS RADIO REPAIRS"
+          },
+          {
+            "id": 2,
+            "building": "Brinkerhoff",
+            "kind": "side",
+            "shape": "flat",
+            "outline": [
+              [
+                323,
+                407
+              ],
+              [
+                372,
+                259
+              ],
+              [
+                367,
+                600
+              ],
+              [
+                364,
+                850
+              ],
+              [
+                361,
+                1057
+              ],
+              [
+                317,
+                1043
+              ],
+              [
+                319,
+                700
+              ]
+            ],
+            "level": [
+              [
+                [
+                  320,
+                  920
+                ],
+                [
+                  362,
+                  885
+                ]
+              ],
+              [
+                [
+                  322,
+                  752
+                ],
+                [
+                  365,
+                  665
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  372,
+                  265
+                ],
+                [
+                  361,
+                  1050
+                ]
+              ],
+              [
+                [
+                  340,
+                  520
+                ],
+                [
+                  336,
+                  800
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 3,
+            "building": "side street row",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                252,
+                665
+              ],
+              [
+                275,
+                600
+              ],
+              [
+                282,
+                610
+              ],
+              [
+                300,
+                510
+              ],
+              [
+                322,
+                440
+              ],
+              [
+                319,
+                700
+              ],
+              [
+                317,
+                1043
+              ],
+              [
+                245,
+                1020
+              ],
+              [
+                246,
+                850
+              ]
+            ],
+            "level": [
+              [
+                [
+                  262,
+                  912
+                ],
+                [
+                  315,
+                  918
+                ]
+              ],
+              [
+                [
+                  255,
+                  760
+                ],
+                [
+                  315,
+                  668
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  317,
+                  720
+                ],
+                [
+                  316,
+                  1030
+                ]
+              ],
+              [
+                [
+                  269,
+                  700
+                ],
+                [
+                  264,
+                  980
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "other",
+            "wall": 1,
+            "outline": [
+              [
+                676,
+                134
+              ],
+              [
+                693,
+                127
+              ],
+              [
+                722,
+                133
+              ],
+              [
+                728,
+                143
+              ],
+              [
+                776,
+                153
+              ],
+              [
+                793,
+                164
+              ],
+              [
+                795,
+                228
+              ],
+              [
+                783,
+                228
+              ],
+              [
+                782,
+                170
+              ],
+              [
+                765,
+                167
+              ],
+              [
+                767,
+                226
+              ],
+              [
+                716,
+                227
+              ],
+              [
+                696,
+                190
+              ],
+              [
+                684,
+                225
+              ],
+              [
+                688,
+                160
+              ],
+              [
+                678,
+                147
+              ]
+            ],
+            "out": 4,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 2,
+            "outline": [
+              [
+                292,
+                358
+              ],
+              [
+                343,
+                340
+              ],
+              [
+                338,
+                480
+              ],
+              [
+                349,
+                540
+              ],
+              [
+                333,
+                560
+              ],
+              [
+                335,
+                840
+              ],
+              [
+                300,
+                830
+              ],
+              [
+                273,
+                760
+              ],
+              [
+                276,
+                690
+              ],
+              [
+                285,
+                600
+              ],
+              [
+                281,
+                490
+              ],
+              [
+                284,
+                410
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                248,
+                838
+              ],
+              [
+                244,
+                828
+              ],
+              [
+                256,
+                825
+              ],
+              [
+                328,
+                834
+              ],
+              [
+                323,
+                842
+              ],
+              [
+                321,
+                906
+              ],
+              [
+                248,
+                901
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "REO RADIO PUBLIC ADDRESS … APPROVED TECHNICAL TEST EQUIPMENT RADIOS REPAIRED"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                220,
+                908
+              ],
+              [
+                262,
+                908
+              ],
+              [
+                262,
+                943
+              ],
+              [
+                220,
+                942
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": null,
+            "outline": [
+              [
+                197,
+                840
+              ],
+              [
+                212,
+                815
+              ],
+              [
+                238,
+                815
+              ],
+              [
+                238,
+                895
+              ],
+              [
+                197,
+                893
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway with column",
+            "outline": [
+              [
+                17,
+                32
+              ],
+              [
+                353,
+                30
+              ],
+              [
+                318,
+                200
+              ],
+              [
+                283,
+                420
+              ],
+              [
+                250,
+                560
+              ],
+              [
+                226,
+                690
+              ],
+              [
+                190,
+                760
+              ],
+              [
+                150,
+                850
+              ],
+              [
+                145,
+                1000
+              ],
+              [
+                134,
+                1095
+              ],
+              [
+                136,
+                1135
+              ],
+              [
+                64,
+                1135
+              ],
+              [
+                82,
+                1095
+              ],
+              [
+                85,
+                1000
+              ],
+              [
+                17,
+                960
+              ]
+            ],
+            "hides": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                210,
+                1070
+              ],
+              [
+                318,
+                1070
+              ],
+              [
+                330,
+                1045
+              ],
+              [
+                345,
+                1070
+              ],
+              [
+                468,
+                1077
+              ],
+              [
+                467,
+                1127
+              ],
+              [
+                342,
+                1123
+              ],
+              [
+                327,
+                1330
+              ],
+              [
+                398,
+                1477
+              ],
+              [
+                388,
+                1477
+              ],
+              [
+                325,
+                1372
+              ],
+              [
+                332,
+                1475
+              ],
+              [
+                324,
+                1475
+              ],
+              [
+                318,
+                1372
+              ],
+              [
+                232,
+                1477
+              ],
+              [
+                224,
+                1477
+              ],
+              [
+                317,
+                1335
+              ],
+              [
+                334,
+                1122
+              ],
+              [
+                209,
+                1119
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "parked coupe",
+            "outline": [
+              [
+                455,
+                1062
+              ],
+              [
+                465,
+                1024
+              ],
+              [
+                560,
+                1019
+              ],
+              [
+                588,
+                995
+              ],
+              [
+                630,
+                989
+              ],
+              [
+                668,
+                996
+              ],
+              [
+                700,
+                1022
+              ],
+              [
+                760,
+                1040
+              ],
+              [
+                782,
+                1068
+              ],
+              [
+                797,
+                1073
+              ],
+              [
+                795,
+                1090
+              ],
+              [
+                740,
+                1092
+              ],
+              [
+                730,
+                1113
+              ],
+              [
+                696,
+                1112
+              ],
+              [
+                683,
+                1091
+              ],
+              [
+                520,
+                1088
+              ],
+              [
+                505,
+                1108
+              ],
+              [
+                475,
+                1106
+              ],
+              [
+                463,
+                1076
+              ],
+              [
+                452,
+                1074
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "truck, cut off at right",
+            "outline": [
+              [
+                950,
+                962
+              ],
+              [
+                985,
+                952
+              ],
+              [
+                985,
+                1105
+              ],
+              [
+                950,
+                1100
+              ],
+              [
+                940,
+                1128
+              ],
+              [
+                900,
+                1128
+              ],
+              [
+                890,
+                1105
+              ],
+              [
+                875,
+                1122
+              ],
+              [
+                852,
+                1112
+              ],
+              [
+                842,
+                1082
+              ],
+              [
+                848,
+                1053
+              ],
+              [
+                872,
+                1042
+              ],
+              [
+                876,
+                1018
+              ],
+              [
+                950,
+                1016
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "parked car at left",
+            "outline": [
+              [
+                16,
+                985
+              ],
+              [
+                50,
+                982
+              ],
+              [
+                84,
+                990
+              ],
+              [
+                85,
+                1050
+              ],
+              [
+                65,
+                1060
+              ],
+              [
+                55,
+                1075
+              ],
+              [
+                16,
+                1070
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "walking person",
+            "outline": [
+              [
+                205,
+                995
+              ],
+              [
+                213,
+                988
+              ],
+              [
+                220,
+                997
+              ],
+              [
+                224,
+                1025
+              ],
+              [
+                215,
+                1030
+              ],
+              [
+                214,
+                1058
+              ],
+              [
+                207,
+                1058
+              ],
+              [
+                205,
+                1030
+              ],
+              [
+                199,
+                1022
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "walking person",
+            "outline": [
+              [
+                253,
+                990
+              ],
+              [
+                262,
+                983
+              ],
+              [
+                270,
+                995
+              ],
+              [
+                269,
+                1030
+              ],
+              [
+                258,
+                1040
+              ],
+              [
+                245,
+                1068
+              ],
+              [
+                238,
+                1066
+              ],
+              [
+                248,
+                1035
+              ],
+              [
+                250,
+                1005
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "thin post by shopfront",
+            "outline": [
+              [
+                490,
+                908
+              ],
+              [
+                506,
+                908
+              ],
+              [
+                505,
+                925
+              ],
+              [
+                500,
+                928
+              ],
+              [
+                500,
+                1022
+              ],
+              [
+                493,
+                1022
+              ],
+              [
+                493,
+                928
+              ],
+              [
+                490,
+                925
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway running over the street at left",
+            "why": "Listed only as an outline; needs a 3D deck, girders and columns receding, casting striped shadows.",
+            "outline": [
+              [
+                17,
+                32
+              ],
+              [
+                353,
+                30
+              ],
+              [
+                283,
+                420
+              ],
+              [
+                226,
+                690
+              ],
+              [
+                150,
+                850
+              ],
+              [
+                134,
+                1135
+              ],
+              [
+                64,
+                1135
+              ],
+              [
+                85,
+                960
+              ],
+              [
+                17,
+                960
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Large rooftop dust collector cyclone on steel frame",
+            "why": "A distinctive industrial funnel and duct, not a water tank or chimney.",
+            "outline": [
+              [
+                676,
+                134
+              ],
+              [
+                693,
+                127
+              ],
+              [
+                776,
+                153
+              ],
+              [
+                795,
+                170
+              ],
+              [
+                795,
+                228
+              ],
+              [
+                684,
+                227
+              ],
+              [
+                688,
+                160
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Brinkerhoff Brass & Bronze Works Inc.",
+            "lettering": "BRINKERHOFF / BRASS & BRONZE WORKS INC. / BRONZE RAISED LETTER and ELECTRIC SIGNS / CAST BRON… / ENGRAVED BRASS SIGNS / BULLETINS SCREENS DIRECTORIES REFLECTORS NOVELTIES",
+            "full": "BRINKERHOFF / BRASS & BRONZE WORKS INC. / BRONZE RAISED LETTER and ELECTRIC SIGNS / CAST BRONZE / ENGRAVED BRASS SIGNS / BULLETINS SCREENS DIRECTORIES REFLECTORS NOVELTIES",
+            "trade": "brass and bronze sign works",
+            "wall": 1,
+            "number": "57½",
+            "at": [
+              660,
+              493
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Reo Radio",
+            "lettering": "REO RADIO / PUBLIC ADDRESS SYSTEMS / DISTRIBUTORS FOR APPROVED TECHNICAL TEST EQUIPMENT / RADIOS REPAIRED / ReoRadio a Complete Line SETS TUBES SPEAKERS TEST EQUIPMENT etc Visit BARGAIN BASEMENT / PUBLIC ADDRESS / PARTS·KITS / RADIO REPAIRS",
+            "full": "REO RADIO / PUBLIC ADDRESS SYSTEMS / DISTRIBUTORS FOR APPROVED TECHNICAL TEST EQUIPMENT / RADIOS REPAIRED / REO RADIO A COMPLETE LINE SETS TUBES SPEAKERS TEST EQUIPMENT ETC VISIT BARGAIN BASEMENT / PUBLIC ADDRESS / PARTS KITS / RADIO REPAIRS",
+            "trade": "radio parts, repair and public address shop",
+            "wall": 1,
+            "number": null,
+            "at": [
+              283,
+              850
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Approved Technical Apparatus Co.",
+            "lettering": "APPROVED TECHNICAL APPARATUS CO. / TEST EQUIPMENT MANUFACTURER · 57½ DEY ST. · ENTRANCE ONE FLIGHT UP",
+            "full": "APPROVED TECHNICAL APPARATUS CO. / TEST EQUIPMENT MANUFACTURER 57½ DEY ST. ENTRANCE ONE FLIGHT UP",
+            "trade": "radio test equipment manufacturer",
+            "wall": 1,
+            "number": "57½",
+            "at": [
+              733,
+              817
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}
