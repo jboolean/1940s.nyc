@@ -15,7 +15,7 @@ For each wall:
 - "folds": for "curved", "bays" and "angled" only, else []. The places where the wall changes direction or steps, from left to right, each as a pair [top point, bottom point]. For a curved wall give 4 to 8 lines that cut it into nearly flat strips
 - "splits": the lines between separate houses inside this wall, from left to right, each as a pair [top point, bottom point], else []. Signs are a downpipe, a change of brick, cornice, floor height or stoop, or the repeat of one house's pattern of windows and doors
 - "cut": which ends of the wall are not the building's real ends, because the picture stops or something covers them: any of "left", "right", "top", "bottom"
-- "lettering": words painted on the wall or on boards fixed flat to it, or null
+- "lettering": words painted on the wall or on boards fixed flat to it, or null. Put "…" where letters are covered or cut off
 
 Also give the ground:
 - "road": what the roadway is made of where cars drive, not the sidewalk: "stone block", "asphalt", "asphalt over block", or null if too little of it shows or snow covers it

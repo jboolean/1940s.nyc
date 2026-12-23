@@ -12,7 +12,7 @@ One model reads one photo, in one conversation of three questions. The photo is 
 | ---------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | Walls      | [read-walls.prompt.md](read-walls.prompt.md)           | the photo, 1000 by 1500, with a labelled grid                                     | outline, shape, level and upright lines, folds, lines between houses, lettering; paving               |
 | Things     | [read-things.prompt.md](read-things.prompt.md)         | none                                                                              | `attached`: what sticks out from a wall or stands on a roof. `free`: what stands apart from buildings |
-| Businesses | [read-businesses.prompt.md](read-businesses.prompt.md) | the lowest 330 grid units of the fronts, cut from the full photo, 1 or 2 pictures | name, lettering, kind of business                                                                     |
+| Businesses | [read-businesses.prompt.md](read-businesses.prompt.md) | the lowest 330 grid units of the fronts, cut from the full photo, 1 or 2 pictures | name, lettering as seen and in full, kind of business                                                 |
 
 The prompt of the first question is the system prompt. Low effort, no tools. Save each answer and never ask for it again.
 
@@ -67,6 +67,17 @@ Cut every `free` thing out along its outline, 5 grid units wider. Fill only thos
 A hole is no reason to reject a wall. **Every building with a photo wears it.** Draw a wall only if no photo shows it, and then without lettering.
 
 Things in `free` also go on the list for [street-accessories.md](street-accessories.md), traffic lights included.
+
+## Signs that are partly hidden
+
+Nothing in the scene may show half a word as if it were the whole sign. The first build painted "CATESSEN", "CAST BRON" and "SUPER RAD", because a covered or cut-off sign was read as complete and then drawn.
+
+1. Show the sign from the photo, not redrawn. Look first for another photo that shows all of it.
+2. If part is hidden by something in front, fill the hole with the plain ground of the sign. If the last question gave the whole word in `full`, the missing letters may be drawn in the style of the others.
+3. If the word stays incomplete and the thing that hid it is no longer there, leave the sign's ground blank there rather than invent letters.
+4. Never draw text that has "…" or "?" in it.
+
+`lettering` is what shows, `full` is what it must have said. Keep both: only `lettering` is evidence.
 
 ## Paving
 

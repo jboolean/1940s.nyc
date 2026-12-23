@@ -8,7 +8,8 @@ One entry for each business, not for each sign. Join the signs of one shop. Leav
 
 For each:
 - "name": the name of the firm as lettered, or null if the signs only say what is sold
-- "lettering": the words you read, in their own spelling, signs parted by " / ". Put "?" for each letter you cannot make out and "…" where a sign is cut off or covered. Do not finish a word from what you expect it to say
+- "lettering": the words you read, in their own spelling, signs parted by " / ". Put "?" for each letter you cannot make out and "…" where a sign is cut off or covered. Do not finish a word here from what you expect it to say
+- "full": the same words with hidden or cut-off letters filled in, but only where one word alone can fit, as DELICATESSEN for "DELICAT…" or RADIO for "RAD…", or where another sign of the same shop shows the rest. Never complete the name of a person or firm by guessing. Leave out any word that stays incomplete
 - "trade": what kind of business it is, as exactly as the signs and windows show, in up to 8 plain words: "Polish soup restaurant", not "restaurant"; "ladies' gloves and hosiery shop", not "clothing". Do not add what does not show. If only the general kind is clear, give that
 - "wall": the id of its wall from your first answer, or null
 - "number": a house number lettered on it or on its door, or null
@@ -16,4 +17,4 @@ For each:
 - "sure": "high" if you can read the name letter by letter, "medium" if one or two letters are doubtful, else "low". Judge the name only; if there is none, judge the trade
 
 Answer with one JSON object and nothing else:
-{"businesses":[{"name","lettering","trade","wall","number","at","sure"}]}
+{"businesses":[{"name","lettering","full","trade","wall","number","at","sure"}]}

@@ -9,7 +9,7 @@ Now the second question about the same photo. List everything that is not flat w
 - "outline": 4 to 24 points, clockwise, following its true silhouette
 - "out": how far it reaches out from the wall in metres, estimated from doors (2.1 m) and people; for things on a roof, their height above the roof
 - "facing": "street" if its face is parallel to the wall, "along" if it hangs at a right angle to the wall so that people walking by can read it, or null
-- "text": its words, or null
+- "text": its words, or null. Put "…" where letters are covered or cut off
 
 "free": things that stand apart from every building: cars, trucks, carts, people, lamps, traffic lights, poles, hydrants, gas pumps, free-standing signs, fences, goods, trees, the elevated railway with its columns, stations and stairs, and the lot board with its stand.
 - "type": a few plain words

@@ -71,6 +71,7 @@ Merge repeats into one entry with the likely common cause, at most 15 in all. Fo
 - A building with a photo that wears a drawn front, or an invented sign.
 - A stepped, curved or bayed building made into a plain box; a hanging sign flat on the wall.
 - Paving that differs from the photos of that street.
+- Signs with half a word, such as CATESSEN, or misspelled words.
 - A photo stretched or blurred over a front, most often on the walls nearest the camera at a street's corner.
 - Cars, people, steps and pavement still flat in a photo front; blank or smeared patches where they were taken out.
 - A stoop both flat and solid; stairs that lead to no door; a house with no door.
