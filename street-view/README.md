@@ -93,8 +93,9 @@ A block passes through these jobs. Each sheet is meant for an agent with no cont
 | Vehicle models                                                                     | [vehicle-models.md](process/vehicle-models.md)         |
 | Keep it fast                                                                       | [keep-it-fast.md](process/keep-it-fast.md)             |
 | Test the block, by an agent that built none of it                                  | [test-block.md](process/test-block.md)                 |
+| Learn from the block, at the end of each one                                       | [learn.md](process/learn.md)                           |
 
-The order that worked: street layout and photo fronts first, then drawn fronts and street objects, then speed, then the test. Send the tester's list back to the job that owns each fault, and test again with a fresh tester.
+The order that worked: street layout and photo fronts first, then drawn fronts and street objects, then speed, then the test. Send the tester's list back to the job that owns each fault, and test again with a fresh tester. Last comes [learn.md](process/learn.md): a block is not finished before its lessons are written down and proved.
 
 ## Where the work stands
 
@@ -102,11 +103,12 @@ Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `s
 
 Next:
 
-1. Write the step that runs [process/read-walls.md](process/read-walls.md), with its code checks, and try it on the hard photos listed there. Judge flat walls only, before any scene is built.
+1. Write the step that runs [process/read-walls.md](process/read-walls.md), with its code checks, and try it on `data/hard-photos.json`. Judge flat walls only, before any scene is built.
 2. Change step 9 to build the shapes and protrusions of that sheet, and to stop drawing buildings that have a photo.
 3. Fix the paving from the photos.
 4. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-5. Collect the list of street objects. Decide on models, vehicles included, once it is complete.
+5. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first. Decide what to build and what to buy once it is complete.
+   Every step has to print the sightings it drops.
 6. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
 7. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 

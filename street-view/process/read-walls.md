@@ -8,11 +8,11 @@ It is meant to replace the marking of step 8 ([measure-front.md](measure-front.m
 
 One model reads one photo, in one conversation of three questions. The photo is sent once, and the later questions build on the first answer. Never give the same photo to several agents.
 
-| Question   | Prompt                                                 | Picture                                                                           | Answer                                                                                                |
-| ---------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Walls      | [read-walls.prompt.md](read-walls.prompt.md)           | the photo, 1000 by 1500, with a labelled grid                                     | outline, shape, level and upright lines, folds, lines between houses, lettering; paving               |
-| Things     | [read-things.prompt.md](read-things.prompt.md)         | none                                                                              | `attached`: what sticks out from a wall or stands on a roof. `free`: what stands apart from buildings |
-| Businesses | [read-businesses.prompt.md](read-businesses.prompt.md) | the lowest 330 grid units of the fronts, cut from the full photo, 1 or 2 pictures | name, lettering as seen and in full, kind of business                                                 |
+| Question   | Prompt                                                 | Picture                                                                           | Answer                                                                                                                                                |
+| ---------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Walls      | [read-walls.prompt.md](read-walls.prompt.md)           | the photo, 1000 by 1500, with a labelled grid                                     | outline, shape, level and upright lines, folds, lines between houses, lettering; paving                                                               |
+| Things     | [read-things.prompt.md](read-things.prompt.md)         | none                                                                              | `attached`: what sticks out from a wall or stands on a roof. `free`: what stands apart from buildings. `unusual`: what our questions have no room for |
+| Businesses | [read-businesses.prompt.md](read-businesses.prompt.md) | the lowest 330 grid units of the fronts, cut from the full photo, 1 or 2 pictures | name, lettering as seen and in full, kind of business                                                                                                 |
 
 The prompt of the first question is the system prompt. Low effort, no tools. Save each answer and never ask for it again.
 
@@ -100,7 +100,7 @@ A by-product for a directory of 1940. Nothing in the scene depends on it.
 - No car, person or pole is left in a flat wall.
 - Compare 10 business names for each block with the full photos.
 
-Hard photos to test any change of the prompts on: 621 lots 4 and 8; 59 lot 8; 1049 lots 5, 7, 24, 29, 38, 42, 59, 60, 62 and 64.
+Test any change of the prompts on `data/hard-photos.json`. How to change them is in [learn.md](learn.md).
 
 ## What was tried
 

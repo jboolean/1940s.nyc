@@ -1,0 +1,103 @@
+[
+  {
+    "identifier": "nynyma_rec0040_1_01049_0029",
+    "must": [
+      "the front on the circle is curved",
+      "the open sign scaffold on the roof is listed",
+      "the theater sign keeps its curved top",
+      "the front and the side are two walls"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0042",
+    "must": [
+      "the Savage School side wall is upright and readable",
+      "the roof sign of American Desk is apart from the wall behind it"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0007",
+    "must": [
+      "the hotel front has bays",
+      "the painted side wall is upright",
+      "the brownstone and its return are two walls"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0060",
+    "must": [
+      "the row is split into houses",
+      "the side wall is upright",
+      "the road is stone block with rails"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0005",
+    "must": [
+      "the car cut off at the right edge is listed",
+      "the near awning marked 358 is not part of a wall"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0024",
+    "must": ["the columned entrance is reported as unusual"]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0038",
+    "must": ["Centemeri is read right", "the Camels billboard is no business"]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0062",
+    "must": [
+      "the elevated railway is cut out",
+      "S.R. Meat Market shows 920 Ninth Ave."
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_01049_0064",
+    "must": ["Workers Center and McGovern's are read right"]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00621_0004",
+    "must": [
+      "the stepped top is followed",
+      "each hanging sign is attached and faces along the street",
+      "the Lion beer wall is upright",
+      "the road is stone block"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00621_0008",
+    "must": [
+      "both street faces are found",
+      "DRINK Fidelio BEER is readable on the flat side wall",
+      "the lamp post with its traffic light is cut out and listed"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00621_0016",
+    "must": ["at least two bare trees with guards are listed"]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00621_0042",
+    "must": ["the bare tree at the left edge is listed"]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00622_0068",
+    "must": [
+      "two trees with guards are listed",
+      "the horse and the laundry wagon are listed"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00059_0008",
+    "must": [
+      "the Gulf and Stern Bros. side wall is upright, with no car in it",
+      "the garage beside it is a wall of its own"
+    ]
+  },
+  {
+    "identifier": "nynyma_rec0040_1_00059_0005",
+    "must": ["the Woolworth Building in the distance is reported"]
+  }
+]
