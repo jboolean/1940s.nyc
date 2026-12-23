@@ -51,6 +51,16 @@ export const ITEM_TYPES = [
   'other',
 ] as const;
 
+/** Types that only the questions of process/read-walls.md give. */
+export type ItemType =
+  | (typeof ITEM_TYPES)[number]
+  | 'traffic-light'
+  | 'traffic-post'
+  | 'newsstand'
+  | 'baby-carriage'
+  | 'canopy'
+  | 'special';
+
 const StreetItem = z.strictObject({
   type: z.enum(ITEM_TYPES).catch('other'),
   what: z.string(),
@@ -59,7 +69,9 @@ const StreetItem = z.strictObject({
   hides: z.boolean(),
   confidence: Confidence,
 });
-export type StreetItem = z.infer<typeof StreetItem>;
+export type StreetItem = Omit<z.infer<typeof StreetItem>, 'type'> & {
+  type: ItemType;
+};
 
 const Facade = z.strictObject({
   windowSurround: z.string().nullable(),

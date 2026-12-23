@@ -3,6 +3,13 @@ import path from 'node:path';
 
 const PROJECT_DIR = path.resolve(import.meta.dirname, '..');
 
+/** What the objects are, and which to make first. */
+export const objectTypesFile = path.join(
+  PROJECT_DIR,
+  'data',
+  'object-types.json'
+);
+
 /** Raw downloads. Lives outside the repository so no checkout can lose it. */
 export const STORE_DIR =
   process.env.STREET_VIEW_STORE ??
@@ -15,6 +22,25 @@ export const PROCESS_DIR = path.join(PROJECT_DIR, 'process');
 
 export const blockDir = (block: number) =>
   path.join(PROJECT_DIR, 'data', `block-${block}`);
+
+/** One line for each thing seen in the block's photos. */
+export const sightingsFile = (block: number) =>
+  path.join(blockDir(block), 'sightings.jsonl');
+
+/** One line for each street object on the map around the block. */
+export const placementsFile = (block: number) =>
+  path.join(blockDir(block), 'placements.jsonl');
+
+/** Made from the two files above, for searching. Safe to delete. */
+export const objectsDbFile = path.join(STORE_DIR, 'objects.db');
+
+/** Every answer a model ever gave about a photo, word for word. */
+export const answersFile = (identifier: string) =>
+  path.join(PROJECT_DIR, 'data', 'answers', `${identifier}.jsonl`);
+
+/** Answers to the questions of process/read-walls.md. */
+export const photoReadingFile = (identifier: string) =>
+  path.join(PROJECT_DIR, 'data', 'photo-readings', `${identifier}.json`);
 
 export const photosFile = (block: number) =>
   path.join(blockDir(block), 'photos.json');

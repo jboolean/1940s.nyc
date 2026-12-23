@@ -1,8 +1,10 @@
 import { spawn } from 'node:child_process';
-import { appendFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { appendFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
 import { text } from 'node:stream/consumers';
 import { z } from 'zod';
-import { usageLogFile } from './paths.ts';
+import { answersFile, usageLogFile } from './paths.ts';
 
 const ATTEMPTS = 2;
 
@@ -107,6 +109,24 @@ export const askClaude = async <T>(job: Job<T>): Promise<T | null> => {
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     const { result, usage, duration_ms, modelUsage } = await call(job);
     const parsed = parseAnswer(answer, result);
+    // Kept before anything is checked or left out: reading again costs money.
+    const file = answersFile(log.identifier);
+    await mkdir(path.dirname(file), { recursive: true });
+    await appendFile(
+      file,
+      JSON.stringify({
+        at: new Date().toISOString(),
+        purpose: log.purpose,
+        reader: `${model}-${effort}`,
+        prompt: createHash('sha256')
+          .update(job.systemPrompt)
+          .digest('hex')
+          .slice(0, 12),
+        context: job.context,
+        valid: parsed?.success ?? false,
+        result,
+      }) + '\n'
+    );
     await appendFile(
       usageLogFile,
       JSON.stringify({

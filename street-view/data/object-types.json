@@ -1,0 +1,164 @@
+[
+  {
+    "type": "tree",
+    "order": 1,
+    "state": "plain",
+    "note": "Bare in January. 3 or 4 forms, young to full grown, with iron guards. The owner wants these first."
+  },
+  {
+    "type": "car",
+    "order": 2,
+    "state": "off",
+    "note": "Sedans, coupes, a taxi. A purchase is proposed in vehicle-models.md; the owner postponed it."
+  },
+  {
+    "type": "traffic-light",
+    "order": 3,
+    "state": "missing",
+    "note": "On the arm of a lamp post. The owner asked for it."
+  },
+  {
+    "type": "truck",
+    "order": 4,
+    "state": "off",
+    "note": "Stake truck, panel van, box truck."
+  },
+  {
+    "type": "canopy",
+    "order": 5,
+    "state": "missing",
+    "note": "From a door to the curb, before hotels and apartment houses."
+  },
+  {
+    "type": "goods",
+    "order": 6,
+    "state": "missing",
+    "note": "Crates and boxes before shops."
+  },
+  {
+    "type": "pushcart",
+    "order": 7,
+    "state": "missing",
+    "note": null
+  },
+  {
+    "type": "horse-cart",
+    "order": 8,
+    "state": "missing",
+    "note": "With its horse."
+  },
+  {
+    "type": "traffic-post",
+    "order": 9,
+    "state": "missing",
+    "note": "Posts with flags or arrows in the road."
+  },
+  {
+    "type": "special",
+    "order": 10,
+    "state": "missing",
+    "note": "What no list has room for: a dome, statues, a landmark. Each is looked at by itself."
+  },
+  {
+    "type": "elevated",
+    "order": 11,
+    "state": "plain",
+    "note": "Deck and columns are built. Station houses and stairs over the street are missing."
+  },
+  {
+    "type": "newsstand",
+    "order": 12,
+    "state": "missing",
+    "note": null
+  },
+  {
+    "type": "baby-carriage",
+    "order": 13,
+    "state": "missing",
+    "note": null
+  },
+  {
+    "type": "bus",
+    "order": 14,
+    "state": "off",
+    "note": null
+  },
+  {
+    "type": "taxi",
+    "order": 15,
+    "state": "off",
+    "note": null
+  },
+  {
+    "type": "street-sign",
+    "order": 16,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "lamp",
+    "order": 17,
+    "state": "built",
+    "note": "One type only. Other neighborhoods need other posts."
+  },
+  {
+    "type": "hydrant",
+    "order": 18,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "ash-can",
+    "order": 19,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "gas-pump",
+    "order": 20,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "manhole",
+    "order": 21,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "grate",
+    "order": 22,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "police-post",
+    "order": 23,
+    "state": "built",
+    "note": null
+  },
+  {
+    "type": "other",
+    "order": 24,
+    "state": "missing",
+    "note": "Things without a type yet. Give a type to what comes often."
+  },
+  {
+    "type": "railing",
+    "order": null,
+    "state": "elsewhere",
+    "note": "Built with the fronts."
+  },
+  {
+    "type": "person",
+    "order": null,
+    "state": "not wanted",
+    "note": "Poor ones spoil a scene."
+  },
+  {
+    "type": "board",
+    "order": null,
+    "state": "not wanted",
+    "note": "The lot board and its stand."
+  }
+]

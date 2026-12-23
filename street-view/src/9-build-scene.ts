@@ -35,7 +35,9 @@ import {
   type MeasuredFront,
 } from './measuredFront.ts';
 import { agedColors, pickColors, type FrontColors } from './palette.ts';
-import { blockDir, frontImageFile, sceneFile } from './paths.ts';
+import { blockDir, frontImageFile, photosFile, sceneFile } from './paths.ts';
+import { planToMap } from './plan.ts';
+import type { Photo } from './types.ts';
 import {
   drawPhotoRegions,
   facePixelsPerMeter,
@@ -62,8 +64,11 @@ import {
   addLamps,
   placeItems,
   sightItems,
+  toSightings,
   type Sighting,
 } from './streetItems.ts';
+import { savedDecisions, saveObjects } from './saveObjects.ts';
+import { readThings } from './photoThings.ts';
 import { RAIL_METERS, stoopOf, type Stoop } from './stoop.ts';
 import { tint } from './tint.ts';
 import { dressLikeTwins } from './twinFront.ts';
@@ -122,7 +127,7 @@ const JPEG_QUALITY = 82;
 const block = blockFromArgs();
 /** Lots to build again; the others are kept as they were built last. */
 const only = process.argv.slice(3).map(Number);
-const { project, parts } = await readBuildings(block);
+const { project, parts, middle } = await readBuildings(block);
 const { streets: streetData } = await readJson<{ streets: StreetData[] }>(
   path.join(blockDir(block), 'streets.json')
 );
@@ -1138,16 +1143,12 @@ scene.masses = plain.map((mass) =>
 );
 
 const sightings: Sighting[] = [];
+const cameras = new Map<string, { measured: MeasuredFront; front: Front }>();
 const lookFor = async (building: Building, fromBlock: number) => {
   const lot = building.lots[0]!;
   const measured = await readMeasuredFront(fromBlock, lot);
   const front = photographedFront(building);
-  const marks =
-    measured && (await savedFrontMarks(READER, measured.identifier));
-  if (!measured || !front || !marks?.street) return;
-  sightings.push(
-    ...sightItems(marks.street.items, settledPose(measured), front, lot)
-  );
+  if (measured && front) cameras.set(measured.identifier, { measured, front });
 };
 for (const { buildings } of parts) {
   for (const building of buildings) await lookFor(building, block);
@@ -1158,16 +1159,56 @@ for (const other of acrossBlocks) {
     await lookFor(building, other);
   }
 }
-scene.items = addLamps(
-  placeItems(sightings, scene.streets),
+// Every photo counts, also those of lots that got no front of their own.
+const unread: string[] = [];
+for (const from of new Set([block, ...acrossBlocks])) {
+  for (const { identifier, lot } of await readJson<Photo[]>(photosFile(from))) {
+    const items =
+      (await readThings(identifier)) ??
+      (await savedFrontMarks(READER, identifier))?.street?.items;
+    if (!items) {
+      unread.push(identifier);
+      continue;
+    }
+    const seen = toSightings(items, { block: from, lot, identifier });
+    const camera = cameras.get(identifier);
+    sightings.push(
+      ...(camera
+        ? sightItems(seen, settledPose(camera.measured), camera.front)
+        : seen.map((sighting) =>
+            sighting.outcome === 'waiting'
+              ? { ...sighting, reason: 'the camera of this photo is not known' }
+              : sighting
+          ))
+    );
+  }
+}
+const decisions = await savedDecisions(block, project, scene.streets);
+const { items: fromPhotos, seen } = placeItems(
+  sightings,
   scene.streets,
-  scene.buildings
+  decisions.placed,
+  decisions.leftOut
 );
+scene.items = await saveObjects({
+  block,
+  blocks: [block, ...acrossBlocks],
+  toMap: planToMap(middle),
+  sightings,
+  seen,
+  items: addLamps(fromPhotos, scene.streets, scene.buildings),
+  kept: decisions.records,
+  streets: scene.streets,
+});
+if (unread.length)
+  console.warn(
+    `${unread.length} photos were not read for objects: ${unread.join(', ')}`
+  );
 console.log(`${clearCameras(scene)} photo cameras moved into the open`);
 await writeJson(sceneFile(block), scene);
 console.log(
   Object.entries(Object.groupBy(scene.items, ({ type }) => type))
-    .map(([type, group]) => `${group.length} ${type}`)
+    .map(([type, group]) => `${group!.length} ${type}`)
     .join(', ')
 );
 

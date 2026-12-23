@@ -2,7 +2,7 @@ import type { FrontPose } from './camera.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { ColorBasis, FrontColors } from './palette.ts';
 import type { PlanPoint } from './planMath.ts';
-import type { Lettering, StreetItem } from './frontMarks.ts';
+import type { ItemType, Lettering } from './frontMarks.ts';
 import type { BuildingRecord } from './schema.ts';
 
 /** What the kit needs, beside the layout, to build a front in 3D. */
@@ -86,7 +86,9 @@ export type SceneMass = {
 
 /** Something on the street that photos show, on the map. */
 export type SceneItem = {
-  type: StreetItem['type'];
+  /** The placement in placements.jsonl. Missing until the block is saved. */
+  id?: string;
+  type: ItemType;
   what: string;
   at: PlanPoint;
   /** The way the street runs there. */

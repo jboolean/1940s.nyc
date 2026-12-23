@@ -6,7 +6,8 @@ import {
   type FrontPose,
 } from './camera.ts';
 import type { Front } from './buildings.ts';
-import type { StreetItem } from './frontMarks.ts';
+import type { ItemType, StreetItem } from './frontMarks.ts';
+import type { SightingRecord } from './objectRecords.ts';
 import type { PlanPoint } from './planMath.ts';
 import { directionOf, dot } from './planMath.ts';
 import { seeded } from './seed.ts';
@@ -25,6 +26,14 @@ export const FIXED = [
   'grate',
   'gas-pump',
   'ash-can',
+  'traffic-light',
+  'traffic-post',
+  'newsstand',
+  'pushcart',
+  'horse-cart',
+  'goods',
+  'baby-carriage',
+  'canopy',
 ] as const;
 const VEHICLES = ['car', 'taxi', 'truck', 'bus'] as const;
 
@@ -41,6 +50,7 @@ const FROM_CURB = { fixed: -0.45, vehicle: 1.15 };
 const BY_WALL: Partial<Record<StreetItem['type'], number>> = {
   'gas-pump': 0.75,
   'ash-can': 0.4,
+  goods: 0.7,
 };
 const FRAME_EDGE = 25;
 
@@ -76,42 +86,67 @@ export const groundPoint = (
   return isFound ? { across, out } : null;
 };
 
-export type Sighting = {
-  type: StreetItem['type'];
-  what: string;
-  at: PlanPoint;
-  reach: number;
-  lot: number;
+/** A thing in a photo. Without `spot` it has no place on the map yet. */
+export type Sighting = SightingRecord & {
+  spot: { at: PlanPoint; reach: number } | null;
 };
+
+/** The start of every sighting, before anything is known about its place. */
+export const toSightings = (
+  items: StreetItem[],
+  { block, lot, identifier }: { block: number; lot: number; identifier: string }
+): Sighting[] =>
+  items.map(({ type, what, box }, index) => ({
+    id: `${identifier}-${String(index + 1).padStart(2, '0')}`,
+    identifier,
+    block,
+    lot,
+    type,
+    what,
+    box,
+    outcome: isOneOf([...FIXED, ...VEHICLES, 'special', 'elevated'], type)
+      ? 'waiting'
+      : 'ignored',
+    reason: null,
+    placement: null,
+    spot: null,
+  }));
 
 /** Puts the things in one photo on the map, from its solved camera. */
 export const sightItems = (
-  items: StreetItem[],
+  sightings: Sighting[],
   pose: FrontPose,
-  front: Pick<Front, 'left' | 'right' | 'normal'>,
-  lot: number
+  front: Pick<Front, 'left' | 'right' | 'normal'>
 ): Sighting[] => {
   const along = directionOf(front);
   const horizon = GRID_HEIGHT / 2 + Math.tan(pose.pitch) * FOCAL_LENGTH;
-  return items.flatMap(({ type, what, box: [left, , right, bottom] }) => {
+  return sightings.map((sighting) => {
+    if (sighting.outcome === 'ignored') return sighting;
+    const {
+      type,
+      box: [left, , right, bottom],
+    } = sighting;
+    const without = (reason: string): Sighting => ({ ...sighting, reason });
+    if (type === 'special' || type === 'elevated')
+      return without('looked at one by one');
     const isCut =
       bottom > GRID_HEIGHT - FRAME_EDGE ||
       right < FRAME_EDGE ||
       left > GRID_WIDTH - FRAME_EDGE;
-    if (type === 'board' || isCut || bottom < horizon + 10) return [];
+    if (isCut) return without('cut off at the edge of the photo');
+    if (bottom < horizon + 10) return without('its foot is hidden or too far');
     const ground = groundPoint(pose, [(left + right) / 2, bottom]);
-    if (!ground) return [];
+    if (!ground) return without('no point on the ground fits');
     const reach = Math.hypot(
       ground.across - pose.across,
       ground.out - pose.away
     );
-    if (reach > MAX_REACH_METERS) return [];
-    return [
-      {
-        type,
-        what,
+    if (reach > MAX_REACH_METERS)
+      return without(`${Math.round(reach)} m away, too far to place`);
+    return {
+      ...sighting,
+      spot: {
         reach,
-        lot,
         at: [0, 1].map(
           (axis) =>
             front.left[axis]! +
@@ -119,7 +154,7 @@ export const sightItems = (
             front.normal[axis]! * ground.out
         ) as PlanPoint,
       },
-    ];
+    };
   });
 };
 
@@ -183,14 +218,22 @@ const toCurb = (
  */
 export const placeItems = (
   sightings: Sighting[],
-  streets: SceneStreet[]
-): SceneItem[] => {
-  const placed: SceneItem[] = [];
+  streets: SceneStreet[],
+  /** Decided by a person or an agent before. Code goes around them. */
+  decided: SceneItem[] = [],
+  leftOut: { type: ItemType; at: PlanPoint }[] = []
+): { items: SceneItem[]; seen: Map<SceneItem, Sighting[]> } => {
+  const placed: SceneItem[] = [...decided];
+  const seen = new Map<SceneItem, Sighting[]>();
   const parked = new Map<string, number>();
-  for (const sighting of sightings.toSorted((a, b) => a.reach - b.reach)) {
-    const { type, what, at, reach, lot } = sighting;
+  const located = sightings.flatMap((sighting) =>
+    sighting.spot ? [{ sighting, ...sighting.spot }] : []
+  );
+  for (const { sighting, at, reach } of located.toSorted(
+    (a, b) => a.reach - b.reach
+  )) {
+    const { type, what, lot } = sighting;
     const isVehicle = isOneOf(VEHICLES, type);
-    if (!isVehicle && !isOneOf(FIXED, type)) continue;
     const onGround = type === 'manhole' || type === 'grate';
     const curb = onGround
       ? null
@@ -200,11 +243,26 @@ export const placeItems = (
           isVehicle ? FROM_CURB.vehicle : FROM_CURB.fixed,
           BY_WALL[type]
         );
-    if (!onGround && (!curb || curb.miss > CURB_SNAP_METERS)) continue;
+    if (!onGround && (!curb || curb.miss > CURB_SNAP_METERS)) {
+      sighting.reason = curb
+        ? `${curb.miss.toFixed(1)} m from the nearest curb`
+        : 'no street of this block is near';
+      continue;
+    }
     const spot = curb?.at ?? at;
     const apart = isVehicle
       ? 6.2
       : SAME_THING_METERS + reach * SAME_THING_SHARE;
+    const isLeftOut = leftOut.some(
+      (other) =>
+        other.type === type &&
+        Math.hypot(other.at[0] - spot[0], other.at[1] - spot[1]) < apart
+    );
+    if (isLeftOut) {
+      sighting.outcome = 'ignored';
+      sighting.reason = 'left out by a decision';
+      continue;
+    }
     const known = placed.find(
       (other) =>
         (isVehicle ? isOneOf(VEHICLES, other.type) : other.type === type) &&
@@ -212,24 +270,34 @@ export const placeItems = (
     );
     if (known) {
       if (!known.lots.includes(lot)) known.lots.push(lot);
+      const group = seen.get(known) ?? [];
+      sighting.outcome = group.length ? 'joined' : 'placed';
+      seen.set(known, [...group, sighting]);
       continue;
     }
     if (isVehicle) {
       const row = `${curb!.street} ${curb!.side}`;
       const count = parked.get(row) ?? 0;
-      if (count === MAX_PARKED) continue;
+      if (count === MAX_PARKED) {
+        sighting.outcome = 'ignored';
+        sighting.reason = 'enough parked cars on this curb';
+        continue;
+      }
       parked.set(row, count + 1);
     }
-    placed.push({
+    const item: SceneItem = {
       type,
       what,
       at: spot,
       along: curb?.along ?? [1, 0],
       side: curb?.side ?? null,
       lots: [lot],
-    });
+    };
+    placed.push(item);
+    sighting.outcome = 'placed';
+    seen.set(item, [sighting]);
   }
-  return placed;
+  return { items: placed, seen };
 };
 
 /** A very wide street is lit more closely, along both curbs. */
@@ -461,6 +529,9 @@ export const addLamps = (
     // Covers and drains lie flat, so a wall does not crowd them.
     if (item.type === 'manhole' || item.type === 'grate') return [item];
     const at = outOfWalls(item.at, rings, streets);
-    return at ? [{ ...item, at }] : [];
+    if (!at) return [];
+    // The same object goes on, for its sightings are looked up by it.
+    item.at = at;
+    return [item];
   });
 };

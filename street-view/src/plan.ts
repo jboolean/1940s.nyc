@@ -21,6 +21,15 @@ export const planProjection = ([lng0, lat0]: Position) => {
   ];
 };
 
+/** The other way round: from metres back to a place on the map. */
+export const planToMap =
+  ([lng0, lat0]: Position) =>
+  ([x, z]: PlanPoint): { lng: number; lat: number } => ({
+    lng:
+      lng0! + x / (EARTH_METERS_PER_DEGREE * Math.cos((lat0! * Math.PI) / 180)),
+    lat: lat0! - z / EARTH_METERS_PER_DEGREE,
+  });
+
 export const polygonsOf = ({ geometry }: Shape): Position[][][] =>
   geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
 
