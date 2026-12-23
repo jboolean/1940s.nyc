@@ -6,7 +6,9 @@ The scene is January 1940.
 
 Closer to Google Street View than to a video game. Surfaces are photographic, with real grain and wear, natural exposure and a natural lens. No clean cartoon shapes and no bright toy colours. The same goes for roads, pavements and sky.
 
-A front wears its own tax photo wherever the photo is usable. A drawn front is the fallback, and drawn parts are blended into the photo.
+Every building with a tax photo wears it, on every face that any photo shows. A drawn front is only for a building or face that no photo shows, and it carries no invented signs. Drawn parts are blended into the photo.
+
+Buildings keep their true shape: stepped and curved tops, curved fronts, bays, several faces, and signs that stand out from the wall.
 
 Colour is the default. Black and white is always one key away and shows the photos' own greys.
 

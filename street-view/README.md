@@ -80,18 +80,19 @@ If a usage limit stops step 6 or 8, the finished answers are already saved.
 
 A block passes through these jobs. Each sheet is meant for an agent with no context, and several can work side by side if each keeps to its own files.
 
-| Job                                               | Sheet                                                  |
-| ------------------------------------------------- | ------------------------------------------------------ |
-| Trace the atlas                                   | [trace-atlas.md](process/trace-atlas.md)               |
-| Read the photos                                   | [read-photo.md](process/read-photo.md)                 |
-| Measure the fronts                                | [measure-front.md](process/measure-front.md)           |
-| Build the photo fronts                            | [build-fronts.md](process/build-fronts.md)             |
-| Draw fronts, shops and invented buildings         | [draw-fronts.md](process/draw-fronts.md)               |
-| Lay out the streets                               | [lay-out-streets.md](process/lay-out-streets.md)       |
-| Street objects                                    | [street-accessories.md](process/street-accessories.md) |
-| Vehicle models                                    | [vehicle-models.md](process/vehicle-models.md)         |
-| Keep it fast                                      | [keep-it-fast.md](process/keep-it-fast.md)             |
-| Test the block, by an agent that built none of it | [test-block.md](process/test-block.md)                 |
+| Job                                                                                | Sheet                                                  |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Trace the atlas                                                                    | [trace-atlas.md](process/trace-atlas.md)               |
+| Read the photos                                                                    | [read-photo.md](process/read-photo.md)                 |
+| Read every wall, thing and business in a photo (prompts tested, not yet in a step) | [read-walls.md](process/read-walls.md)                 |
+| Measure the fronts                                                                 | [measure-front.md](process/measure-front.md)           |
+| Build the photo fronts                                                             | [build-fronts.md](process/build-fronts.md)             |
+| Draw fronts, shops and invented buildings                                          | [draw-fronts.md](process/draw-fronts.md)               |
+| Lay out the streets                                                                | [lay-out-streets.md](process/lay-out-streets.md)       |
+| Street objects                                                                     | [street-accessories.md](process/street-accessories.md) |
+| Vehicle models                                                                     | [vehicle-models.md](process/vehicle-models.md)         |
+| Keep it fast                                                                       | [keep-it-fast.md](process/keep-it-fast.md)             |
+| Test the block, by an agent that built none of it                                  | [test-block.md](process/test-block.md)                 |
 
 The order that worked: street layout and photo fronts first, then drawn fronts and street objects, then speed, then the test. Send the tester's list back to the job that owns each fault, and test again with a fresh tester.
 
@@ -101,10 +102,13 @@ Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `s
 
 Next:
 
-1. Decide on the vehicle models.
-2. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-3. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-4. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
+1. Write the step that runs [process/read-walls.md](process/read-walls.md), with its code checks, and try it on the hard photos listed there. Judge flat walls only, before any scene is built.
+2. Change step 9 to build the shapes and protrusions of that sheet, and to stop drawing buildings that have a photo.
+3. Fix the paving from the photos.
+4. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
+5. Collect the list of street objects. Decide on models, vehicles included, once it is complete.
+6. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+7. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
 ## Files
 

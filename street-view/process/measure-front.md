@@ -2,6 +2,8 @@
 
 Turns the tax photo of a building into a straight-on picture of its front, true to scale, and measures the windows, doors, signs and stoop on it. The 3D front then wears the photo itself; [build-fronts.md](build-fronts.md) says how.
 
+This way knows one rectangular front for each photo. [read-walls.md](read-walls.md) is to replace the first of its two calls; use that for new work on steps 8 and 9.
+
 Run by `src/8-measure-fronts.ts`. It makes two model calls per front, each with one picture and no tools.
 
 | Call    | Prompt                                             | Input                                    | Output                                                                                                     |

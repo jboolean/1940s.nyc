@@ -6,6 +6,14 @@ How the drawn fronts look is a job of its own: [draw-fronts.md](draw-fronts.md).
 
 Run by `src/9-build-scene.ts`. It is code only. No model is called and nothing is downloaded. The agent's job is to look at the result and to find the cause of what is wrong.
 
+## Rules that the code does not follow yet
+
+The owner's rule is that every building with a photo wears it. The limits under "Is the photo good enough?" and "A second face" below reject too many: 47 of 138 faces on the first two blocks are drawn, 42 of them on buildings that have a photo. When step 9 is next changed:
+
+- Walls, shapes, protrusions and holes follow [read-walls.md](read-walls.md). A wall ends at its true outline and is not made a rectangle.
+- A limit on sharpness or on how much shows picks the best of several photos. It never turns a wall with a photo into a drawn one.
+- Hanging signs become boards that stand out from the wall. They are no longer flat.
+
 ## Inputs
 
 | Input                                                    | From                                                      |
