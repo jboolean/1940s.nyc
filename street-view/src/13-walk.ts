@@ -185,40 +185,54 @@ const testSteps = async () => {
   report('up key steps', steps >= 3, `${steps} of 6 presses moved`);
 };
 
-/** Clicks the ground where a place to stand is drawn. */
+/** Drags the view round until it faces a point of the plan. */
+const face = async ([x, z]: PlanPoint) => {
+  const [hereX, hereZ] = await standing();
+  const off = Math.atan2(hereX - x, hereZ - z) - (await heading());
+  const radians = Math.atan2(Math.sin(off), Math.cos(off));
+  // A drag of only a few pixels would count as a click.
+  if (Math.abs(radians) > 0.1) await turn(radians);
+};
+
+/**
+ * Clicks the ground where a place to stand is drawn. It faces each place
+ * first: in a long straight street all places near by lie in one line, which
+ * four views a quarter turn apart can all miss.
+ */
 const testGroundClick = async (scene: Scene) => {
   const heightAt = heightOn(scene.ground);
-  const places = findPlaces(scene);
+  const start = await standing();
+  const near = findPlaces(scene)
+    .filter((place) => apart(place, start) > 5 && apart(place, start) < 25)
+    .toSorted((one, other) => apart(one, start) - apart(other, start));
   let tried = 0;
-  for (let quarter = 0; quarter < 4; quarter += 1) {
-    const from = await standing();
-    const near = places
-      .filter((place) => apart(place, from) > 5 && apart(place, from) < 25)
-      .toSorted((one, other) => apart(one, from) - apart(other, from));
-    for (const place of near) {
-      const [x, y, depth] = await page.evaluate(
-        ([placeX, ground, placeZ]) => {
-          const camera = window.testCamera;
-          const point = camera.position.clone().set(placeX!, ground!, placeZ!);
-          const { x, y, z } = point.project(camera);
-          return [x, y, z] as const;
-        },
-        [place[0], heightAt(...place), place[1]]
-      );
-      if (Math.abs(x) > 0.9 || Math.abs(y) > 0.9 || depth > 1) continue;
-      const spot = [((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT] as const;
-      if (!(await isStreetAt(...spot))) continue;
-      tried += 1;
-      await page.mouse.click(...spot);
-      await wait(GLIDE);
-      const panel = page.locator('#panel');
-      if (await panel.isVisible()) await panel.locator('.close').click();
-      if (apart(await standing(), place) < 0.2) {
-        report('a click on the ground steps there', true);
-        return;
-      }
+  for (const place of near) {
+    // A click that went wrong may have led here.
+    if (apart(await standing(), place) < 5) continue;
+    await face(place);
+    const [x, y, depth] = await page.evaluate(
+      ([placeX, ground, placeZ]) => {
+        const camera = window.testCamera;
+        // No frame may have been drawn since the turn.
+        camera.updateMatrixWorld();
+        const point = camera.position.clone().set(placeX!, ground!, placeZ!);
+        const { x, y, z } = point.project(camera);
+        return [x, y, z] as const;
+      },
+      [place[0], heightAt(...place), place[1]]
+    );
+    if (Math.abs(x) > 0.9 || Math.abs(y) > 0.9 || depth > 1) continue;
+    const spot = [((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT] as const;
+    if (!(await isStreetAt(...spot))) continue;
+    tried += 1;
+    await page.mouse.click(...spot);
+    await wait(GLIDE);
+    const panel = page.locator('#panel');
+    if (await panel.isVisible()) await panel.locator('.close').click();
+    if (apart(await standing(), place) < 0.2) {
+      report('a click on the ground steps there', true);
+      return;
     }
-    await turn(Math.PI / 2);
   }
   report('a click on the ground steps there', false, `${tried} places tried`);
 };
