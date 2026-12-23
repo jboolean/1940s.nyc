@@ -67,15 +67,27 @@ const flags = surface('flagstone', {
   relief: 0.7,
 });
 const granite = surface('stone', { color: new Color('#7c7870'), relief: 0.8 });
-const roads = {
+/** Made when a block first needs one, since each brings its pictures. */
+const makeRoad = {
   // The asphalt picture has one long crack, which repeated every 3 m. A plain
   // grain is used, and the wear is painted over it.
-  asphalt: surface('stucco', { color: new Color('#4b4946'), relief: 2 }),
-  block: surface('block', { color: new Color('#6a665f'), relief: 1.4 }),
+  asphalt: () => {
+    const asphalt = surface('stucco', {
+      color: new Color('#4b4946'),
+      relief: 2,
+    });
+    // Its own shine made a white sheet of the road against the low sun.
+    asphalt.roughnessMap = null;
+    return asphalt;
+  },
+  block: () => surface('block', { color: new Color('#6a665f'), relief: 1.4 }),
 };
-
-// Its own shine made a white sheet of the road against the low sun.
-roads.asphalt.roughnessMap = null;
+const roads = new Map<string, Material>();
+const roadOf = (paving: keyof typeof makeRoad) => {
+  const road = roads.get(paving) ?? makeRoad[paving]();
+  roads.set(paving, road);
+  return road;
+};
 
 const toShape = (points: PlanPoint[]) =>
   points.map(([x, z]) => new Vector2(x, -z));
@@ -300,7 +312,7 @@ export const buildStreets = (scene: Scene) => {
     : 'asphalt';
   const ground = new Mesh(
     new PlaneGeometry(GROUND_METERS, GROUND_METERS),
-    roads[paving]
+    roadOf(paving)
   );
   const uv = ground.geometry.getAttribute('uv');
   for (let index = 0; index < uv.count; index += 1) {

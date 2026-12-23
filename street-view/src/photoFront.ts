@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { clearIron } from './clearIron.ts';
 import { wallGrey, type DrawnFront } from './drawFront.ts';
 import {
   flattenFront,
@@ -27,6 +28,7 @@ import {
   RAIL_METERS,
   type Stoop,
 } from './stoop.ts';
+import { readStockWindows } from './stockWindows.ts';
 
 /** The rough black edge of the negative, as a share of the photo. */
 const NEGATIVE_EDGE = 0.025;
@@ -357,6 +359,8 @@ export type PhotoFront = {
   wall: number;
   /** What was done to the photo's brightness. */
   curve: Uint8Array;
+  /** What was done to take a flat fire escape off the wall. */
+  cleared?: ReturnType<typeof clearIron>;
   /** Shares of the front, from 0 to 1. */
   own: number;
   drawn: number;
@@ -371,7 +375,8 @@ export const photoFront = async (
   drawn: DrawnFront,
   photoRegions: Uint8Array,
   building: Reading['building'],
-  projections: Projections
+  projections: Projections,
+  key: string
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const size = width * height;
@@ -401,12 +406,22 @@ export const photoFront = async (
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
   const ownPixels = covered.reduce((sum, value) => sum + value, 0);
 
+  const cleared = clearIron(
+    grey,
+    covered,
+    measured.layout,
+    await readStockWindows(),
+    key,
+    width,
+    height
+  );
   mendOpenings(grey, covered, measured.layout, width, height);
   mendFromSelf(grey, covered, measured.layout, width, height);
   return {
     ...(await overlay(grey, covered, photoRegions, drawn)),
     wall: wallMedian,
     curve,
+    cleared,
     own: ownPixels / size,
     drawn: 1 - covered.reduce((sum, value) => sum + value, 0) / size,
   };
@@ -463,7 +478,9 @@ export const photoFace = async (
       own.grey.map((value) => curve[value]!),
       covered,
       photoRegions,
-      drawn
+      drawn,
+      // All of its filling is plain wall.
+      curve[typical]!
     )),
     wall: typical,
     curve,
@@ -501,14 +518,22 @@ const blurred = (values: Float32Array, width: number, height: number) => {
   }
 };
 
+/** Signs and windows are further than this from the wall's brightness. */
+const LIKE_WALL = 45;
+
 /** Gives the drawn parts the brightness that the photo has around them. */
 const matchDrawing = (
   grey: Uint8Array,
   covered: Uint8Array,
-  { grey: drawn, width, height }: DrawnFront
+  { grey: drawn, width, height }: DrawnFront,
+  /** Only photo this near to the brightness of the wall is looked at. */
+  wall?: number
 ) => {
+  const counts = (index: number) =>
+    covered[index] === 1 &&
+    (wall === undefined || Math.abs(grey[index]! - wall) < LIKE_WALL);
   const shown = (values: Uint8Array) =>
-    Float32Array.from(values, (value, index) => value * covered[index]!);
+    Float32Array.from(values, (value, index) => (counts(index) ? value : 0));
   const photo = shown(grey);
   const drawing = shown(drawn);
   const mean = (values: Float32Array) =>
@@ -533,7 +558,8 @@ const overlay = async (
   grey: Uint8Array,
   covered: Uint8Array,
   photoRegions: Uint8Array,
-  drawn: DrawnFront
+  drawn: DrawnFront,
+  wall?: number
 ) => {
   const { width, height } = drawn;
   const alpha = await sharp(
@@ -547,7 +573,7 @@ const overlay = async (
     .toBuffer();
   const mix = (photo: number, kit: number, index: number) =>
     kit + ((photo - kit) * alpha[index]!) / 255;
-  const backing = matchDrawing(grey, covered, drawn);
+  const backing = matchDrawing(grey, covered, drawn, wall);
   return {
     grey: grey.map((value, index) => mix(value, backing[index]!, index)),
     regions: photoRegions.map((value, index) =>

@@ -20,11 +20,12 @@ import { patchedWall, weatherWall } from './drawnWall.ts';
 import { Glazing } from './glazing.ts';
 import type { KitMaterial } from './materials.ts';
 import { addPierFront } from './pierFront.ts';
-import { bar, box, Pieces, run } from './pieces.ts';
+import { bar, box, boxSides, Pieces, run } from './pieces.ts';
 import { addShopfronts } from './shopfront.ts';
 import { addSign } from './signs.ts';
 import { addFence, addStoop } from './stoops.ts';
 
+const CURVE_STEPS = 6;
 const REVEAL = 0.2;
 const SHOP_REVEAL = 0.35;
 const FRAME = 0.07;
@@ -137,10 +138,15 @@ const addWindow = (
   pieces.add(
     'stone',
     colors.trim,
-    box([left - 0.1, bottom - 0.13, -0.05], [right + 0.1, bottom, 0.09]),
-    box(
-      [left - 0.06, bottom - 0.18, -0.05],
-      [right + 0.06, bottom - 0.13, 0.04]
+    boxSides(
+      [left - 0.1, bottom - 0.13, -0.05],
+      [right + 0.1, bottom, 0.09],
+      ...(['left', 'right', 'bottom', 'top', 'front'] as const)
+    ),
+    boxSides(
+      [left - 0.06, bottom - 0.18, 0],
+      [right + 0.06, bottom - 0.13, 0.04],
+      ...(['left', 'right', 'bottom', 'front'] as const)
     )
   );
   if (kind === 'window') {
@@ -156,8 +162,16 @@ const addWindow = (
         pieces.add(
           'stone',
           colors.trim,
-          box([x - 0.06, head - 0.24, 0], [x + 0.06, head + 0.02, 0.12]),
-          box([x - 0.045, head - 0.34, 0], [x + 0.045, head - 0.24, 0.07])
+          boxSides(
+            [x - 0.06, head - 0.24, 0],
+            [x + 0.06, head + 0.02, 0.12],
+            ...(['left', 'right', 'bottom', 'front'] as const)
+          ),
+          boxSides(
+            [x - 0.045, head - 0.34, 0],
+            [x + 0.045, head - 0.24, 0.07],
+            ...(['left', 'right', 'bottom', 'front'] as const)
+          )
         );
       }
     } else if (look.windowHead === 'arched') {
@@ -172,7 +186,11 @@ const addWindow = (
       pieces.add(
         'stone',
         colors.trim,
-        box([left - 0.12, top, -0.05], [right + 0.12, top + lintel, 0.035])
+        boxSides(
+          [left - 0.12, top, -0.05],
+          [right + 0.12, top + lintel, 0.035],
+          ...(['left', 'right', 'bottom', 'top', 'front'] as const)
+        )
       );
     }
   }
@@ -181,10 +199,30 @@ const addWindow = (
   pieces.add(
     'paint',
     colors.sash,
-    box([left, bottom, back], [left + FRAME, top, back + 0.06]),
-    box([right - FRAME, bottom, back], [right, top, back + 0.06]),
-    box([left, bottom, back], [right, bottom + FRAME, back + 0.07]),
-    box([left, head - FRAME, back], [right, top, back + 0.06])
+    boxSides(
+      [left, bottom, back],
+      [left + FRAME, top, back + 0.06],
+      'front',
+      'right'
+    ),
+    boxSides(
+      [right - FRAME, bottom, back],
+      [right, top, back + 0.06],
+      'front',
+      'left'
+    ),
+    boxSides(
+      [left, bottom, back],
+      [right, bottom + FRAME, back + 0.07],
+      'front',
+      'top'
+    ),
+    boxSides(
+      [left, head - FRAME, back],
+      [right, top, back + 0.06],
+      'front',
+      'bottom'
+    )
   );
   glazing.add(
     width > LOFT_SASH_METERS ? 'loft-window' : 'window',
@@ -195,8 +233,8 @@ const addWindow = (
 
 /** A flat shape given thickness, from the wall outwards. */
 export const slab = (shape: Shape, out: number) => {
-  const face = new ShapeGeometry(shape).translate(0, 0, out);
-  const points = shape.getPoints(8);
+  const face = new ShapeGeometry(shape, CURVE_STEPS).translate(0, 0, out);
+  const points = shape.getPoints(CURVE_STEPS);
   const edges = points.map((point, index) => {
     const next = points[(index + 1) % points.length]!;
     return new ShapeGeometry(
@@ -370,7 +408,7 @@ const addCornice = (pieces: Pieces, layout: FrontLayout, look: Look) => {
 };
 
 /** Iron platforms with rails, and the stairs between them. */
-const addFireEscape = (
+export const addFireEscape = (
   pieces: Pieces,
   { left, right, levels, flights }: FireEscape,
   color: string
@@ -381,7 +419,7 @@ const addFireEscape = (
     pieces.add('iron', color, ...parts);
   for (const level of levels) {
     for (let out = 0.06; out <= depth; out += 0.085) {
-      iron(box([left, level - 0.03, out - 0.014], [right, level, out + 0.014]));
+      iron(bar(at(left, level, out), at(right, level, out), 0.029));
     }
     for (const up of [0.04, rail * 0.5, rail]) {
       iron(
@@ -462,12 +500,14 @@ export const facade = (
     pieces.add(
       material,
       color,
-      box([left - 0.02, bottom, -deep], [left, top - arch, 0]),
-      box([right, bottom, -deep], [right + 0.02, top - arch, 0]),
-      box([left, bottom - 0.02, -deep], [right, bottom, 0]),
-      box(
+      // Only the faces that look into the opening.
+      boxSides([left - 1, bottom, -deep], [left, top - arch, 0], 'right'),
+      boxSides([right, bottom, -deep], [right + 1, top - arch, 0], 'left'),
+      boxSides([left, bottom - 1, -deep], [right, bottom, 0], 'top'),
+      boxSides(
         [left, top - arch * 0.4, -deep],
-        [right, top - arch * 0.4 + 0.02, -0.01]
+        [right, top + 1, -0.01],
+        'bottom'
       )
     );
     if (kind === 'window' || kind === 'basement-window') {

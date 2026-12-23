@@ -3,6 +3,8 @@ import {
   Fog,
   HalfFloatType,
   HemisphereLight,
+  SRGBColorSpace,
+  TextureLoader,
   Vector3,
   DataUtils,
   type DataTexture,
@@ -10,6 +12,8 @@ import {
 } from 'three';
 import { SunLight } from 'three/addons/lights/SunLight.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { SKY_RANGE } from '../src/skyRange.ts';
+import { StillShadow } from './stillShadow.ts';
 
 /**
  * The weather, as one setting. The sky is a photographed one from
@@ -35,7 +39,7 @@ export const WEATHER = {
   backgroundStrength: 0.66,
   haze: { color: 0xc3ccd3, near: 45, far: 520 },
 };
-const SHADOW = { mapSize: 4096, reach: 170, bias: -0.0004, normalBias: 0.04 };
+const SHADOW = { mapSize: 4096, bias: -0.0004, normalBias: 0.04 };
 
 const DEGREES = Math.PI / 180;
 
@@ -49,7 +53,7 @@ const findSun = ({ image, type }: DataTexture) => {
   const read = (value: number) =>
     type === HalfFloatType ? DataUtils.fromHalfFloat(value) : value;
   let [best, bestAt] = [0, 0];
-  const STEP = 4;
+  const STEP = 1;
   for (let at = 0; at < width * height; at += STEP) {
     const light = read(data[at * 4]!) + read(data[at * 4 + 1]!);
     if (light > best) [best, bestAt] = [light, at];
@@ -65,8 +69,14 @@ const findSun = ({ image, type }: DataTexture) => {
 export const sunDirection = new Vector3(0, 1, 0);
 
 export const lightWorld = async (world: World) => {
-  const sky = await new HDRLoader().loadAsync(`/materials/${WEATHER.sky}.hdr`);
+  // Made by src/10-make-surfaces.ts: one picture for light, one to look at.
+  const [sky, view] = await Promise.all([
+    new HDRLoader().loadAsync(`/materials/${WEATHER.sky}-light.hdr`),
+    new TextureLoader().loadAsync(`/materials/${WEATHER.sky}-view.jpg`),
+  ]);
   sky.mapping = EquirectangularReflectionMapping;
+  view.mapping = EquirectangularReflectionMapping;
+  view.colorSpace = SRGBColorSpace;
   const { around, up } = findSun(sky);
   const azimuth = WEATHER.sunAzimuth * DEGREES;
   sunDirection.set(
@@ -77,11 +87,11 @@ export const lightWorld = async (world: World) => {
   // The picture's middle column looks along +x and turns towards +z.
   const wanted = Math.atan2(sunDirection.z, sunDirection.x);
   const turn = around - wanted;
-  world.background = sky;
+  world.background = view;
   world.environment = sky;
   world.backgroundRotation.y = turn;
   world.environmentRotation.y = turn;
-  world.backgroundIntensity = WEATHER.backgroundStrength;
+  world.backgroundIntensity = WEATHER.backgroundStrength * SKY_RANGE;
   world.environmentIntensity = WEATHER.skyStrength;
   const { color, near, far } = WEATHER.haze;
   world.fog = new Fog(color, near, far);
@@ -92,9 +102,11 @@ export const lightWorld = async (world: World) => {
   const sun = new SunLight(WEATHER.sunColor, WEATHER.sunStrength);
   sun.position.copy(sunDirection);
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(SHADOW.mapSize);
-  sun.shadow.camera.far = SHADOW.reach;
-  sun.shadow.bias = SHADOW.bias;
-  sun.shadow.normalBias = SHADOW.normalBias;
+  const shadow = new StillShadow();
+  sun.shadow = shadow;
+  shadow.mapSize.setScalar(SHADOW.mapSize);
+  shadow.bias = SHADOW.bias;
+  shadow.normalBias = SHADOW.normalBias;
   world.add(sun);
+  return shadow;
 };

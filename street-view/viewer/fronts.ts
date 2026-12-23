@@ -13,11 +13,12 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { projectToPhoto, type Point } from '../src/camera.ts';
+import { fireEscapeOf } from '../src/fireEscape.ts';
 import type { FrontLayout } from '../src/frontLayout.ts';
 import type { PlanPoint } from '../src/planMath.ts';
 import type { Look, SceneFront } from '../src/scene.ts';
 import { stoopOf, type Stoop } from '../src/stoop.ts';
-import { facade, openingsOf, outline } from './facade.ts';
+import { addFireEscape, facade, openingsOf, outline } from './facade.ts';
 import { litPhoto } from './litPhoto.ts';
 import { box, Pieces } from './pieces.ts';
 import { addFence, addRails, addStoop, stoopSteps } from './stoops.ts';
@@ -48,15 +49,15 @@ type Place = { left: PlanPoint; right: PlanPoint; normal: PlanPoint };
 /** Places a front's own axes (right, up, out) in the scene. */
 export const frontMatrix = ({ left, right, normal }: Place) => {
   const width = Math.hypot(right[0] - left[0], right[1] - left[1]) || 1;
+  const [x, z] = [(right[0] - left[0]) / width, (right[1] - left[1]) / width];
+  // Square to the wall itself. The street's normal is not quite, and a skewed
+  // matrix would turn the front off its line.
+  const side = Math.sign(x * normal[1] - z * normal[0]) || 1;
   return new Matrix4()
     .makeBasis(
-      new Vector3(
-        (right[0] - left[0]) / width,
-        0,
-        (right[1] - left[1]) / width
-      ),
+      new Vector3(x, 0, z),
       new Vector3(0, 1, 0),
-      new Vector3(normal[0], 0, normal[1])
+      new Vector3(-z * side, 0, x * side)
     )
     .setPosition(left[0], 0, left[1]);
 };
@@ -229,9 +230,10 @@ const wearPhoto = (front: SceneFront, look: Look) => {
   );
   if (panes) group.add(new Mesh(panes, litPhoto(photo)));
 
-  // A fire escape stays as the photo shows it, flat on the wall. Taken off
-  // the wall to be built in 3D, it left stains and torn windows behind.
   const pieces = new Pieces();
+  // The flat one was taken out of the photo, see src/clearIron.ts.
+  const fireEscape = fireEscapeOf(layout);
+  if (fireEscape) addFireEscape(pieces, fireEscape, look.colors.iron);
   const trim = look.colors.trim;
   if (layout.cornice) {
     const bottom = height - layout.cornice[1];

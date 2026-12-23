@@ -55,7 +55,76 @@ export const loadLettering = () =>
 const PLAIN_FACES = [...FACES.sans, ...FACES.serif, ...FACES['raised letters']];
 const LIGHT_BOARDS = 0.3;
 const STREAKS = 9;
-const pictures = new Map<string, CanvasTexture>();
+
+/**
+ * All signs are painted on a few big sheets, so that they need only a few
+ * materials and join into a few meshes.
+ */
+const SHEET = { width: 4096, height: 2048 };
+/** Around each sign, or its neighbour shows at its edges from afar. */
+const GUTTER = 6;
+type Sheet = {
+  context: CanvasRenderingContext2D;
+  map: CanvasTexture;
+  materials: Map<boolean, MeshStandardMaterial>;
+  /** Where the next sign goes, and how tall this row of them is. */
+  x: number;
+  y: number;
+  row: number;
+};
+type Picture = { sheet: Sheet; uv: [number, number, number, number] };
+let sheet: Sheet | undefined;
+const pictures = new Map<string, Picture>();
+
+const newSheet = (): Sheet => {
+  const canvas = document.createElement('canvas');
+  Object.assign(canvas, SHEET);
+  const map = new CanvasTexture(canvas);
+  map.colorSpace = SRGBColorSpace;
+  map.anisotropy = ANISOTROPY;
+  const context = canvas.getContext('2d')!;
+  return { context, map, materials: new Map(), x: 0, y: 0, row: 0 };
+};
+
+const putOnSheet = (canvas: HTMLCanvasElement): Picture => {
+  const [wide, tall] = [canvas.width + 2 * GUTTER, canvas.height + 2 * GUTTER];
+  sheet ??= newSheet();
+  if (sheet.x + wide > SHEET.width) {
+    Object.assign(sheet, { x: 0, y: sheet.y + sheet.row, row: 0 });
+  }
+  if (sheet.y + tall > SHEET.height) sheet = newSheet();
+  const { context, map, x, y } = sheet;
+  // Stretched a little first, so that the gutter has the sign's own edge.
+  context.drawImage(canvas, x, y, wide, tall);
+  context.clearRect(x + GUTTER, y + GUTTER, canvas.width, canvas.height);
+  context.drawImage(canvas, x + GUTTER, y + GUTTER);
+  map.needsUpdate = true;
+  sheet.x += wide;
+  sheet.row = Math.max(sheet.row, tall);
+  return {
+    sheet,
+    uv: [
+      (x + GUTTER) / SHEET.width,
+      1 - (y + GUTTER + canvas.height) / SHEET.height,
+      (x + GUTTER + canvas.width) / SHEET.width,
+      1 - (y + GUTTER) / SHEET.height,
+    ],
+  };
+};
+
+const sheetMaterial = ({ map, materials }: Sheet, isPainted: boolean) => {
+  let material = materials.get(isPainted);
+  if (!material) {
+    material = new MeshStandardMaterial({
+      map,
+      transparent: isPainted,
+      opacity: isPainted ? 0.8 : 1,
+      roughness: 0.7,
+    });
+    materials.set(isPainted, material);
+  }
+  return material;
+};
 
 const pick = <T>(choices: T[], seed: number) =>
   choices[Math.abs(Math.floor(seed)) % choices.length]!;
@@ -91,7 +160,7 @@ export const addSign = (
     isPainted,
   ];
   const known = lettering ? undefined : pictures.get(key.join());
-  const map =
+  const picture =
     known ??
     drawSign(text, [wide, tall], {
       ground,
@@ -100,17 +169,19 @@ export const addSign = (
       isPainted,
       lettering,
     });
-  if (!lettering) pictures.set(key.join(), map);
+  if (!lettering) pictures.set(key.join(), picture);
 
-  const mesh = new Mesh(
-    new PlaneGeometry(wide, tall),
-    new MeshStandardMaterial({
-      map,
-      transparent: isPainted,
-      opacity: isPainted ? 0.8 : 1,
-      roughness: 0.7,
-    })
-  );
+  const board = new PlaneGeometry(wide, tall);
+  const [u1, v1, u2, v2] = picture.uv;
+  const uv = board.getAttribute('uv');
+  for (let index = 0; index < uv.count; index += 1) {
+    uv.setXY(
+      index,
+      u1 + (u2 - u1) * uv.getX(index),
+      v1 + (v2 - v1) * uv.getY(index)
+    );
+  }
+  const mesh = new Mesh(board, sheetMaterial(picture.sheet, isPainted));
   mesh.position.set(
     (left + right) / 2,
     layout.wall[3] - (top + bottom) / 2,
@@ -194,8 +265,5 @@ const drawSign = (
         );
     }
   }
-  const map = new CanvasTexture(canvas);
-  map.colorSpace = SRGBColorSpace;
-  map.anisotropy = ANISOTROPY;
-  return map;
+  return putOnSheet(canvas);
 };

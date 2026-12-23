@@ -90,8 +90,13 @@ type StreetData = {
 const READER = { model: 'sonnet', effort: 'low' };
 /** Where a photo has fewer pixels than this for a metre, it is a blur. */
 const MIN_PIXELS_PER_METER = 34;
-/** A fire escape stands out from the wall, so a slanted view smears it. */
-const MIN_PIXELS_WITH_FIRE_ESCAPE = 40;
+/**
+ * A fire escape stands out from the wall, so a slanted view smears it over
+ * more of the wall than can be made good.
+ */
+const MIN_PIXELS_WITH_FIRE_ESCAPE = 60;
+/** For a front taken from a neighbour's photo, which is never quite in line. */
+const MIN_PIXELS_BORROWED = 40;
 /** A photo that shows less of a front than this is not worth its seams. */
 const MIN_SEEN = 0.55;
 /**
@@ -545,7 +550,7 @@ const neighbourView = async (
     const own = settledPose(measured);
     const pose = { ...own, across: own.across - shift, height };
     const pixels = await pixelsPerMeter(measured.identifier, pose, face.width);
-    if (pixels >= MIN_PIXELS_WITH_FIRE_ESCAPE && pixels > (best?.pixels ?? 0))
+    if (pixels >= MIN_PIXELS_BORROWED && pixels > (best?.pixels ?? 0))
       best = { identifier: measured.identifier, pose, pixels };
   }
   return best;
@@ -564,14 +569,15 @@ const drawBuilding = async (
   const { colors, basis } = pickColors(reading, row?.key ?? key);
   const seen = await readFront(building, block);
   // Too coarse a view gives neither a picture nor a height.
-  const measured =
+  const pixels =
     seen &&
-    (await pixelsPerMeter(seen.identifier, settledPose(seen), seen.width)) >=
-      (seen.layout.fireEscape
-        ? MIN_PIXELS_WITH_FIRE_ESCAPE
-        : MIN_PIXELS_PER_METER)
-      ? seen
-      : null;
+    (await pixelsPerMeter(seen.identifier, settledPose(seen), seen.width));
+  const measured = seen && pixels! >= MIN_PIXELS_PER_METER ? seen : null;
+  // Iron that the record knows nothing of is a neighbour's, and only a strip.
+  const hasIron = Boolean(
+    measured?.layout.fireEscape && reading.fireEscape.value !== false
+  );
+  const isSmeared = hasIron && pixels! < MIN_PIXELS_WITH_FIRE_ESCAPE;
   const { faces, second } = facesOf(building, seen, neighbours);
   // A photo may look along one street and straight at the other.
   const beside =
@@ -632,7 +638,11 @@ const drawBuilding = async (
     let photo: PhotoFront | null = null;
     let photoLayout = plain;
     if (measured && isMain) {
-      photoLayout = measured.layout;
+      const layout = {
+        ...measured.layout,
+        fireEscape: hasIron ? measured.layout.fireEscape : null,
+      };
+      photoLayout = layout;
       photo = await drawFromPhoto(measured, reading, colors, id, {
         stoops: await stoopsBefore(building, neighbours, block),
         hasArea: hasArea(reading),
@@ -643,7 +653,22 @@ const drawBuilding = async (
       });
       mainWall = photo.wall;
       // The photo still tells where the windows and doors are.
-      if (photo.own < MIN_SEEN) plain = measured.layout;
+      const needsDrawing =
+        isSmeared ||
+        // Without a bare window to copy, little but a shop is left to keep.
+        (photo.cleared?.copied === 0 &&
+          photo.cleared.fromStock > 0 &&
+          reading.groundFloor.value !== 'storefront');
+      if (photo.own < MIN_SEEN) plain = layout;
+      else if (needsDrawing) {
+        // Its marks near the ground are as unsure as the photo is, but the
+        // number of window columns is not.
+        const { length } = layout.columns;
+        if (length > 0)
+          plain = kitLayout(own, face.width, height, length, true, id);
+        console.log(`${id}: drawn, its fire escape hides too much of the wall`);
+        photo = null;
+      }
     } else if (beside && face === second) {
       minSeen = MIN_SEEN_UNMEASURED;
       photoLayout = blankLayout(face.width, height, []);
@@ -805,7 +830,8 @@ const drawFromPhoto = async (
     backing,
     regions,
     reading,
-    projections
+    projections,
+    id
   );
   await saveFront(
     id,

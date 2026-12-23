@@ -152,13 +152,47 @@ const KERB_METERS = { min: 0.25, max: 1.8 };
 const MAX_SHIFT_METERS = 0.7;
 const MIN_SHIFT_METERS = 0.2;
 
+/** Corrects what is surely marked wrong: the edges, and cut-off doors. */
+export const correctEdges = (measured: MeasuredFront): MeasuredFront => {
+  const settled = settleEdges(measured);
+  return { ...settled, layout: finishDoors(settled.layout) };
+};
+
+/** A cut-off door hangs at most this far above the ground. */
+const MAX_DOOR_GAP_METERS = 1.6;
+const DOOR_WIDTH_METERS = 1.2;
+
+/**
+ * A door that is wider than tall was marked down to the car or the fence that
+ * hides the rest. Without steps it reaches the ground.
+ */
+const finishDoors = (layout: FrontLayout): FrontLayout => {
+  const foot = layout.wall[3];
+  const finish = ([left, top, right, bottom]: Box): Box => {
+    const isCut =
+      right - left > bottom - top && foot - bottom < MAX_DOOR_GAP_METERS;
+    if (!isCut) return [left, top, right, bottom];
+    const middle = (left + right) / 2;
+    const half = Math.min(right - left, DOOR_WIDTH_METERS) / 2;
+    return [middle - half, top, middle + half, foot];
+  };
+  return layout.stoop
+    ? layout
+    : {
+        ...layout,
+        groundFloor: layout.groundFloor.map((part) =>
+          part.kind === 'door' ? { ...part, box: finish(part.box) } : part
+        ),
+      };
+};
+
 /**
  * Corrects the marked edges by what the layout says. Shop windows and doors
  * without steps stand on the ground. The windows of a row house stand in its
  * middle, so a strip of the neighbour's windows at one edge means that the
  * wall was marked too far to that side.
  */
-export const correctEdges = (measured: MeasuredFront): MeasuredFront => {
+const settleEdges = (measured: MeasuredFront): MeasuredFront => {
   const { layout, width, height } = measured;
   const { groundFloor, stoop, columns } = layout;
   const onGround = groundFloor.filter(({ kind }) =>

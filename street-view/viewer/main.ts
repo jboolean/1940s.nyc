@@ -1,8 +1,6 @@
 import {
   DefaultLoadingManager,
-  Group,
   HalfFloatType,
-  Mesh,
   PCFShadowMap,
   PerspectiveCamera,
   Raycaster,
@@ -11,13 +9,12 @@ import {
   Vector3,
   WebGLRenderer,
   WebGLRenderTarget,
-  type Object3D,
 } from 'three';
 import { N8AOPass } from 'n8ao';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
-import type { Scene, SceneBuilding } from '../src/scene.ts';
+import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
 import { makeFilmPass } from './filmPass.ts';
@@ -27,6 +24,15 @@ import { makeMovement } from './movement.ts';
 import { showPanel } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
 import { loadLettering } from './signs.ts';
+import {
+  buildingAt,
+  disposeStill,
+  makeStill,
+  showFine,
+  type Part,
+  type Still,
+} from './still.ts';
+import { makeShadowPass } from './stillShadow.ts';
 import { buildStreets } from './street.ts';
 import { setToneCurve } from './toneCurve.ts';
 
@@ -40,7 +46,8 @@ const BLOCKS = [
 /** Same as the tax photographers' lens; see FOCAL_LENGTH in src/camera.ts. */
 const PHOTO_FIELD_OF_VIEW = (2 * Math.atan(750 / 1400) * 180) / Math.PI;
 const FIELD_OF_VIEW = 62;
-const MAX_PIXEL_RATIO = 2;
+/** Grain and soft photos hide what more pixels would show. */
+const MAX_PIXEL_RATIO = 1.5;
 const AMBIENT_SHADE = { aoRadius: 1.6, distanceFalloff: 1, intensity: 2.6 };
 const COLOR_KEY = 'street-view-color';
 
@@ -70,11 +77,14 @@ const renderer = new WebGLRenderer({
   preserveDrawingBuffer: isStill,
 });
 renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
+// Every pass over a picture counts, not only the last.
+renderer.info.autoReset = false;
 const world = new World();
 setToneCurve(renderer);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = PCFShadowMap;
-await Promise.all([lightWorld(world), loadLettering()]);
+const [shadow] = await Promise.all([lightWorld(world), loadLettering()]);
+const drawShadows = makeShadowPass(renderer, world, shadow);
 
 const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 700);
 const composer = new EffectComposer(
@@ -82,7 +92,12 @@ const composer = new EffectComposer(
   new WebGLRenderTarget(1, 1, { type: HalfFloatType })
 );
 const shade = new N8AOPass(world, camera);
-Object.assign(shade.configuration, AMBIENT_SHADE, { gammaCorrection: false });
+Object.assign(shade.configuration, AMBIENT_SHADE, {
+  gammaCorrection: false,
+  halfRes: true,
+  // Would draw the glass and the wear on the ground twice more.
+  transparencyAware: false,
+});
 const film = makeFilmPass();
 composer.addPass(shade);
 composer.addPass(new OutputPass());
@@ -96,71 +111,118 @@ const movement = makeMovement(camera, canvas, (event) => {
     1 - (event.clientY / innerHeight) * 2
   );
   raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster
-    .intersectObject(content, true)
-    .find(({ object }) => isShown(object));
+  const [hit] = raycaster.intersectObjects(
+    shownSets().map(({ drawn }) => drawn)
+  );
   if (!hit) return;
-  const building = buildingOf(hit.object);
+  const building = buildingAt(hit);
   if (building) showPanel(panel, building);
   else if (movement.mode === 'step')
     movement.stepTo([hit.point.x, hit.point.z]);
 });
 world.add(movement.markers);
 
-const isShown = (object: Object3D | null): boolean =>
-  !object || (object.visible && isShown(object.parent));
-const buildingOf = (object: Object3D | null): SceneBuilding | undefined =>
-  object
-    ? ((object.userData.building as SceneBuilding | undefined) ??
-      buildingOf(object.parent))
-    : undefined;
-
-let content = new Group();
 let shown: Scene | undefined;
-let fronts: ReturnType<typeof buildFront>[] = [];
 let version: FrontVersion = query.get('fronts') === 'kit' ? 'kit' : 'photo';
+/** What F never changes: streets, bodies and the fronts without a photo. */
+let base: Still | undefined;
+/** The photographed fronts, in each version once it has been asked for. */
+let switched = new Map<FrontVersion, Still>();
+let photographed: {
+  part: Part;
+  show: ReturnType<typeof buildFront>['show'];
+}[] = [];
+
+const shownSets = () =>
+  [base, switched.get(version)].filter((still) => still !== undefined);
+
+const showFronts = () => {
+  if (!switched.has(version)) {
+    photographed.forEach(({ show }) => show(version));
+    const still = makeStill(
+      photographed.map(({ part }) => part),
+      shadow.isFar
+    );
+    world.add(still.drawn, still.casters);
+    switched.set(version, still);
+  }
+  switched.forEach(({ drawn }, key) => {
+    drawn.visible = key === version;
+  });
+  shadow.isStale = true;
+};
+/** Everything that is drawn, shadows first where they are due. */
+const drawFrame = () => {
+  drawShadows(camera, (areShown) => {
+    for (const { drawn, casters } of shownSets()) {
+      drawn.visible = !areShown;
+      casters.visible = areShown;
+    }
+  });
+  for (const still of shownSets()) showFine(still, camera.position);
+  composer.render();
+};
 
 const showBlock = async (block: number) => {
   const { default: scene } =
     await sceneFiles[`../data/block-${block}/scene.json`]!();
+  const started = performance.now();
   shown = scene;
-  world.remove(content);
-  content.traverse((object) => {
-    if (object instanceof Mesh) object.geometry.dispose();
-  });
-  content = new Group();
-  fronts = [];
-  content.add(buildStreets(scene));
+  for (const still of [base, ...switched.values()]) {
+    if (still) disposeStill(still);
+  }
+  switched = new Map();
+  photographed = [];
+  const solids = [
+    ...scene.buildings.flatMap(({ rings, height }) =>
+      rings.map((ring) => ({ ring, height }))
+    ),
+    ...scene.masses,
+  ];
+  const parts: Part[] = [{ object: buildStreets(scene) }];
   for (const building of scene.buildings) {
-    const group = new Group();
-    group.userData.building = building;
-    for (const ring of building.rings) {
-      group.add(
-        ...buildBody(
-          ring,
-          building.height,
-          building.fronts,
-          building.look.colors.wall
-        )
-      );
+    const { rings, height, fronts, look } = building;
+    for (const ring of rings) {
+      for (const object of buildBody(
+        ring,
+        height,
+        fronts,
+        look.colors.wall,
+        solids
+      )) {
+        parts.push({ object, building });
+      }
     }
-    for (const front of building.fronts) {
-      const built = buildFront(front, building.look, seeded(front.id) * 1000);
-      built.show(version);
-      fronts.push(built);
-      group.add(built.holder);
-    }
-    content.add(group);
-  }
-  for (const { ring, height, look, fronts: invented } of scene.masses) {
-    content.add(...buildBody(ring, height, invented, look.colors.wall));
-    for (const front of invented) {
-      const built = buildFront(front, look, seeded(front.id) * 1000);
-      built.show('kit');
-      content.add(built.holder);
+    for (const front of fronts) {
+      const { holder, show } = buildFront(front, look, seeded(front.id) * 1000);
+      const part = { object: holder, building };
+      if (front.photo) {
+        photographed.push({ part, show });
+      } else {
+        show('kit');
+        parts.push(part);
+      }
     }
   }
-  world.add(content);
+  for (const { ring, height, look, fronts } of scene.masses) {
+    for (const object of buildBody(
+      ring,
+      height,
+      fronts,
+      look.colors.wall,
+      solids
+    )) {
+      parts.push({ object });
+    }
+    for (const front of fronts) {
+      const { holder, show } = buildFront(front, look, seeded(front.id) * 1000);
+      show('kit');
+      parts.push({ object: holder });
+    }
+  }
+  base = makeStill(parts, shadow.isFar);
+  world.add(base.drawn, base.casters);
+  showFronts();
   movement.setBlock(findPlaces(scene), makeGround(scene));
   panel.hidden = true;
   document.querySelectorAll('#blocks button').forEach((button) => {
@@ -170,6 +232,10 @@ const showBlock = async (block: number) => {
     );
   });
   standAt(scene, query.get('lot'));
+  // Read by src/check-speed.ts.
+  document.body.dataset.workSeconds = String(
+    (performance.now() - started) / 1000
+  );
 };
 
 /**
@@ -186,13 +252,13 @@ const standAt = (scene: Scene, lotName: string | null) => {
     movement.stand(position, new Vector3(...toward).sub(position));
     return;
   }
-  const photographed = scene.buildings.filter(({ camera: spot }) => spot);
+  const withCamera = scene.buildings.filter(({ camera: spot }) => spot);
   const start =
-    photographed.find(({ block, lots }) =>
+    withCamera.find(({ block, lots }) =>
       [String(lots[0]), `${block}-${lots[0]}`].includes(lotName ?? '')
     ) ??
-    photographed.find(({ fronts }) => fronts.some(({ photo }) => photo)) ??
-    photographed[0]!;
+    withCamera.find(({ fronts }) => fronts.some(({ photo }) => photo)) ??
+    withCamera[0]!;
   const { position, direction } = isPhotoView
     ? start.camera!
     : viewOf(scene, start);
@@ -217,8 +283,10 @@ const setColor = (inColor: boolean) => {
 };
 const isInColor = () => film.uniforms.grey!.value === 0;
 const setVersion = (next: FrontVersion) => {
-  version = next;
-  fronts.forEach(({ show }) => show(version));
+  if (next !== version) {
+    version = next;
+    showFronts();
+  }
   byId('fronts').textContent =
     version === 'photo' ? 'Drawn fronts (F)' : 'Photo fronts (F)';
 };
@@ -256,6 +324,8 @@ const resize = () => {
 window.addEventListener('resize', resize);
 resize();
 
+// eslint-disable-next-line
+(window as any).dbg = { world, camera, raycaster, base: () => base, switched };
 await showBlock(Number(query.get('block')) || BLOCKS[0]!.block);
 setColor(
   query.has('color')
@@ -278,7 +348,13 @@ if (isStill) {
   // down the pictures, most of all on a computer without a GPU.
   const draw = () => {
     movement.update(0);
-    composer.render();
+    renderer.info.reset();
+    // The worst frame of a walk is one that draws the shadows too.
+    shadow.isStale = true;
+    drawFrame();
+    // Read by src/check-speed.ts.
+    const { calls, triangles } = renderer.info.render;
+    Object.assign(document.body.dataset, { calls, triangles });
   };
   const drawSettled = async () => {
     for (let frame = 0; frame < SETTLING_FRAMES; frame += 1) {
@@ -307,7 +383,7 @@ if (isStill) {
     const seconds = Math.min(0.1, (now - last) / 1000);
     last = now;
     movement.update(seconds);
-    composer.render();
+    drawFrame();
   });
   await new Promise(requestAnimationFrame);
   await new Promise(requestAnimationFrame);

@@ -1,5 +1,6 @@
 import {
   CanvasTexture,
+  Color,
   MeshStandardMaterial,
   RepeatWrapping,
   SRGBColorSpace,
@@ -18,6 +19,12 @@ const WIDE_ROAD = { meters: 30, sharpness: 36 };
 /** A lane of traffic. */
 const LANE = 3.3;
 const ANISOTROPY = 12;
+/**
+ * Everything thin is painted in plain grey, and this warms it all afterwards.
+ * A canvas keeps whole numbers of each color times its strength, so a faint
+ * warm grey came out green or pink.
+ */
+const WARMTH = new Color(1, 0.965, 0.91);
 
 const painter = (
   meters: [number, number],
@@ -39,6 +46,7 @@ const painter = (
     map.anisotropy = ANISOTROPY;
     return new MeshStandardMaterial({
       map,
+      color: WARMTH,
       transparent: true,
       roughness: 0.95,
       polygonOffset: true,
@@ -162,8 +170,8 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
     /** How many times what a side street gets, for the area of this road. */
     const share = Math.max(1, width / 8);
     const times = (count: number) => Math.round(count * share);
-    const DARK = '14,13,12';
-    const PALE = '150,142,126';
+    const DARK = '13,13,13';
+    const PALE = '143,143,143';
 
     // Uneven tone over the whole road.
     for (let index = 0; index < times(26); index += 1) {
@@ -223,7 +231,7 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
         [x + long / 3, y + wide + bend()],
         [x + bend(), y + wide + bend()],
       ] as const;
-      const shade = isNew ? '18,18,19' : PALE;
+      const shade = isNew ? '18,18,18' : PALE;
       // A pale repair soon greys over; a strong one looked like card.
       const strength = isNew ? random(0.14, 0.3) : random(0.05, 0.12);
       wrapped(() => {
@@ -234,7 +242,7 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
         context.closePath();
         context.fillStyle = `rgba(${shade},${strength})`;
         context.fill();
-        context.strokeStyle = `rgba(10,9,8,${isBlock ? 0.18 : 0.4})`;
+        context.strokeStyle = `rgba(9,9,9,${isBlock ? 0.18 : 0.4})`;
         context.lineWidth = 0.035;
         context.stroke();
       });
@@ -249,16 +257,16 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
           (isAcross ? Math.PI / 2 : 0) + random(-0.35, 0.35),
           random(1, isAcross ? 5 : 3.5),
           random(0.018, 0.045),
-          `rgba(12,11,10,${random(0.35, 0.65)})`
+          `rgba(11,11,11,${random(0.35, 0.65)})`
         );
       }
       // Iron plates over valves, as beside the curb in the photos.
       for (let index = 0; index < times(2); index += 1) {
         const [x, y] = [random(0, STRETCH), random(0.7, width - 1.2)];
         const size = random(0.25, 0.55);
-        context.fillStyle = 'rgba(28,26,24,0.75)';
+        context.fillStyle = 'rgba(26,26,26,0.75)';
         context.fillRect(x, y, size, size);
-        context.strokeStyle = 'rgba(130,122,108,0.45)';
+        context.strokeStyle = 'rgba(123,123,123,0.45)';
         context.lineWidth = 0.025;
         context.strokeRect(x + 0.04, y + 0.04, size - 0.08, size - 0.08);
       }
@@ -266,7 +274,7 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
     // Grit and droppings, thicker towards the curbs.
     for (let index = 0; index < times(420); index += 1) {
       context.fillStyle =
-        random() > 0.6 ? 'rgba(170,155,120,0.45)' : 'rgba(18,15,11,0.5)';
+        random() > 0.6 ? 'rgba(156,156,156,0.45)' : 'rgba(15,15,15,0.5)';
       context.fillRect(
         random(0, STRETCH),
         random(0, width),
@@ -280,9 +288,9 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
       [width, -1],
     ] as const) {
       const fade = context.createLinearGradient(0, edge, 0, edge + way * 1.4);
-      fade.addColorStop(0, 'rgba(18,15,12,0.82)');
-      fade.addColorStop(0.3, 'rgba(30,25,19,0.45)');
-      fade.addColorStop(1, 'rgba(30,26,20,0)');
+      fade.addColorStop(0, 'rgba(15,15,15,0.82)');
+      fade.addColorStop(0.3, 'rgba(26,26,26,0.45)');
+      fade.addColorStop(1, 'rgba(26,26,26,0)');
       context.fillStyle = fade;
       context.fillRect(0, Math.min(edge, edge + way * 1.4), STRETCH, 1.4);
       for (let index = 0; index < 40; index += 1) {
@@ -290,22 +298,22 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
           random(0, STRETCH),
           edge + way * random(0.05, 0.6),
           [random(0.3, 1.8), random(0.12, 0.5)],
-          random() > 0.7 ? '112,96,70' : DARK,
+          random() > 0.7 ? '98,98,98' : DARK,
           random(0.25, 0.55),
           0.04
         );
       }
-      // Drifts of dead leaves and litter gather here and there.
-      for (let heap = 0; heap < 7; heap += 1) {
+      // By January the leaves are swept or rotted, but for a few brown ones.
+      for (let heap = 0; heap < 2; heap += 1) {
         const [x, long] = [random(0, STRETCH), random(0.6, 3)];
-        for (let index = 0; index < 60; index += 1) {
+        for (let index = 0; index < 22; index += 1) {
           const tone = random();
           context.fillStyle =
-            tone > 0.94
-              ? 'rgba(206,200,182,0.8)'
-              : tone > 0.45
-                ? 'rgba(124,88,50,0.75)'
-                : 'rgba(52,38,24,0.8)';
+            tone > 0.96
+              ? 'rgba(198,198,198,0.8)'
+              : tone > 0.5
+                ? 'rgba(82,66,50,0.7)'
+                : 'rgba(50,41,33,0.8)';
           context.beginPath();
           context.ellipse(
             x + random(-long, long) / 2,
@@ -340,13 +348,13 @@ export const sidewalkWear = (width: number) =>
         const tone = random(-1, 1);
         context.fillStyle =
           tone > 0
-            ? `rgba(190,182,166,${tone * 0.22})`
-            : `rgba(30,28,26,${-tone * 0.42})`;
+            ? `rgba(183,183,183,${tone * 0.22})`
+            : `rgba(28,28,28,${-tone * 0.42})`;
         context.fillRect(x, top, long, tall);
-        context.strokeStyle = 'rgba(22,20,18,0.72)';
+        context.strokeStyle = 'rgba(20,20,20,0.72)';
         context.lineWidth = 0.022;
         context.strokeRect(x, top, long, tall);
-        context.strokeStyle = 'rgba(225,218,203,0.16)';
+        context.strokeStyle = 'rgba(218,218,218,0.16)';
         context.lineWidth = 0.014;
         context.strokeRect(x + 0.022, top + 0.022, long, tall);
         if (random() > 0.74) {
@@ -356,7 +364,7 @@ export const sidewalkWear = (width: number) =>
             Math.PI / 2 + random(-0.5, 0.5),
             tall * random(0.6, 1),
             0.012,
-            'rgba(20,18,17,0.7)'
+            'rgba(18,18,18,0.7)'
           );
         }
         x += long;
@@ -367,7 +375,7 @@ export const sidewalkWear = (width: number) =>
         random(0, STRETCH),
         random(0, width),
         random(0.05, 0.9) * random(0.3, 1),
-        random() > 0.25 ? '26,24,22' : '190,184,170',
+        random() > 0.25 ? '24,24,24' : '184,184,184',
         random(0.08, 0.34)
       );
     }
@@ -377,13 +385,13 @@ export const sidewalkWear = (width: number) =>
         random(0, STRETCH),
         random(0, width),
         [random(0.6, 4), random(0.3, 1.6)],
-        '44,37,28',
+        '38,38,38',
         random(0.1, 0.3),
         0.2
       );
     }
     for (let index = 0; index < 420; index += 1) {
-      context.fillStyle = `rgba(20,17,14,${random(0.25, 0.6)})`;
+      context.fillStyle = `rgba(17,17,17,${random(0.25, 0.6)})`;
       context.beginPath();
       context.arc(
         random(0, STRETCH),
@@ -396,14 +404,14 @@ export const sidewalkWear = (width: number) =>
     }
     // Grime along the curb, where the street splashes up.
     const curb = context.createLinearGradient(0, width, 0, width - 0.8);
-    curb.addColorStop(0, 'rgba(28,23,17,0.4)');
-    curb.addColorStop(1, 'rgba(28,23,17,0)');
+    curb.addColorStop(0, 'rgba(24,24,24,0.4)');
+    curb.addColorStop(1, 'rgba(24,24,24,0)');
     context.fillStyle = curb;
     context.fillRect(0, width - 0.8, STRETCH, 0.8);
     // Soot gathers along the walls.
     const fade = context.createLinearGradient(0, 0, 0, 0.7);
-    fade.addColorStop(0, 'rgba(22,20,18,0.5)');
-    fade.addColorStop(1, 'rgba(22,20,18,0)');
+    fade.addColorStop(0, 'rgba(20,20,20,0.5)');
+    fade.addColorStop(1, 'rgba(20,20,20,0)');
     context.fillStyle = fade;
     context.fillRect(0, 0, STRETCH, 0.7);
     return finish();

@@ -16,6 +16,7 @@ Run by `src/9-build-scene.ts`. It is code only. No model is called and nothing i
 | `data/block-N/corrections.json`                          | facts that the sources get wrong, each with a reason      |
 | the photos                                               | the store; every one must be there already                |
 | `src/palette.json`                                       | the colours, one list per material                        |
+| `materials/window-stock.jpg` in the store                | step 14, see [draw-fronts.md](draw-fronts.md)             |
 
 ## Outputs
 
@@ -36,16 +37,17 @@ Name single lots only when the code has not changed for the others.
 ## How a front is made
 
 1. **Are the edges right?** (`correctEdges` in `src/measuredFront.ts`) Windows stand in the middle of a row house, so a front whose windows sit to one side is moved by up to 0.7 m; that takes away the strip of the neighbour's window. Shop windows stand on the ground, so what lies below them is sidewalk and kerb and is cut off.
-2. **Is the photo good enough?** A front is drawn when its photo has fewer than 34 pixels for a metre at the front's far end, or shows less than 55% of the front. With a fire escape it takes 40 pixels, because a slanted view smears the ironwork over the wall. The numbers are the `MIN_` constants in `src/9-build-scene.ts`.
+2. **Is the photo good enough?** A front is drawn when its photo has fewer than 34 pixels for a metre at the front's far end, or shows less than 55% of the front. With a fire escape of its own it takes 60 pixels, because a slanted view smears the ironwork over more of the wall than can be made good. A front that is drawn keeps the number of window columns that step 8 found. The numbers are the `MIN_` constants in `src/9-build-scene.ts`.
 3. **A second face** of a corner building is tested by itself, so one photo may serve one street and not the other. It must show 80%, because nothing is known to fill its holes with. It is only a second face if its roof line falls away from the shared corner (`turnsAway` in `src/secondFace.ts`); a roof line that rises is the next house. If the photo shows all of it, its four marked corners are used and not the camera, which is only a guess there.
 4. **A front without a photo of its own** is cut from a neighbour's photo, if that shows 80% of it (`neighbourView`). Block 59, lot 7 on Dey Street got its Stern Bros signs that way.
 5. **What is hidden?** Cars, people and posts from step 8; the edge of the negative; sky; and what the viewer builds in 3D: stoops, fences and railings, a neighbour's stoop too.
-6. **Mend.** The lower end of a door or window repeats what shows right above. A hidden part of an upper floor is copied from the next window column or storey, if the wall around it fits. Everything else, and all of the street level, is filled with a plain drawing in the brightness of the photo around it.
-7. **One row, one colour** (`src/rowTone.ts`). Two houses side by side with the same height, windows, cornice and use are compared in the photos that show both. If their greys differ by less than 0.18 (as a logarithm), they get the wall and the colours that most of the row's records give.
-8. **Tone.** A hazy photo is first spread over more of the range from black to white. The usual brightness of the wall is moved 80% of the way to one of three values, for a dark, middle or light wall in the record. Pure black and pure white are taken out. This is what makes neighbours look as if they stand in one street. A second wall in the same photo keeps part of its difference from the first, so that the shaded side of a corner building stays darker.
-9. **Tint** (`src/tint.ts`). Material gives the colour, brightness decides how much of it shows: light parts turn to old white, never to pink. Brightness itself never changes, so black and white shows true greys.
-10. **Glare** in photographed shop windows is taken down, so that no white patch jumps out.
-11. **Drawn fronts** take their colours through the same tint, so that they belong to one family with the photo fronts.
+6. **Take the fire escape off** (`clearIron` in `src/clearIron.ts`). A flat one looks torn from the side. Within its marked box, and where its shadow or a neighbour's iron darkens a pier beside it, the wall is made anew: each course goes on as it looks where the wall is bare, so string courses and light stay. The windows are copied from bare columns, the same storey first; if no window is bare, they come from the stock of photographed windows (step 14). Cornice, other columns, signs, shop and door keep the photo. The viewer hangs a 3D fire escape there (`fireEscapeOf` in `src/fireEscape.ts`). Two exceptions: a house without a shop and without one bare window is drawn, and iron that the record does not know is a neighbour's, so it is taken off and nothing is hung there.
+7. **Mend.** The lower end of a door or window repeats what shows right above. A hidden part of an upper floor is copied from the next window column or storey, if the wall around it fits. Everything else, and all of the street level, is filled with a plain drawing in the brightness of the photo around it.
+8. **One row, one colour** (`src/rowTone.ts`). Two houses side by side with the same height, windows, cornice and use are compared in the photos that show both. If their greys differ by less than 0.18 (as a logarithm), they get the wall and the colours that most of the row's records give.
+9. **Tone.** A hazy photo is first spread over more of the range from black to white. The usual brightness of the wall is moved 80% of the way to one of three values, for a dark, middle or light wall in the record. Pure black and pure white are taken out. This is what makes neighbours look as if they stand in one street. A second wall in the same photo keeps part of its difference from the first, so that the shaded side of a corner building stays darker.
+10. **Tint** (`src/tint.ts`). Material gives the colour, brightness decides how much of it shows: light parts turn to old white, never to pink. Brightness itself never changes, so black and white shows true greys.
+11. **Glare** in photographed shop windows is taken down, so that no white patch jumps out.
+12. **Drawn fronts** take their colours through the same tint, so that they belong to one family with the photo fronts.
 
 ## The photo's camera
 
@@ -55,12 +57,11 @@ The camera that step 8 finds can be several metres off, most of all if the photo
 
 Each thing in front of a wall is shown once. Never both ways.
 
-| Thing                        | Shown as                       | Why                                                             |
-| ---------------------------- | ------------------------------ | --------------------------------------------------------------- |
-| Stoop, area fence, railing   | 3D, and taken out of the photo | It reaches into the sidewalk, so a flat one looks wrong at once |
-| Fire escape on a photo front | the photo, flat                | Taken out, it left stains and torn windows on every front       |
-| Fire escape on a drawn front | 3D                             | There is no photo                                               |
-| Hanging sign                 | the photo, flat                | Its text is worth more than its depth                           |
+| Thing                      | Shown as                       | Why                                                             |
+| -------------------------- | ------------------------------ | --------------------------------------------------------------- |
+| Stoop, area fence, railing | 3D, and taken out of the photo | It reaches into the sidewalk, so a flat one looks wrong at once |
+| Fire escape                | 3D, and taken out of the photo | From the side a flat one looks like a torn smear                |
+| Hanging sign               | the photo, flat                | Its text is worth more than its depth                           |
 
 ## Corrections
 
@@ -81,7 +82,7 @@ Only for a fact about a lot. A fault that could happen on another block is fixed
 - Make one sheet of all `fronts/*.photo.jpg` that the scene uses, in rows of nine, and look at it before any street view. Squeezed windows, a neighbour's strip, leaning walls and torn patches show there at once, and it takes seconds. Draw the marked corners on the photo of each front that looks wrong.
 - `node src/check-scene.ts` shows 0 problems.
 - In the street views no neighbour stands out by colour or brightness alone. Compare a photo front beside a drawn one.
-- No stoop, railing or fire escape shows twice.
+- No stoop, railing or fire escape shows twice. On the sheet of photo fronts no iron is left on the walls, and rebuilt walls show no step at the sides of the cleared part.
 - `node src/11-compare.ts` on 8 lots or more: the same number of window columns and floors, the door in the same place, the signs readable where the photo has them.
 - `npm test`, `npx tsc`, `npx eslint src viewer`
 
@@ -91,29 +92,34 @@ None in the code. The looking was done by an agent on Opus 5.6.
 
 ## What was tried
 
-| Tried                                                                          | Result                                                                                   |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Building fire escapes in 3D and mending the wall behind                        | stains, torn windows and doubled stairs on about 20 fronts; dropped                      |
-| Drawing new windows on soft photo fronts                                       | they looked pasted on; dropped. A photo is now used whole or not at all                  |
-| Copying street level parts from beside a hole                                  | repeated a neighbour's stoop (block 621, lot 46); dropped                                |
-| Drawn goods in the holes of photographed shop windows                          | pale boxes; the filling is now plain dark glass                                          |
-| Tint of one strength at every brightness                                       | sunlit brick turned pink                                                                 |
-| The neutral tone curve of three.js                                             | purple brick, navy paint and black shade; `viewer/toneCurve.ts` replaces it              |
-| Using a second face at any angle                                               | smears; it now has to pass the same test as a front                                      |
-| Placing a second face by the camera of the first                               | leaning windows (block 59, lot 10); the marked corners are better                        |
-| 48 pixels for a front with a fire escape                                       | drew good fronts, such as Cortlandt Street of block 59, lot 1; 40 is enough              |
-| Taking a badly seen front from a neighbour's photo                             | wrong place and height (block 621, lot 29); now only for fronts that were never measured |
-| Mirroring a whole door to finish its lower half                                | an arch at both ends; only the lowest 40% of what shows is repeated                      |
-| Joining houses of one tone without asking for the same cornice and fire escape | a white tenement turned red (block 621, lot 38)                                          |
-| Coarse noise in the filling                                                    | looked like stains; it is now nearly even                                                |
+| Tried                                                                          | Result                                                                                                              |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Building fire escapes in 3D and mending the wall behind                        | patches cut around the iron left stains on about 20 fronts; now the whole wall there is made anew, course by course |
+| Drawing new windows on soft photo fronts                                       | they looked pasted on; dropped. A photo is now used whole or not at all                                             |
+| Copying street level parts from beside a hole                                  | repeated a neighbour's stoop (block 621, lot 46); dropped                                                           |
+| Drawn goods in the holes of photographed shop windows                          | pale boxes; the filling is now plain dark glass                                                                     |
+| Tint of one strength at every brightness                                       | sunlit brick turned pink                                                                                            |
+| The neutral tone curve of three.js                                             | purple brick, navy paint and black shade; `viewer/toneCurve.ts` replaces it                                         |
+| Using a second face at any angle                                               | smears; it now has to pass the same test as a front                                                                 |
+| Placing a second face by the camera of the first                               | leaning windows (block 59, lot 10); the marked corners are better                                                   |
+| Leaving fire escapes flat in the photo                                         | good from the front, ghost lines and smears along the street, where people walk                                     |
+| Fire escape fronts of 40 to 60 pixels, cleared                                 | string courses do not run level there, so the new wall has steps (block 621, lots 35, 66)                           |
+| Filling a cleared wall with one smooth tone                                    | cloudy bands and a flat, new look; it takes grain and courses from the bare wall                                    |
+| Drawing smeared fronts from their measured layout                              | doors that hang above the ground, where a car hid the foot; now only the column count is used                       |
+| Taking a badly seen front from a neighbour's photo                             | wrong place and height (block 621, lot 29); now only for fronts that were never measured                            |
+| Mirroring a whole door to finish its lower half                                | an arch at both ends; only the lowest 40% of what shows is repeated                                                 |
+| Joining houses of one tone without asking for the same cornice and fire escape | a white tenement turned red (block 621, lot 38)                                                                     |
+| Coarse noise in the filling                                                    | looked like stains; it is now nearly even                                                                           |
 
 ## Known mistakes
 
-- A front that is drawn because of a slanted photo takes its windows from the record, not from the photo. Their number is right about half the time.
-- A flat fire escape shows as flat to a person who stands right under it. Its shadow is the one of the photo's day.
+- A front that is drawn because its photo has fewer than 34 pixels for a metre takes its windows from the record. Their number is right about half the time.
+- A fire escape in 3D has a plain form: platforms at every floor of the marked box, one flight between two, a ladder. Its rails differ from the photo.
+- Copied windows repeat, and scratches with them (block 59, lot 2).
+- A second face or a borrowed front was never laid out, so a fire escape on it stays flat (block 621, lot 61 on West 4 Street, lot 16 on Bleecker Street; block 59, lot 1 on West Street).
+- Iron that hangs over a cornice, or below the lowest floor onto a shop, stays in the photo.
 - Where a stoop or a car hid the foot of a wall, the filling is plain. Real basement windows are only there if step 8 measured them.
-- Scratches on a negative stay (block 621, lots 55 and 58).
-- A front with a fire escape in a slanted photo keeps some smear (block 621, lots 30 and 31; block 622, lot 66).
+- Scratches on a negative stay (block 621, lot 55).
 - The sign at the top of block 59, lot 7 on Dey Street is cut, because the building is a little too low.
 - Worn lettering is true to the photo (block 59, lot 2: an old painted sign that ends in TIN CO).
 - Half of a wall may be in the sun and half in shade, as on the day of the photo (Charles Street). It is left as it is.

@@ -26,14 +26,34 @@ const SHOP_METERS = 9;
 
 type Face = Pick<SceneFront, 'left' | 'right' | 'normal'> & { width: number };
 
+/** Edges that turn less than this, in radians, are one wall. */
+const STRAIGHT = 0.06;
+
+/** Leaves out the points along a straight wall, which outlines have by dozens. */
+const cornersOf = (ring: PlanPoint[]): PlanPoint[] => {
+  const points = ring.slice(1);
+  const corners = points.filter((point, index) => {
+    const [before, after] = [
+      points.at(index - 1)!,
+      points[(index + 1) % points.length]!,
+    ];
+    const turn =
+      Math.atan2(after[1] - point[1], after[0] - point[0]) -
+      Math.atan2(point[1] - before[1], point[0] - before[0]);
+    return Math.abs(Math.sin(turn)) > STRAIGHT || Math.cos(turn) < 0;
+  });
+  return [...corners, corners[0]!];
+};
+
 /** The walls of an outline that a person around the block can see. */
 const openFaces = (
   ring: PlanPoint[],
   others: PlanPoint[][],
   roads: PlanPoint[][]
-): Face[] =>
-  ring.slice(1).flatMap((end, index) => {
-    const start = ring[index]!;
+): Face[] => {
+  const corners = cornersOf(ring);
+  return corners.slice(1).flatMap((end, index) => {
+    const start = corners[index]!;
     const [dx, dz] = [end[0] - start[0], end[1] - start[1]];
     const width = Math.hypot(dx, dz);
     if (width < MIN_FRONT_METERS) return [];
@@ -63,6 +83,7 @@ const openFaces = (
       },
     ];
   });
+};
 
 const pick = <T>(choices: T[], ...key: (string | number)[]) =>
   choices[Math.floor(seeded(...key) * choices.length)]!;

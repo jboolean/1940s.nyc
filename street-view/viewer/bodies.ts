@@ -9,7 +9,7 @@ import {
   ShapeGeometry,
   Vector2,
 } from 'three';
-import { directionOf, dot, type PlanPoint } from '../src/planMath.ts';
+import { directionOf, dot, inside, type PlanPoint } from '../src/planMath.ts';
 import { FRONT_DEPTH, type Slit } from '../src/streetPlan.ts';
 import { Pieces } from './pieces.ts';
 
@@ -19,14 +19,59 @@ const ON_FRONT_METERS = 0.9;
 const BEHIND = 0.02;
 /** Party walls were cheap brick and never washed. */
 const SOOT = { color: 0.55, light: 0.72 };
+/** They were brick behind any front, so a stone or stucco front lends no grey. */
+const COMMON_BRICK = { hue: 0.053, leastColor: 0.2, ofItsOwn: 0.1 };
 const INSET = 0.06;
 /** Bare walls are built in squares this big, so that stains can vary over them. */
-const PATCH = 1.2;
+const PATCH = 1.6;
 /** How thick the wall stands above the roof, behind a front. */
 const PARAPET = 0.35;
 /** A stretch of wall shorter than this beside a front is not worth building. */
 const SLIVER = 0.3;
+/** Two fronts of one corner stand this square to each other, and this near. */
+const CORNER = 0.6;
+const AT_CORNER = 0.3;
+/** `add` builds the side to the right of a line first; see `turn`. */
+const INNER = 1;
 const tar = new MeshStandardMaterial({ color: 0x3f3d3b, roughness: 1 });
+
+/** How far outside a wall a neighbour is looked for, in metres. */
+const TO_NEIGHBOUR = 0.35;
+const NEIGHBOUR_SAMPLES = 7;
+/** Stains run on a little below a neighbour's roof. */
+const BELOW_ROOF = 1;
+
+type Solid = { ring: PlanPoint[]; height: number };
+
+/** Up to where a neighbouring house hides a wall. */
+const hiddenHeight = (
+  [ax, az]: PlanPoint,
+  [bx, bz]: PlanPoint,
+  own: PlanPoint[],
+  solids: Solid[]
+) => {
+  const size = Math.hypot(bx - ax, bz - az) || 1;
+  const across = [(bz - az) / size, (ax - bx) / size] as const;
+  const near = solids.filter(({ ring }) => ring !== own);
+  const heights = Array.from({ length: NEIGHBOUR_SAMPLES }, (_, index) => {
+    const share = (index + 0.5) / NEIGHBOUR_SAMPLES;
+    const [x, z] = [ax + (bx - ax) * share, az + (bz - az) * share];
+    const sides = [1, -1].map((side): PlanPoint => [
+      x + across[0] * TO_NEIGHBOUR * side,
+      z + across[1] * TO_NEIGHBOUR * side,
+    ]);
+    // One side lies in the building itself.
+    const outer = sides.find((point) => !inside(point, own));
+    if (!outer) return Infinity;
+    return Math.max(
+      0,
+      ...near
+        .filter(({ ring }) => inside(outer, ring))
+        .map(({ height }) => height)
+    );
+  });
+  return Math.min(...heights);
+};
 
 type Line = { left: PlanPoint; right: PlanPoint; normal: PlanPoint };
 
@@ -80,7 +125,9 @@ export const buildBody = (
   ring: PlanPoint[],
   height: number,
   fronts: Line[],
-  color: string
+  color: string,
+  /** The buildings around, itself included. */
+  solids: Solid[]
 ) => {
   const positions: number[] = [];
   /** Keeps party walls from showing at the edges of the fronts. */
@@ -92,7 +139,20 @@ export const buildBody = (
           : [x, z],
       point
     );
-  const add = (a: PlanPoint, b: PlanPoint, top = height, bottom = 0) => {
+  // Which side of the outline's walls looks into the building.
+  const turn = Math.sign(
+    ring.reduce((sum, [x, z], index) => {
+      const [px, pz] = ring.at(index - 1)!;
+      return sum + px * z - x * pz;
+    }, 0)
+  );
+  const add = (
+    a: PlanPoint,
+    b: PlanPoint,
+    top = height,
+    bottom = 0,
+    hidden: number | 'both' | null = null
+  ) => {
     const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
     const size = Math.hypot(dx, dz) || 1;
     const [nx, nz] = [(dz / size) * BEHIND, (-dx / size) * BEHIND];
@@ -101,8 +161,10 @@ export const buildBody = (
       [a, b, 1],
       [b, a, -1],
     ] as const) {
-      const columns = Math.ceil(size / PATCH);
-      const rows = Math.ceil((top - bottom) / PATCH);
+      // Nobody sees the inner side, so it needs no patches for stains.
+      const patch = side === hidden || hidden === 'both' ? Infinity : PATCH;
+      const columns = Math.max(1, Math.ceil(size / patch));
+      const rows = Math.max(1, Math.ceil((top - bottom) / patch));
       const at = (column: number, row: number) => [
         from[0] + ((to[0] - from[0]) * column) / columns + nx * side,
         bottom + ((top - bottom) * row) / rows,
@@ -147,9 +209,26 @@ export const buildBody = (
       ])
     );
   };
+  const reachOf = (points: PlanPoint[]) =>
+    [0, 1].flatMap((axis) => [
+      Math.min(...points.map((point) => point[axis]!)),
+      Math.max(...points.map((point) => point[axis]!)),
+    ]);
+  const [x1, x2, z1, z2] = reachOf(ring);
+  const near = solids.filter((solid) => {
+    const [a, b, c, d] = reachOf(solid.ring);
+    return a! - 1 < x2! && b! + 1 > x1! && c! - 1 < z2! && d! + 1 > z1!;
+  });
   for (const [index, end] of ring.slice(1).entries()) {
     for (const [from, to] of uncovered(ring[index]!, end)) {
-      add(drawnBack(from!), drawnBack(to!));
+      // What a neighbour hides stays shut, but needs no stains.
+      const seen = Math.max(
+        0,
+        Math.min(height, hiddenHeight(from!, to!, ring, near)) - BELOW_ROOF
+      );
+      const [a, b] = [drawnBack(from!), drawnBack(to!)];
+      if (seen > 0) add(a, b, seen, 0, 'both');
+      add(a, b, height, seen, INNER * turn);
     }
   }
 
@@ -187,7 +266,21 @@ export const buildBody = (
       );
     const top = height - 0.02;
     const roof = height - ROOF_DROP;
-    for (const across of [BEHIND * 2, width - BEHIND * 2]) {
+    for (const [across, corner] of [
+      [BEHIND * 2, front.left],
+      [width - BEHIND * 2, front.right],
+    ] as const) {
+      // Round a corner the other front closes the end. A wall here would stand
+      // right behind its windows.
+      const isClosed = fronts.some(
+        (other) =>
+          other !== front &&
+          Math.abs(dot(other.normal, front.normal)) < CORNER &&
+          [other.left, other.right].some(
+            ([x, z]) => Math.hypot(x - corner[0], z - corner[1]) < AT_CORNER
+          )
+      );
+      if (isClosed) continue;
       add(behind(across, BEHIND * 2), behind(across, FRONT_DEPTH), top);
     }
     const [left, right] = [BEHIND * 2, width - BEHIND * 2];
@@ -218,7 +311,11 @@ export const buildBody = (
     walls.computeVertexNormals();
     const sooty = new Color(color);
     const { h, s, l } = sooty.getHSL({ h: 0, s: 0, l: 0 });
-    sooty.setHSL(h, s * SOOT.color, l * SOOT.light);
+    sooty.setHSL(
+      s < COMMON_BRICK.ofItsOwn ? COMMON_BRICK.hue : h,
+      Math.max(COMMON_BRICK.leastColor, s * SOOT.color),
+      l * SOOT.light
+    );
     pieces.add('brick', `#${sooty.getHexString()}`, walls);
   }
   const built = pieces.build();

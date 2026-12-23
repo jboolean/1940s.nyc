@@ -6,7 +6,7 @@ const STRENGTH = 0.55;
  * pink. From the first of these brightnesses to the second, every colour
  * gives way to an old, warm white.
  */
-const PALE = { from: 105, to: 205 };
+const PALE = { from: 92, to: 190 };
 const OLD_WHITE = [216, 206, 184] as const;
 
 const lumaOf = (color: ArrayLike<number>) =>

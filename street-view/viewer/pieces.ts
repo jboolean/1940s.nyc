@@ -1,6 +1,8 @@
 import {
   BoxGeometry,
+  BufferGeometry,
   Color,
+  CylinderGeometry,
   ExtrudeGeometry,
   Float32BufferAttribute,
   Group,
@@ -8,7 +10,6 @@ import {
   Mesh,
   Shape,
   Vector3,
-  type BufferGeometry,
   type Material,
 } from 'three';
 import {
@@ -30,10 +31,112 @@ export const box = ([x1, y1, z1]: Corner, [x2, y2, z2]: Corner) =>
     Math.abs(z2 - z1)
   ).translate((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
 
+type Side = 'left' | 'right' | 'bottom' | 'top' | 'back' | 'front';
+
+/**
+ * Only some sides of a box, for the many small parts of a front whose other
+ * sides are in the wall. Windows are by far the most numerous thing here.
+ */
+export const boxSides = (
+  [x1, y1, z1]: Corner,
+  [x2, y2, z2]: Corner,
+  ...sides: Side[]
+) => {
+  const all: Record<Side, [normal: Corner, corners: Corner[]]> = {
+    left: [
+      [-1, 0, 0],
+      [
+        [x1, y1, z1],
+        [x1, y1, z2],
+        [x1, y2, z2],
+        [x1, y2, z1],
+      ],
+    ],
+    right: [
+      [1, 0, 0],
+      [
+        [x2, y1, z2],
+        [x2, y1, z1],
+        [x2, y2, z1],
+        [x2, y2, z2],
+      ],
+    ],
+    bottom: [
+      [0, -1, 0],
+      [
+        [x1, y1, z1],
+        [x2, y1, z1],
+        [x2, y1, z2],
+        [x1, y1, z2],
+      ],
+    ],
+    top: [
+      [0, 1, 0],
+      [
+        [x1, y2, z2],
+        [x2, y2, z2],
+        [x2, y2, z1],
+        [x1, y2, z1],
+      ],
+    ],
+    back: [
+      [0, 0, -1],
+      [
+        [x2, y1, z1],
+        [x1, y1, z1],
+        [x1, y2, z1],
+        [x2, y2, z1],
+      ],
+    ],
+    front: [
+      [0, 0, 1],
+      [
+        [x1, y1, z2],
+        [x2, y1, z2],
+        [x2, y2, z2],
+        [x1, y2, z2],
+      ],
+    ],
+  };
+  const chosen = sides.map((side) => all[side]);
+  const geometry = new BufferGeometry();
+  const FACE = [0, 1, 2, 0, 2, 3];
+  geometry.setAttribute(
+    'position',
+    new Float32BufferAttribute(
+      chosen.flatMap(([, corners]) => FACE.flatMap((at) => corners[at]!)),
+      3
+    )
+  );
+  geometry.setAttribute(
+    'normal',
+    new Float32BufferAttribute(
+      chosen.flatMap(([normal]) => FACE.flatMap(() => normal)),
+      3
+    )
+  );
+  return geometry;
+};
+
+/** Thinner than this, nobody counts the sides of a bar or misses its ends. */
+const THIN_BAR = 0.031;
+
 /** A straight bar between two points. */
 export const bar = (from: Vector3, to: Vector3, thickness: number) => {
-  const direction = to.clone().sub(from);
-  return new BoxGeometry(thickness, thickness, direction.length()).applyMatrix4(
+  const length = from.distanceTo(to);
+  const shape =
+    thickness < THIN_BAR
+      ? new CylinderGeometry(
+          thickness * 0.62,
+          thickness * 0.62,
+          length,
+          3,
+          1,
+          true
+        ).rotateX(Math.PI / 2)
+      : new BoxGeometry(thickness, thickness, length);
+  shape.userData.thickness = thickness;
+  return shape.applyMatrix4(
     new Matrix4()
       .lookAt(to, from, new Vector3(0.01, 1, 0))
       .setPosition(from.clone().add(to).multiplyScalar(0.5))
@@ -78,15 +181,39 @@ const measureUvs = (geometry: BufferGeometry) => {
 };
 
 /**
+ * How far off a part matters. A `fine` one, a thin bar, is thinner than a
+ * pixel from the next corner, and a `small` one throws no shadow worth drawing
+ * from there.
+ */
+export type Size = 'fine' | 'small' | 'broad';
+const FINE = 0.05;
+const SMALL = 0.36;
+const sizeOf = (geometry: BufferGeometry): Size => {
+  const { thickness } = geometry.userData as { thickness?: number };
+  if (thickness !== undefined) return thickness < FINE ? 'fine' : 'small';
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox!;
+  // The middle one of the three, since a long thin thing is still thin.
+  const [, across] = [max.x - min.x, max.y - min.y, max.z - min.z].toSorted(
+    (a, b) => a - b
+  );
+  return across! < SMALL ? 'small' : 'broad';
+};
+
+/**
  * Collects the parts of something and joins those of one material, so that a
  * whole front costs only a few draws.
  */
 export class Pieces {
-  #parts = new Map<KitMaterial, BufferGeometry[]>();
+  #parts = new Map<
+    string,
+    { name: KitMaterial; size: Size; geometries: BufferGeometry[] }
+  >();
 
   add(material: KitMaterial, color: string, ...geometries: BufferGeometry[]) {
     const { r, g, b } = new Color(color);
     for (const geometry of geometries) {
+      const size = sizeOf(geometry);
       const flat =
         material === 'enamel'
           ? toCreasedNormals(geometry, CREASE)
@@ -100,22 +227,24 @@ export class Pieces {
       }
       flat.setAttribute('color', new Float32BufferAttribute(colors, 3));
       flat.deleteAttribute('uv');
-      const parts = this.#parts.get(material) ?? [];
-      parts.push(flat);
-      this.#parts.set(material, parts);
+      const key = `${material}-${size}`;
+      const part = this.#parts.get(key);
+      if (part) part.geometries.push(flat);
+      else this.#parts.set(key, { name: material, size, geometries: [flat] });
     }
   }
 
   build(place = new Matrix4()) {
     const group = new Group();
-    for (const [name, parts] of this.#parts) {
-      const geometry = mergeGeometries(parts);
+    for (const { name, size, geometries } of this.#parts.values()) {
+      const geometry = mergeGeometries(geometries);
       measureUvs(geometry);
       const mesh = new Mesh(geometry, kitMaterials[name] as Material);
       mesh.castShadow = name !== 'glass';
       mesh.receiveShadow = true;
+      mesh.userData.size = size;
       group.add(mesh);
-      parts.forEach((part) => part.dispose());
+      geometries.forEach((part) => part.dispose());
     }
     group.applyMatrix4(place);
     return group;

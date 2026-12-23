@@ -86,7 +86,7 @@ const scroll = (
   from: number,
   turn: number
 ) =>
-  new TorusGeometry(radius, 0.016, 6, 20, turn)
+  new TorusGeometry(radius, 0.016, 4, 14, turn)
     .rotateZ(from)
     .translate(x, y, 0);
 
@@ -113,7 +113,7 @@ const addLamp = (pieces: Pieces) => {
     ]),
     // The bar a lamplighter's ladder rested on.
     box([-0.02, 5.53, -0.28], [0.02, 5.57, 0.28]),
-    new TorusGeometry(REACH, 0.036, 8, 24, Math.PI).translate(REACH, TOP, 0),
+    new TorusGeometry(REACH, 0.036, 6, 16, Math.PI).translate(REACH, TOP, 0),
     scroll(0.21, TOP + 0.04, 0.17, 0.2, Math.PI * 1.7),
     scroll(0.27, TOP + 0.02, 0.07, 2.6, Math.PI * 1.6),
     scroll(0.15, TOP - 0.24, 0.11, 2, Math.PI * 1.6),

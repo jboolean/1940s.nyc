@@ -5,6 +5,7 @@ import {
   SRGBColorSpace,
   TextureLoader,
   type MeshStandardMaterialParameters,
+  type Texture,
 } from 'three';
 import { textures } from '../data/materials.json';
 import { STOCK_FILE } from '../src/windowStock.ts';
@@ -14,12 +15,17 @@ const ANISOTROPY = 12;
 const PICTURE_MEAN = new Color('#808080').r;
 
 const loader = new TextureLoader();
+const loaded = new Map<string, Texture>();
+/** Two surfaces may wear one picture, which then goes to the GPU once. */
 const load = (file: string, meters: number) => {
+  const known = loaded.get(file);
+  if (known) return known;
   const texture = loader.load(`/materials/${file}`);
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
   texture.repeat.set(1 / meters, 1 / meters);
   texture.anisotropy = ANISOTROPY;
+  loaded.set(file, texture);
   return texture;
 };
 
