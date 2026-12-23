@@ -16,7 +16,8 @@ import { photosFile, streetsFile, wallCheckFile, wallsFile } from './paths.ts';
 import { photoFile } from './photoStore.ts';
 import { inside } from './planMath.ts';
 import type { Photo } from './types.ts';
-import { readWalls } from './wallReading.ts';
+import { addressRanges, doubtsOf, type Doubt } from './wallEvidence.ts';
+import { readSigns, readWalls } from './wallReading.ts';
 import { findWalls, roofFits, projectFace, type MapFace } from './wallViews.ts';
 
 /**
@@ -59,6 +60,13 @@ const topsOf = (shown: Point[], width: number) => {
   return tops;
 };
 
+/** Where the board's arrow points: the middle of the highest corners. */
+const arrowOf = (outline: Point[]) => {
+  const top = Math.min(...outline.map(([, y]) => y));
+  const xs = outline.filter(([, y]) => y < top + 8).map(([x]) => x);
+  return (Math.min(...xs) + Math.max(...xs)) / 2;
+};
+
 const median = (values: number[]) =>
   values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
 
@@ -82,6 +90,18 @@ const leftOut = new Set(
   corrections.flatMap(({ leaveOut = [] }) => leaveOut.map(({ photo }) => photo))
 );
 const knownWalls = corrections.flatMap(({ knownWalls: known = [] }) => known);
+const photos = (
+  await Promise.all(
+    [block, ...across].map(async (from) =>
+      (await readJson<Photo[]>(photosFile(from))).map((photo) => ({
+        ...photo,
+        block: from,
+      }))
+    )
+  )
+).flat();
+const ranges = addressRanges(photos);
+const doubts: Doubt[] = [];
 const unread: string[] = [];
 const pictures: Buffer[] = [];
 
@@ -142,6 +162,8 @@ for (const from of [block, ...across]) {
     );
     const board = reading.free.find(({ type }) => /board/i.test(type));
     const xs = board?.outline.map(([x]) => x);
+    const boardAt = xs ? (Math.min(...xs) + Math.max(...xs)) / 2 : null;
+    const arrowAt = board ? arrowOf(board.outline) : null;
     const known = Object.fromEntries(
       Object.entries(
         knownWalls.find(({ photo }) => photo === identifier)?.walls ?? {}
@@ -150,7 +172,7 @@ for (const from of [block, ...across]) {
     const result = findWalls(
       identifier,
       reading.walls,
-      xs ? (Math.min(...xs) + Math.max(...xs)) / 2 : null,
+      boardAt,
       own,
       street,
       faces,
@@ -161,6 +183,19 @@ for (const from of [block, ...across]) {
       lost.push(identifier);
       continue;
     }
+    // What a person has checked is not asked about again.
+    doubts.push(
+      ...doubtsOf(
+        identifier,
+        reading.walls,
+        await readSigns(identifier, reading.walls),
+        result.views,
+        faces,
+        ranges,
+        arrowAt,
+        own
+      ).filter(({ wall }) => !known[wall!])
+    );
     const { width: photoWidth = GRID_WIDTH } = await sharp(
       photoFile(identifier)
     ).metadata();
@@ -233,7 +268,11 @@ const records = faces.map((face): FaceRecord => {
 });
 /** Metres to the millimetre, so that the file stays small and readable. */
 const rounded = JSON.parse(
-  JSON.stringify({ faces: records, lost } satisfies WallsRecord),
+  JSON.stringify({
+    faces: records,
+    lost,
+    doubts,
+  } satisfies WallsRecord & { doubts: Doubt[] }),
   (_, value: unknown) =>
     typeof value === 'number' ? Math.round(value * 1e4) / 1e4 : value
 ) as WallsRecord;
@@ -265,6 +304,8 @@ console.log(
 );
 if (unseen.length)
   console.log(`In no photo: ${unseen.map(({ key }) => key).join(', ')}`);
+for (const { photo, wall, why } of doubts)
+  console.warn(`CHECK ${photo} wall ${wall}: ${why}`);
 if (lost.length)
   console.warn(`CHECK their place was not found: ${lost.join(', ')}`);
 if (unread.length) {

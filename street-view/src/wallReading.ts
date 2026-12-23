@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { readJson } from './block.ts';
 import { photoReadingFile } from './paths.ts';
+import { inside } from './planMath.ts';
 
 const Point = z.tuple([z.number(), z.number()]);
 const Pair = z.tuple([Point, Point]);
@@ -121,4 +122,33 @@ export const readWalls = async (
     if (walls && things) return { ...walls, ...things };
   }
   return null;
+};
+
+/** The house numbers and business names on each wall of a photo. */
+export type Signs = Map<number, { numbers: number[]; names: string[] }>;
+
+export const readSigns = async (
+  identifier: string,
+  walls: Wall[]
+): Promise<Signs> => {
+  const runs = await readRuns(identifier);
+  const found = runs
+    .toReversed()
+    .flatMap((run) => Businesses.safeParse(run.businesses).data ?? [])[0];
+  const signs: Signs = new Map();
+  for (const { wall, number, name, at } of found?.businesses ?? []) {
+    // The wall's number is sometimes the neighbour's; the sign's place is not.
+    const under = at
+      ? walls.filter(({ outline }) => inside(at, outline)).map(({ id }) => id)
+      : [];
+    const id =
+      under.length === 0 || under.includes(wall ?? NaN) ? wall : under[0];
+    if (id === null || id === undefined) continue;
+    const of = signs.get(id) ?? { numbers: [], names: [] };
+    const figure = parseInt(String(number ?? ''), 10);
+    if (Number.isFinite(figure)) of.numbers.push(figure);
+    if (name) of.names.push(name);
+    signs.set(id, of);
+  }
+  return signs;
 };

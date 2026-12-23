@@ -11316,5 +11316,22 @@
       "views": []
     }
   ],
-  "lost": []
+  "lost": [],
+  "doubts": [
+    {
+      "photo": "nynyma_rec0040_1_00289_0032",
+      "wall": 1,
+      "why": "number 24 is read on it, and it is matched to 289-35-division"
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0032",
+      "wall": 2,
+      "why": "the lot board stands before it, and it is matched to 289-33-division, not to the photo's lot"
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0047a",
+      "wall": 3,
+      "why": "the lot board stands before it, and it is matched to 289-49-division 289-50-division, not to the photo's lot"
+    }
+  ]
 }

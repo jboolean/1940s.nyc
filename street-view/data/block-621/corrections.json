@@ -111,5 +111,34 @@
       "why": "The lot is 21 feet wide; the first answer took the whole row to the corner as one front",
       "wrong": ["front"]
     }
+  ],
+  "knownWalls": [
+    {
+      "photo": "nynyma_rec0040_1_00621_0019",
+      "walls": {
+        "1": ["16-bleecker"],
+        "2": ["18-bleecker"],
+        "3": ["19-bleecker"],
+        "4": ["20-bleecker"],
+        "5": ["21-bleecker", "22-bleecker", "23-bleecker"],
+        "6": ["24-bleecker"]
+      },
+      "why": "The row on Bleecker Street by its numbers and shops: the laundry house, 380 with the plumber, 378 with the newsstand, 376 the delicatessen, 374 the locksmith, 372 the meat market. The match was a house off."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00621_0020",
+      "walls": {
+        "1": ["18-bleecker"],
+        "2": ["19-bleecker"],
+        "3": ["20-bleecker"],
+        "4": ["21-bleecker"],
+        "5": ["22-bleecker"],
+        "6": ["23-bleecker"],
+        "7": ["24-bleecker"],
+        "9": [],
+        "10": []
+      },
+      "why": "The row on Bleecker Street by its numbers and shops: the laundry house, 380 with the plumber, 378 with the newsstand, 376 the delicatessen, 374 the locksmith, 372 the meat market. The match was a house off."
+    }
   ]
 }

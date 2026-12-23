@@ -99,6 +99,8 @@ Step 8b matches the walls a reader found with the walls on the map. What it goes
 - A photo filed under the wrong lot, or taken after the lot changed, goes into `leaveOut`.
 - Storeys that no photo shows get photographed windows from the stock (`src/unseenStoreys.ts`). How many storeys comes from the atlas; `floors` in `corrections.json` overrules it.
 
+Step 8b also lists matches to check (`doubts` in `walls.json`): a house number read on a wall that the matched house cannot have, and a lot board whose arrow points at a house of another lot. They are still used, and many are false alarms. `node src/score-walls.ts <block>` scores the matches against `data/matched-walls.json`. On block 289 the rules alone get 10 of 40 checked walls, so its pins stay. Tried without success: weighing house numbers in the fit, and holding the wall behind the board to the photo's lot, which shifted good rows.
+
 ## Paving
 
 One photo is not enough: on West 59 Street two photos gave stone block and four gave asphalt. Take the most frequent answer on a street among those with `roadSure: true`. If they disagree, look at the two clearest photos. Write the lots into `source` in `streets.json`.

@@ -7553,5 +7553,17 @@
       "views": []
     }
   ],
-  "lost": []
+  "lost": [],
+  "doubts": [
+    {
+      "photo": "nynyma_rec0040_1_00059_0010",
+      "wall": 1,
+      "why": "the lot board stands before it, and it is matched to 59-10-wall-6, not to the photo's lot"
+    },
+    {
+      "photo": "nynyma_rec0040_1_00059_0020",
+      "wall": 3,
+      "why": "the lot board stands before it, and it is matched to 59-19-cortlandt, not to the photo's lot"
+    }
+  ]
 }
