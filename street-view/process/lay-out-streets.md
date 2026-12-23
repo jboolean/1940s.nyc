@@ -56,9 +56,9 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 - Asphalt uses a plain concrete grain with the wear painted over it, without a shine of its own.
 - Nothing invented may stand in any street's corridor, including the stretches beyond the corners.
 - The elevated railway runs down the middle of its street. It has no columns where a street crosses.
-- Road wear is painted four ways for each width, so that stretches do not repeat side by side. From the winter tax photos (621 lots 16, 42, 67, 73; 59 lots 1 to 7): an oily strip down each lane with two wheel tracks beside it, ragged repairs, tar seams (asphalt only), square iron plates, grit, black gutters with leaves and litter. No snow or slush: the scene is dry.
+- Road wear is painted four ways for each width, so that stretches do not repeat side by side. From the winter tax photos (621 lots 16, 42, 67, 73; 59 lots 1 to 7): an oily strip down each lane with two wheel tracks beside it, ragged repairs, tar seams (asphalt only), square iron plates, grit, black gutters with a few brown leaves. No snow or slush: the scene is dry.
 - A road over 30 m wide has as many lanes as fit, several rows of manholes, and lamps every 26 m along both curbs.
-- Bare side walls are built in 1.2 m squares and shaded unevenly: broad damp and soot, runs from the roof, dirt at the foot. This breaks up the repeat of the brick.
+- Bare side walls are always brick, whatever the front is made of. They are built in 1.6 m squares and shaded unevenly: broad damp and soot, runs from the roof, dirt at the foot. This breaks up the repeat of the brick.
 - One sun, low in the west-south-west, from a photographed sky. A warm bounce light stands in for what the street and the walls opposite throw back.
 
 ## What was tried
@@ -72,6 +72,10 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 - Strong pale repairs: they looked like sheets of card laid on the road.
 - The canvas's `context.filter = blur()` for soft edges: a few thousand uses hang the page before the first frame, and the pictures only time out.
 - Party walls only, with fronts hung before them: black boxes behind windows, fins above roofs and lines of sun on shaded roads wherever an outline jogs back from its front.
+
+- Faint warm greys in the painted wear. A canvas rounds each color after multiplying it by its strength, so they came out as green and pink blotches. Faint wear is now painted in plain grey, and `WARMTH` in `ground.ts` tints it all.
+- Fronts placed with the street's normal. It is up to 1.6 degrees off square to the wall, which turned each front a little off its line and opened white slits. `frontMatrix` now works from the wall itself.
+- A closing wall at the end of each front at a corner. It stood right behind the windows of the front round the corner, so they looked bricked up.
 
 ## Known mistakes
 

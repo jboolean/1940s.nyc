@@ -57,6 +57,8 @@ Before step 7, write `corrections.json` for the block, and before step 9 `street
 
 Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far.
 
+After any change to what the viewer draws, run `node src/check-speed.ts`. [process/keep-it-fast.md](process/keep-it-fast.md) has the limits and what to do above them.
+
 ## If a run stops
 
 Run the same step again. Every step skips what it has:

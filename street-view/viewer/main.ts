@@ -324,8 +324,6 @@ const resize = () => {
 window.addEventListener('resize', resize);
 resize();
 
-// eslint-disable-next-line
-(window as any).dbg = { world, camera, raycaster, base: () => base, switched };
 await showBlock(Number(query.get('block')) || BLOCKS[0]!.block);
 setColor(
   query.has('color')
