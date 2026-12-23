@@ -31,6 +31,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 ## Look
 
 - Colour by default, with a switch to black and white. Colours may be slightly brighter than in the first version, but carefully: almost everything in it is brown.
+- Photos give brightness only. Hue comes from our guessed colours and from the light around: sun, sky, and what the surroundings reflect. A white building must not look plain grey. See [light-and-colour.md](light-and-colour.md).
 - Stepping from point to point by default, with free walking as an option. A sky.
 
 ## Street objects

@@ -91,6 +91,7 @@ A block passes through these jobs. Each sheet is meant for an agent with no cont
 | Build the photo fronts                                                             | [build-fronts.md](process/build-fronts.md)             |
 | Draw fronts, shops and invented buildings                                          | [draw-fronts.md](process/draw-fronts.md)               |
 | Lay out the streets                                                                | [lay-out-streets.md](process/lay-out-streets.md)       |
+| Light and colour on photo walls (planned)                                          | [light-and-colour.md](process/light-and-colour.md)     |
 | Street objects                                                                     | [street-accessories.md](process/street-accessories.md) |
 | Vehicle models                                                                     | [vehicle-models.md](process/vehicle-models.md)         |
 | Keep it fast                                                                       | [keep-it-fast.md](process/keep-it-fast.md)             |
@@ -114,10 +115,11 @@ Next:
 1. Write the step that runs [process/read-walls.md](process/read-walls.md), with its code checks, and try it on `data/hard-photos.json`. Judge flat walls only, before any scene is built.
 2. Change step 9 to build the shapes and protrusions of that sheet, and to stop drawing buildings that have a photo.
 3. Fix the paving from the photos.
-4. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-5. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
-6. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-7. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
+4. Separate brightness from hue on photo walls, and give the light a colour: [process/light-and-colour.md](process/light-and-colour.md).
+5. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
+6. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
+7. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+8. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
 ## Files
 

@@ -1,0 +1,33 @@
+--- a/viewer/litPhoto.ts
++++ b/viewer/litPhoto.ts
+@@ -29,7 +29,7 @@
+ const SIDE_BLUR = 4.5;
+ /** What glass mirrors, and how much of it, seen straight on and along. */
+ const ACROSS = '0.16, 0.15, 0.14';
+-const SKY = '0.36, 0.39, 0.43';
++const SKY = '0.27, 0.40, 0.60';
+ const SHINE = { facing: 0.05, glancing: 0.4 };
+ const ANISOTROPY = 12;
+ 
+@@ -183,7 +183,20 @@
+         float full = max(facing, 0.0) * RECIPROCAL_PI * sunLights[0].color.g;
+         float lit = clamp(reflectedLight.directDiffuse.g / max(1e-4, diffuseColor.g * full), 0.0, 1.0);
+         float light = mix(${AWAY.toFixed(2)}, mix(${IN_SHADOW.toFixed(2)}, 1.0, lit), smoothstep(0.02, 0.2, facing));
+-        vec3 outgoingLight = diffuseColor.rgb * light * ${GAIN.toFixed(2)};
++        
++        // The light has a colour, though its brightness stays as it was.
++        vec3 place = cameraPosition + (vec4(-vViewPosition, 0.0) * viewMatrix).xyz;
++        float tone = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
++        float shade = 1.0 - lit * smoothstep(0.02, 0.2, facing);
++        float dim = 1.0 - smoothstep(0.02, 0.3, tone);
++        float drift = sin(place.x * 0.31 + place.y * 0.23) * sin(place.z * 0.27 - place.y * 0.37 + 1.3);
++        float fromSky = clamp(shade * 0.85 + dim * 0.45 + drift * 0.14 + 0.012 * place.y + 0.06, 0.0, 1.0);
++        vec3 hue = mix(vec3(1.04, 0.995, 0.95), vec3(0.76, 0.99, 1.40), fromSky);
++        float fromStreet = (1.0 - smoothstep(0.0, 9.0, place.y)) * (0.35 + 0.25 * shade);
++        hue = mix(hue, vec3(1.16, 0.97, 0.82), fromStreet);
++        hue /= dot(hue, vec3(0.2126, 0.7152, 0.0722));
++        hue = mix(hue, vec3(1.0), 0.6 * smoothstep(0.6, 0.9, tone));
++        vec3 outgoingLight = diffuseColor.rgb * light * hue * ${GAIN.toFixed(2)};
+         #ifdef WALL_GRAIN
+           vec3 toEye = normalize(vViewPosition);
+           vec3 mirrored = (vec4(reflect(-toEye, normal), 0.0) * viewMatrix).xyz;
