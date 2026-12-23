@@ -9,6 +9,7 @@ import {
 } from 'three';
 import { textures } from '../data/materials.json';
 import { STOCK_FILE } from '../src/windowStock.ts';
+import { richLight } from './litPhoto.ts';
 
 const ANISOTROPY = 12;
 /** Every color picture has this mean, so a material's color shows as it is. */
@@ -52,13 +53,34 @@ export const surface = (
   return material;
 };
 
+/**
+ * In the rich light photographed walls are coloured more strongly than their
+ * guessed colour, see litPhoto.ts. Drawn masonry gets a little of the same.
+ */
+const RICH_WALL = 1.25;
+const rich = (material: MeshStandardMaterial) => {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.rich = richLight;
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', 'uniform float rich;\nvoid main() {')
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        float own = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+        diffuseColor.rgb = max(mix(vec3(own), diffuseColor.rgb,
+          mix(1.0, ${RICH_WALL.toFixed(2)}, rich)), 0.0);`
+      );
+  };
+  return material;
+};
+
 const vertexColors = true;
 /** The materials that every drawn front shares. */
 export const kitMaterials = {
-  brick: surface('brick', { vertexColors, relief: 0.8 }),
-  pressed: surface('pressed-brick', { vertexColors, relief: 0.6 }),
-  stone: surface('stone', { vertexColors, relief: 0.7 }),
-  stucco: surface('stucco', { vertexColors, relief: 0.2 }),
+  brick: rich(surface('brick', { vertexColors, relief: 0.8 })),
+  pressed: rich(surface('pressed-brick', { vertexColors, relief: 0.6 })),
+  stone: rich(surface('stone', { vertexColors, relief: 0.7 })),
+  stucco: rich(surface('stucco', { vertexColors, relief: 0.2 })),
   paint: new MeshStandardMaterial({ vertexColors, roughness: 0.55 }),
   iron: new MeshStandardMaterial({
     vertexColors,

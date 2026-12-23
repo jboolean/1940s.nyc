@@ -42,13 +42,19 @@ const ANISOTROPY = 12;
 export const richLight = { value: 1 };
 const RICH = {
   /** Above 1, the hues of the light are stronger than in nature. */
-  hue: 1.3,
-  /** The same for the guessed colour of the wall. */
-  wall: 1.45,
-  /** Blue light turns brown stone grey, so in shade the wall needs more. */
-  wallInShade: 2.3,
-  /** Pale walls lose most of the cream of src/tint.ts: the sun gives it. */
-  pale: 0.5,
+  hue: 1.25,
+  /**
+   * The same for the guessed colour of the wall, in sun and shade alike: a
+   * wall partly in shade is one paint, not two.
+   */
+  wall: 1.25,
+  /** Pale walls lose some of the cream of src/tint.ts: the sun gives it. */
+  pale: 0.8,
+  /**
+   * How far the light on shade goes from that of a sunlit wall to that of sky
+   * and street alone. At 1 cream walls turn green below the edge of a shadow.
+   */
+  coolness: 0.4,
   inShadow: 0.46,
   away: 0.68,
   /**
@@ -246,10 +252,16 @@ export const litPhoto = (
         );
         vec3 falling = fill + sunLights[0].color * RECIPROCAL_PI
           * max(facing, 0.0) * lit * towards * inSun;
-        falling /= mix(vec3(1.0), sunLights[0].color / lumaOf(sunLights[0].color), ${RICH.balance.toFixed(2)});
-        vec3 hue = pow(falling / max(lumaOf(falling), 1e-4), vec3(${RICH.hue.toFixed(2)}));
-        float own = mix(${RICH.wallInShade.toFixed(2)}, ${RICH.wall.toFixed(2)}, lit * towards);
-        float vivid = mix(own, ${RICH.pale.toFixed(2)}, smoothstep(0.2, 0.6, tone));
+        // The same wall with the sun on it: shade is a cooler form of this.
+        vec3 sunny = fill + sunLights[0].color * RECIPROCAL_PI * max(facing, 0.5);
+        vec3 mixed = mix(
+          sunny / max(lumaOf(sunny), 1e-4),
+          falling / max(lumaOf(falling), 1e-4),
+          ${RICH.coolness.toFixed(2)}
+        );
+        mixed /= mix(vec3(1.0), sunLights[0].color / lumaOf(sunLights[0].color), ${RICH.balance.toFixed(2)});
+        vec3 hue = pow(mixed / max(lumaOf(mixed), 1e-4), vec3(${RICH.hue.toFixed(2)}));
+        float vivid = mix(${RICH.wall.toFixed(2)}, ${RICH.pale.toFixed(2)}, smoothstep(0.2, 0.6, tone));
         vec3 colored = max(mix(vec3(tone), plain, vivid), 0.0) * hue;
         // The photo's own brightness again, whatever the hues did to it.
         colored *= tone / max(lumaOf(colored), 1e-4);

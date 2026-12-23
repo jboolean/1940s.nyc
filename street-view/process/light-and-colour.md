@@ -9,11 +9,13 @@ Points 2, 3 and most of 4 below are built. Points 1 and 5 are not.
 - `viewer/surroundings.ts`: once a block has loaded, the scene is drawn from four spots on every photo wall into a picture of 20 by 20 pixels, as the wall sees it. Its average is the light from sky, street and houses across. It is worked out in the browser on loading, not stored.
 - `viewer/litPhoto.ts`: adds the sun to that, takes only the hue, and gives the photo its own brightness back. Shade that is within the photo gets no sun. The settings are in `RICH`.
 - `viewer/light.ts`: a warmer sun and bluer shade for everything else, also in `RICH`.
+- `viewer/materials.ts`: drawn brick and stone get a little more of their own colour (`RICH_WALL`), so that they stand nearer to the photographed walls beside them.
 
 What setting it taught:
 
 - Without a camera's correction for warm sunlight, everything in the sun turns orange. With all of it, everything in the shade turns blue. `balance` 0.42 lies between.
-- Blue light on brown stone gives grey. Walls in shade need a stronger colour of their own (`wallInShade`).
+- **A wall partly in shade must read as one paint.** Shade once took the hue of sky and street alone, and a stronger colour of its own. A cream wall then turned teal-green below the edge of a shadow. Now the colour of the wall is as strong in shade as in sun, and the light on shade goes only part of the way from sunlit to sky (`coolness`). On Bleecker Street the hue of one cream wall was 36 degrees in the sun and 64 in shade; it is now 36 and 35, with less saturation in shade.
+- Saturation of the wall colour and of the light multiply. Too much of either and photographed brick turns sepia-orange beside drawn walls.
 - Shade on photo walls is deeper than in the plain light, so black and white is a little darker there too: 2 to 8 of 255 on average in the four test views.
 - Known faults: a thin pale blue line under some bright cornices; drawn walls without a photo get the coloured sun and sky but no light from the houses across.
 
