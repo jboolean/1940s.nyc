@@ -102,8 +102,9 @@ Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `s
 Next:
 
 1. Decide on the vehicle models.
-2. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-3. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
+2. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
+3. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+4. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
 ## Files
 
