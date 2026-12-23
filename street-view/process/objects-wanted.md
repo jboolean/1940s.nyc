@@ -23,7 +23,9 @@ This joins all blocks in one SQLite database. The database is made from the file
     node src/place-object.ts 621 move <placement> 40.7343 -74.0065 "it stood in the stoop"
     node src/place-object.ts 621 leave-out <placement> "seen twice"
 
-Set `DECIDED_BY=owner` for what the owner decided. No build changes a decision; step 9 only works around it.
+Set `DECIDED_BY=owner` for what the owner decided. No build changes a decision; step 9 only works around it. To see the change without building the block again, which takes minutes:
+
+    node src/place-objects.ts 621
 
 ## At the end of a block
 

@@ -102,6 +102,9 @@ export const layOutFrontPromptFile = path.join(
 export const frontLayoutFile = (reader: string, identifier: string) =>
   path.join(PROJECT_DIR, 'data', 'front-layouts', reader, `${identifier}.json`);
 
+export const streetsFile = (block: number) =>
+  path.join(blockDir(block), 'streets.json');
+
 export const sceneFile = (block: number) =>
   path.join(blockDir(block), 'scene.json');
 

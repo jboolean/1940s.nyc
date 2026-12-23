@@ -91,6 +91,10 @@ export type Sighting = SightingRecord & {
   spot: { at: PlanPoint; reach: number } | null;
 };
 
+/** A place is named after its best sighting, so that the name lasts. */
+export const placementId = (type: ItemType, sighting: string) =>
+  `${type}-${sighting}`;
+
 /** The start of every sighting, before anything is known about its place. */
 export const toSightings = (
   items: StreetItem[],
@@ -221,7 +225,7 @@ export const placeItems = (
   streets: SceneStreet[],
   /** Decided by a person or an agent before. Code goes around them. */
   decided: SceneItem[] = [],
-  leftOut: { type: ItemType; at: PlanPoint }[] = []
+  leftOut: { id: string; type: ItemType; at: PlanPoint }[] = []
 ): { items: SceneItem[]; seen: Map<SceneItem, Sighting[]> } => {
   const placed: SceneItem[] = [...decided];
   const seen = new Map<SceneItem, Sighting[]>();
@@ -233,6 +237,14 @@ export const placeItems = (
     (a, b) => a.reach - b.reach
   )) {
     const { type, what, lot } = sighting;
+    // A decision about this very sighting holds, however far it was moved.
+    const own = placementId(type, sighting.id);
+    const moved = decided.find(({ id }) => id === own);
+    if (moved) {
+      sighting.outcome = 'placed';
+      seen.set(moved, [sighting, ...(seen.get(moved) ?? [])]);
+      continue;
+    }
     const isVehicle = isOneOf(VEHICLES, type);
     const onGround = type === 'manhole' || type === 'grate';
     const curb = onGround
@@ -255,8 +267,9 @@ export const placeItems = (
       : SAME_THING_METERS + reach * SAME_THING_SHARE;
     const isLeftOut = leftOut.some(
       (other) =>
-        other.type === type &&
-        Math.hypot(other.at[0] - spot[0], other.at[1] - spot[1]) < apart
+        other.id === own ||
+        (other.type === type &&
+          Math.hypot(other.at[0] - spot[0], other.at[1] - spot[1]) < apart)
     );
     if (isLeftOut) {
       sighting.outcome = 'ignored';

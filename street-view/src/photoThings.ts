@@ -31,7 +31,7 @@ const Things = z.object({
 const TYPES: [RegExp, ItemType][] = [
   [/lot (number )?board|board (stand|pointer)|holding the board/, 'board'],
   [/traffic light/, 'traffic-light'],
-  [/tree|trunk/, 'tree'],
+  [/\btree|\btrunk/, 'tree'],
   [/elevated/, 'elevated'],
   [/baby carriage|pram/, 'baby-carriage'],
   [/horse|wagon/, 'horse-cart'],

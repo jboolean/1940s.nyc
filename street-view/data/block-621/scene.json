@@ -94345,23 +94345,8 @@
       "lots": [
         23,
         22
-      ]
-    },
-    {
-      "type": "grate",
-      "what": "barred rectangular street grate",
-      "at": [
-        -20.882292031242624,
-        -40.75201060777283
       ],
-      "along": [
-        1,
-        0
-      ],
-      "side": null,
-      "lots": [
-        42
-      ]
+      "id": "manhole-nynyma_rec0040_1_00621_0023-02"
     },
     {
       "type": "manhole",
@@ -94377,7 +94362,27 @@
       "side": null,
       "lots": [
         22
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0022-02"
+    },
+    {
+      "type": "tree",
+      "what": "bare tree with guard",
+      "at": [
+        -2.2793929356169573,
+        -43.15164660069717
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        16,
+        66,
+        68
+      ],
+      "id": "tree-nynyma_rec0040_1_00621_0016-02"
     },
     {
       "type": "car",
@@ -94393,7 +94398,8 @@
       "side": "far",
       "lots": [
         54
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0054-01"
     },
     {
       "type": "grate",
@@ -94409,7 +94415,8 @@
       "side": null,
       "lots": [
         30
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0030-05"
     },
     {
       "type": "manhole",
@@ -94425,7 +94432,8 @@
       "side": null,
       "lots": [
         66
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0066-02"
     },
     {
       "type": "manhole",
@@ -94441,7 +94449,8 @@
       "side": null,
       "lots": [
         24
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0024-05"
     },
     {
       "type": "car",
@@ -94458,7 +94467,8 @@
       "lots": [
         65,
         67
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0065-01"
     },
     {
       "type": "car",
@@ -94476,7 +94486,8 @@
         53,
         52,
         56
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0053-04"
     },
     {
       "type": "grate",
@@ -94492,7 +94503,8 @@
       "side": null,
       "lots": [
         18
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0018-04"
     },
     {
       "type": "manhole",
@@ -94508,7 +94520,8 @@
       "side": null,
       "lots": [
         63
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0063-03"
     },
     {
       "type": "grate",
@@ -94524,7 +94537,8 @@
       "side": null,
       "lots": [
         24
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0024-06"
     },
     {
       "type": "hydrant",
@@ -94540,7 +94554,8 @@
       "side": "far",
       "lots": [
         67
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0067-02"
     },
     {
       "type": "grate",
@@ -94556,23 +94571,8 @@
       "side": null,
       "lots": [
         65
-      ]
-    },
-    {
-      "type": "manhole",
-      "what": "round cover in pavement",
-      "at": [
-        -9.705883958167913,
-        -33.78344760647068
       ],
-      "along": [
-        1,
-        0
-      ],
-      "side": null,
-      "lots": [
-        68
-      ]
+      "id": "grate-nynyma_rec0040_1_00622_0065-06"
     },
     {
       "type": "street-sign",
@@ -94588,23 +94588,8 @@
       "side": "far",
       "lots": [
         27
-      ]
-    },
-    {
-      "type": "manhole",
-      "what": "round cover in asphalt",
-      "at": [
-        -18.96718325061421,
-        -38.43309219809237
       ],
-      "along": [
-        1,
-        0
-      ],
-      "side": null,
-      "lots": [
-        42
-      ]
+      "id": "street-sign-nynyma_rec0040_1_00621_0027-06"
     },
     {
       "type": "manhole",
@@ -94620,7 +94605,8 @@
       "side": null,
       "lots": [
         18
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0018-03"
     },
     {
       "type": "car",
@@ -94638,7 +94624,8 @@
         51,
         52,
         55
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0051-01"
     },
     {
       "type": "grate",
@@ -94654,7 +94641,8 @@
       "side": null,
       "lots": [
         67
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0067-06"
     },
     {
       "type": "manhole",
@@ -94670,7 +94658,8 @@
       "side": null,
       "lots": [
         21
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0021-03"
     },
     {
       "type": "manhole",
@@ -94686,7 +94675,8 @@
       "side": null,
       "lots": [
         58
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0058-03"
     },
     {
       "type": "manhole",
@@ -94703,7 +94693,8 @@
       "lots": [
         56,
         50
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0056-11"
     },
     {
       "type": "manhole",
@@ -94719,7 +94710,8 @@
       "side": null,
       "lots": [
         52
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0052-06"
     },
     {
       "type": "gas-pump",
@@ -94735,7 +94727,8 @@
       "side": "far",
       "lots": [
         29
-      ]
+      ],
+      "id": "gas-pump-nynyma_rec0040_1_00621_0029-06"
     },
     {
       "type": "car",
@@ -94754,23 +94747,8 @@
         61,
         46,
         63
-      ]
-    },
-    {
-      "type": "lamp",
-      "what": "dark lamp post at left edge",
-      "at": [
-        -16.267710040828153,
-        -40.452592956323166
       ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "far",
-      "lots": [
-        42
-      ]
+      "id": "car-nynyma_rec0040_1_00622_0161-05"
     },
     {
       "type": "grate",
@@ -94786,7 +94764,25 @@
       "side": null,
       "lots": [
         44
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0044-03"
+    },
+    {
+      "type": "tree",
+      "what": "iron tree guard or post",
+      "at": [
+        -16.146129066113478,
+        -40.47605207370105
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        42
+      ],
+      "id": "tree-nynyma_rec0040_1_00621_0042-08"
     },
     {
       "type": "car",
@@ -94804,7 +94800,8 @@
         69,
         70,
         75
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0069-03"
     },
     {
       "type": "manhole",
@@ -94820,7 +94817,25 @@
       "side": null,
       "lots": [
         30
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0030-03"
+    },
+    {
+      "type": "tree",
+      "what": "bare tree with guard",
+      "at": [
+        -7.196511656528049,
+        -42.20288578095921
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        16
+      ],
+      "id": "tree-nynyma_rec0040_1_00621_0016-03"
     },
     {
       "type": "grate",
@@ -94836,7 +94851,8 @@
       "side": null,
       "lots": [
         47
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0047-02"
     },
     {
       "type": "manhole",
@@ -94852,7 +94868,8 @@
       "side": null,
       "lots": [
         35
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0035-05"
     },
     {
       "type": "grate",
@@ -94868,7 +94885,8 @@
       "side": null,
       "lots": [
         62
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0062-03"
     },
     {
       "type": "car",
@@ -94884,7 +94902,27 @@
       "side": "far",
       "lots": [
         66
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0066-03"
+    },
+    {
+      "type": "car",
+      "what": "parked car",
+      "at": [
+        -5.577284340726684,
+        -42.385804835904686
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        16,
+        69,
+        42
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0016-01"
     },
     {
       "type": "car",
@@ -94903,7 +94941,8 @@
         63,
         65,
         61
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00622_0062-01"
     },
     {
       "type": "manhole",
@@ -94919,7 +94958,8 @@
       "side": null,
       "lots": [
         49
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0049-09"
     },
     {
       "type": "manhole",
@@ -94935,41 +94975,8 @@
       "side": null,
       "lots": [
         65
-      ]
-    },
-    {
-      "type": "car",
-      "what": "dark large sedan, white wall tires",
-      "at": [
-        -79.90802796834186,
-        -27.80645596073131
       ],
-      "along": [
-        -0.9794533050121632,
-        0.20167107700597625
-      ],
-      "side": "far",
-      "lots": [
-        9
-      ]
-    },
-    {
-      "type": "car",
-      "what": "dark sedan, front fender, headlight",
-      "at": [
-        -1.738827041643766,
-        -35.03421306155704
-      ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "near",
-      "lots": [
-        69,
-        66,
-        42
-      ]
+      "id": "manhole-nynyma_rec0040_1_00622_0065-11"
     },
     {
       "type": "grate",
@@ -94985,7 +94992,8 @@
       "side": null,
       "lots": [
         64
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0064-07"
     },
     {
       "type": "manhole",
@@ -95001,7 +95009,8 @@
       "side": null,
       "lots": [
         67
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0067-05"
     },
     {
       "type": "manhole",
@@ -95017,7 +95026,8 @@
       "side": null,
       "lots": [
         44
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0044-04"
     },
     {
       "type": "hydrant",
@@ -95033,7 +95043,8 @@
       "side": "near",
       "lots": [
         63
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00622_0063-04"
     },
     {
       "type": "car",
@@ -95049,7 +95060,8 @@
       "side": "far",
       "lots": [
         78
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0078-02"
     },
     {
       "type": "lamp",
@@ -95066,7 +95078,8 @@
       "lots": [
         24,
         33
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0024-04"
     },
     {
       "type": "manhole",
@@ -95082,7 +95095,8 @@
       "side": null,
       "lots": [
         60
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0060-08"
     },
     {
       "type": "manhole",
@@ -95098,7 +95112,8 @@
       "side": null,
       "lots": [
         1
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0001-07"
     },
     {
       "type": "grate",
@@ -95114,7 +95129,8 @@
       "side": null,
       "lots": [
         76
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0076-07"
     },
     {
       "type": "manhole",
@@ -95130,7 +95146,8 @@
       "side": null,
       "lots": [
         64
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00622_0064-10"
     },
     {
       "type": "manhole",
@@ -95146,7 +95163,8 @@
       "side": null,
       "lots": [
         61
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0061-07"
     },
     {
       "type": "manhole",
@@ -95162,7 +95180,25 @@
       "side": null,
       "lots": [
         33
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0033-10"
+    },
+    {
+      "type": "car",
+      "what": "dark four-door sedan, parked",
+      "at": [
+        -78.5866382794437,
+        -19.97364372346336
+      ],
+      "along": [
+        -0.9794533050121632,
+        0.20167107700597625
+      ],
+      "side": "near",
+      "lots": [
+        9
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0009-04"
     },
     {
       "type": "car",
@@ -95179,7 +95215,25 @@
       "lots": [
         37,
         40
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0037-03"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan parked, rear view",
+      "at": [
+        -0.2929625463282045,
+        -35.31319342824452
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "near",
+      "lots": [
+        66
+      ],
+      "id": "car-nynyma_rec0040_1_00622_0066-03"
     },
     {
       "type": "truck",
@@ -95196,7 +95250,8 @@
       "lots": [
         38,
         37
-      ]
+      ],
+      "id": "truck-nynyma_rec0040_1_00621_0038-04"
     },
     {
       "type": "truck",
@@ -95213,26 +95268,8 @@
       "lots": [
         35,
         24
-      ]
-    },
-    {
-      "type": "car",
-      "what": "dark sedan, rear view",
-      "at": [
-        40.43884830934431,
-        -43.17241921681344
       ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "near",
-      "lots": [
-        61,
-        44,
-        63,
-        64
-      ]
+      "id": "truck-nynyma_rec0040_1_00621_0035-03"
     },
     {
       "type": "manhole",
@@ -95248,7 +95285,8 @@
       "side": null,
       "lots": [
         63
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0063-04"
     },
     {
       "type": "grate",
@@ -95264,7 +95302,8 @@
       "side": null,
       "lots": [
         40
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0040-03"
     },
     {
       "type": "ash-can",
@@ -95281,7 +95320,8 @@
       "lots": [
         24,
         33
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0024-10"
     },
     {
       "type": "lamp",
@@ -95298,7 +95338,8 @@
       "lots": [
         71,
         70
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0071-03"
     },
     {
       "type": "grate",
@@ -95314,23 +95355,8 @@
       "side": null,
       "lots": [
         66
-      ]
-    },
-    {
-      "type": "tree",
-      "what": "small bare street tree",
-      "at": [
-        -0.7050968771499018,
-        -43.455407909650205
       ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "far",
-      "lots": [
-        66
-      ]
+      "id": "grate-nynyma_rec0040_1_00622_0066-05"
     },
     {
       "type": "lamp",
@@ -95347,7 +95373,8 @@
       "lots": [
         44,
         48
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0044-05"
     },
     {
       "type": "car",
@@ -95363,7 +95390,8 @@
       "side": "near",
       "lots": [
         59
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0059-03"
     },
     {
       "type": "grate",
@@ -95379,7 +95407,42 @@
       "side": null,
       "lots": [
         1
-      ]
+      ],
+      "id": "grate-nynyma_rec0040_1_00621_0001-09"
+    },
+    {
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -13.206795402064973,
+        -41.04319815555716
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        16
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0016-05"
+    },
+    {
+      "type": "lamp",
+      "what": "street lamp post",
+      "at": [
+        -13.607186223173546,
+        -40.96594252167648
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [
+        16
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0016-04"
     },
     {
       "type": "ash-can",
@@ -95395,23 +95458,8 @@
       "side": "near",
       "lots": [
         161
-      ]
-    },
-    {
-      "type": "tree",
-      "what": "young street tree, leafy, tree guard",
-      "at": [
-        -5.566374998596562,
-        -42.517421564951306
       ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "far",
-      "lots": [
-        68
-      ]
+      "id": "ash-can-nynyma_rec0040_1_00622_0161-07"
     },
     {
       "type": "manhole",
@@ -95427,7 +95475,8 @@
       "side": null,
       "lots": [
         62
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0062-04"
     },
     {
       "type": "ash-can",
@@ -95443,7 +95492,8 @@
       "side": "near",
       "lots": [
         54
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0054-05"
     },
     {
       "type": "manhole",
@@ -95459,7 +95509,8 @@
       "side": null,
       "lots": [
         46
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0046-05"
     },
     {
       "type": "ash-can",
@@ -95475,7 +95526,8 @@
       "side": "near",
       "lots": [
         55
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0055-04"
     },
     {
       "type": "ash-can",
@@ -95491,14 +95543,15 @@
       "side": "near",
       "lots": [
         21
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0021-04"
     },
     {
       "type": "ash-can",
-      "what": "metal ash cans by railing",
+      "what": "trash cans",
       "at": [
-        -8.058839793904585,
-        -30.884527938240623
+        -8.062490788048922,
+        -30.88382347686927
       ],
       "along": [
         -0.9818891977456106,
@@ -95507,14 +95560,15 @@
       "side": "near",
       "lots": [
         42
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0042-07"
     },
     {
       "type": "truck",
-      "what": "old stake truck, wooden slatted body",
+      "what": "stake-body truck",
       "at": [
-        -136.94475700198984,
-        15.222408000293541
+        -136.94144090939673,
+        15.189224463333652
       ],
       "along": [
         -0.0994365885054487,
@@ -95523,7 +95577,8 @@
       "side": "far",
       "lots": [
         4
-      ]
+      ],
+      "id": "truck-nynyma_rec0040_1_00621_0004-01"
     },
     {
       "type": "manhole",
@@ -95539,7 +95594,8 @@
       "side": null,
       "lots": [
         78
-      ]
+      ],
+      "id": "manhole-nynyma_rec0040_1_00621_0078-03"
     },
     {
       "type": "ash-can",
@@ -95555,7 +95611,8 @@
       "side": "far",
       "lots": [
         66
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00622_0066-07"
     },
     {
       "type": "hydrant",
@@ -95571,7 +95628,8 @@
       "side": "near",
       "lots": [
         24
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0024-11"
     },
     {
       "type": "lamp",
@@ -95587,7 +95645,8 @@
       "side": "near",
       "lots": [
         61
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00622_0061-04"
     },
     {
       "type": "hydrant",
@@ -95603,7 +95662,8 @@
       "side": "near",
       "lots": [
         44
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0044-09"
     },
     {
       "type": "ash-can",
@@ -95619,7 +95679,8 @@
       "side": "near",
       "lots": [
         44
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0044-08"
     },
     {
       "type": "ash-can",
@@ -95635,7 +95696,8 @@
       "side": "far",
       "lots": [
         61
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00622_0061-06"
     },
     {
       "type": "street-sign",
@@ -95651,7 +95713,8 @@
       "side": "near",
       "lots": [
         38
-      ]
+      ],
+      "id": "street-sign-nynyma_rec0040_1_00621_0038-11"
     },
     {
       "type": "hydrant",
@@ -95667,7 +95730,8 @@
       "side": "near",
       "lots": [
         25
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0025-08"
     },
     {
       "type": "lamp",
@@ -95684,7 +95748,8 @@
       "lots": [
         46,
         47
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0046-03"
     },
     {
       "type": "car",
@@ -95700,7 +95765,8 @@
       "side": "far",
       "lots": [
         78
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0078-04"
     },
     {
       "type": "lamp",
@@ -95716,7 +95782,8 @@
       "side": "near",
       "lots": [
         69
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0069-04"
     },
     {
       "type": "ash-can",
@@ -95733,7 +95800,8 @@
       "lots": [
         51,
         50
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0051-05"
     },
     {
       "type": "car",
@@ -95749,7 +95817,8 @@
       "side": "near",
       "lots": [
         30
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0030-11"
     },
     {
       "type": "hydrant",
@@ -95765,7 +95834,8 @@
       "side": "far",
       "lots": [
         61
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0061-04"
     },
     {
       "type": "gas-pump",
@@ -95781,14 +95851,15 @@
       "side": "near",
       "lots": [
         27
-      ]
+      ],
+      "id": "gas-pump-nynyma_rec0040_1_00621_0027-10"
     },
     {
       "type": "tree",
-      "what": "young street tree, sparse leaves",
+      "what": "tree in leaf with guard",
       "at": [
-        5.5229067554716345,
-        -44.657104709584736
+        5.993735598885433,
+        -44.747951399442734
       ],
       "along": [
         -0.9818891977456106,
@@ -95797,7 +95868,8 @@
       "side": "far",
       "lots": [
         68
-      ]
+      ],
+      "id": "tree-nynyma_rec0040_1_00622_0068-03"
     },
     {
       "type": "car",
@@ -95813,7 +95885,8 @@
       "side": "far",
       "lots": [
         62
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0062-05"
     },
     {
       "type": "car",
@@ -95829,7 +95902,25 @@
       "side": "near",
       "lots": [
         40
-      ]
+      ],
+      "id": "car-nynyma_rec0040_1_00621_0040-06"
+    },
+    {
+      "type": "street-sign",
+      "what": "round Mobiloil sign on post",
+      "at": [
+        -118.08654556821021,
+        25.558820345501505
+      ],
+      "along": [
+        -0.0994365885054487,
+        0.9950439009744234
+      ],
+      "side": "near",
+      "lots": [
+        4
+      ],
+      "id": "street-sign-nynyma_rec0040_1_00621_0004-04"
     },
     {
       "type": "ash-can",
@@ -95845,7 +95936,8 @@
       "side": "near",
       "lots": [
         50
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0050-06"
     },
     {
       "type": "hydrant",
@@ -95862,7 +95954,25 @@
       "lots": [
         46,
         47
-      ]
+      ],
+      "id": "hydrant-nynyma_rec0040_1_00621_0046-08"
+    },
+    {
+      "type": "street-sign",
+      "what": "small round sign on post",
+      "at": [
+        -117.35382166586365,
+        18.226585188538287
+      ],
+      "along": [
+        -0.0994365885054487,
+        0.9950439009744234
+      ],
+      "side": "near",
+      "lots": [
+        4
+      ],
+      "id": "street-sign-nynyma_rec0040_1_00621_0004-06"
     },
     {
       "type": "lamp",
@@ -95878,7 +95988,8 @@
       "side": "near",
       "lots": [
         30
-      ]
+      ],
+      "id": "lamp-nynyma_rec0040_1_00621_0030-15"
     },
     {
       "type": "ash-can",
@@ -95894,7 +96005,8 @@
       "side": "near",
       "lots": [
         47
-      ]
+      ],
+      "id": "ash-can-nynyma_rec0040_1_00621_0047-06"
     },
     {
       "type": "lamp",
@@ -95908,7 +96020,8 @@
         -0.1954460780318991
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--591-440"
     },
     {
       "type": "lamp",
@@ -95922,7 +96035,8 @@
         0.20167107700597625
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--574--242"
     },
     {
       "type": "lamp",
@@ -95936,7 +96050,8 @@
         0.20167107700597625
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--902--174"
     },
     {
       "type": "lamp",
@@ -95950,7 +96065,8 @@
         -0.977034891082855
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--207-82"
     },
     {
       "type": "lamp",
@@ -95964,7 +96080,8 @@
         0.9950439009744234
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--1174-184"
     },
     {
       "type": "lamp",
@@ -95978,7 +96095,8 @@
         0.9950439009744234
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621--1201-458"
     },
     {
       "type": "lamp",
@@ -95992,7 +96110,8 @@
         0.18945607235050932
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621-829--512"
     },
     {
       "type": "lamp",
@@ -96006,7 +96125,8 @@
         -0.19653111107815777
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621-900-135"
     },
     {
       "type": "lamp",
@@ -96020,7 +96140,8 @@
         -0.19653111107815777
       ],
       "side": "far",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621-344-336"
     },
     {
       "type": "lamp",
@@ -96034,7 +96155,8 @@
         -0.9762438481879987
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "lamp-621-1150--154"
     },
     {
       "type": "street-sign",
@@ -96048,7 +96170,8 @@
         -0.1954460780318991
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--1196-556"
     },
     {
       "type": "other",
@@ -96062,7 +96185,8 @@
         -0.1954460780318991
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621--1127-542"
     },
     {
       "type": "street-sign",
@@ -96076,7 +96200,8 @@
         0.20167107700597625
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--298--294"
     },
     {
       "type": "other",
@@ -96090,7 +96215,8 @@
         0.20167107700597625
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621--353--283"
     },
     {
       "type": "street-sign",
@@ -96104,7 +96230,8 @@
         -0.977034891082855
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--155-339"
     },
     {
       "type": "street-sign",
@@ -96118,7 +96245,8 @@
         0.9950439009744234
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--1137--131"
     },
     {
       "type": "other",
@@ -96132,7 +96260,8 @@
         0.9950439009744234
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621--1142--84"
     },
     {
       "type": "street-sign",
@@ -96146,7 +96275,8 @@
         0.18945607235050932
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621-1057--552"
     },
     {
       "type": "other",
@@ -96160,7 +96290,8 @@
         0.18945607235050932
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621-1006--542"
     },
     {
       "type": "street-sign",
@@ -96174,7 +96305,8 @@
         -0.19653111107815777
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--77-327"
     },
     {
       "type": "other",
@@ -96188,7 +96320,8 @@
         -0.19653111107815777
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621--23-316"
     },
     {
       "type": "street-sign",
@@ -96202,7 +96335,8 @@
         0.9809944602872191
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621--203--307"
     },
     {
       "type": "street-sign",
@@ -96216,7 +96350,8 @@
         -0.9762438481879987
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "street-sign-621-1192-59"
     },
     {
       "type": "other",
@@ -96230,7 +96365,8 @@
         -0.9762438481879987
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "other-621-1181-8"
     },
     {
       "type": "ash-can",
@@ -96244,7 +96380,8 @@
         0.186681515676457
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621--837--169"
     },
     {
       "type": "ash-can",
@@ -96258,7 +96395,8 @@
         0.19393590113412154
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-251--351"
     },
     {
       "type": "ash-can",
@@ -96272,7 +96410,8 @@
         0.19538660090975773
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-380--389"
     },
     {
       "type": "ash-can",
@@ -96286,7 +96425,8 @@
         0.19542540027803937
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-561--425"
     },
     {
       "type": "ash-can",
@@ -96300,7 +96440,8 @@
         -0.9794068408121743
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-1105--193"
     },
     {
       "type": "ash-can",
@@ -96314,7 +96455,8 @@
         -0.1959989662141133
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-1023-70"
     },
     {
       "type": "ash-can",
@@ -96328,7 +96470,8 @@
         -0.19546039097572143
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-963-82"
     },
     {
       "type": "ash-can",
@@ -96342,7 +96485,8 @@
         -0.14487381640138472
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-466-192"
     },
     {
       "type": "ash-can",
@@ -96356,7 +96500,8 @@
         -0.1954528381763115
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621-244-238"
     },
     {
       "type": "ash-can",
@@ -96370,7 +96515,8 @@
         -0.2124425898746042
       ],
       "side": "near",
-      "lots": []
+      "lots": [],
+      "id": "ash-can-621--49--456"
     }
   ]
 }

@@ -11,7 +11,7 @@ import {
 import type { ItemType } from './frontMarks.ts';
 import { dot, type PlanPoint } from './planMath.ts';
 import type { SceneItem, SceneStreet } from './scene.ts';
-import type { Sighting } from './streetItems.ts';
+import { placementId, type Sighting } from './streetItems.ts';
 import { streetAxes } from './streetPlan.ts';
 
 /** The street line that a place belongs to: the one it lies closest to. */
@@ -58,7 +58,8 @@ export const savedDecisions = async (
       }),
     leftOut: records
       .filter(({ decision }) => decision === 'leave-out')
-      .map((record): { type: ItemType; at: PlanPoint } => ({
+      .map((record): { id: string; type: ItemType; at: PlanPoint } => ({
+        id: record.id,
         type: record.type,
         at: at(record),
       })),
@@ -94,9 +95,8 @@ export const saveObjects = async ({
   const known = new Map(kept.map((record) => [record.id, record]));
   const placements = items.map((item): PlacementRecord => {
     const [first] = seen.get(item) ?? [];
-    // Named after the best sighting, so the name lasts from build to build.
     item.id ??= first
-      ? `${item.type}-${first.id}`
+      ? placementId(item.type, first.id)
       : `${item.type}-${block}-${item.at.map((metres) => Math.round(metres * 10)).join('-')}`;
     return (
       known.get(item.id) ?? {
@@ -157,5 +157,9 @@ export const saveObjects = async ({
   const states = new Map(
     (await readObjectTypes()).map(({ type, state }) => [type, state])
   );
-  return items.filter(({ type }) => states.get(type) !== 'missing');
+  return items.filter(
+    (item) =>
+      (!seen.has(item) && !known.has(item.id!)) ||
+      states.get(item.type) !== 'missing'
+  );
 };
