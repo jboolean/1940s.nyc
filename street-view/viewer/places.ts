@@ -21,7 +21,7 @@ const ringsAround = (reach: number) =>
   });
 
 /** Everything that a person cannot stand in, stoops and fences included. */
-const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
+export const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
   ...buildings.flatMap(({ rings }) => rings),
   ...masses.map(({ ring }) => ring),
   ...buildings
@@ -47,7 +47,11 @@ const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
     }),
 ];
 
-const isClear = (solids: PlanPoint[][], [x, z]: PlanPoint, reach: number) =>
+export const isClear = (
+  solids: PlanPoint[][],
+  [x, z]: PlanPoint,
+  reach: number
+) =>
   [[0, 0] as const, ...ringsAround(reach)].every(([dx, dz]) =>
     solids.every((ring) => !inside([x + dx, z + dz], ring))
   );
@@ -95,11 +99,15 @@ export const findPlaces = (scene: Scene) => {
   const { buildings, streets } = scene;
   const solids = solidsOf(scene);
   const places: PlanPoint[] = [];
+  // A photographer may have stood further off than a walker can go.
+  const canStand = makeGround(scene);
   const add = (point: PlanPoint) => {
     const near = places.some(
       ([x, z]) => Math.hypot(x - point[0], z - point[1]) < MIN_APART
     );
-    if (!near && isClear(solids, point, CLEAR)) places.push(point);
+    if (!near && isClear(solids, point, CLEAR) && canStand(point)) {
+      places.push(point);
+    }
   };
   for (const { camera } of buildings) {
     if (camera) add([camera.position[0], camera.position[2]]);

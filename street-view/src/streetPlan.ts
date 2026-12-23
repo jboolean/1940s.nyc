@@ -1,8 +1,14 @@
-import type { PlanPoint } from './planMath.ts';
+import { dot, type PlanPoint } from './planMath.ts';
 import type { SceneStreet } from './scene.ts';
 
 const SAME_CORNER_METERS = 1.5;
 const USUAL_CROSSING_METERS = 18;
+/** Whether the far side of a street is the river's, with its pier sheds. */
+export const facesRiver = (street: SceneStreet) =>
+  (street as SceneStreet & { facing?: string }).facing === 'pier';
+
+/** Two sides whose normals agree this well run along one line. */
+const SAME_WAY = 0.9;
 
 const isNear = (a: PlanPoint, b: PlanPoint) =>
   Math.hypot(a[0] - b[0], a[1] - b[1]) < SAME_CORNER_METERS;
@@ -34,4 +40,105 @@ export const streetAxes = ({ left, right, normal }: SceneStreet) => {
       left[1] + along[1] * across + normal[1] * out,
     ],
   };
+};
+
+/** How far the view down a street runs on past its corner. */
+export const BEYOND = { reach: 105, capGap: 12 };
+
+/**
+ * How far a street is drawn past one end of this side of it. Where the next
+ * part of the block has a side on the same line, it stops there, so that one
+ * part never lays its road or houses over the other.
+ */
+export const streetReach = (
+  street: SceneStreet,
+  streets: SceneStreet[],
+  end: 'left' | 'right'
+): { meters: number; isOpen: boolean } => {
+  const { along, length } = streetAxes(street);
+  const way = end === 'right' ? 1 : -1;
+  const corner = street[end];
+  // A street that runs down to the river stops at the pier line.
+  const river = streets.find(
+    (other) =>
+      facesRiver(other) &&
+      (isNear(other.left, corner) || isNear(other.right, corner))
+  );
+  if (river && !facesRiver(street)) {
+    return { meters: river.width, isOpen: false };
+  }
+  const gaps = streets.flatMap((other) => {
+    if (
+      other === street ||
+      other.name !== street.name ||
+      dot(other.normal, street.normal) < SAME_WAY
+    ) {
+      return [];
+    }
+    const gap = Math.min(
+      ...[other.left, other.right].map(
+        (point) =>
+          way * dot([point[0] - corner[0], point[1] - corner[1]], along)
+      )
+    );
+    return gap > -length / 2 ? [Math.max(0, gap)] : [];
+  });
+  return gaps.length > 0
+    ? { meters: Math.min(...gaps), isOpen: false }
+    : {
+        meters:
+          crossingWidth(street, streets, end) + BEYOND.reach + BEYOND.capGap,
+        isOpen: true,
+      };
+};
+
+/**
+ * The open ground of one side of a street, from the lots to the far building
+ * line, as far as it is drawn. `inset` takes something off both building lines,
+ * since neither the lines nor the outlines are exact.
+ */
+export const corridorOf = (
+  street: SceneStreet,
+  streets: SceneStreet[],
+  inset = 0
+): PlanPoint[] => {
+  const { length, at } = streetAxes(street);
+  const from = -streetReach(street, streets, 'left').meters;
+  const to = length + streetReach(street, streets, 'right').meters;
+  const far = street.width - inset;
+  return [at(from, inset), at(to, inset), at(to, far), at(from, far)];
+};
+
+const signedArea = (ring: PlanPoint[]) =>
+  ring.reduce((sum, [x, z], index) => {
+    const [px, pz] = ring.at(index - 1)!;
+    return sum + px * z - x * pz;
+  }, 0) / 2;
+
+/** The area of a ring that lies inside a convex outline, in square metres. */
+export const overlapArea = (ring: PlanPoint[], outline: PlanPoint[]) => {
+  const turn = Math.sign(signedArea(outline));
+  let cut = ring.slice(1);
+  for (const [index, end] of outline.entries()) {
+    const start = outline.at(index - 1)!;
+    const side = ([x, z]: PlanPoint) =>
+      turn *
+      ((end[0] - start[0]) * (z - start[1]) -
+        (end[1] - start[1]) * (x - start[0]));
+    cut = cut.flatMap((point, corner) => {
+      const before = cut.at(corner - 1)!;
+      const [a, b] = [side(before), side(point)];
+      const crossing: PlanPoint[] =
+        a >= 0 === b >= 0
+          ? []
+          : [
+              [
+                before[0] + ((point[0] - before[0]) * a) / (a - b),
+                before[1] + ((point[1] - before[1]) * a) / (a - b),
+              ],
+            ];
+      return b >= 0 ? [...crossing, point] : crossing;
+    });
+  }
+  return Math.abs(signedArea(cut));
 };

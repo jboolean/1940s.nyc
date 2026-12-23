@@ -2,6 +2,7 @@ import {
   EquirectangularReflectionMapping,
   Fog,
   HalfFloatType,
+  HemisphereLight,
   Vector3,
   DataUtils,
   type DataTexture,
@@ -25,8 +26,13 @@ export const WEATHER = {
   sunAzimuth: 247,
   sunColor: 0xffecd2,
   sunStrength: 5.4,
-  skyStrength: 1.5,
-  backgroundStrength: 1.15,
+  skyStrength: 0.9,
+  /**
+   * Light thrown back up by the street and the walls opposite. The sky picture
+   * is empty below the horizon, so without it shaded walls turn black and blue.
+   */
+  bounce: { sky: 0xdfe6ea, ground: 0xb0a596, strength: 1.7 },
+  backgroundStrength: 0.85,
   haze: { color: 0xc3ccd3, near: 45, far: 520 },
 };
 const SHADOW = { mapSize: 4096, reach: 170, bias: -0.0004, normalBias: 0.04 };
@@ -79,6 +85,9 @@ export const lightWorld = async (world: World) => {
   world.environmentIntensity = WEATHER.skyStrength;
   const { color, near, far } = WEATHER.haze;
   world.fog = new Fog(color, near, far);
+
+  const { sky: above, ground, strength } = WEATHER.bounce;
+  world.add(new HemisphereLight(above, ground, strength));
 
   const sun = new SunLight(WEATHER.sunColor, WEATHER.sunStrength);
   sun.position.copy(sunDirection);

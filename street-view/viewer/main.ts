@@ -3,7 +3,6 @@ import {
   Group,
   HalfFloatType,
   Mesh,
-  NeutralToneMapping,
   PCFShadowMap,
   PerspectiveCamera,
   Raycaster,
@@ -29,6 +28,7 @@ import { showPanel } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
 import { loadLettering } from './signs.ts';
 import { buildStreets } from './street.ts';
+import { setToneCurve } from './toneCurve.ts';
 
 const sceneFiles = import.meta.glob<{ default: Scene }>(
   '../data/block-*/scene.json'
@@ -71,7 +71,7 @@ const renderer = new WebGLRenderer({
 });
 renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
 const world = new World();
-renderer.toneMapping = NeutralToneMapping;
+setToneCurve(renderer);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = PCFShadowMap;
 await Promise.all([lightWorld(world), loadLettering()]);

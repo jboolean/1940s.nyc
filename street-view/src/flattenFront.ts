@@ -40,7 +40,7 @@ export const flattenFront = (
 };
 
 /** Pulls the area between four grid points into a rectangle. */
-const warp = (
+export const warp = (
   photo: GreyImage,
   gridCorners: Point[],
   width: number,

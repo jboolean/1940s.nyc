@@ -101,11 +101,14 @@ const once = (key: string, make: () => MeshStandardMaterial) => {
   return made.get(key)!;
 };
 
-export const roadWear = (width: number, isBlock: boolean) =>
-  once(`road-${width.toFixed(1)}-${isBlock}`, () => {
+/** Roads of one width are painted this many ways, so that none shows twice. */
+export const ROAD_KINDS = 4;
+
+export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
+  once(`road-${width.toFixed(1)}-${isBlock}-${kind}`, () => {
     const { context, random, finish, wrapped, blotch, crack } = painter(
       [STRETCH, width],
-      `road-${width.toFixed(1)}`
+      `road-${width.toFixed(1)}-${kind}`
     );
     // Darker where wheels run, paler dust between and towards the curbs.
     for (const track of [0.3, 0.42, 0.58, 0.7]) {
@@ -118,46 +121,46 @@ export const roadWear = (width: number, isBlock: boolean) =>
       context.fillRect(0, y - 0.7, STRETCH, 1.4);
     }
     if (!isBlock) {
-      for (let index = 0; index < 13; index += 1) {
+      // Old repairs, worn almost to the colour of the rest.
+      for (let index = 0; index < 8; index += 1) {
         const [x, y] = [random(0, STRETCH), random(0.3, width - 1.6)];
-        const [long, wide] = [random(0.7, 5), random(0.6, 1.9)];
-        const shade = random() > 0.35 ? '26,26,27' : '150,146,138';
-        const strength = random(0.16, 0.4);
-        const slants = Array.from({ length: 8 }, () => random(-0.07, 0.07));
+        const [long, wide] = [random(0.8, 3.5), random(0.6, 1.6)];
+        const shade = random() > 0.3 ? '30,30,31' : '140,137,130';
+        const strength = random(0.1, 0.24);
+        const slants = Array.from({ length: 8 }, () => random(-0.16, 0.16));
         wrapped(() => {
+          context.filter = 'blur(2px)';
           context.fillStyle = `rgba(${shade},${strength})`;
           context.beginPath();
           context.moveTo(x + slants[0]!, y + slants[1]!);
-          context.lineTo(x + long + slants[2]!, y + slants[3]!);
+          context.lineTo(x + long / 2, y + slants[2]!);
+          context.lineTo(x + long + slants[3]!, y + slants[3]!);
           context.lineTo(x + long + slants[4]!, y + wide + slants[5]!);
           context.lineTo(x + slants[6]!, y + wide + slants[7]!);
           context.closePath();
           context.fill();
-          context.strokeStyle = 'rgba(14,13,13,0.55)';
-          context.lineWidth = 0.045;
-          context.stroke();
+          context.filter = 'none';
         });
       }
-      // Tar run into the long joints and the cracks across.
-      crack(0, width * 0.5, 0, STRETCH, 0.05, 'rgba(12,12,12,0.7)');
-      for (let index = 0; index < 9; index += 1) {
+      // A few fine cracks, most of them across the road.
+      for (let index = 0; index < 4; index += 1) {
         crack(
           random(0, STRETCH),
-          random(0, width * 0.4),
-          Math.PI / 2 + random(-0.4, 0.4),
-          random(2, width * 0.8),
-          random(0.02, 0.06),
-          'rgba(14,13,13,0.7)'
+          random(0, width * 0.5),
+          Math.PI / 2 + random(-0.6, 0.6),
+          random(1.5, width * 0.5),
+          random(0.008, 0.018),
+          'rgba(20,19,18,0.45)'
         );
       }
-      for (let index = 0; index < 34; index += 1) {
+      for (let index = 0; index < 7; index += 1) {
         crack(
           random(0, STRETCH),
           random(0.2, width - 0.2),
-          random(0, Math.PI * 2),
-          random(0.5, 2.6),
-          0.012,
-          'rgba(15,14,13,0.6)'
+          random(-0.3, 0.3),
+          random(0.4, 2),
+          0.008,
+          'rgba(20,19,18,0.28)'
         );
       }
     }
@@ -259,4 +262,50 @@ export const sidewalkWear = (width: number) =>
     context.fillStyle = fade;
     context.fillRect(0, 0, STRETCH, 0.7);
     return finish();
+  });
+
+/** A cast-iron cover: a plain rim round a chequer of raised studs. */
+export const manholeCover = () =>
+  once('manhole', () => {
+    const SIZE = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = SIZE;
+    const context = canvas.getContext('2d')!;
+    const disc = (radius: number, color: string) => {
+      context.fillStyle = color;
+      context.beginPath();
+      context.arc(SIZE / 2, SIZE / 2, radius, 0, Math.PI * 2);
+      context.fill();
+    };
+    disc(128, '#4a4743');
+    disc(122, '#706b63');
+    disc(108, '#33312e');
+    disc(102, '#4f4b46');
+    context.save();
+    context.beginPath();
+    context.arc(SIZE / 2, SIZE / 2, 92, 0, Math.PI * 2);
+    context.clip();
+    for (let y = 30; y < 230; y += 18) {
+      for (let x = 30; x < 230; x += 18) {
+        context.fillStyle = '#2d2b29';
+        context.fillRect(x + 2, y + 2, 12, 12);
+        context.fillStyle = '#76716a';
+        context.fillRect(x, y, 11, 11);
+      }
+    }
+    context.restore();
+    disc(30, '#33312e');
+    disc(26, '#5e5952');
+    const map = new CanvasTexture(canvas);
+    map.colorSpace = SRGBColorSpace;
+    map.anisotropy = ANISOTROPY;
+    return new MeshStandardMaterial({
+      map,
+      transparent: true,
+      roughness: 0.6,
+      metalness: 0.35,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+    });
   });

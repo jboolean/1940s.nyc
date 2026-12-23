@@ -9,6 +9,8 @@ import type { Front } from './buildings.ts';
 import type { StreetItem } from './frontMarks.ts';
 import type { PlanPoint } from './planMath.ts';
 import { directionOf, dot } from './planMath.ts';
+import { seeded } from './seed.ts';
+import { FENCE, stoopOf } from './stoop.ts';
 import { streetAxes } from './streetPlan.ts';
 import type { SceneBuilding, SceneItem, SceneStreet } from './scene.ts';
 
@@ -22,6 +24,7 @@ export const FIXED = [
   'manhole',
   'grate',
   'gas-pump',
+  'ash-can',
 ] as const;
 const VEHICLES = ['car', 'taxi', 'truck', 'bus'] as const;
 
@@ -34,6 +37,11 @@ const SAME_THING_SHARE = 0.12;
 const MAX_PARKED = 4;
 const CURB_SNAP_METERS = 4;
 const FROM_CURB = { fixed: -0.45, vehicle: 1.15 };
+/** Pumps and ash cans stand by the building, this far out from its line. */
+const BY_WALL: Partial<Record<StreetItem['type'], number>> = {
+  'gas-pump': 0.75,
+  'ash-can': 0.4,
+};
 const FRAME_EDGE = 25;
 
 /** Where a point on the ground lies, from its place in the photo. */
@@ -123,7 +131,9 @@ const toCurb = (
   at: PlanPoint,
   streets: SceneStreet[],
   /** How far into the road, from the curb. */
-  offset: number
+  offset: number,
+  /** Set for what stands by the building instead: how far out from it. */
+  fromWall?: number
 ) => {
   const options = streets.flatMap(
     ({ name, left, right, normal, width, sidewalk }) => {
@@ -133,10 +143,17 @@ const toCurb = (
       const [across, out] = [dot(from, along), dot(from, normal)];
       if (across < -8 || across > size + 8) return [];
       return [
-        { curb: sidewalk, wanted: sidewalk + offset, side: 'near' as const },
+        {
+          curb: sidewalk,
+          wanted: fromWall ?? sidewalk + offset,
+          side: 'near' as const,
+        },
         {
           curb: width - sidewalk,
-          wanted: width - sidewalk - offset,
+          wanted:
+            fromWall === undefined
+              ? width - sidewalk - offset
+              : width - fromWall,
           side: 'far' as const,
         },
       ].map(({ curb, wanted, side }) => ({
@@ -172,7 +189,12 @@ export const placeItems = (
     const onGround = type === 'manhole' || type === 'grate';
     const curb = onGround
       ? null
-      : toCurb(at, streets, isVehicle ? FROM_CURB.vehicle : FROM_CURB.fixed);
+      : toCurb(
+          at,
+          streets,
+          isVehicle ? FROM_CURB.vehicle : FROM_CURB.fixed,
+          BY_WALL[type]
+        );
     if (!onGround && (!curb || curb.miss > CURB_SNAP_METERS)) continue;
     const spot = curb?.at ?? at;
     const apart = isVehicle
@@ -206,8 +228,132 @@ export const placeItems = (
 };
 
 const LAMP = { spacing: 38, apart: 24, fromDoor: 1.6, nudge: 1.5 };
+/** Nothing on the sidewalk stands closer to a wall than this. */
+const CLEAR_OF_WALL = 0.3;
+/** How far a moved thing may go to get out of a wall. */
+const MOVES = [0.5, 1, 1.5, 2, 2.5];
+/** A corner post stands this far inside both curbs. */
+const CORNER_IN = 0.9;
+/** A lamp this near a corner carries the street names itself. */
+const SIGNS_ON_LAMP = 6;
+/** The share of house fronts with ash cans out. */
+const CAN_SHARE = 0.2;
 
-/** Fills in street lamps where no photo shows the curb, clear of doors. */
+const apartFrom = (a: PlanPoint, b: PlanPoint) =>
+  Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+const isWithin = ([x, y]: PlanPoint, ring: PlanPoint[]) => {
+  let inside = false;
+  ring.forEach(([ax, ay], index) => {
+    const [bx, by] = ring[(index + 1) % ring.length]!;
+    if (ay > y !== by > y && x < ax + ((y - ay) / (by - ay)) * (bx - ax)) {
+      inside = !inside;
+    }
+  });
+  return inside;
+};
+
+/** Moves a thing that stands in a wall, or gives null if there is no room. */
+const outOfWalls = (at: PlanPoint, rings: PlanPoint[][]): PlanPoint | null => {
+  const around: PlanPoint[] = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ];
+  const isClear = (spot: PlanPoint) =>
+    !rings.some((ring) =>
+      [[0, 0] as PlanPoint, ...around].some(([x, y]) =>
+        isWithin(
+          [spot[0] + x * CLEAR_OF_WALL, spot[1] + y * CLEAR_OF_WALL],
+          ring
+        )
+      )
+    );
+  if (isClear(at)) return at;
+  for (const far of MOVES) {
+    for (const [x, y] of around) {
+      const spot: PlanPoint = [at[0] + x * far, at[1] + y * far];
+      if (isClear(spot)) return spot;
+    }
+  }
+  return null;
+};
+
+/** Street name posts, a mailbox and fire alarm boxes at the block's corners. */
+const addCorners = (items: SceneItem[], streets: SceneStreet[]) => {
+  let corners = 0;
+  for (const street of streets) {
+    // The street that ends where this one starts meets it in a corner.
+    const other = streets.find(
+      (next) => apartFrom(next.right, street.left) < 2.5
+    );
+    if (!other) continue;
+    const { at, along } = streetAxes(street);
+    const out = street.sidewalk - CORNER_IN;
+    const spot = at(CORNER_IN - other.sidewalk, out);
+    const what = `corner: ${street.name} | ${other.name}`;
+    const stand = { along, side: 'near' as const, lots: [] };
+    const lamp = items.find(
+      (item) => item.type === 'lamp' && apartFrom(item.at, spot) < SIGNS_ON_LAMP
+    );
+    if (lamp) lamp.what = what;
+    else items.push({ type: 'street-sign', what, at: spot, ...stand });
+    const extra = ['mailbox', 'fire alarm box', null, 'fire alarm box'][
+      corners % 4
+    ];
+    if (extra) {
+      items.push({ type: 'other', what: extra, at: at(2.5, out), ...stand });
+    }
+    corners += 1;
+  }
+};
+
+/** Ash cans before some of the houses, by the areaway rail. */
+const addAshCans = (items: SceneItem[], buildings: SceneBuilding[]) => {
+  for (const { fronts, look } of buildings) {
+    for (const front of fronts) {
+      const { layout } = front.photo ?? front;
+      const isShop = layout.groundFloor.some(
+        ({ kind }) => kind === 'show-window' || kind === 'garage-door'
+      );
+      const seed = `cans-${front.id}`;
+      if (!front.street || isShop || seeded(seed) > CAN_SHARE) continue;
+      const stoop = stoopOf(layout);
+      const taken = [
+        ...layout.groundFloor
+          .filter(({ kind }) => kind.endsWith('door'))
+          .map(({ box: [left, , right] }) => [left, right] as const),
+        ...(stoop ? [[stoop.left, stoop.right] as const] : []),
+      ];
+      const width = apartFrom(front.left, front.right);
+      const across = [0.6, width - 1, width / 2].find((x) =>
+        taken.every(([left, right]) => x + 0.9 < left || x - 0.5 > right)
+      );
+      if (across === undefined) continue;
+      const along = directionOf(front);
+      const out = look.fence || stoop ? FENCE.out + 0.35 : 0.4;
+      items.push({
+        type: 'ash-can',
+        what: 'by the areaway',
+        at: [0, 1].map(
+          (axis) =>
+            front.left[axis]! +
+            along[axis]! * across +
+            front.normal[axis]! * out
+        ) as PlanPoint,
+        along,
+        side: 'near',
+        lots: [],
+      });
+    }
+  }
+};
+
+/**
+ * Fills in street lamps where no photo shows the curb, clear of doors, then
+ * the other things that every block had.
+ */
 export const addLamps = (
   items: SceneItem[],
   streets: SceneStreet[],
@@ -285,5 +431,13 @@ export const addLamps = (
       }
     }
   }
-  return all;
+  addCorners(all, streets);
+  addAshCans(all, buildings);
+  const rings = buildings.flatMap((building) => building.rings);
+  return all.flatMap((item) => {
+    // Covers and drains lie flat, so a wall does not crowd them.
+    if (item.type === 'manhole' || item.type === 'grate') return [item];
+    const at = outOfWalls(item.at, rings);
+    return at ? [{ ...item, at }] : [];
+  });
 };

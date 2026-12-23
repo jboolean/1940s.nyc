@@ -112,7 +112,7 @@ export const outline = <T extends Path>(
 };
 
 /** A window with its sill, head, sash, glass and shade. */
-export const addWindow = (
+const addWindow = (
   pieces: Pieces,
   opening: Opening,
   look: Look,
@@ -210,12 +210,26 @@ export const addWindow = (
       box([left, end, back - 0.06], [right, top, back - GLASS_BACK])
     );
   }
+  addRoom(pieces, '#1a1917', opening, -REVEAL - 0.02, -ROOM_DEPTH);
+};
+
+/** A closed box behind the glass, so that no wall shows from inside. */
+const addRoom = (
+  pieces: Pieces,
+  color: string,
+  { left, right, bottom, top }: Opening,
+  front: number,
+  back: number
+) =>
   pieces.add(
     'dark',
-    '#1a1917',
-    box([left, bottom, -ROOM_DEPTH], [right, top, -ROOM_DEPTH + 0.02])
+    color,
+    box([left, bottom, back], [right, top, back + 0.02]),
+    box([left, bottom, back], [left + 0.02, top, front]),
+    box([right - 0.02, bottom, back], [right, top, front]),
+    box([left, top - 0.02, back], [right, top, front]),
+    box([left, bottom, back], [right, bottom + 0.02, front])
   );
-};
 
 /** A flat shape given thickness, from the wall outwards. */
 const slab = (shape: Shape, out: number) => {
@@ -321,12 +335,23 @@ const addDoor = (pieces: Pieces, opening: Opening, look: Look) => {
   );
 };
 
+const SHOP = {
+  glass: '#262b2e',
+  room: '#211f1d',
+  curtain: '#8a8273',
+  card: '#a39b86',
+  goods: ['#3a342d', '#4b443a', '#544a3e', '#5f594e', '#3f4142', '#4a3a31'],
+};
+const pick = <T>(choices: T[], share: number) =>
+  choices[Math.min(choices.length - 1, Math.floor(share * choices.length))]!;
+
 const addShopWindow = (
   pieces: Pieces,
-  { left, right, bottom, top }: Opening,
+  opening: Opening,
   look: Look,
   random: () => number
 ) => {
+  const { left, right, bottom, top } = opening;
   const { colors } = look;
   const back = -0.12;
   pieces.add(
@@ -338,25 +363,59 @@ const addShopWindow = (
     box([left, bottom, back - 0.03], [right, bottom + 0.07, back + 0.09]),
     box([left, top - 0.62, back - 0.02], [right, top - 0.57, back + 0.05])
   );
+  // Two panes, so that little of the shop shows by day.
   pieces.add(
     'glass',
-    '#30363a',
-    box([left, bottom, back], [right, top, back + 0.012])
+    SHOP.glass,
+    box([left, bottom, back], [right, top, back + 0.012]),
+    box([left, bottom, back - 0.02], [right, top, back - 0.012])
   );
-  pieces.add(
-    'cloth',
-    '#6d6455',
-    box([left, bottom, -0.95], [right, bottom + 0.05, back - 0.03]),
-    box([left, bottom, -1], [right, top, -0.95])
-  );
-  const goods = ['#8a7a5e', '#5d5a55', '#7a4a3a', '#a69a80', '#44505a'];
-  for (let x = left + 0.18; x < right - 0.3; x += 0.24 + random() * 0.3) {
-    const [wide, tall] = [0.14 + random() * 0.18, 0.12 + random() * 0.5];
-    const z = -0.3 - random() * 0.45;
+  addRoom(pieces, SHOP.room, opening, back - 0.03, -1);
+  const width = right - left;
+  if (random() < 0.3) {
+    // A curtain on a rod, as in a restaurant or an office.
     pieces.add(
       'cloth',
-      goods[Math.floor(random() * goods.length)]!,
-      box([x, bottom + 0.05, z], [x + wide, bottom + 0.05 + tall, z + wide])
+      SHOP.curtain,
+      box(
+        [left + 0.06, bottom + 0.05, -0.24],
+        [right - 0.06, bottom + (top - bottom) * 0.42, -0.22]
+      )
+    );
+    return;
+  }
+  // Goods stand close together on two steps, dim behind the glass.
+  for (const [level, z] of [
+    [0.05, -0.38],
+    [0.3, -0.62],
+  ] as const) {
+    pieces.add(
+      'cloth',
+      SHOP.goods[0]!,
+      box([left, bottom, z - 0.24], [right, bottom + level, z])
+    );
+    for (let x = left + 0.1; x < right - 0.2;) {
+      const wide = 0.07 + random() * 0.13;
+      pieces.add(
+        'cloth',
+        pick(SHOP.goods, random()),
+        box(
+          [x, bottom + level, z - 0.16],
+          [x + wide, bottom + level + 0.08 + random() * 0.2, z - 0.05]
+        )
+      );
+      x += wide + 0.02 + random() * 0.06;
+    }
+  }
+  if (width > 1.4 && random() < 0.4) {
+    const x = left + width * (0.2 + random() * 0.45);
+    pieces.add(
+      'cloth',
+      SHOP.card,
+      box(
+        [x, bottom + 0.85, back - 0.04],
+        [x + 0.42, bottom + 1.15, back - 0.03]
+      )
     );
   }
 };
@@ -424,7 +483,7 @@ const addCornice = (pieces: Pieces, layout: FrontLayout, look: Look) => {
 };
 
 /** Iron platforms with rails, and the stairs between them. */
-export const addFireEscape = (
+const addFireEscape = (
   pieces: Pieces,
   { left, right, levels, flights }: FireEscape,
   color: string

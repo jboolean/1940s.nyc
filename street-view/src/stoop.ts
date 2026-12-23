@@ -66,19 +66,23 @@ export const shadowOnWall = (
   return [across + (x - across) * reach, eyeHeight + (y - eyeHeight) * reach];
 };
 
+/** The real steps may be this much larger than the ones built. */
+const UNSURE_METERS = 0.3;
+
 /**
  * The parts of the wall that the camera could not see for the stoop, as
  * polygons in metres across and up.
  */
 export const hiddenByStoop = (stoop: Stoop, pose: FrontPose): Point[][] => {
   const { left, right, rise, out } = stoop;
+  const far = out + UNSURE_METERS;
   const side = (x: number): [number, number, number][] => [
     [x, 0, 0],
-    [x, rise + RAIL_METERS, 0],
-    [x, 1.15, out],
-    [x, 0, out],
+    [x, rise + RAIL_METERS + UNSURE_METERS, 0],
+    [x, 1.15 + UNSURE_METERS, far],
+    [x, 0, far],
   ];
-  const [a, b] = [side(left - 0.1), side(right + 0.1)];
+  const [a, b] = [side(left - UNSURE_METERS), side(right + UNSURE_METERS)];
   return [a, b, [a[1]!, b[1]!, b[2]!, a[2]!], [a[2]!, b[2]!, b[3]!, a[3]!]].map(
     (face) => face.map((point) => shadowOnWall(pose, point))
   );

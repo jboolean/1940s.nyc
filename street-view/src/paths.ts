@@ -95,5 +95,9 @@ export const compareImageFile = (block: number, lot: number) =>
 /** Views that a person chose. The others follow from the streets. */
 export const viewsFile = path.join(PROJECT_DIR, 'data', 'views.json');
 
+/** Set STREET_VIEW_VIEWS to keep the pictures of parallel jobs apart. */
 export const viewImageFile = (name: string) =>
-  path.join(STORE_DIR, 'views', `${name}.png`);
+  path.join(
+    process.env.STREET_VIEW_VIEWS ?? path.join(STORE_DIR, 'views'),
+    `${name}.png`
+  );

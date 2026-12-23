@@ -14,7 +14,8 @@ export const openViewer = async (width: number, height: number) => {
   const server = await createServer({
     configFile: new URL('../vite.config.ts', import.meta.url).pathname,
     // Another port than `npm start`, so that both can run.
-    server: { port: 5941, strictPort: false },
+    // A file saved meanwhile must not reload the page under a picture.
+    server: { port: 5941, strictPort: false, hmr: false, watch: null },
     logLevel: 'error',
   });
   await server.listen();

@@ -1,6 +1,4 @@
-import type { FrontPose, Point } from './camera.ts';
 import type { FrontLayout } from './frontLayout.ts';
-import { shadowOnWall } from './stoop.ts';
 
 /** Platforms are this deep, with a rail this high. */
 export const PLATFORM = { depth: 0.95, rail: 0.9 };
@@ -54,41 +52,4 @@ export const fireEscapeOf = (layout: FrontLayout): FireEscape | null => {
     return { from, to: from + (leansLeft ? -reach : reach), top, bottom };
   });
   return { ...ends, levels, flights };
-};
-
-/** The parts of the wall that the camera saw only through the ironwork. */
-export const hiddenByFireEscape = (
-  { left, right, levels, flights }: FireEscape,
-  pose: FrontPose
-): Point[][] => {
-  const cast = (points: [number, number, number][]) =>
-    points.map((point) => shadowOnWall(pose, point));
-  const { depth, rail } = PLATFORM;
-  return [
-    ...levels.flatMap((level) => {
-      const [low, high] = [level - 0.08, level + rail + 0.05];
-      return [
-        cast([
-          [left, low, depth],
-          [right, low, depth],
-          [right, high, depth],
-          [left, high, depth],
-        ]),
-        cast([
-          [left, level, 0],
-          [right, level, 0],
-          [right, level, depth],
-          [left, level, depth],
-        ]),
-      ];
-    }),
-    ...flights.map(({ from, to, top, bottom }) =>
-      cast([
-        [from, top - 0.1, STAIRS.far],
-        [from, top + rail, STAIRS.far],
-        [to, bottom + rail, STAIRS.far],
-        [to, bottom - 0.1, STAIRS.far],
-      ])
-    ),
-  ];
 };

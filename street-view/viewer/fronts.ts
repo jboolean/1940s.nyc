@@ -2,7 +2,6 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   Group,
-  MathUtils,
   Matrix4,
   Mesh,
   Path,
@@ -14,19 +13,11 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { projectToPhoto, type Point } from '../src/camera.ts';
-import { fireEscapeOf } from '../src/fireEscape.ts';
 import type { FrontLayout } from '../src/frontLayout.ts';
 import type { PlanPoint } from '../src/planMath.ts';
 import type { Look, SceneFront } from '../src/scene.ts';
 import { stoopOf, type Stoop } from '../src/stoop.ts';
-import {
-  addFireEscape,
-  addWindow,
-  facade,
-  openingsOf,
-  outline,
-  type Opening,
-} from './facade.ts';
+import { facade, openingsOf, outline } from './facade.ts';
 import { litPhoto } from './litPhoto.ts';
 import { box, Pieces } from './pieces.ts';
 import { addFence, addRails, addStoop, stoopSteps } from './stoops.ts';
@@ -39,7 +30,6 @@ const RECESS = {
   'garage-door': 0.15,
   'show-window': 0.14,
 };
-const DRAWN_REVEAL = 0.2;
 const CURVE_STEPS = 8;
 const CORNICE_DEPTH = 0.45;
 const ANISOTROPY = 12;
@@ -97,9 +87,9 @@ const quad = (corners: [Corner, Corner, Corner, Corner]) => {
 
 /**
  * The wall wearing its photo. The windows and doors are set back and wear the
- * photo too, unless they are to be drawn.
+ * photo too.
  */
-const skin = (layout: FrontLayout, look: Look, drawsWindows: boolean) => {
+const skin = (layout: FrontLayout, look: Look) => {
   const [, , width, height] = layout.wall;
   const wall = new Shape()
     .moveTo(0, 0)
@@ -111,13 +101,10 @@ const skin = (layout: FrontLayout, look: Look, drawsWindows: boolean) => {
   const panes: BufferGeometry[] = [];
   const u = (x: number) => x / width;
   const v = (y: number) => y / height;
-  const drawn: Opening[] = [];
   for (const opening of openingsOf(layout, look)) {
     const { left, right, bottom, top, kind } = opening;
-    const isDrawn = drawsWindows && kind.endsWith('window');
-    const depth = isDrawn ? DRAWN_REVEAL : RECESS[kind];
-    const flat = isDrawn ? opening : { ...opening, arch: 0 };
-    wall.holes.push(outline(new Path(), flat));
+    const depth = RECESS[kind];
+    wall.holes.push(outline(new Path(), { ...opening, arch: 0 }));
     const at = (x: number, y: number, z: number): Corner => [
       x,
       y,
@@ -125,17 +112,14 @@ const skin = (layout: FrontLayout, look: Look, drawsWindows: boolean) => {
       u(x),
       v(y),
     ];
-    if (isDrawn) drawn.push(opening);
-    else {
-      panes.push(
-        quad([
-          at(left, bottom, -depth),
-          at(right, bottom, -depth),
-          at(right, top, -depth),
-          at(left, top, -depth),
-        ])
-      );
-    }
+    panes.push(
+      quad([
+        at(left, bottom, -depth),
+        at(right, bottom, -depth),
+        at(right, top, -depth),
+        at(left, top, -depth),
+      ])
+    );
     // The reveals repeat the wall just outside the opening.
     const OUT = 0.05;
     const reveal = (
@@ -183,7 +167,6 @@ const skin = (layout: FrontLayout, look: Look, drawsWindows: boolean) => {
   return {
     walls: joined(walls),
     panes: panes.length > 0 ? joined(panes) : null,
-    drawn,
   };
 };
 
@@ -235,23 +218,20 @@ const photographedSteps = (
   return { seen: only(seen), unseen: only(unseen) };
 };
 
-const wearPhoto = (front: SceneFront, look: Look, seed: number) => {
-  const { layout, stoop: seenStoop, isSoft } = front.photo!;
+const wearPhoto = (front: SceneFront, look: Look) => {
+  const { layout, stoop: seenStoop } = front.photo!;
   const [, , width, height] = layout.wall;
   const group = new Group();
-  const { walls, panes, drawn } = skin(layout, look, isSoft);
+  const { walls, panes } = skin(layout, look);
   const photo = loadTexture(front.id, 'photo');
   group.add(
     new Mesh(walls, litPhoto(photo, { material: look.material, width, height }))
   );
   if (panes) group.add(new Mesh(panes, litPhoto(photo)));
 
+  // A fire escape stays as the photo shows it, flat on the wall. Taken off
+  // the wall to be built in 3D, it left stains and torn windows behind.
   const pieces = new Pieces();
-  let turn = seed;
-  const random = () => MathUtils.seededRandom((turn += 1));
-  drawn.forEach((opening) => addWindow(pieces, opening, look, random));
-  const fireEscape = fireEscapeOf(layout);
-  if (fireEscape) addFireEscape(pieces, fireEscape, look.colors.iron);
   const trim = look.colors.trim;
   if (layout.cornice) {
     const bottom = height - layout.cornice[1];
@@ -298,7 +278,7 @@ export const buildFront = (front: SceneFront, look: Look, seed: number) => {
       if (!built.has(version)) {
         const group =
           version === 'photo'
-            ? wearPhoto(front, look, seed)
+            ? wearPhoto(front, look)
             : facade(front.layout, look, seed, front.street === null);
         built.set(version, group);
         holder.add(group);

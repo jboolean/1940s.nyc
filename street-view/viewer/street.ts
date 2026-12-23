@@ -1,8 +1,8 @@
 import {
   BoxGeometry,
   BufferGeometry,
+  CircleGeometry,
   Color,
-  CylinderGeometry,
   ExtrudeGeometry,
   Group,
   Mesh,
@@ -16,9 +16,15 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { dot, inside, type PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneStreet } from '../src/scene.ts';
-import { crossingWidth, streetAxes } from '../src/streetPlan.ts';
+import { crossingWidth, streetAxes, streetReach } from '../src/streetPlan.ts';
 import { frontMatrix } from './fronts.ts';
-import { roadWear, sidewalkWear, STRETCH } from './ground.ts';
+import {
+  manholeCover,
+  ROAD_KINDS,
+  roadWear,
+  sidewalkWear,
+  STRETCH,
+} from './ground.ts';
 import { surface } from './materials.ts';
 import { buildItem, VEHICLES } from './props.ts';
 
@@ -29,8 +35,8 @@ const CURB_WIDTH = 0.17;
 const CORNER_RADIUS = 2.6;
 const GROUND_METERS = 600;
 const OVERRUN = 60;
-/** The road and sidewalks run on this far beyond the block's corners. */
-const BEYOND = 118;
+/** The paving runs on a little past the houses that close a street. */
+const BEYOND_PAVING = 8;
 const SAMPLE = 6;
 /** Fronts stand a little behind the street line; the paving runs up to them. */
 const TO_WALL = 1.3;
@@ -55,9 +61,14 @@ const flags = surface('flagstone', {
 });
 const granite = surface('stone', { color: new Color('#9a968e'), relief: 0.8 });
 const roads = {
-  asphalt: surface('asphalt', { color: new Color('#5d5b58'), relief: 1.1 }),
+  // The asphalt picture has one long crack, which repeated every 3 m. A plain
+  // grain is used, and the wear is painted over it.
+  asphalt: surface('stucco', { color: new Color('#53514e'), relief: 2 }),
   block: surface('block', { color: new Color('#6a665f'), relief: 1.4 }),
 };
+
+// Its own shine made a white sheet of the road against the low sun.
+roads.asphalt.roughnessMap = null;
 
 const toShape = (points: PlanPoint[]) =>
   points.map(([x, z]) => new Vector2(x, -z));
@@ -137,8 +148,11 @@ const wearOn = (
   return mesh;
 };
 
-const railway = (street: SceneStreet) => {
+const railway = (street: SceneStreet, streets: SceneStreet[]) => {
   const { half, underside, girder, bay, column, tie } = RAILWAY;
+  const crossings = (['left', 'right'] as const).map((end) =>
+    crossingWidth(street, streets, end)
+  );
   const size = Math.hypot(
     street.right[0] - street.left[0],
     street.right[1] - street.left[1]
@@ -174,7 +188,13 @@ const railway = (street: SceneStreet) => {
     add(from, to, top + 1, top + 1.05, z + side * 0.9, z + side * 0.94);
     add(from, to, top + 0.15, top + 0.2, z, z + side * 0.95);
   }
+  /** Columns stand back from a crossing, so that none is in its road. */
+  const inCrossing = (x: number) =>
+    (x > -crossings[0]! + 2 && x < -2) ||
+    (x > size + 2 && x < size + crossings[1]! - 2);
   for (let x = from; x <= to; x += bay) {
+    add(x - 0.15, x + 0.15, underside, top, middle - half, middle + half);
+    if (inCrossing(x)) continue;
     for (const side of [-1, 1]) {
       const z = middle + side * half;
       add(x - column / 2, x + column / 2, -CURB, underside, z - 0.03, z + 0.03);
@@ -196,7 +216,6 @@ const railway = (street: SceneStreet) => {
       );
       add(x - 0.4, x + 0.4, -CURB, 0.35, z - 0.35, z + 0.35);
     }
-    add(x - 0.15, x + 0.15, underside, top, middle - half, middle + half);
   }
   for (const track of [-2.1, 2.1]) {
     for (const rail of [-0.72, 0.72]) {
@@ -247,16 +266,13 @@ const manholes = (street: SceneStreet) => {
   for (let x = 14; x < length; x += 41) {
     const [px, pz] = at(x, street.width / 2 + 0.8);
     covers.push(
-      new CylinderGeometry(0.38, 0.38, 0.02, 24).translate(
-        px,
-        -CURB + 0.004,
-        pz
-      ),
-      new CylinderGeometry(0.3, 0.3, 0.02, 24).translate(px, -CURB + 0.009, pz)
+      new CircleGeometry(0.36, 32)
+        .rotateX(-Math.PI / 2)
+        .translate(px, -CURB + 0.006, pz)
     );
   }
   if (covers.length === 0) return [];
-  const mesh = new Mesh(mergeGeometries(covers), iron);
+  const mesh = new Mesh(mergeGeometries(covers), manholeCover());
   mesh.receiveShadow = true;
   return [mesh];
 };
@@ -323,19 +339,22 @@ export const buildStreets = ({
         other.name === street.name &&
         dot(other.normal, normal) < 0
     );
+    const [before, after] = (['left', 'right'] as const).map((end) => ({
+      crossing: crossingWidth(street, streets, end),
+      ...streetReach(street, streets, end),
+    }));
     const spans: [number, number][] = [
-      [
-        -crossingWidth(street, streets, 'left') - BEYOND,
-        -crossingWidth(street, streets, 'left'),
-      ],
+      before!.isOpen
+        ? [-before!.meters - BEYOND_PAVING, -before!.crossing]
+        : [0, 0],
       [0, length],
-      [
-        length + crossingWidth(street, streets, 'right'),
-        length + crossingWidth(street, streets, 'right') + BEYOND,
-      ],
+      after!.isOpen
+        ? [length + after!.crossing, length + after!.meters + BEYOND_PAVING]
+        : [0, 0],
     ];
     for (const [index, span] of spans.entries()) {
       const isBeside = index === 1;
+      if (span[0] === span[1]) continue;
       const isLined = (out: number) => {
         const [from, to] = span;
         for (let x = from + 2; x < to; x += SAMPLE) {
@@ -349,7 +368,11 @@ export const buildStreets = ({
           span,
           [sidewalk, width - sidewalk],
           -CURB + 0.003,
-          roadWear(width - 2 * sidewalk, isBlock)
+          roadWear(
+            width - 2 * sidewalk,
+            isBlock,
+            (streets.indexOf(street) + index) % ROAD_KINDS
+          )
         )
       );
       const sides = [
@@ -393,7 +416,7 @@ export const buildStreets = ({
       }
     }
     group.add(...manholes(street));
-    if (elevatedRailway) group.add(railway(street));
+    if (elevatedRailway) group.add(railway(street, streets));
   }
   for (const item of items) {
     if (!SHOW_VEHICLES && VEHICLES.includes(item.type)) continue;

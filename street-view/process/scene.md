@@ -20,7 +20,10 @@ Decide small period questions from the date and the evidence. Record the decisio
 | Elevated highway on West St by block 59 | none | absent from the West St photos of block 59 |
 | Trees | bare | January; bare in the photos of block 621, lots 16 and 42 |
 | Snow | none by default; dry streets | project owner; no snow was found in the photos of either block |
-| Light | light overcast | January; the photos already hold their own sun and shadows, and a second sun would contradict them |
+| Light | one low winter sun in the west-south-west, soft shadows, a broken cloud sky, warm light bounced from the ground | January; side walls in shade must still read as brick, as in an ordinary photograph |
+| Street widths | the atlas width, narrowed where the outlines on the two sides leave less | 1930 atlas; `src/check-scene.ts` |
+| Roads | dry asphalt with faint repairs and fine cracks, or stone block; cast-iron manhole covers flush with the road | tax photos 621-67 and 59-2 show the covers |
+| Where a street ends | a row of houses across it, and none invented on any road | so that no view runs out of city |
 
 ## Photo facts and building facts
 

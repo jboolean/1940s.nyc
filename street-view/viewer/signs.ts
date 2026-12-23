@@ -34,12 +34,12 @@ const FACES = {
 };
 /** Ink on dark and on light boards. */
 const INKS = {
-  dark: ['#e8dfc6', '#e6d9b0', '#d9b75c', '#eceae0'],
-  light: ['#23262b', '#6b231d', '#1f3350', '#26402f'],
+  dark: ['#d8cfb6', '#d2c5a0', '#c2a564', '#d6d2c4'],
+  light: ['#26282b', '#5a2f28', '#2f3a4a', '#2f3d33'],
 };
 const BOARDS = {
-  dark: ['#22282f', '#4a1f1a', '#1f3529', '#2a2624', '#1f2c44'],
-  light: ['#d8cfb8', '#cfc8b4', '#d9c98f'],
+  dark: ['#26292c', '#46302a', '#2b352c', '#2a2624', '#2b303a'],
+  light: ['#c9c0a9', '#bfb8a4', '#c4b78f'],
 };
 
 export const loadLettering = () =>

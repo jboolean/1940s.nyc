@@ -2,16 +2,16 @@
   "note": "Period colors, as sRGB in daylight. None has a cited source yet, so every entry is an assumption from the material's usual color, darkened by coal soot. A better source replaces an entry here, never in a building.",
   "walls": {
     "brick": [
-      "#6f4a3e",
-      "#7a4b3d",
-      "#654539",
-      "#80574a",
-      "#5c4640",
-      "#8a6350",
-      "#6d5145",
-      "#74433a",
-      "#59403a",
-      "#84604f"
+      "#7a5442",
+      "#80563f",
+      "#6e5042",
+      "#845c48",
+      "#6a4e44",
+      "#8a6a54",
+      "#76594a",
+      "#7b4f41",
+      "#66493d",
+      "#86654f"
     ],
     "brick-painted-light": ["#bdb5a2", "#b8b3a6", "#c2b89f"],
     "brick-painted-mid": ["#8a6a5c", "#8d8474", "#94826e", "#7f6f66"],
@@ -32,17 +32,17 @@
     "dark": ["#4d3a30", "#35443a"]
   },
   "storefront": [
-    "#3a4840",
-    "#4f3a35",
+    "#3d463c",
+    "#4f3d35",
     "#403d3a",
     "#5a4a3a",
-    "#3c444c",
-    "#2f3330"
+    "#46443f",
+    "#34362f"
   ],
-  "sign": ["#333c48", "#54332f", "#34423a", "#383532", "#8a7446", "#a39a86"],
+  "sign": ["#3b3d42", "#54332f", "#3b423b", "#383532", "#7d6d4a", "#a39a86"],
   "door": ["#3f2d23", "#4a382b", "#3a2c26"],
   "sash": ["#d5ceb8", "#3a4a3e", "#4a3a2e"],
-  "glass": ["#64635f"],
+  "glass": ["#6a6357"],
   "blind": ["#cbbf9f", "#b9b08f", "#8f9277"],
   "iron": ["#33312f"],
   "stone": ["#7d6f60", "#6e5d50", "#857a6b"]

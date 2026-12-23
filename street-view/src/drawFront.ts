@@ -23,8 +23,8 @@ const PIER_METERS = 0.18;
 
 /** Brightness that a surface has under an overcast sky, 0 to 255. */
 const GREY = {
-  wall: { dark: 70, mid: 104, light: 178 },
-  trim: { dark: 58, mid: 120, light: 182 },
+  wall: { dark: 80, mid: 108, light: 158 },
+  trim: { dark: 62, mid: 118, light: 168 },
   storefront: { dark: 44, mid: 86, light: 150 },
   glass: 46,
   shade: 168,
@@ -54,7 +54,12 @@ export const drawFront = async (
   layout: FrontLayout,
   building: Building,
   colors: FrontColors,
-  key: string
+  key: string,
+  /**
+   * A backing only fills the holes in a photo. It stays plain, because small
+   * drawn things stand out between photographed ones.
+   */
+  isBacking = false
 ): Promise<DrawnFront> => {
   const [, , widthMeters, heightMeters] = layout.wall;
   const width = Math.round(widthMeters * PIXELS_PER_METER);
@@ -75,7 +80,9 @@ export const drawFront = async (
     );
 
   const wall = wallGrey(building);
-  const trim = GREY.trim[building.trimLightness.value ?? 'mid'];
+  const trim = isBacking
+    ? wall
+    : GREY.trim[building.trimLightness.value ?? 'mid'];
   const shop = GREY.storefront[building.storefrontLightness.value ?? 'dark'];
   rect('wall', wall, layout.wall);
   if ((building.wallMaterial.value ?? 'brick') === 'brick') {
@@ -84,7 +91,8 @@ export const drawFront = async (
     );
   }
 
-  const sash = seeded(key, 'sash') < 0.6 ? GREY.sash + 60 : GREY.sash - 70;
+  const sash =
+    !isBacking && seeded(key, 'sash') < 0.6 ? GREY.sash + 60 : GREY.sash - 70;
   const panes = Number(building.windowPanes.value?.[0]) || 1;
   const window = (box: Box, id: string) => {
     const [left, top, right, bottom] = box;
@@ -115,7 +123,7 @@ export const drawFront = async (
       }
     }
     const drawn = seeded(key, id, 'shade') * 1.1 - 0.25;
-    if (drawn > 0) {
+    if (drawn > 0 && !isBacking) {
       const end = top + 0.06 + (bottom - top) * Math.min(drawn, 0.7);
       rect('blind', GREY.shade, [left + 0.08, top + 0.06, right - 0.08, end]);
       if (end > middle)
@@ -144,13 +152,14 @@ export const drawFront = async (
     if (kind === 'window' || kind === 'basement-window') {
       window(box, `ground-${index}`);
     } else if (kind === 'show-window') {
-      rect('storefront', shop + 26, box);
+      rect('storefront', isBacking ? GREY.glass : shop + 26, box);
       rect('glass', GREY.glass, [
         left + 0.06,
         top + 0.06,
         right - 0.06,
         bottom - 0.05,
       ]);
+      if (isBacking) continue;
       shade(
         [left + 0.06, bottom - 0.6, right - 0.06, bottom - 0.05],
         0.12,
@@ -167,7 +176,8 @@ export const drawFront = async (
       }
       shade([left, top, right, top + 0.25], 0.45);
     } else if (kind === 'door') {
-      rect('trim', trim, [left - 0.12, top - 0.15, right + 0.12, bottom]);
+      if (!isBacking)
+        rect('trim', trim, [left - 0.12, top - 0.15, right + 0.12, bottom]);
       rect('door', GREY.door, box);
       const glassBottom = top + (bottom - top) * 0.62;
       rect('glass', GREY.glass - 10, [

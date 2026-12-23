@@ -1,6 +1,42 @@
 {
   "photoFronts": [],
-  "sameBuilding": [],
+  "sameBuilding": [
+    {
+      "lots": [38, 39],
+      "photoLot": 38,
+      "why": "One light tenement of six window columns under one cornice, with one design across both lots. The footprint of lot 38 also runs behind the front of lot 39, so two fronts lay in one place."
+    }
+  ],
+  "openLots": [
+    {
+      "lot": 1,
+      "why": "The photo and the atlas show a filling station: the street corner is open, and a white one-storey building stands along the two party lines.",
+      "depth": 5,
+      "faces": [
+        [
+          [166, 623],
+          [526, 651],
+          [526, 791],
+          [166, 796]
+        ],
+        [
+          [526, 651],
+          [841, 632],
+          [841, 768],
+          [526, 791]
+        ]
+      ],
+      "obstacles": [
+        [180, 750, 200, 807],
+        [220, 745, 307, 803],
+        [335, 730, 380, 806],
+        [500, 521, 545, 814],
+        [493, 707, 657, 800],
+        [646, 730, 779, 804],
+        [745, 752, 915, 800]
+      ]
+    }
+  ],
   "houses": [
     {
       "lot": 19,

@@ -4,7 +4,14 @@ import { readJson } from './block.ts';
 import { cityDataFile } from './paths.ts';
 import { distanceBetween, polygonsOf, type Shape } from './plan.ts';
 import type { PlanPoint } from './planMath.ts';
-import { crossingWidth } from './streetPlan.ts';
+import {
+  BEYOND,
+  corridorOf,
+  crossingWidth,
+  facesRiver,
+  overlapArea,
+  streetReach,
+} from './streetPlan.ts';
 import type { SceneStreet } from './scene.ts';
 import { seeded } from './seed.ts';
 
@@ -66,10 +73,24 @@ export const inventRow = (
   });
 };
 
-/** The street that runs across the far end. */
-const CAP_GAP = 12;
-/** How far the view down a street runs on, and what closes it. */
-const BEYOND = { reach: 105, capDepth: 16, capHeights: [17, 26] };
+/** What closes the view at the far end of a street. */
+const CAP = { depth: 16, heights: [17, 26] };
+/** How far an outline may run over a building line before it is in the way. */
+const SLACK_METERS = 1;
+const SLACK_AREA = 2;
+
+/** Leaves out what would stand on a road or a sidewalk. */
+export const clearOfRoads = (
+  masses: Mass[],
+  streets: SceneStreet[]
+): Mass[] => {
+  const roads = streets.map((street) =>
+    corridorOf(street, streets, SLACK_METERS)
+  );
+  return masses.filter(({ ring }) =>
+    roads.every((road) => overlapArea(ring, road) <= SLACK_AREA)
+  );
+};
 
 /**
  * Plain rows on both sides of a street beyond its corners, and a row across
@@ -102,8 +123,11 @@ export const continueStreet = (
     ],
     height,
   });
-  const lots = Math.floor(BEYOND.reach / LOT_METERS);
-  return [-1, 1].flatMap((end) => {
+  const rowsAndCaps = [-1, 1].flatMap((end) => {
+    // The next part of the block carries the street on from here.
+    if (!streetReach(street, streets, end === 1 ? 'right' : 'left').isOpen) {
+      return [];
+    }
     const start = end === 1 ? size : 0;
     const crossing = crossingWidth(
       street,
@@ -112,24 +136,29 @@ export const continueStreet = (
     );
     const span = (from: number, to: number): [number, number] =>
       end === 1 ? [start + from, start + to] : [start - to, start - from];
-    const rows = [0, 1].flatMap((side) =>
-      Array.from({ length: lots }, (_, index) => {
-        const key = `${name}-${left[0].toFixed()}-${end}-${side}-${index}`;
-        const from = crossing + index * LOT_METERS;
-        const floors =
-          ROW_FLOORS.min +
-          Math.floor(seeded(key) * (ROW_FLOORS.max - ROW_FLOORS.min + 1));
-        return block(
-          key,
-          span(from, from + LOT_METERS),
-          side === 0
-            ? [-ROW_DEPTH_METERS, 0]
-            : [width, width + ROW_DEPTH_METERS],
-          floors * STOREY_METERS + 1.5
-        );
-      })
-    );
-    const [low, high] = BEYOND.capHeights as [number, number];
+    const rows = [0, 1].flatMap((side) => {
+      const isPier = side === 1 && facesRiver(street);
+      const lot = isPier ? PIER_SHED.width : LOT_METERS;
+      return Array.from(
+        { length: Math.floor(BEYOND.reach / lot) },
+        (_, index) => {
+          const key = `${name}-${left[0].toFixed()}-${end}-${side}-${index}`;
+          const from = crossing + index * lot;
+          const floors =
+            ROW_FLOORS.min +
+            Math.floor(seeded(key) * (ROW_FLOORS.max - ROW_FLOORS.min + 1));
+          return block(
+            key,
+            span(from, from + lot),
+            side === 0
+              ? [-ROW_DEPTH_METERS, 0]
+              : [width, width + ROW_DEPTH_METERS],
+            isPier ? PIER_SHED.height : floors * STOREY_METERS + 1.5
+          );
+        }
+      );
+    });
+    const [low, high] = CAP.heights as [number, number];
     const CAPS = 4;
     const reach = width + 2 * ROW_DEPTH_METERS;
     const caps = Array.from({ length: CAPS }, (_, index) => {
@@ -138,8 +167,8 @@ export const continueStreet = (
       return block(
         key,
         span(
-          crossing + BEYOND.reach + CAP_GAP,
-          crossing + BEYOND.reach + CAP_GAP + BEYOND.capDepth
+          crossing + BEYOND.reach + BEYOND.capGap,
+          crossing + BEYOND.reach + BEYOND.capGap + CAP.depth
         ),
         [from, from + reach / CAPS],
         low + seeded(key) * (high - low)
@@ -147,6 +176,7 @@ export const continueStreet = (
     });
     return [...rows, ...caps];
   });
+  return clearOfRoads(rowsAndCaps, streets);
 };
 
 /** Real outlines and heights across the street, with invented fronts. */

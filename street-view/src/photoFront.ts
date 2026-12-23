@@ -1,21 +1,32 @@
 import sharp from 'sharp';
 import { wallGrey, type DrawnFront } from './drawFront.ts';
-import { hiddenByFireEscape, type FireEscape } from './fireEscape.ts';
 import {
   flattenFront,
   PIXELS_PER_METER,
   readGreyPhoto,
+  warp,
   type GreyImage,
 } from './flattenFront.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
-import { GRID_HEIGHT, GRID_WIDTH } from './camera.ts';
+import {
+  GRID_HEIGHT,
+  GRID_WIDTH,
+  projectToPhoto,
+  type FrontPose,
+} from './camera.ts';
 import { settledPose, type MeasuredFront } from './measuredFront.ts';
 import { mendFromSelf } from './mendFront.ts';
 import { cv } from './openCv.ts';
 import type { FrontColors } from './palette.ts';
 import type { Reading } from './schema.ts';
+import type { Quad } from './frontPose.ts';
 import type { MeasuredSecondFace } from './secondFace.ts';
-import { hiddenByFence, hiddenByStoop, type Stoop } from './stoop.ts';
+import {
+  hiddenByFence,
+  hiddenByStoop,
+  RAIL_METERS,
+  type Stoop,
+} from './stoop.ts';
 
 /** The rough black edge of the negative, as a share of the photo. */
 const NEGATIVE_EDGE = 0.025;
@@ -23,9 +34,14 @@ const NEGATIVE_EDGE = 0.025;
 const OBSTACLE_MARGIN_METERS = 0.12;
 const FEATHER_PIXELS = 7;
 /** How far a front's brightness moves from its photo to its record. */
-const TONE_MATCH = 0.65;
+const TONE_MATCH = 0.8;
 /** Keeps shadows from closing up when a sunlit wall is toned down. */
-const MAX_BEND = 1.5;
+const MAX_BEND = 1.8;
+/**
+ * The darkest and the brightest that a front may be. A print of a negative
+ * goes to pure black and white, which nothing in the scene does.
+ */
+const RANGE = { black: 18, white: 226 };
 /** Sky above a front that is not level: this bright, at most this far down. */
 const SKY = { brightness: 190, depthMeters: 2 };
 /** How far around a drawn part the photo sets its brightness. */
@@ -33,6 +49,29 @@ const TONE_REACH_METERS = 1.2;
 const TONE_SCALE = 8;
 const FAR_WEIGHT = 0.05;
 const GAIN = { min: 0.45, max: 1.8 };
+
+/**
+ * How many pixels the photo has for each metre along a wall, where it has the
+ * fewest: at the far end, if the photo looks along the street.
+ */
+export const pixelsPerMeter = async (
+  identifier: string,
+  /** The camera, in metres true to the wall's size. */
+  pose: FrontPose,
+  width: number
+) => {
+  const photo = await readGreyPhoto(identifier);
+  const middle = pose.height / 2;
+  const at = (from: number) => {
+    const [a, b] = [from, from + 1].map((x) =>
+      projectToPhoto(pose, [x, middle])
+    );
+    return (
+      (Math.hypot(b![0] - a![0], b![1] - a![1]) * photo.width) / GRID_WIDTH
+    );
+  };
+  return Math.min(at(0), at(Math.max(0, width - 1)));
+};
 
 type Layer = { grey: Uint8Array; usable: Uint8Array };
 
@@ -135,21 +174,24 @@ export type Projections = {
   stoops: Stoop[];
   /** Whether an iron fence runs along the front. */
   hasArea: boolean;
-  fireEscape: FireEscape | null;
+  /** Railings that the photo shows near a house, in grid units. */
+  railings: Box[];
 };
+
+/** Railings are only sought this low on the wall, or beside a stoop. */
+const RAILING_BAND_METERS = 1.6;
 
 /** Marks the wall behind stoops, fences and fire escapes as unseen. */
 const hideProjections = async (
   { usable }: Layer,
   measured: MeasuredFront,
-  { stoops, hasArea, fireEscape }: Projections,
+  { stoops, hasArea, railings }: Projections,
   width: number,
   height: number
 ) => {
   const pose = settledPose(measured);
   const polygons = [
     ...stoops.flatMap((stoop) => hiddenByStoop(stoop, pose)),
-    ...(fireEscape ? hiddenByFireEscape(fireEscape, pose) : []),
     ...(hasArea ? [hiddenByFence(measured.width, pose)] : []),
   ].map(
     (points) =>
@@ -167,6 +209,28 @@ const hideProjections = async (
   mask.forEach((value, index) => {
     if (value > 0) usable[index] = 0;
   });
+  // A photo's own railings would stand behind the ones built in 3D.
+  const band = Math.max(
+    RAILING_BAND_METERS,
+    ...stoops
+      .filter(({ left, right }) => right > 0 && left < measured.width)
+      .map(({ rise }) => rise + RAIL_METERS)
+  );
+  const top = Math.max(0, height - Math.round(band * PIXELS_PER_METER));
+  for (let y = top; railings.length > 0 && y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const [across, down] = projectToPhoto(pose, [
+        x / PIXELS_PER_METER,
+        (height - y) / PIXELS_PER_METER,
+      ]);
+      if (
+        railings.some(
+          ([a, b, c, d]) => across > a && across < c && down > b && down < d
+        )
+      )
+        usable[y * width + x] = 0;
+    }
+  }
 };
 
 const hideSky = ({ grey, usable }: Layer, width: number) => {
@@ -189,8 +253,9 @@ const toneCurve = (from: number, to: number) => {
     MAX_BEND,
     Math.max(1 / MAX_BEND, Math.log(to / 255) / Math.log(from / 255))
   );
+  const { black, white } = RANGE;
   return Uint8Array.from({ length: 256 }, (_, value) =>
-    Math.round(255 * (value / 255) ** power)
+    Math.round(black + (white - black) * (value / 255) ** power)
   );
 };
 
@@ -226,13 +291,32 @@ const wallMask = (layout: FrontLayout, width: number, height: number) => {
   return mask;
 };
 
+/** Glare in a shop window belongs to the hour of the photo, not to the shop. */
+const GLARE = { from: 115, keep: 0.4 };
+
+const dimShopWindows = (
+  grey: Uint8Array,
+  { groundFloor }: FrontLayout,
+  width: number,
+  height: number
+) => {
+  for (const { kind, box } of groundFloor) {
+    if (kind !== 'show-window') continue;
+    const [left, top, right, bottom] = inPixels(box, width, height);
+    for (let y = top!; y < bottom!; y += 1) {
+      for (let at = y * width + left!; at < y * width + right!; at += 1) {
+        const over = grey[at]! - GLARE.from;
+        if (over > 0) grey[at] = GLARE.from + over * GLARE.keep;
+      }
+    }
+  }
+};
+
 export type PhotoFront = {
   grey: Uint8Array;
   regions: Uint8Array;
   /** What was done to the photo's brightness. */
   curve: Uint8Array;
-  /** The usual brightness of the wall, once toned. */
-  wallGrey: number;
   /** Shares of the front, from 0 to 1. */
   own: number;
   drawn: number;
@@ -268,6 +352,7 @@ export const photoFront = async (
     wallMedian + (wallGrey(building) - wallMedian) * TONE_MATCH
   );
   const grey = own.grey.map((value) => curve[value]!);
+  dimShopWindows(grey, measured.layout, width, height);
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
   const ownPixels = covered.reduce((sum, value) => sum + value, 0);
 
@@ -275,7 +360,6 @@ export const photoFront = async (
   return {
     ...(await overlay(grey, covered, photoRegions, drawn)),
     curve,
-    wallGrey: curve[wallMedian]!,
     own: ownPixels / size,
     drawn: 1 - covered.reduce((sum, value) => sum + value, 0) / size,
   };
@@ -287,13 +371,17 @@ export const photoFace = async (
   face: MeasuredSecondFace,
   drawn: DrawnFront,
   photoRegions: Uint8Array,
-  building: Reading['building']
+  building: Reading['building'],
+  /** Four grid points to use as they are, where the camera is not known. */
+  quad?: Quad
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const photo = await readGreyPhoto(identifier);
   const box: Box = [0, 0, width / PIXELS_PER_METER, height / PIXELS_PER_METER];
   const flatten = (image: GreyImage) =>
-    flattenFront(image, face.pose, box, width, height).data;
+    quad
+      ? warp(image, quad, width, height).data
+      : flattenFront(image, face.pose, box, width, height).data;
   const own: Layer = {
     grey: flatten(photo),
     usable: flatten(await faceMask(photo, face)).map((value) =>
@@ -324,7 +412,6 @@ export const photoFace = async (
       drawn
     )),
     curve,
-    wallGrey: curve[typical]!,
     own: share,
     drawn: 1 - share,
   };
@@ -414,6 +501,9 @@ const overlay = async (
   };
 };
 
+/** Measured boxes are a little off, so their colour may not end sharply. */
+const OFF_BY_A_LITTLE = 0.6;
+
 /** The colours for a photo: only areas large enough to be sure of. */
 export const drawPhotoRegions = async (
   layout: FrontLayout,
@@ -422,8 +512,8 @@ export const drawPhotoRegions = async (
   width: number,
   height: number
 ) => {
-  const rect = (color: string, [a, b, c, d]: Box) =>
-    `<rect x="${a * PIXELS_PER_METER}" y="${b * PIXELS_PER_METER}" width="${(c - a) * PIXELS_PER_METER}" height="${(d - b) * PIXELS_PER_METER}" fill="${color}"/>`;
+  const rect = (color: string, [a, b, c, d]: Box, opacity = 1) =>
+    `<rect x="${a * PIXELS_PER_METER}" y="${b * PIXELS_PER_METER}" width="${(c - a) * PIXELS_PER_METER}" height="${(d - b) * PIXELS_PER_METER}" fill="${color}" opacity="${opacity}"/>`;
   const [, , right, bottom] = layout.wall;
   const shapes = [rect(colors.wall, layout.wall)];
   if (layout.cornice) {
@@ -437,11 +527,13 @@ export const drawPhotoRegions = async (
   const windows = layout.rows.flatMap(([top, low]) =>
     layout.columns.map(([a, b]): Box => [a, top, b, low])
   );
-  shapes.push(...windows.map((box) => rect(colors.glass, box)));
+  shapes.push(
+    ...windows.map((box) => rect(colors.glass, box, OFF_BY_A_LITTLE))
+  );
   for (const { kind, box } of layout.groundFloor) {
     if (kind === 'wall-panel') continue;
     const color = kind.endsWith('door') ? colors.door : colors.glass;
-    shapes.push(rect(color, box));
+    shapes.push(rect(color, box, OFF_BY_A_LITTLE));
   }
   shapes.push(...layout.signs.map(({ box }) => rect(colors.sign, box)));
   if (layout.stoop) shapes.push(rect(colors.stone, layout.stoop.box));

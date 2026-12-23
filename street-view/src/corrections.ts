@@ -1,5 +1,7 @@
 import path from 'node:path';
 import { readJson } from './block.ts';
+import type { Box } from './frontLayout.ts';
+import type { Quad } from './frontPose.ts';
 import { blockDir } from './paths.ts';
 
 export type HouseCorrection = {
@@ -7,6 +9,21 @@ export type HouseCorrection = {
   which: string;
   why: string;
   wrong: ('record' | 'front')[];
+};
+
+/** A corner lot that is open to both its streets, as a filling station is. */
+export type OpenLot = {
+  lot: number;
+  why: string;
+  /** Of the low building along the two party lines, in metres. */
+  depth: number;
+  /**
+   * The building's two faces in the lot's photo, from left to right, each as
+   * four grid points from the top left clockwise.
+   */
+  faces: [Quad, Quad];
+  /** What stands before them, in grid units. */
+  obstacles: Box[];
 };
 
 /** Facts about single lots that the sources get wrong, each with a reason. */
@@ -20,6 +37,9 @@ export type Corrections = {
   houses: HouseCorrection[];
   /** Lots that one building covers, with the lot that was photographed. */
   sameBuilding: { lots: number[]; photoLot: number; why: string }[];
+  /** Lots under one roof that keep a front each; the first gives the height. */
+  sameHeight?: { lots: number[]; why: string }[];
+  openLots?: OpenLot[];
 };
 
 export const readCorrections = (block: number) =>

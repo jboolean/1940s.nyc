@@ -13,6 +13,12 @@
       "why": "The photo of lot 10 shows one three-storey front with one unbroken cornice. The atlas marks each lot with 3 storeys and prints one name, N.Y. Telegram, across all of them."
     }
   ],
+  "sameHeight": [
+    {
+      "lots": [7, 5],
+      "why": "Both photos show one garage with one level parapet across the two lots. Lot 7 was measured from straight ahead; the photo of lot 5 gave a wrong foot."
+    }
+  ],
   "houses": [
     {
       "lot": 3,

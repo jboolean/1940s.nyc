@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Reading } from './schema.ts';
 import { seeded } from './seed.ts';
+import { agedColor } from './tint.ts';
 
 type Palette = {
   walls: Record<string, string[]>;
@@ -71,3 +72,15 @@ export const pickColors = (
     basis: painted ? 'invented' : 'inferred from material',
   };
 };
+
+/** The scene's sun and sky light a drawn front more than a photo is lit. */
+const UNDER_SUN = 0.9;
+
+/** A building's colours as they look on a drawn front, in 3D. */
+export const agedColors = (colors: FrontColors, wallGrey: number) =>
+  Object.fromEntries(
+    Object.entries(colors).map(([part, color]) => [
+      part,
+      agedColor(color, UNDER_SUN, part === 'wall' ? wallGrey : undefined),
+    ])
+  ) as FrontColors;

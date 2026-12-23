@@ -56,29 +56,17 @@ export const mendFromSelf = (
 ) => {
   const moves = repeats(layout);
   if (moves.length === 0) return;
-  // A shop or basement has no twin on the floors above it.
   const streetLevel =
     Math.min(...layout.groundFloor.map(({ box }) => box[1]), layout.wall[3]) *
     PIXELS_PER_METER;
-  const level = moves.filter(
-    ({ y }) => Math.abs(y) <= NUDGE_METERS.at(-1)! * PIXELS_PER_METER + 1
-  );
   for (let round = 0; round < MAX_PATCHES_PER_HOLE; round += 1) {
     let mended = false;
     const { labels, holes } = findHoles(covered, width, height);
     for (const [index, hole] of holes.entries()) {
-      if (!hole) continue;
+      // At street level a patch would repeat a stoop, a door or a sign.
+      if (!hole || hole.top + hole.height > streetLevel) continue;
       if (
-        mendHole(
-          grey,
-          covered,
-          labels,
-          index + 1,
-          hole,
-          hole.top + hole.height > streetLevel ? level : moves,
-          width,
-          height
-        )
+        mendHole(grey, covered, labels, index + 1, hole, moves, width, height)
       )
         mended = true;
     }

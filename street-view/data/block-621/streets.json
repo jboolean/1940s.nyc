@@ -1,5 +1,5 @@
 {
-  "source": "Widths between buildings measured on the 1930 atlas; facing buildings from the city's footprints. `acrossBlock` is a block whose photographed lots line the other side.",
+  "source": "Widths between buildings measured on the 1930 atlas; facing buildings from the city's footprints. Each width is checked against the gap between the outlines on the two sides (src/check-scene.ts), which narrowed Bleecker, West 4, Perry and Charles. `acrossBlock` is a block whose photographed lots line the other side.",
   "streets": [
     {
       "name": "Hudson Street",
@@ -10,7 +10,7 @@
     },
     {
       "name": "Perry Street",
-      "width": 15.5,
+      "width": 14.5,
       "sidewalk": 3.6,
       "paving": "asphalt",
       "facing": "footprints",
@@ -18,21 +18,21 @@
     },
     {
       "name": "Charles Street",
-      "width": 15.5,
+      "width": 15,
       "sidewalk": 3.6,
       "paving": "asphalt",
       "facing": "footprints"
     },
     {
       "name": "Bleecker Street",
-      "width": 18,
+      "width": 14.5,
       "sidewalk": 4,
       "paving": "asphalt",
       "facing": "footprints"
     },
     {
       "name": "West 4 Street",
-      "width": 15.5,
+      "width": 13,
       "sidewalk": 3.6,
       "paving": "asphalt",
       "facing": "footprints"

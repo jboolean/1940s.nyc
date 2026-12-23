@@ -33,8 +33,6 @@ export type SceneFront = {
   /** Set where the front was measured in its photo. */
   photo: {
     layout: FrontLayout;
-    /** Whether the photo is too coarse for the windows to look right. */
-    isSoft: boolean;
     /** The photo of the outside steps, seen from its own camera. */
     stoop: { pose: FrontPose; crop: Box } | null;
     /** Shares of the front's surface, from 0 to 1. */
