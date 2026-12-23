@@ -15,12 +15,12 @@ import {
   type FrontPose,
 } from './camera.ts';
 import { settledPose, type MeasuredFront } from './measuredFront.ts';
-import { mendFromSelf } from './mendFront.ts';
+import { mendFromSelf, mendOpenings } from './mendFront.ts';
 import { cv } from './openCv.ts';
 import type { FrontColors } from './palette.ts';
 import type { Reading } from './schema.ts';
 import type { Quad } from './frontPose.ts';
-import type { MeasuredSecondFace } from './secondFace.ts';
+import { isCutOff, type MeasuredSecondFace } from './secondFace.ts';
 import {
   hiddenByFence,
   hiddenByStoop,
@@ -247,17 +247,55 @@ const hideSky = ({ grey, usable }: Layer, width: number) => {
 const median = (values: number[]) =>
   values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? null;
 
-/** Bends brightness so that `from` becomes `to`; black and white stay. */
-const toneCurve = (from: number, to: number) => {
+/**
+ * A photo through haze, or a thin print, has neither black nor white. Its
+ * brightness is spread until it covers this much, by at most this factor.
+ */
+const SPREAD = { range: 170, max: 1.8, black: 0.03, white: 0.97, floor: 20 };
+
+/** Gives a flat photo the depth of the others. */
+const clearHaze = (values: number[]) => {
+  const sorted = values.toSorted((a, b) => a - b);
+  const at = (share: number) =>
+    sorted[Math.floor((sorted.length - 1) * share)] ?? 0;
+  const [black, white] = [at(SPREAD.black), at(SPREAD.white)];
+  const factor = Math.min(
+    SPREAD.max,
+    Math.max(1, SPREAD.range / Math.max(1, white - black))
+  );
+  // Haze adds light and takes none away, so the black end moves down.
+  const start = Math.min(black, SPREAD.floor);
+  return Uint8ClampedArray.from({ length: 256 }, (_, value) =>
+    factor === 1 ? value : start + (value - black) * factor
+  );
+};
+
+/**
+ * Bends brightness so that the wall gets nearer to its likely one; black and
+ * white stay.
+ */
+const toneCurve = (
+  /** Samples of the whole front. */
+  seen: number[],
+  /** The usual brightness of its wall. */
+  wall: number,
+  wanted: number
+) => {
+  const clear = clearHaze(seen);
+  const from = Math.min(250, Math.max(5, clear[wall]!));
+  const to = from + (wanted - from) * TONE_MATCH;
   const power = Math.min(
     MAX_BEND,
     Math.max(1 / MAX_BEND, Math.log(to / 255) / Math.log(from / 255))
   );
   const { black, white } = RANGE;
   return Uint8Array.from({ length: 256 }, (_, value) =>
-    Math.round(black + (white - black) * (value / 255) ** power)
+    Math.round(black + (white - black) * (clear[value]! / 255) ** power)
   );
 };
+
+/** How much darker or lighter a building's second wall may be. */
+const BESIDE = { min: 0.65, max: 1.25 };
 
 const SAMPLE_STEP = 37;
 
@@ -315,6 +353,8 @@ const dimShopWindows = (
 export type PhotoFront = {
   grey: Uint8Array;
   regions: Uint8Array;
+  /** The usual brightness of its wall in the photo. */
+  wall: number;
   /** What was done to the photo's brightness. */
   curve: Uint8Array;
   /** Shares of the front, from 0 to 1. */
@@ -348,17 +388,24 @@ export const photoFront = async (
       )
     ) ?? wallGrey(building);
   const curve = toneCurve(
+    sampleWhere(
+      size,
+      (index) => own.usable[index] === 255,
+      (index) => own.grey[index]!
+    ),
     wallMedian,
-    wallMedian + (wallGrey(building) - wallMedian) * TONE_MATCH
+    wallGrey(building)
   );
   const grey = own.grey.map((value) => curve[value]!);
   dimShopWindows(grey, measured.layout, width, height);
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
   const ownPixels = covered.reduce((sum, value) => sum + value, 0);
 
+  mendOpenings(grey, covered, measured.layout, width, height);
   mendFromSelf(grey, covered, measured.layout, width, height);
   return {
     ...(await overlay(grey, covered, photoRegions, drawn)),
+    wall: wallMedian,
     curve,
     own: ownPixels / size,
     drawn: 1 - covered.reduce((sum, value) => sum + value, 0) / size,
@@ -373,14 +420,19 @@ export const photoFace = async (
   photoRegions: Uint8Array,
   building: Reading['building'],
   /** Four grid points to use as they are, where the camera is not known. */
-  quad?: Quad
+  quad?: Quad,
+  /** The usual brightness of the building's other wall in this photo. */
+  otherWall?: number
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const photo = await readGreyPhoto(identifier);
   const box: Box = [0, 0, width / PIXELS_PER_METER, height / PIXELS_PER_METER];
+  // Where the photo shows a whole street front, its four marked corners are
+  // surer than a camera worked out from the other front.
+  const marked = quad ?? (face.street && !isCutOff(face) ? face.corners : null);
   const flatten = (image: GreyImage) =>
-    quad
-      ? warp(image, quad, width, height).data
+    marked
+      ? warp(image, marked, width, height).data
       : flattenFront(image, face.pose, box, width, height).data;
   const own: Layer = {
     grey: flatten(photo),
@@ -389,18 +441,20 @@ export const photoFace = async (
     ),
   };
   hideSky(own, width);
-  const typical =
-    median(
-      sampleWhere(
-        width * height,
-        (index) => own.usable[index] === 255,
-        (index) => own.grey[index]!
-      )
-    ) ?? wallGrey(building);
-  const curve = toneCurve(
-    typical,
-    typical + (wallGrey(building) - typical) * TONE_MATCH
+  const seen = sampleWhere(
+    width * height,
+    (index) => own.usable[index] === 255,
+    (index) => own.grey[index]!
   );
+  const typical = median(seen) ?? wallGrey(building);
+  // One paint on both walls: the one in shade stays the darker one.
+  const beside = otherWall
+    ? Math.min(
+        BESIDE.max,
+        Math.max(BESIDE.min, Math.sqrt(typical / Math.max(1, otherWall)))
+      )
+    : 1;
+  const curve = toneCurve(seen, typical, wallGrey(building) * beside);
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
   const share =
     covered.reduce((sum, value) => sum + value, 0) / (width * height);
@@ -411,6 +465,7 @@ export const photoFace = async (
       photoRegions,
       drawn
     )),
+    wall: typical,
     curve,
     own: share,
     drawn: 1 - share,

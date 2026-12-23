@@ -4,19 +4,19 @@ Turns the tax photo of a building into a straight-on picture of its front, true 
 
 Run by `src/8-measure-fronts.ts`. It makes two model calls per front, each with one picture and no tools.
 
-| Call | Prompt | Input | Output |
-| --- | --- | --- | --- |
-| Mark | [mark-front.prompt.md](mark-front.prompt.md) | the photo with a labelled grid | four corners of the front, and what stands before it |
+| Call    | Prompt                                             | Input                                    | Output                                                                                                     |
+| ------- | -------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Mark    | [mark-front.prompt.md](mark-front.prompt.md)       | the photo with a labelled grid           | four corners of the front, and what stands before it                                                       |
 | Lay out | [lay-out-front.prompt.md](lay-out-front.prompt.md) | the flattened front with a labelled grid | edges, window columns and rows, ground floor parts in order, signs in place, fire escape, stoop, obstacles |
 
 Both answers are saved, under `data/front-marks/` and `data/front-layouts/`. A saved answer is never asked for again.
 
 ## Inputs, outputs and commands
 
-| | |
-| --- | --- |
-| In | the photos in the store, `outlines.json`, `locations.json`, `records/` and `corrections.json` of the block |
-| Out | `data/block-N/fronts/LOT.json`, one for each photographed front |
+|     |                                                                                                            |
+| --- | ---------------------------------------------------------------------------------------------------------- |
+| In  | the photos in the store, `outlines.json`, `locations.json`, `records/` and `corrections.json` of the block |
+| Out | `data/block-N/fronts/LOT.json`, one for each photographed front                                            |
 
     export STREET_VIEW_STORE=/path/to/store
     node src/8-measure-fronts.ts 621 73 74   # leave the lots out for the whole block
@@ -44,10 +44,10 @@ To have a wrong answer asked for again, add the lot to `houses` in `corrections.
 
 Trial on 8 fronts, chosen to include hard ones, with corners marked by eye for comparison. The photo grid is 1000 by 1500.
 
-| Method | Middle error | Error at 9 in 10 corners |
-| --- | --- | --- |
-| Sonnet, low effort, alone | 13 | 84 |
-| the same, then the camera fit with wall edges | 12 | 43 |
+| Method                                        | Middle error | Error at 9 in 10 corners |
+| --------------------------------------------- | ------------ | ------------------------ |
+| Sonnet, low effort, alone                     | 13           | 84                       |
+| the same, then the camera fit with wall edges | 12           | 43                       |
 
 - Finding the corners with code alone was not tried on its own. The wall edges are only sought inside corners that a model has marked.
 - A longer prompt about parked cars did not help, and one front went to the wrong house. It is not used.
@@ -65,6 +65,8 @@ About 4,500 to mark a front and 3,600 to lay it out: 8,100 per front with Sonnet
 - The front is taken to be the one on the lot's address. A corner photo may show the other street. Put that in `corrections.json`.
 - A photo taken along the street gives a soft picture, because few of its pixels fall on the front. Step 9 then draws the front (block 621, lots 16, 29 and 30).
 - Signs and fire escapes that stick out are flat on the wall, and lean as they did from the camera.
+- A row of like houses may be marked as one front. Its windows then come out too narrow, and step 8 prints `CHECK` (block 621, lot 78; block 59, lot 15). Say in `houses` which house it is and measure it again.
+- The next house in the same line may be marked as a second face. Its roof line rises where that of a real second face falls away; step 8 now leaves such a mark out (block 59, lots 10 and 25).
 - An L-shaped building has no single front to measure. A corner filling station needs `openLots` in `corrections.json`.
 - Where cars hide the whole foot of a wall the height can be far off (block 59, lot 5: 7.7 m for a garage of 5.4 m). `sameHeight` corrects it.
 - A shadow stays on the wall that it fell on.

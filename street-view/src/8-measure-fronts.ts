@@ -32,6 +32,9 @@ const FEET_TO_METERS = 0.3048;
 /** The cheapest model that passed on the 8 trial fronts. */
 const READER = { model: 'sonnet', effort: 'low' };
 
+/** Window columns closer than this mean that several houses were marked. */
+const MIN_COLUMN_METERS = 1;
+
 /** Closer to a wall's own plane than this, its picture is a smear. */
 const MIN_AWAY_METERS = 1;
 
@@ -161,6 +164,16 @@ for (const building of all) {
       )),
   } satisfies MeasuredFront);
   measured += 1;
+  const { columns } = normal;
+  if (
+    columns.length > 1 &&
+    (columns.at(-1)![0] - columns[0]![0]) / (columns.length - 1) <
+      MIN_COLUMN_METERS
+  ) {
+    console.warn(
+      `CHECK lot ${lot}: its windows are too close together; the marks may cover several houses or another street's front`
+    );
+  }
   console.log(
     `lot ${lot}: ${normal.columns.length} columns, ${normal.rows.length} rows, ${height.toFixed(1)} m high, ${lines.length} lines`
   );

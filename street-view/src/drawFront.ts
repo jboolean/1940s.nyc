@@ -265,7 +265,7 @@ export const drawFront = async (
 const GRAIN = [
   { scale: 1, strength: 0.035 },
   { scale: 4, strength: 0.03 },
-  { scale: 60, strength: 0.05 },
+  { scale: 60, strength: 0.012 },
 ];
 
 /** Wear and film grain: soft noise at a few sizes, as a share of brightness. */

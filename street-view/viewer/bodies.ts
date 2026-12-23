@@ -1,4 +1,5 @@
 import {
+  BoxGeometry,
   BufferGeometry,
   Color,
   Float32BufferAttribute,
@@ -8,7 +9,8 @@ import {
   ShapeGeometry,
   Vector2,
 } from 'three';
-import { dot, type PlanPoint } from '../src/planMath.ts';
+import { directionOf, dot, type PlanPoint } from '../src/planMath.ts';
+import { FRONT_DEPTH, type Slit } from '../src/streetPlan.ts';
 import { Pieces } from './pieces.ts';
 
 const ROOF_DROP = 0.5;
@@ -20,6 +22,10 @@ const SOOT = { color: 0.55, light: 0.72 };
 const INSET = 0.06;
 /** Bare walls are built in squares this big, so that stains can vary over them. */
 const PATCH = 1.2;
+/** How thick the wall stands above the roof, behind a front. */
+const PARAPET = 0.35;
+/** A stretch of wall shorter than this beside a front is not worth building. */
+const SLIVER = 0.3;
 const tar = new MeshStandardMaterial({ color: 0x3f3d3b, roughness: 1 });
 
 type Line = { left: PlanPoint; right: PlanPoint; normal: PlanPoint };
@@ -86,7 +92,7 @@ export const buildBody = (
           : [x, z],
       point
     );
-  const add = (a: PlanPoint, b: PlanPoint) => {
+  const add = (a: PlanPoint, b: PlanPoint, top = height, bottom = 0) => {
     const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
     const size = Math.hypot(dx, dz) || 1;
     const [nx, nz] = [(dz / size) * BEHIND, (-dx / size) * BEHIND];
@@ -96,10 +102,10 @@ export const buildBody = (
       [b, a, -1],
     ] as const) {
       const columns = Math.ceil(size / PATCH);
-      const rows = Math.ceil(height / PATCH);
+      const rows = Math.ceil((top - bottom) / PATCH);
       const at = (column: number, row: number) => [
         from[0] + ((to[0] - from[0]) * column) / columns + nx * side,
-        (height * row) / rows,
+        bottom + ((top - bottom) * row) / rows,
         from[1] + ((to[1] - from[1]) * column) / columns + nz * side,
       ];
       for (let column = 0; column < columns; column += 1) {
@@ -117,12 +123,93 @@ export const buildBody = (
       }
     }
   };
-  for (const [index, end] of ring.slice(1).entries()) {
-    const start = ring[index]!;
-    if (fronts.some((front) => liesOn(start, front) && liesOn(end, front))) {
-      continue;
+  /** The parts of a wall on a front's line that no front stands before. */
+  const uncovered = (start: PlanPoint, end: PlanPoint) => {
+    const size = Math.hypot(end[0] - start[0], end[1] - start[1]);
+    const way = [(end[0] - start[0]) / size, (end[1] - start[1]) / size];
+    const reach = (point: PlanPoint) =>
+      (point[0] - start[0]) * way[0]! + (point[1] - start[1]) * way[1]!;
+    let open: [number, number][] = [[0, size]];
+    for (const front of fronts) {
+      if (!liesOn(start, front) || !liesOn(end, front)) continue;
+      const [a, b] = [reach(front.left), reach(front.right)];
+      const [from, to] = [Math.min(a, b), Math.max(a, b)];
+      open = open.flatMap(([left, right]): [number, number][] => [
+        [left, Math.min(right, from)],
+        [Math.max(left, to), right],
+      ]);
+      open = open.filter(([left, right]) => right - left > SLIVER);
     }
-    add(drawnBack(start), drawnBack(end));
+    return open.map((span) =>
+      span.map((far): PlanPoint => [
+        start[0] + way[0]! * far,
+        start[1] + way[1]! * far,
+      ])
+    );
+  };
+  for (const [index, end] of ring.slice(1).entries()) {
+    for (const [from, to] of uncovered(ring[index]!, end)) {
+      add(drawnBack(from!), drawnBack(to!));
+    }
+  }
+
+  // Each front is closed at both ends, along its top and over its roof, so
+  // that it never stands free: no black boxes, fins or slits of sun.
+  const roofs: number[] = [];
+  const flat = (corners: [PlanPoint, number][], into: number[]) => {
+    const [a, b, c, d] = corners.map(([[x, z], y]) => [x, y, z]);
+    into.push(...a!, ...b!, ...c!, ...a!, ...c!, ...d!);
+    into.push(...a!, ...c!, ...b!, ...a!, ...d!, ...c!);
+  };
+  for (const front of fronts) {
+    const along = directionOf(front);
+    const width = Math.hypot(
+      front.right[0] - front.left[0],
+      front.right[1] - front.left[1]
+    );
+    /** A point behind this front, and behind every other front near it. */
+    const behind = (across: number, deep: number): PlanPoint =>
+      fronts.reduce(
+        ([x, z], other): PlanPoint => {
+          const out = dot([x - other.left[0], z - other.left[1]], other.normal);
+          if (other === front || out <= -INSET || out > ON_FRONT_METERS) {
+            return [x, z];
+          }
+          return [
+            x - other.normal[0] * (out + INSET),
+            z - other.normal[1] * (out + INSET),
+          ];
+        },
+        [
+          front.left[0] + along[0] * across - front.normal[0] * deep,
+          front.left[1] + along[1] * across - front.normal[1] * deep,
+        ]
+      );
+    const top = height - 0.02;
+    const roof = height - ROOF_DROP;
+    for (const across of [BEHIND * 2, width - BEHIND * 2]) {
+      add(behind(across, BEHIND * 2), behind(across, FRONT_DEPTH), top);
+    }
+    const [left, right] = [BEHIND * 2, width - BEHIND * 2];
+    add(behind(left, PARAPET), behind(right, PARAPET), top, roof);
+    flat(
+      [
+        [behind(left, BEHIND * 2), top],
+        [behind(right, BEHIND * 2), top],
+        [behind(right, PARAPET), top],
+        [behind(left, PARAPET), top],
+      ],
+      positions
+    );
+    flat(
+      [
+        [behind(left, BEHIND), roof],
+        [behind(right, BEHIND), roof],
+        [behind(right, FRONT_DEPTH), roof],
+        [behind(left, FRONT_DEPTH), roof],
+      ],
+      roofs
+    );
   }
   const pieces = new Pieces();
   if (positions.length > 0) {
@@ -146,5 +233,32 @@ export const buildBody = (
   );
   top.castShadow = true;
   top.receiveShadow = true;
-  return [built, top];
+  if (roofs.length === 0) return [built, top];
+  const strip = new BufferGeometry();
+  strip.setAttribute('position', new Float32BufferAttribute(roofs, 3));
+  strip.computeVertexNormals();
+  const edge = new Mesh(strip, tar);
+  edge.castShadow = true;
+  edge.receiveShadow = true;
+  return [built, top, edge];
+};
+
+/** Dark brick at the back of each narrow slot between two fronts. */
+export const buildSlitWalls = (slits: Slit[]) => {
+  const pieces = new Pieces();
+  for (const { from, to, height } of slits) {
+    const [dx, dz] = [to[0] - from[0], to[1] - from[1]];
+    pieces.add(
+      'brick',
+      '#3a302a',
+      new BoxGeometry(Math.hypot(dx, dz), height - 0.1, 0.1)
+        .rotateY(Math.atan2(-dz, dx))
+        .translate(
+          (from[0] + to[0]) / 2,
+          (height - 0.1) / 2,
+          (from[1] + to[1]) / 2
+        )
+    );
+  }
+  return pieces.build();
 };

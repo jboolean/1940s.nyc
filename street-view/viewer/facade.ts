@@ -16,18 +16,27 @@ import {
 } from '../src/fireEscape.ts';
 import type { Look } from '../src/scene.ts';
 import { stoopOf } from '../src/stoop.ts';
+import { patchedWall, weatherWall } from './drawnWall.ts';
+import { Glazing } from './glazing.ts';
 import type { KitMaterial } from './materials.ts';
+import { addPierFront } from './pierFront.ts';
 import { bar, box, Pieces, run } from './pieces.ts';
+import { addShopfronts } from './shopfront.ts';
 import { addSign } from './signs.ts';
 import { addFence, addStoop } from './stoops.ts';
 
 const REVEAL = 0.2;
 const SHOP_REVEAL = 0.35;
 const FRAME = 0.07;
-const GLASS_BACK = 0.04;
-const ROOM_DEPTH = 0.9;
+/** Wider windows than this are of lofts, with many panes. */
+const LOFT_SASH_METERS = 1.32;
+/** Lintels are cut to one height for a front. */
+const LINTEL = { low: 0.14, more: 0.16 };
 const ARCH_RISE = 0.18;
 const CORNICE_OUT = { none: 0.12, simple: 0.42, bracketed: 0.68 };
+
+/** Paint over a photographed door, which is a middle grey. */
+const DOOR_PAINTS = ['#a8b0a2', '#b59a86', '#9aa3a8', '#b3a88c', '#a08078'];
 
 export type Opening = {
   left: number;
@@ -111,12 +120,13 @@ export const outline = <T extends Path>(
   return path;
 };
 
-/** A window with its sill, head, sash, glass and shade. */
+/** A window with its sill and head. */
 const addWindow = (
   pieces: Pieces,
+  glazing: Glazing,
   opening: Opening,
   look: Look,
-  random: () => number
+  lintel: number
 ) => {
   const { left, right, bottom, top, arch, kind } = opening;
   const { colors } = look;
@@ -162,77 +172,29 @@ const addWindow = (
       pieces.add(
         'stone',
         colors.trim,
-        box([left - 0.12, top, -0.05], [right + 0.12, top + 0.2, 0.035])
+        box([left - 0.12, top, -0.05], [right + 0.12, top + lintel, 0.035])
       );
     }
   }
 
-  const sash = colors.sash;
-  const rail = bottom + (head - bottom) * 0.5;
+  // The photographed window brings its own sashes, shade and curtains.
   pieces.add(
     'paint',
-    sash,
-    box([left, bottom, back], [left + FRAME, top, back + 0.09]),
-    box([right - FRAME, bottom, back], [right, top, back + 0.09]),
-    box([left, bottom, back], [right, bottom + FRAME, back + 0.1]),
-    box([left, head - FRAME, back], [right, top, back + 0.09]),
-    box([left, rail - 0.03, back], [right, rail + 0.03, back + 0.07])
+    colors.sash,
+    box([left, bottom, back], [left + FRAME, top, back + 0.06]),
+    box([right - FRAME, bottom, back], [right, top, back + 0.06]),
+    box([left, bottom, back], [right, bottom + FRAME, back + 0.07]),
+    box([left, head - FRAME, back], [right, top, back + 0.06])
   );
-  const uprights = look.panes >= 6 ? 3 : look.panes >= 2 ? 2 : 1;
-  for (let pane = 1; pane < uprights; pane += 1) {
-    const x = left + (width * pane) / uprights;
-    pieces.add(
-      'paint',
-      sash,
-      box([x - 0.013, bottom, back + 0.01], [x + 0.013, head, back + 0.05])
-    );
-  }
-  if (look.panes >= 6) {
-    for (const y of [(bottom + rail) / 2, (rail + head) / 2]) {
-      pieces.add(
-        'paint',
-        sash,
-        box([left, y - 0.013, back + 0.01], [right, y + 0.013, back + 0.05])
-      );
-    }
-  }
-  pieces.add(
-    'glass',
-    '#30363a',
-    box([left, bottom, back - 0.01], [right, top, back + 0.015])
+  glazing.add(
+    width > LOFT_SASH_METERS ? 'loft-window' : 'window',
+    { left, right, bottom, top },
+    back + 0.01
   );
-  const drawn = random();
-  if (drawn > 0.18) {
-    const end = head - (head - bottom) * Math.min(0.95, drawn * 0.75);
-    pieces.add(
-      'cloth',
-      colors.blind,
-      box([left, end, back - 0.06], [right, top, back - GLASS_BACK])
-    );
-  }
-  addRoom(pieces, '#1a1917', opening, -REVEAL - 0.02, -ROOM_DEPTH);
 };
 
-/** A closed box behind the glass, so that no wall shows from inside. */
-const addRoom = (
-  pieces: Pieces,
-  color: string,
-  { left, right, bottom, top }: Opening,
-  front: number,
-  back: number
-) =>
-  pieces.add(
-    'dark',
-    color,
-    box([left, bottom, back], [right, top, back + 0.02]),
-    box([left, bottom, back], [left + 0.02, top, front]),
-    box([right - 0.02, bottom, back], [right, top, front]),
-    box([left, top - 0.02, back], [right, top, front]),
-    box([left, bottom, back], [right, bottom + 0.02, front])
-  );
-
 /** A flat shape given thickness, from the wall outwards. */
-const slab = (shape: Shape, out: number) => {
+export const slab = (shape: Shape, out: number) => {
   const face = new ShapeGeometry(shape).translate(0, 0, out);
   const points = shape.getPoints(8);
   const edges = points.map((point, index) => {
@@ -255,36 +217,47 @@ const slab = (shape: Shape, out: number) => {
 const joined = (parts: BufferGeometry[]) =>
   mergeGeometries(parts.map((part) => part.toNonIndexed()));
 
-const addDoor = (pieces: Pieces, opening: Opening, look: Look) => {
+const addDoor = (
+  pieces: Pieces,
+  glazing: Glazing,
+  opening: Opening,
+  look: Look,
+  doorPaint: string
+) => {
   const { left, right, bottom, top, kind } = opening;
   const { colors } = look;
   if (kind === 'garage-door') {
-    const back = -0.15;
-    pieces.add(
-      'paint',
-      colors.door,
-      box([left, bottom, back - 0.04], [right, top, back])
-    );
-    const panels = Math.max(2, Math.round((right - left) / 0.7));
-    for (let index = 0; index <= panels; index += 1) {
-      const x = left + ((right - left) * index) / panels;
-      pieces.add(
-        'paint',
-        colors.door,
-        box([x - 0.04, bottom, back], [x + 0.04, top, back + 0.03])
-      );
-    }
-    for (const y of [bottom + 0.08, (bottom + top) / 2, top - 0.08]) {
-      pieces.add(
-        'paint',
-        colors.door,
-        box([left, y - 0.06, back], [right, y + 0.06, back + 0.03])
+    const doors = Math.max(1, Math.round((right - left) / (top - bottom)));
+    for (let door = 0; door < doors; door += 1) {
+      const at = (share: number) => left + ((right - left) * share) / doors;
+      glazing.add(
+        'garage-door',
+        { left: at(door), right: at(door + 1), bottom, top },
+        -0.15,
+        undefined,
+        doorPaint
       );
     }
     return;
   }
   const back = -SHOP_REVEAL;
   const transom = top - Math.min(0.55, (top - bottom) * 0.2);
+  if (look.shopfront) {
+    glazing.add('shop-door', { left, right, bottom, top: transom }, back);
+    pieces.add(
+      'paint',
+      colors.door,
+      box([left, transom, back], [right, transom + 0.07, back + 0.05]),
+      box([left, bottom, back], [left + 0.05, top, back + 0.04]),
+      box([right - 0.05, bottom, back], [right, top, back + 0.04])
+    );
+    pieces.add(
+      'transom',
+      '#4f5552',
+      box([left, transom + 0.07, back - 0.02], [right, top, back])
+    );
+    return;
+  }
   pieces.add(
     'paint',
     colors.door,
@@ -304,15 +277,14 @@ const addDoor = (pieces: Pieces, opening: Opening, look: Look) => {
     )
   );
   pieces.add(
-    'glass',
-    '#30363a',
+    'transom',
+    '#4f5552',
     box(
       [inner[0], bottom + tall * 0.42, back],
       [inner[1], transom - 0.15, back + 0.012]
     ),
     box([left + 0.09, transom + 0.07, back - 0.02], [right - 0.09, top, back])
   );
-  if (look.shopfront) return;
   // A surround with a hood, as on the row houses.
   pieces.add(
     'stone',
@@ -333,91 +305,6 @@ const addDoor = (pieces: Pieces, opening: Opening, look: Look) => {
       right + 0.42
     )
   );
-};
-
-const SHOP = {
-  glass: '#262b2e',
-  room: '#211f1d',
-  curtain: '#8a8273',
-  card: '#a39b86',
-  goods: ['#3a342d', '#4b443a', '#544a3e', '#5f594e', '#3f4142', '#4a3a31'],
-};
-const pick = <T>(choices: T[], share: number) =>
-  choices[Math.min(choices.length - 1, Math.floor(share * choices.length))]!;
-
-const addShopWindow = (
-  pieces: Pieces,
-  opening: Opening,
-  look: Look,
-  random: () => number
-) => {
-  const { left, right, bottom, top } = opening;
-  const { colors } = look;
-  const back = -0.12;
-  pieces.add(
-    'paint',
-    colors.storefront,
-    box([left, bottom, back - 0.03], [left + 0.06, top, back + 0.06]),
-    box([right - 0.06, bottom, back - 0.03], [right, top, back + 0.06]),
-    box([left, top - 0.06, back - 0.03], [right, top, back + 0.06]),
-    box([left, bottom, back - 0.03], [right, bottom + 0.07, back + 0.09]),
-    box([left, top - 0.62, back - 0.02], [right, top - 0.57, back + 0.05])
-  );
-  // Two panes, so that little of the shop shows by day.
-  pieces.add(
-    'glass',
-    SHOP.glass,
-    box([left, bottom, back], [right, top, back + 0.012]),
-    box([left, bottom, back - 0.02], [right, top, back - 0.012])
-  );
-  addRoom(pieces, SHOP.room, opening, back - 0.03, -1);
-  const width = right - left;
-  if (random() < 0.3) {
-    // A curtain on a rod, as in a restaurant or an office.
-    pieces.add(
-      'cloth',
-      SHOP.curtain,
-      box(
-        [left + 0.06, bottom + 0.05, -0.24],
-        [right - 0.06, bottom + (top - bottom) * 0.42, -0.22]
-      )
-    );
-    return;
-  }
-  // Goods stand close together on two steps, dim behind the glass.
-  for (const [level, z] of [
-    [0.05, -0.38],
-    [0.3, -0.62],
-  ] as const) {
-    pieces.add(
-      'cloth',
-      SHOP.goods[0]!,
-      box([left, bottom, z - 0.24], [right, bottom + level, z])
-    );
-    for (let x = left + 0.1; x < right - 0.2;) {
-      const wide = 0.07 + random() * 0.13;
-      pieces.add(
-        'cloth',
-        pick(SHOP.goods, random()),
-        box(
-          [x, bottom + level, z - 0.16],
-          [x + wide, bottom + level + 0.08 + random() * 0.2, z - 0.05]
-        )
-      );
-      x += wide + 0.02 + random() * 0.06;
-    }
-  }
-  if (width > 1.4 && random() < 0.4) {
-    const x = left + width * (0.2 + random() * 0.45);
-    pieces.add(
-      'cloth',
-      SHOP.card,
-      box(
-        [x, bottom + 0.85, back - 0.04],
-        [x + 0.42, bottom + 1.15, back - 0.03]
-      )
-    );
-  }
 };
 
 const addCornice = (pieces: Pieces, layout: FrontLayout, look: Look) => {
@@ -564,14 +451,10 @@ export const facade = (
   const [material, color] = wallOf(look);
   const openings = openingsOf(layout, look);
 
-  const wall = new Shape()
-    .moveTo(0, 0)
-    .lineTo(width, 0)
-    .lineTo(width, height)
-    .lineTo(0, height)
-    .closePath();
-  wall.holes = openings.map((opening) => outline(new Path(), opening));
-  pieces.add(material, color, new ShapeGeometry(wall, 8));
+  const glazing = new Glazing(random);
+  const lintel = LINTEL.low + random() * LINTEL.more;
+  const doorPaint = DOOR_PAINTS[Math.floor(random() * DOOR_PAINTS.length)]!;
+  pieces.add(material, color, ...patchedWall(width, height, openings));
   for (const opening of openings) {
     const { left, right, bottom, top, arch, kind } = opening;
     const deep =
@@ -588,48 +471,17 @@ export const facade = (
       )
     );
     if (kind === 'window' || kind === 'basement-window') {
-      addWindow(pieces, opening, look, random);
-    } else if (kind === 'show-window') {
-      addShopWindow(pieces, opening, look, random);
-    } else {
-      addDoor(pieces, opening, look);
+      addWindow(pieces, glazing, opening, look, lintel);
+    } else if (kind !== 'show-window') {
+      addDoor(pieces, glazing, opening, look, doorPaint);
     }
   }
 
-  const shops = openings.filter(({ kind }) => kind === 'show-window');
-  if (look.shopfront && shops.length > 0) {
-    const top = Math.max(...shops.map((shop) => shop.top)) + 0.05;
-    const band = 0.72;
-    const wood = look.colors.storefront;
-    const sill = Math.min(...shops.map((shop) => shop.bottom));
-    for (const { left, right } of shops) {
-      pieces.add(
-        'paint',
-        wood,
-        box([left - 0.02, 0, 0], [right + 0.02, sill, 0.07]),
-        box([left + 0.12, 0.12, 0.05], [right - 0.12, sill - 0.12, 0.085])
-      );
-    }
-    for (const x of [0.02, width - 0.22]) {
-      pieces.add('paint', wood, box([x, 0, 0], [x + 0.2, top, 0.12]));
-    }
-    pieces.add(
-      'paint',
-      wood,
-      box([0, top, 0], [width, top + band, 0.1]),
-      run(
-        [
-          [0, top + band],
-          [0.12, top + band],
-          [0.3, top + band + 0.1],
-          [0.3, top + band + 0.17],
-          [0, top + band + 0.24],
-        ],
-        0,
-        width
-      )
-    );
-  } else if (!isSideWall && !look.shopfront) {
+  if (look.isPier) {
+    addPierFront(pieces, layout, openings, look, random);
+  } else if (look.shopfront) {
+    addShopfronts(pieces, glazing, layout, openings, look, random);
+  } else if (!isSideWall) {
     const sill = Math.min(...openings.map(({ bottom }) => bottom), 1);
     if (sill > 0.25) {
       pieces.add(
@@ -649,9 +501,11 @@ export const facade = (
   }
 
   const group = pieces.build();
+  weatherWall(group, material, height, openings, seed);
+  glazing.addTo(group);
   layout.signs.forEach((sign, index) => {
     if (sign.text && !sign.hanging) {
-      group.add(addSign(sign, layout, look, seed + index));
+      group.add(addSign(sign, layout, look, Math.floor(seed) + index * 17));
     }
   });
   return group;

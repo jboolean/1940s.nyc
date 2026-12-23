@@ -201,29 +201,18 @@ const short = (name: string) =>
     .replace(/ Avenue$/, ' AV')
     .toUpperCase();
 
-/** Name blades with their one way arrows, for the two streets of a corner. */
+/** Name blades for a corner. No photo shows which way each street ran. */
 const nameSigns = (what: string, top: number, aside: number) => {
   const [first, second] = what.replace('corner: ', '').split(' | ');
   return [first!, second!].flatMap((name, index) => {
     // The first street runs along z here, the second along x.
     const turn = index === 0 ? 0 : Math.PI / 2;
-    const y = top - index * 0.22;
-    // Which way each street ran is not known: the same along its whole length.
-    const way = seeded(name) > 0.5 ? 'ONE WAY \u25B6' : '\u25C0 ONE WAY';
-    return [
-      ...blade(
-        plate(short(name), '#e6e4da', '#1f2c49', 4.6),
-        [0.86, 0.187],
-        [index * aside, y, (1 - index) * aside],
-        turn
-      ),
-      ...blade(
-        plate(way, '#17181a', '#dcd9cc', 5),
-        [0.7, 0.14],
-        [index * aside, y - 0.6, (1 - index) * aside],
-        turn
-      ),
-    ];
+    return blade(
+      plate(short(name), '#e6e4da', '#1f2c49', 4.6),
+      [0.86, 0.187],
+      [index * aside, top - index * 0.22, (1 - index) * aside],
+      turn
+    );
   });
 };
 

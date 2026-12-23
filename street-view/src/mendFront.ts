@@ -173,3 +173,58 @@ const mendHole = (
   }
   return true;
 };
+
+/** So much of an opening must show above the hidden part, as a share. */
+const MIN_OPENING_SEEN = 0.4;
+/** This much of what shows is repeated, from below. */
+const MIRRORED = 0.4;
+const JAMB_METERS = 0.2;
+/** Next to what hides it, the photo is not clean yet. */
+const UNCLEAN_PIXELS = 9;
+
+/**
+ * Finishes doors and windows whose lower end something hides, by mirroring
+ * what shows right above. A drawn piece would end their frame with a step.
+ * Works in place.
+ */
+export const mendOpenings = (
+  grey: Uint8Array,
+  covered: Uint8Array,
+  layout: FrontLayout,
+  width: number,
+  height: number
+) => {
+  const boxes = [
+    ...layout.rows.flatMap(([top, bottom]) =>
+      layout.columns.map(([left, right]) => [left, top, right, bottom])
+    ),
+    ...layout.groundFloor
+      .filter(({ kind }) => kind === 'door' || kind === 'window')
+      .map(({ box }) => box),
+  ];
+  for (const box of boxes) {
+    const [left, top, right, bottom] = [
+      box[0]! - JAMB_METERS,
+      box[1]!,
+      box[2]! + JAMB_METERS,
+      box[3]!,
+    ].map((value) => Math.round(value * PIXELS_PER_METER));
+    const low = Math.min(height, bottom!);
+    for (let x = Math.max(0, left!); x < Math.min(width, right!); x += 1) {
+      let end = Math.max(0, top!);
+      while (end < low && covered[end * width + x] === 1) end += 1;
+      const seam = end - UNCLEAN_PIXELS;
+      if (end === low || seam - top! < (low - top!) * MIN_OPENING_SEEN)
+        continue;
+      // Back and forth over a short piece, so that no arched head comes back.
+      const piece = Math.max(1, Math.floor((seam - top!) * MIRRORED));
+      for (let y = seam; y < low; y += 1) {
+        const step = (y - seam) % (2 * piece);
+        const back = step < piece ? step : 2 * piece - 1 - step;
+        const source = (seam - 1 - back) * width + x;
+        grey[y * width + x] = grey[source]!;
+        covered[y * width + x] = 1;
+      }
+    }
+  }
+};

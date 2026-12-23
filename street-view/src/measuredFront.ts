@@ -125,6 +125,66 @@ export const settleWall = (
 export const settleHeight = (measured: number, known: number | null) =>
   known && Math.abs(measured / known - 1) < MAX_HEIGHT_ERROR ? known : measured;
 
+const movedWall = (
+  measured: MeasuredFront,
+  /** The front's true edges, in the metres of its layout. */
+  edges: Box
+): MeasuredFront => {
+  const { wall, width, height, layout } = measured;
+  const [left, top, right, bottom] = wall;
+  const across = (right - left) / width;
+  const down = (bottom - top) / height;
+  return {
+    ...measured,
+    wall: [
+      left + edges[0] * across,
+      top + edges[1] * down,
+      left + edges[2] * across,
+      top + edges[3] * down,
+    ],
+    layout: normalizeLayout(layout, edges, width, height),
+  };
+};
+
+/** A wall's foot this far below its shop is the sidewalk and the kerb. */
+const KERB_METERS = { min: 0.25, max: 1.8 };
+/** Party lines are marked this far off, at most. */
+const MAX_SHIFT_METERS = 0.7;
+const MIN_SHIFT_METERS = 0.2;
+
+/**
+ * Corrects the marked edges by what the layout says. Shop windows and doors
+ * without steps stand on the ground. The windows of a row house stand in its
+ * middle, so a strip of the neighbour's windows at one edge means that the
+ * wall was marked too far to that side.
+ */
+export const correctEdges = (measured: MeasuredFront): MeasuredFront => {
+  const { layout, width, height } = measured;
+  const { groundFloor, stoop, columns } = layout;
+  const onGround = groundFloor.filter(({ kind }) =>
+    ['show-window', 'garage-door', 'door'].includes(kind)
+  );
+  const isShop = onGround.some(({ kind }) => kind !== 'door');
+  const foot = Math.max(0, ...onGround.map(({ box }) => box[3]));
+  const kerb = height - foot;
+  const bottom =
+    isShop && !stoop && kerb > KERB_METERS.min && kerb < KERB_METERS.max
+      ? foot
+      : height;
+  const [first, last] = [columns[0], columns.at(-1)];
+  const shift =
+    first && last && columns.length > 1
+      ? (first[0] - (width - last[1])) / 2
+      : 0;
+  const by =
+    Math.abs(shift) > MIN_SHIFT_METERS && Math.abs(shift) < MAX_SHIFT_METERS
+      ? shift
+      : 0;
+  return by === 0 && bottom === height
+    ? measured
+    : movedWall(measured, [by, 0, width + by, bottom]);
+};
+
 /** Scales a layout to the front's true size, from the wall's corner. */
 export const normalizeLayout = (
   layout: FrontLayout,

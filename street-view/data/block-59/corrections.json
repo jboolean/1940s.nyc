@@ -3,14 +3,19 @@
     {
       "lot": 31,
       "street": "Dey Street",
-      "why": "The lot is a corner. Its signs read 57\u00bd Dey St, and the elevated railway of Greenwich St runs past the front's left edge."
+      "why": "The lot is a corner. Its signs read 57½ Dey St, and the elevated railway of Greenwich St runs past the front's left edge."
+    },
+    {
+      "lot": 25,
+      "street": "Dey Street",
+      "why": "The photo shows a front of three window columns, 25 feet wide, joined to lot 26, whose street is Dey. The street at its right end is Washington Street, with the N.Y. Telegram building across it."
     }
   ],
   "sameBuilding": [
     {
-      "lots": [10, 11, 12, 13, 14],
+      "lots": [10, 11, 12, 13, 14, 15],
       "photoLot": 10,
-      "why": "The photo of lot 10 shows one three-storey front with one unbroken cornice. The atlas marks each lot with 3 storeys and prints one name, N.Y. Telegram, across all of them."
+      "why": "The photo of lot 10 shows one three-storey front with one unbroken cornice. The atlas marks each lot with 3 storeys and prints one name, N.Y. Telegram, across all of them. The photo of lot 15 shows the same cornice and one row of windows along Washington Street from the ice plant to the corner of Dey Street."
     }
   ],
   "sameHeight": [
@@ -36,6 +41,12 @@
       "lot": 5,
       "which": "only the right-hand part of the garage, from the pier numbered 119 to the four-storey building: one wide door",
       "why": "The pier numbers mark the lots",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 25,
+      "which": "the plain brick front with three window columns above CAMERAS ACCESSORIES and CINE EQUIPMENT, up to the street corner. It faces Dey Street. The building at its left edge, BUFF MFG CO, is another lot; no second face of this building shows",
+      "why": "The BUFF building is lot 26 in its own photo",
       "wrong": ["front"]
     }
   ]

@@ -89,6 +89,13 @@ export const materialsFile = path.join(PROJECT_DIR, 'data', 'materials.json');
 export const materialFile = (name: string) =>
   path.join(STORE_DIR, 'materials', name);
 
+/** Windows and doors chosen from the photos, for drawn fronts. */
+export const windowStockFile = path.join(
+  PROJECT_DIR,
+  'data',
+  'window-stock.json'
+);
+
 export const compareImageFile = (block: number, lot: number) =>
   path.join(STORE_DIR, 'compare', `${block}-${lot}.jpg`);
 

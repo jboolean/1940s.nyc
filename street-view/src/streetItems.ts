@@ -227,6 +227,8 @@ export const placeItems = (
   return placed;
 };
 
+/** A very wide street is lit more closely, along both curbs. */
+const WIDE = { width: 40, spacing: 26 };
 const LAMP = { spacing: 38, apart: 24, fromDoor: 1.6, nudge: 1.5 };
 /** Nothing on the sidewalk stands closer to a wall than this. */
 const CLEAR_OF_WALL = 0.3;
@@ -389,8 +391,9 @@ export const addLamps = (
       const out = isFar
         ? width - sidewalk - FROM_CURB.fixed
         : sidewalk + FROM_CURB.fixed;
-      const first = isFar ? LAMP.spacing : LAMP.spacing / 2;
-      for (let x = first; x < length - 4; x += LAMP.spacing) {
+      const spacing = width > WIDE.width ? WIDE.spacing : LAMP.spacing;
+      const first = isFar ? spacing : spacing / 2;
+      for (let x = first; x < length - 4; x += spacing) {
         const isClear = (across: number) =>
           doors.every(
             ({ at: door, half }) =>

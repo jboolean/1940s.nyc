@@ -7,15 +7,23 @@ import {
 import { seeded } from '../src/seed.ts';
 
 /**
- * Wear painted over the ground materials: patches, tar seams, cracks, stains
- * and gutter dirt on roads, joints and stains on sidewalks. Drawn once for
+ * Wear painted over the ground materials: lanes, patches, tar seams, oil and
+ * gutter dirt on roads, joints and stains on sidewalks. Drawn once for
  * each width and shared by every stretch of that width.
  */
 export const STRETCH = 36;
-const PIXELS = 56;
+const SHARPNESS = 56;
+/** A very wide road is painted coarser, to keep its picture small. */
+const WIDE_ROAD = { meters: 30, sharpness: 36 };
+/** A lane of traffic. */
+const LANE = 3.3;
 const ANISOTROPY = 12;
 
-const painter = (meters: [number, number], seed: string) => {
+const painter = (
+  meters: [number, number],
+  seed: string,
+  PIXELS = SHARPNESS
+) => {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(meters[0] * PIXELS);
   canvas.height = Math.round(meters[1] * PIXELS);
@@ -92,7 +100,46 @@ const painter = (meters: [number, number], seed: string) => {
     });
     return points;
   };
-  return { context, random, finish, wrapped, blotch, crack };
+  /** A ragged shape with soft edges: nothing on a road is round. */
+  const patch = (
+    x: number,
+    y: number,
+    [long, wide]: [number, number],
+    color: string,
+    strength: number,
+    soft = 0.12
+  ) => {
+    const CORNERS = 14;
+    const corners = Array.from({ length: CORNERS }, (_, index) => {
+      const angle = (index / CORNERS) * Math.PI * 2;
+      const reach = random(0.55, 1.15);
+      return [
+        x + (Math.cos(angle) * long * reach) / 2,
+        y + (Math.sin(angle) * wide * reach) / 2,
+      ] as const;
+    });
+    // Soft edges come from a few layers of one shape, each a little smaller.
+    // The canvas's blur filter stalls the page when used this often.
+    const layers = soft > 0.1 ? 5 : 2;
+    wrapped(() => {
+      context.fillStyle = `rgba(${color},${strength / (layers - 0.5)})`;
+      for (let layer = 0; layer < layers; layer += 1) {
+        const grow = (soft * (layers - 2 * layer)) / layers;
+        const [wider, taller] = [1, wide / long].map(
+          (share) => 1 + (2 * grow * share) / long
+        );
+        context.beginPath();
+        corners.forEach(([px, py], index) => {
+          const [dx, dy] = [(px - x) * wider!, (py - y) * taller!];
+          if (index === 0) context.moveTo(x + dx, y + dy);
+          else context.lineTo(x + dx, y + dy);
+        });
+        context.closePath();
+        context.fill();
+      }
+    });
+  };
+  return { context, random, finish, wrapped, blotch, crack, patch };
 };
 
 const made = new Map<string, MeshStandardMaterial>();
@@ -106,102 +153,171 @@ export const ROAD_KINDS = 4;
 
 export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
   once(`road-${width.toFixed(1)}-${isBlock}-${kind}`, () => {
-    const { context, random, finish, wrapped, blotch, crack } = painter(
+    const isWide = width > WIDE_ROAD.meters;
+    const { context, random, finish, wrapped, crack, patch } = painter(
       [STRETCH, width],
-      `road-${width.toFixed(1)}-${kind}`
+      `road-${width.toFixed(1)}-${kind}`,
+      isWide ? WIDE_ROAD.sharpness : SHARPNESS
     );
-    // Darker where wheels run, paler dust between and towards the curbs.
-    for (const track of [0.3, 0.42, 0.58, 0.7]) {
-      const y = width * track;
-      const fade = context.createLinearGradient(0, y - 0.7, 0, y + 0.7);
-      fade.addColorStop(0, 'rgba(20,19,18,0)');
-      fade.addColorStop(0.5, 'rgba(20,19,18,0.16)');
-      fade.addColorStop(1, 'rgba(20,19,18,0)');
-      context.fillStyle = fade;
-      context.fillRect(0, y - 0.7, STRETCH, 1.4);
-    }
-    if (!isBlock) {
-      // Old repairs, worn almost to the colour of the rest.
-      for (let index = 0; index < 8; index += 1) {
-        const [x, y] = [random(0, STRETCH), random(0.3, width - 1.6)];
-        const [long, wide] = [random(0.8, 3.5), random(0.6, 1.6)];
-        const shade = random() > 0.3 ? '30,30,31' : '140,137,130';
-        const strength = random(0.1, 0.24);
-        const slants = Array.from({ length: 8 }, () => random(-0.16, 0.16));
-        wrapped(() => {
-          context.filter = 'blur(2px)';
-          context.fillStyle = `rgba(${shade},${strength})`;
-          context.beginPath();
-          context.moveTo(x + slants[0]!, y + slants[1]!);
-          context.lineTo(x + long / 2, y + slants[2]!);
-          context.lineTo(x + long + slants[3]!, y + slants[3]!);
-          context.lineTo(x + long + slants[4]!, y + wide + slants[5]!);
-          context.lineTo(x + slants[6]!, y + wide + slants[7]!);
-          context.closePath();
-          context.fill();
-          context.filter = 'none';
-        });
-      }
-      // A few fine cracks, most of them across the road.
-      for (let index = 0; index < 4; index += 1) {
-        crack(
-          random(0, STRETCH),
-          random(0, width * 0.5),
-          Math.PI / 2 + random(-0.6, 0.6),
-          random(1.5, width * 0.5),
-          random(0.008, 0.018),
-          'rgba(20,19,18,0.45)'
-        );
-      }
-      for (let index = 0; index < 7; index += 1) {
-        crack(
-          random(0, STRETCH),
-          random(0.2, width - 0.2),
-          random(-0.3, 0.3),
-          random(0.4, 2),
-          0.008,
-          'rgba(20,19,18,0.28)'
-        );
-      }
-    }
-    for (let index = 0; index < 46; index += 1) {
-      const isOil = random() > 0.45;
-      blotch(
+    /** How many times what a side street gets, for the area of this road. */
+    const share = Math.max(1, width / 8);
+    const times = (count: number) => Math.round(count * share);
+    const DARK = '14,13,12';
+    const PALE = '150,142,126';
+
+    // Uneven tone over the whole road.
+    for (let index = 0; index < times(26); index += 1) {
+      patch(
         random(0, STRETCH),
-        isOil
-          ? random(0.8, 2.4) + (random() > 0.5 ? width - 3.2 : 0)
-          : random(0, width),
-        random(0.15, isOil ? 0.6 : 1.8),
-        isOil ? '10,10,10' : random() > 0.5 ? '176,168,152' : '30,28,26',
-        random(0.08, 0.32)
+        random(0, width),
+        [random(2, 9), random(0.8, 2.6)],
+        random() > 0.6 ? PALE : DARK,
+        random(0.05, 0.16),
+        0.35
       );
     }
-    // Dirt and a damp line in the gutters.
+    // Lanes: oil down the middle of each, two polished wheel tracks beside it.
+    const lanes = Math.max(1, Math.floor((width - (isWide ? 7 : 1.5)) / LANE));
+    const margin = (width - lanes * LANE) / 2;
+    const band = (y: number, half: number, color: string, strength: number) => {
+      // In lengths of uneven strength, since no lane is worn evenly.
+      for (let x = 0; x < STRETCH; x += 3) {
+        patch(
+          x + 1.5,
+          y + random(-0.08, 0.08),
+          [random(4, 6), half * 2],
+          color,
+          strength * random(0.5, 1.3),
+          0.18
+        );
+      }
+    };
+    for (let lane = 0; lane < lanes; lane += 1) {
+      const middle = margin + (lane + 0.5) * LANE;
+      const busy = random(0.5, 1.2);
+      band(middle, 0.5, DARK, 0.26 * busy);
+      band(middle - 0.85, 0.3, DARK, 0.15 * busy);
+      band(middle + 0.85, 0.3, DARK, 0.15 * busy);
+      for (let index = 0; index < 34; index += 1) {
+        patch(
+          random(0, STRETCH),
+          middle + random(-0.3, 0.3),
+          [random(0.08, 0.5), random(0.06, 0.25)],
+          DARK,
+          random(0.25, 0.6),
+          0.03
+        );
+      }
+    }
+    // Repairs: new ground let into old, its edge sealed with tar.
+    for (let index = 0; index < times(5); index += 1) {
+      const [x, y] = [random(0, STRETCH), random(0.4, width - 2)];
+      const [long, wide] = [random(0.6, 2.8), random(0.4, 1.3)];
+      const isNew = random() > 0.45;
+      const bend = () => random(-0.09, 0.09);
+      const corners = [
+        [x, y],
+        [x + long / 2, y + bend()],
+        [x + long, y + bend()],
+        [x + long + bend(), y + wide],
+        [x + long / 3, y + wide + bend()],
+        [x + bend(), y + wide + bend()],
+      ] as const;
+      const shade = isNew ? '18,18,19' : PALE;
+      // A pale repair soon greys over; a strong one looked like card.
+      const strength = isNew ? random(0.14, 0.3) : random(0.05, 0.12);
+      wrapped(() => {
+        context.beginPath();
+        corners.forEach(([px, py], at) =>
+          at === 0 ? context.moveTo(px, py) : context.lineTo(px, py)
+        );
+        context.closePath();
+        context.fillStyle = `rgba(${shade},${strength})`;
+        context.fill();
+        context.strokeStyle = `rgba(10,9,8,${isBlock ? 0.18 : 0.4})`;
+        context.lineWidth = 0.035;
+        context.stroke();
+      });
+    }
+    if (!isBlock) {
+      // Tar poured into the cracks, mostly across the road.
+      for (let index = 0; index < times(7); index += 1) {
+        const isAcross = random() > 0.35;
+        crack(
+          random(0, STRETCH),
+          random(0.2, width * (isAcross ? 0.55 : 1) - 0.2),
+          (isAcross ? Math.PI / 2 : 0) + random(-0.35, 0.35),
+          random(1, isAcross ? 5 : 3.5),
+          random(0.018, 0.045),
+          `rgba(12,11,10,${random(0.35, 0.65)})`
+        );
+      }
+      // Iron plates over valves, as beside the curb in the photos.
+      for (let index = 0; index < times(2); index += 1) {
+        const [x, y] = [random(0, STRETCH), random(0.7, width - 1.2)];
+        const size = random(0.25, 0.55);
+        context.fillStyle = 'rgba(28,26,24,0.75)';
+        context.fillRect(x, y, size, size);
+        context.strokeStyle = 'rgba(130,122,108,0.45)';
+        context.lineWidth = 0.025;
+        context.strokeRect(x + 0.04, y + 0.04, size - 0.08, size - 0.08);
+      }
+    }
+    // Grit and droppings, thicker towards the curbs.
+    for (let index = 0; index < times(420); index += 1) {
+      context.fillStyle =
+        random() > 0.6 ? 'rgba(170,155,120,0.45)' : 'rgba(18,15,11,0.5)';
+      context.fillRect(
+        random(0, STRETCH),
+        random(0, width),
+        random(0.015, 0.08),
+        random(0.01, 0.035)
+      );
+    }
+    // Black, damp gutters, with what the sweepers missed: paper and leaves.
     for (const [edge, way] of [
       [0, 1],
       [width, -1],
     ] as const) {
-      const fade = context.createLinearGradient(0, edge, 0, edge + way * 0.75);
-      fade.addColorStop(0, 'rgba(24,21,18,0.75)');
-      fade.addColorStop(0.35, 'rgba(38,33,27,0.42)');
-      fade.addColorStop(1, 'rgba(40,36,30,0)');
+      const fade = context.createLinearGradient(0, edge, 0, edge + way * 1.4);
+      fade.addColorStop(0, 'rgba(18,15,12,0.82)');
+      fade.addColorStop(0.3, 'rgba(30,25,19,0.45)');
+      fade.addColorStop(1, 'rgba(30,26,20,0)');
       context.fillStyle = fade;
-      context.fillRect(0, Math.min(edge, edge + way * 0.75), STRETCH, 0.75);
-      for (let index = 0; index < 260; index += 1) {
-        const [x, away] = [random(0, STRETCH), random(0, 1) ** 2 * 0.6];
-        context.fillStyle =
-          random() > 0.5 ? 'rgba(150,135,110,0.5)' : 'rgba(30,24,18,0.6)';
-        context.beginPath();
-        context.ellipse(
-          x,
-          edge + way * away,
-          random(0.01, 0.05),
-          random(0.006, 0.02),
-          random(0, 3),
-          0,
-          Math.PI * 2
+      context.fillRect(0, Math.min(edge, edge + way * 1.4), STRETCH, 1.4);
+      for (let index = 0; index < 40; index += 1) {
+        patch(
+          random(0, STRETCH),
+          edge + way * random(0.05, 0.6),
+          [random(0.3, 1.8), random(0.12, 0.5)],
+          random() > 0.7 ? '112,96,70' : DARK,
+          random(0.25, 0.55),
+          0.04
         );
-        context.fill();
+      }
+      // Drifts of dead leaves and litter gather here and there.
+      for (let heap = 0; heap < 7; heap += 1) {
+        const [x, long] = [random(0, STRETCH), random(0.6, 3)];
+        for (let index = 0; index < 60; index += 1) {
+          const tone = random();
+          context.fillStyle =
+            tone > 0.94
+              ? 'rgba(206,200,182,0.8)'
+              : tone > 0.45
+                ? 'rgba(124,88,50,0.75)'
+                : 'rgba(52,38,24,0.8)';
+          context.beginPath();
+          context.ellipse(
+            x + random(-long, long) / 2,
+            edge + way * (0.03 + random() ** 2 * 0.4),
+            random(0.02, 0.07),
+            random(0.012, 0.035),
+            random(0, 3),
+            0,
+            Math.PI * 2
+          );
+          context.fill();
+        }
       }
     }
     return finish();
@@ -209,7 +325,7 @@ export const roadWear = (width: number, isBlock: boolean, kind = 0) =>
 
 export const sidewalkWear = (width: number) =>
   once(`sidewalk-${width.toFixed(1)}`, () => {
-    const { context, random, finish, blotch, crack } = painter(
+    const { context, random, finish, blotch, crack, patch } = painter(
       [STRETCH, width],
       `sidewalk-${width.toFixed(1)}`
     );
@@ -224,8 +340,8 @@ export const sidewalkWear = (width: number) =>
         const tone = random(-1, 1);
         context.fillStyle =
           tone > 0
-            ? `rgba(205,198,184,${tone * 0.24})`
-            : `rgba(34,34,36,${-tone * 0.26})`;
+            ? `rgba(190,182,166,${tone * 0.22})`
+            : `rgba(30,28,26,${-tone * 0.42})`;
         context.fillRect(x, top, long, tall);
         context.strokeStyle = 'rgba(22,20,18,0.72)';
         context.lineWidth = 0.022;
@@ -255,6 +371,35 @@ export const sidewalkWear = (width: number) =>
         random(0.08, 0.34)
       );
     }
+    // Ground-in dirt over several flags, spilt water, and black gum spots.
+    for (let index = 0; index < 34; index += 1) {
+      patch(
+        random(0, STRETCH),
+        random(0, width),
+        [random(0.6, 4), random(0.3, 1.6)],
+        '44,37,28',
+        random(0.1, 0.3),
+        0.2
+      );
+    }
+    for (let index = 0; index < 420; index += 1) {
+      context.fillStyle = `rgba(20,17,14,${random(0.25, 0.6)})`;
+      context.beginPath();
+      context.arc(
+        random(0, STRETCH),
+        random(0, width),
+        random(0.01, 0.035),
+        0,
+        Math.PI * 2
+      );
+      context.fill();
+    }
+    // Grime along the curb, where the street splashes up.
+    const curb = context.createLinearGradient(0, width, 0, width - 0.8);
+    curb.addColorStop(0, 'rgba(28,23,17,0.4)');
+    curb.addColorStop(1, 'rgba(28,23,17,0)');
+    context.fillStyle = curb;
+    context.fillRect(0, width - 0.8, STRETCH, 0.8);
     // Soot gathers along the walls.
     const fade = context.createLinearGradient(0, 0, 0, 0.7);
     fade.addColorStop(0, 'rgba(22,20,18,0.5)');
@@ -278,7 +423,7 @@ export const manholeCover = () =>
       context.fill();
     };
     disc(128, '#4a4743');
-    disc(122, '#706b63');
+    disc(122, '#57534d');
     disc(108, '#33312e');
     disc(102, '#4f4b46');
     context.save();
@@ -289,7 +434,7 @@ export const manholeCover = () =>
       for (let x = 30; x < 230; x += 18) {
         context.fillStyle = '#2d2b29';
         context.fillRect(x + 2, y + 2, 12, 12);
-        context.fillStyle = '#76716a';
+        context.fillStyle = '#55514b';
         context.fillRect(x, y, 11, 11);
       }
     }
@@ -302,8 +447,8 @@ export const manholeCover = () =>
     return new MeshStandardMaterial({
       map,
       transparent: true,
-      roughness: 0.6,
-      metalness: 0.35,
+      roughness: 0.95,
+      metalness: 0,
       polygonOffset: true,
       polygonOffsetFactor: -4,
       polygonOffsetUnits: -4,

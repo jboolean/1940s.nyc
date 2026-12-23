@@ -9,10 +9,11 @@ import {
   type StreetSide,
 } from './buildings.ts';
 import { readCorrections, type OpenLot } from './corrections.ts';
-import type { Quad } from './frontPose.ts';
+import { projectFront, type Quad } from './frontPose.ts';
 import { openCornerLot } from './openLot.ts';
 import { savedFrontMarks, type Lettering } from './frontMarks.ts';
 import { drawFront, wallGrey } from './drawFront.ts';
+import { dressMass } from './dressMass.ts';
 import {
   blankLayout,
   estimateHeight,
@@ -24,9 +25,9 @@ import {
   continueStreet,
   inventRow,
   readFacingFootprints,
-  type Mass,
 } from './masses.ts';
 import {
+  correctEdges,
   normalizeLayout,
   photographedFront,
   readMeasuredFront,
@@ -43,7 +44,9 @@ import {
   type PhotoFront,
   type Projections,
 } from './photoFront.ts';
-import { secondFaces } from './secondFace.ts';
+import { rowTones, type HouseInRow } from './rowTone.ts';
+import { clearCameras } from './photoCamera.ts';
+import { secondFaces, turnsAway } from './secondFace.ts';
 import { directionOf, dot, inside, type PlanPoint } from './planMath.ts';
 import { isSameSign } from './signText.ts';
 import {
@@ -51,7 +54,6 @@ import {
   type Scene,
   type SceneBuilding,
   type SceneFront,
-  type SceneMass,
   type SceneStreet,
 } from './scene.ts';
 import {
@@ -62,10 +64,14 @@ import {
 } from './streetItems.ts';
 import { RAIL_METERS, stoopOf, type Stoop } from './stoop.ts';
 import { tint } from './tint.ts';
-import { GRID_HEIGHT, GRID_WIDTH, projectToPhoto } from './camera.ts';
+import {
+  GRID_HEIGHT,
+  GRID_WIDTH,
+  projectToPhoto,
+  type FrontPose,
+} from './camera.ts';
 import { readGreyPhoto } from './flattenFront.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
-import { seeded } from './seed.ts';
 import type { Reading } from './schema.ts';
 
 type StreetData = {
@@ -85,9 +91,14 @@ const READER = { model: 'sonnet', effort: 'low' };
 /** Where a photo has fewer pixels than this for a metre, it is a blur. */
 const MIN_PIXELS_PER_METER = 34;
 /** A fire escape stands out from the wall, so a slanted view smears it. */
-const MIN_PIXELS_WITH_FIRE_ESCAPE = 48;
+const MIN_PIXELS_WITH_FIRE_ESCAPE = 40;
 /** A photo that shows less of a front than this is not worth its seams. */
 const MIN_SEEN = 0.55;
+/**
+ * The same for a face that was not laid out, as a second street front or a
+ * front in a neighbour's photo: nothing is known to fill its holes with.
+ */
+const MIN_SEEN_UNMEASURED = 0.8;
 /** A stoop that a car hides by more than this is drawn. */
 const MAX_STOOP_HIDDEN = 0.35;
 /** A stoop smaller than this in the photo has nothing to show. */
@@ -185,8 +196,15 @@ const readFront = async (building: Building, block: number) => {
           ),
         }
       : own;
+  return measured && correctEdges(withoutForeignStoop(building, measured));
+};
+
+const withoutForeignStoop = (
+  building: Building,
+  measured: MeasuredFront
+): MeasuredFront => {
   const { value } = building.record.reading.building.stoop;
-  if (!measured?.layout.stoop || value !== false) return measured;
+  if (!measured.layout.stoop || value !== false) return measured;
   const { stoop, obstacles } = measured.layout;
   return {
     ...measured,
@@ -252,6 +270,18 @@ const railingsIn = async (identifier: string) =>
   ((await savedFrontMarks(READER, identifier))?.street?.items ?? [])
     .filter(({ type, side }) => type === 'railing' && side !== 'near')
     .map(({ box }) => box);
+
+/** Everything a photo shows before the houses of any lot, in grid units. */
+const IN_THE_WAY = ['car', 'taxi', 'truck', 'bus', 'cart', 'person'];
+const obstaclesIn = async (identifier: string) => {
+  const marks = await savedFrontMarks(READER, identifier);
+  return [
+    ...(marks?.obstacles ?? []),
+    ...(marks?.street?.items ?? [])
+      .filter(({ type }) => IN_THE_WAY.includes(type))
+      .map(({ box }) => box),
+  ];
+};
 
 /** The outside steps cut from the photo, to be laid on the 3D ones. */
 const saveStoop = async (
@@ -405,7 +435,8 @@ const facesOf = (
 ): { faces: Face[]; second: Face | null } => {
   const front = photographedFront(building);
   const shown = measured?.second;
-  if (!front || !shown) return { faces: building.fronts, second: null };
+  if (!front || !shown || !turnsAway(shown))
+    return { faces: building.fronts, second: null };
   if (shown.street) {
     const second =
       building.fronts.find(({ street }) => street === shown.street) ?? null;
@@ -473,6 +504,53 @@ const drawOpenLot = async (
   return { ...drawn, rings: [ring], fronts: [...fronts, ...plainEnds] };
 };
 
+/** The front's plane may differ this much from its neighbour's. */
+const SAME_LINE_METERS = 1;
+/** A camera's place is only sure enough this far beside its own front. */
+const BORROW_REACH_METERS = 12;
+
+/**
+ * The best photo of a front that stands beside it in a neighbour's photo:
+ * one photo often shows three houses. The camera is known from the
+ * neighbour's front, and both stand in one line.
+ */
+const neighbourView = async (
+  face: Face,
+  building: Building,
+  neighbours: Building[],
+  block: number,
+  height: number
+) => {
+  const along = directionOf(face);
+  let best: { identifier: string; pose: FrontPose; pixels: number } | null =
+    null;
+  for (const other of neighbours) {
+    if (other === building) continue;
+    const at = photographedFront(other);
+    if (!at || at.street !== face.street) continue;
+    const from: PlanPoint = [
+      face.left[0] - at.left[0],
+      face.left[1] - at.left[1],
+    ];
+    const shift = dot(from, along);
+    const gap = Math.max(shift - at.width, -shift - face.width);
+    if (
+      dot(at.normal, face.normal) < 0.99 ||
+      Math.abs(dot(from, face.normal)) > SAME_LINE_METERS ||
+      gap + face.width > BORROW_REACH_METERS
+    )
+      continue;
+    const measured = await readFront(other, block);
+    if (!measured) continue;
+    const own = settledPose(measured);
+    const pose = { ...own, across: own.across - shift, height };
+    const pixels = await pixelsPerMeter(measured.identifier, pose, face.width);
+    if (pixels >= MIN_PIXELS_WITH_FIRE_ESCAPE && pixels > (best?.pixels ?? 0))
+      best = { identifier: measured.identifier, pose, pixels };
+  }
+  return best;
+};
+
 const drawBuilding = async (
   building: Building,
   neighbours: Building[],
@@ -480,9 +558,10 @@ const drawBuilding = async (
 ): Promise<SceneBuilding> => {
   const lot = building.lots[0]!;
   const { record, outline } = building;
-  const reading = record.reading.building;
   const key = `${block}-${lot}`;
-  const { colors, basis } = pickColors(reading, key);
+  const row = tones.get(key);
+  const reading = { ...record.reading.building, ...row?.wall };
+  const { colors, basis } = pickColors(reading, row?.key ?? key);
   const seen = await readFront(building, block);
   // Too coarse a view gives neither a picture nor a height.
   const measured =
@@ -527,7 +606,11 @@ const drawBuilding = async (
     measured.layout.signs.some((sign) => isSameSign(sign.text ?? '', text));
   let mainBays = { count: 1, inferred: true };
   const fronts: SceneFront[] = [];
-  for (const face of faces) {
+  // The main front comes first, because the second one is toned after it.
+  let mainWall: number | undefined;
+  for (const face of faces.toSorted(
+    (a, b) => Number(b === mainFront) - Number(a === mainFront)
+  )) {
     const id = `${key}-${face.street ? slug(face.street) : 'side-wall'}`;
     const isMain = face === mainFront;
     const bays = pickBays(
@@ -535,6 +618,7 @@ const drawBuilding = async (
       face.width
     );
     if (isMain) mainBays = bays;
+    let minSeen = MIN_SEEN;
     const own = {
       ...reading,
       signs: reading.signs.filter((sign) =>
@@ -542,7 +626,7 @@ const drawBuilding = async (
       ),
     };
     let plain = face.street
-      ? kitLayout(own, face.width, height, bays.count, isMain)
+      ? kitLayout(own, face.width, height, bays.count, isMain, id)
       : blankLayout(face.width, height, own.signs);
 
     let photo: PhotoFront | null = null;
@@ -557,20 +641,62 @@ const drawBuilding = async (
             ? await railingsIn(measured.identifier)
             : [],
       });
+      mainWall = photo.wall;
       // The photo still tells where the windows and doors are.
       if (photo.own < MIN_SEEN) plain = measured.layout;
     } else if (beside && face === second) {
+      minSeen = MIN_SEEN_UNMEASURED;
       photoLayout = blankLayout(face.width, height, []);
       photo = await drawFaceFromPhoto(
         beside.identifier,
-        beside.face,
+        {
+          ...beside.face,
+          obstacles: [
+            ...beside.face.obstacles,
+            ...(await obstaclesIn(beside.identifier)),
+          ],
+        },
         photoLayout,
         reading,
         colors,
-        id
+        id,
+        undefined,
+        mainWall
       );
+    } else if (face.street && !(isMain && seen)) {
+      const view = await neighbourView(
+        face,
+        building,
+        neighbours,
+        block,
+        height
+      );
+      const obstacles = view ? await obstaclesIn(view.identifier) : [];
+      if (view && !hasArea(reading)) {
+        minSeen = MIN_SEEN_UNMEASURED;
+        photoLayout = blankLayout(face.width, height, []);
+        photo = await drawFaceFromPhoto(
+          view.identifier,
+          {
+            end: 'left',
+            street: face.street,
+            pose: view.pose,
+            corners: projectFront(view.pose, face.width),
+            obstacles,
+          },
+          photoLayout,
+          reading,
+          colors,
+          id
+        );
+      }
+      if (view && photo) {
+        console.log(
+          `${id}: taken from a neighbour's photo, ${view.pixels.toFixed()} pixels for a metre`
+        );
+      }
     }
-    if (photo && photo.own < MIN_SEEN) {
+    if (photo && photo.own < minSeen) {
       console.log(
         `${id}: drawn, its photo shows ${Math.round(photo.own * 100)}% of it`
       );
@@ -627,7 +753,8 @@ const drawFaceFromPhoto = async (
   reading: Reading['building'],
   colors: FrontColors,
   id: string,
-  quad?: Quad
+  quad?: Quad,
+  otherWall?: number
 ) => {
   const backing = await drawFront(layout, reading, colors, id, true);
   const photo = await photoFace(
@@ -636,7 +763,8 @@ const drawFaceFromPhoto = async (
     backing,
     backing.regions,
     reading,
-    quad
+    quad,
+    otherWall
   );
   await saveFront(
     id,
@@ -688,69 +816,6 @@ const drawFromPhoto = async (
     backing.height
   );
   return result;
-};
-
-const MIN_MASS_FRONT_METERS = 4;
-const STOREY_METERS = 3.4;
-
-/** Dresses a plain building in the manner of one of the photographed ones. */
-const dressMass = (
-  { key, ring, height }: Mass,
-  others: PlanPoint[][],
-  examples: Reading['building'][]
-): SceneMass => {
-  const example = examples[Math.floor(seeded(key) * examples.length)]!;
-  const isShed = height < 2 * STOREY_METERS && ring.length === 5;
-  const reading: Reading['building'] = {
-    ...example,
-    floors: {
-      value: Math.max(1, Math.round((height - 1) / STOREY_METERS)),
-      confidence: 'low',
-    },
-    bays: { value: null, confidence: 'not-visible' },
-    ...(isShed && { groundFloor: { value: 'garage', confidence: 'low' } }),
-    signs: [],
-  };
-  const { colors } = pickColors(reading, key);
-  const fronts = ring.slice(1).flatMap((end, index): SceneFront[] => {
-    const start = ring[index]!;
-    const [dx, dz] = [end[0] - start[0], end[1] - start[1]];
-    const width = Math.hypot(dx, dz);
-    if (width < MIN_MASS_FRONT_METERS) return [];
-    let normal: PlanPoint = [dz / width, -dx / width];
-    const outside = (out: number): PlanPoint => [
-      (start[0] + end[0]) / 2 + normal[0] * out,
-      (start[1] + end[1]) / 2 + normal[1] * out,
-    ];
-    if (inside(outside(0.2), ring)) normal = [-normal[0], -normal[1]];
-    // Party walls and walls on a yard stay bare.
-    if (
-      [1, 5, 9].some((out) =>
-        others.some((other) => other !== ring && inside(outside(out), other))
-      )
-    ) {
-      return [];
-    }
-    const startIsLeft = dx * normal[1] - dz * normal[0] > 0;
-    return [
-      {
-        id: `${key}-${index}`,
-        street: null,
-        left: startIsLeft ? start : end,
-        right: startIsLeft ? end : start,
-        normal,
-        layout: kitLayout(
-          reading,
-          width,
-          height,
-          pickBays(null, width).count,
-          true
-        ),
-        photo: null,
-      },
-    ];
-  });
-  return { ring, height, look: lookOf(reading, colors), fronts };
 };
 
 const toStreet = (
@@ -830,6 +895,28 @@ const buildOrKeep = async (
     : drawBuilding(building, neighbours, fromBlock);
 };
 
+/** The houses that a photo of their own shows, for comparing neighbours. */
+const housesIn = async (buildings: Building[], fromBlock: number) => {
+  const houses: HouseInRow[] = [];
+  for (const building of buildings) {
+    const front = photographedFront(building);
+    const measured = front && (await readFront(building, fromBlock));
+    if (measured)
+      houses.push({
+        key: `${fromBlock}-${building.lots[0]!}`,
+        building,
+        front,
+        measured,
+      });
+  }
+  return houses;
+};
+const tones: Awaited<ReturnType<typeof rowTones>> = new Map();
+const findTones = async (buildings: Building[], fromBlock: number) => {
+  const found = await rowTones(await housesIn(buildings, fromBlock));
+  for (const [key, tone] of found) tones.set(key, tone);
+};
+
 const scene: Scene = {
   block,
   parts: [],
@@ -872,6 +959,7 @@ for (const { sides, buildings } of parts) {
       )
     );
   faced.push(...streets.filter((street) => !isInner(street)));
+  await findTones(buildings, block);
   for (const building of buildings) {
     scene.buildings.push(await buildOrKeep(building, buildings, block));
   }
@@ -880,6 +968,7 @@ const acrossBlocks = streetData.flatMap(({ acrossBlock }) => acrossBlock ?? []);
 for (const other of acrossBlocks) {
   const { parts: across } = await readBuildings(other, project);
   for (const { buildings } of across) {
+    await findTones(buildings, other);
     for (const building of buildings) {
       if (building.fronts.length === 0) continue;
       scene.buildings.push(await buildOrKeep(building, buildings, other));
@@ -897,7 +986,9 @@ const plain = clearOfRoads(
     ...faced.flatMap((street) =>
       street.facing === 'footprints'
         ? // Many houses of 1940 are gone, and so are their footprints.
-          inventRow(street, 'row').filter(({ ring }) => !touchesAny(ring, real))
+          inventRow(street, 'row', true).filter(
+            ({ ring }) => !touchesAny(ring, real)
+          )
         : inventRow(street, street.facing)
     ),
     ...footprints,
@@ -926,7 +1017,9 @@ const examples = parts.flatMap(({ buildings }) =>
     .map(({ record }) => record.reading.building)
     .filter(({ groundFloor }) => groundFloor.value !== 'open-lot')
 );
-scene.masses = plain.map((mass) => dressMass(mass, solids, examples));
+scene.masses = plain.map((mass) =>
+  dressMass(mass, solids, examples, scene.streets, lookOf)
+);
 
 const sightings: Sighting[] = [];
 const lookFor = async (building: Building, fromBlock: number) => {
@@ -954,6 +1047,7 @@ scene.items = addLamps(
   scene.streets,
   scene.buildings
 );
+console.log(`${clearCameras(scene)} photo cameras moved into the open`);
 await writeJson(sceneFile(block), scene);
 console.log(
   Object.entries(Object.groupBy(scene.items, ({ type }) => type))

@@ -1,0 +1,178 @@
+{
+  "fronts": [
+    {
+      "street": "Dey Street",
+      "kind": "street",
+      "topLeft": [
+        195,
+        191
+      ],
+      "topRight": [
+        540,
+        265
+      ],
+      "bottomRight": [
+        555,
+        919
+      ],
+      "bottomLeft": [
+        195,
+        925
+      ],
+      "confidence": "high"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot-number sign 59-25 M on tripod",
+      "box": [
+        327,
+        929,
+        515,
+        1303
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s two-door coupe",
+      "box": [
+        129,
+        850,
+        437,
+        976
+      ],
+      "side": "road",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "rear of rounded sedan, cut off",
+      "box": [
+        925,
+        864,
+        987,
+        979
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "rounded car end, cut off",
+      "box": [
+        12,
+        868,
+        73,
+        977
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant",
+      "box": [
+        627,
+        898,
+        647,
+        943
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "lamp",
+      "what": "bishop's-crook lamp post with street sign",
+      "box": [
+        700,
+        524,
+        764,
+        936
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "hydrant",
+      "what": "dark fire hydrant, taller cap",
+      "box": [
+        651,
+        883,
+        672,
+        922
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "other",
+      "what": "thin short post",
+      "box": [
+        902,
+        872,
+        912,
+        908
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "person",
+      "what": "blurred person walking",
+      "box": [
+        842,
+        842,
+        862,
+        899
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    }
+  ],
+  "facade": {
+    "windowSurround": "flat stone lintels with raised keystone and ears, plain sills",
+    "shades": "some",
+    "cornice": "plain flat brick parapet with thin coping",
+    "fireEscape": null,
+    "shopfront": [
+      "show window",
+      "recessed door",
+      "show window"
+    ],
+    "lettering": [
+      {
+        "text": "CAMERAS & ACCESSORIES",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      },
+      {
+        "text": "CINE EQUIPMENT",
+        "style": "sans",
+        "place": "window",
+        "ground": "light"
+      }
+    ],
+    "awnings": false,
+    "wear": null,
+    "rooftop": null
+  },
+  "scene": {
+    "road": "belgian block",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the right"
+  }
+}

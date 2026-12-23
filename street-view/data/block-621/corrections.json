@@ -32,6 +32,7 @@
         [335, 730, 380, 806],
         [500, 521, 545, 814],
         [493, 707, 657, 800],
+        [628, 703, 704, 745],
         [646, 730, 779, 804],
         [745, 752, 915, 800]
       ]
@@ -102,6 +103,12 @@
       "lot": 56,
       "which": "only the right half of the fire-escape tenement: the half with one fire escape beside the lower stoop house",
       "why": "The tenement covers lots 56 and 57",
+      "wrong": ["front"]
+    },
+    {
+      "lot": 78,
+      "which": "only the nearest house of the long dark row: the three window columns directly left of the light house, with its own stoop and arched door. The windows further left, which stand a little lower, belong to other houses",
+      "why": "The lot is 21 feet wide; the first answer took the whole row to the corner as one front",
       "wrong": ["front"]
     }
   ]

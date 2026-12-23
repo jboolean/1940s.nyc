@@ -1,7 +1,7 @@
 import type { Building, Front } from './buildings.ts';
 import type { FrontMark, FrontMarks } from './frontMarks.ts';
 import type { Quad } from './frontPose.ts';
-import type { FrontPose } from './camera.ts';
+import { GRID_WIDTH, type FrontPose } from './camera.ts';
 import type { Box } from './frontLayout.ts';
 import { directionOf, dot, type PlanPoint } from './planMath.ts';
 
@@ -134,6 +134,35 @@ export const cornersOf = (mark: FrontMark): Quad => [
   mark.bottomLeft,
 ];
 
+/** The edge of the photo, in grid units; a mark there is not a corner. */
+const EDGE_GRID = 30;
+
+const farTop = ({
+  end,
+  corners: [topLeft, topRight],
+}: Pick<MeasuredSecondFace, 'end' | 'corners'>) =>
+  end === 'left' ? topLeft : topRight;
+
+/**
+ * Whether a face turns back from the front at their corner. A roof line then
+ * falls away from the corner on both sides, as seen from the street. One that
+ * rises runs on in the front's own line: it is the next house, or the same
+ * front marked in two pieces.
+ */
+export const turnsAway = (
+  face: Pick<MeasuredSecondFace, 'end' | 'corners'>
+) => {
+  const [topLeft, topRight] = face.corners;
+  const shared = face.end === 'left' ? topRight : topLeft;
+  return farTop(face)[1] > shared[1];
+};
+
+/** Whether the photo ends before the face does. */
+export const isCutOff = (face: Pick<MeasuredSecondFace, 'end' | 'corners'>) => {
+  const [x] = farTop(face);
+  return x < EDGE_GRID || x > GRID_WIDTH - EDGE_GRID;
+};
+
 /** Which mark is the photographed front, and which is a face beside it. */
 export const matchMarks = (
   { fronts }: FrontMarks,
@@ -149,7 +178,8 @@ export const matchMarks = (
     if (mark === main) continue;
     const end = middleOf(mark) < middleOf(main) ? 'left' : 'right';
     const face = faces.find((candidate) => candidate.end === end);
-    if (face) return { main, second: { mark, face } };
+    if (face && turnsAway({ end, corners: cornersOf(mark) }))
+      return { main, second: { mark, face } };
   }
   return { main, second: null };
 };

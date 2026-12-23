@@ -1,0 +1,220 @@
+{
+  "fronts": [
+    {
+      "street": "Charles Street",
+      "kind": "street",
+      "topLeft": [
+        305,
+        340
+      ],
+      "topRight": [
+        479,
+        231
+      ],
+      "bottomRight": [
+        519,
+        1064
+      ],
+      "bottomLeft": [
+        329,
+        1045
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "items": [
+    {
+      "type": "board",
+      "what": "lot sign 621-78M, pole, hand",
+      "box": [
+        166,
+        1093,
+        623,
+        1480
+      ],
+      "side": "near",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "car",
+      "what": "dark rounded sedan, rear view",
+      "box": [
+        8,
+        1041,
+        136,
+        1198
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "manhole",
+      "what": "round cover in sidewalk",
+      "box": [
+        386,
+        1083,
+        411,
+        1092
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "car",
+      "what": "dark 1930s four-door sedan",
+      "box": [
+        108,
+        986,
+        301,
+        1091
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence, right houses",
+      "box": [
+        765,
+        930,
+        984,
+        1096
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "iron areaway fence with posts",
+      "box": [
+        376,
+        998,
+        605,
+        1072
+      ],
+      "side": "far",
+      "hides": true,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "tall iron fence, left houses",
+      "box": [
+        150,
+        912,
+        348,
+        1020
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "man in dark coat walking",
+      "box": [
+        54,
+        961,
+        77,
+        1028
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "person",
+      "what": "small child, dark clothes",
+      "box": [
+        82,
+        983,
+        100,
+        1025
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "person",
+      "what": "person standing, dark coat",
+      "box": [
+        100,
+        959,
+        120,
+        1023
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "street-sign",
+      "what": "white signs on pole",
+      "box": [
+        111,
+        915,
+        149,
+        1022
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "board",
+      "what": "small white sidewalk sign boards",
+      "box": [
+        162,
+        938,
+        207,
+        994
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "low"
+    },
+    {
+      "type": "truck",
+      "what": "dark parked vehicle, far street",
+      "box": [
+        60,
+        942,
+        112,
+        992
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "low"
+    }
+  ],
+  "facade": {
+    "windowSurround": "segmental arched windows, flat arched lintels, projecting stone sills",
+    "shades": "some",
+    "cornice": "deep bracketed cornice with modillions and paneled frieze",
+    "fireEscape": null,
+    "shopfront": [],
+    "lettering": [
+      {
+        "text": "85",
+        "style": "other",
+        "place": "panel",
+        "ground": "dark"
+      }
+    ],
+    "awnings": false,
+    "wear": null,
+    "rooftop": "brick chimneys and thin antenna"
+  },
+  "scene": {
+    "road": "asphalt",
+    "sidewalk": "flagstones",
+    "light": "sun",
+    "shadows": "to the left"
+  }
+}

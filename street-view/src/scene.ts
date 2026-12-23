@@ -18,6 +18,8 @@ export type Look = {
   fence: boolean;
   /** How the signs in the photo are lettered. */
   lettering: Lettering[];
+  /** Set for the sheds along the river. */
+  isPier?: boolean;
 };
 
 /** What the browser loads for one block. Metres, x east and z south. */
@@ -30,6 +32,8 @@ export type SceneFront = {
   right: PlanPoint;
   normal: PlanPoint;
   layout: FrontLayout;
+  /** Set where no source shows the signs in the layout. */
+  signBasis?: 'invented';
   /** Set where the front was measured in its photo. */
   photo: {
     layout: FrontLayout;

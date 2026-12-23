@@ -16,6 +16,8 @@ import type { FrontLayout } from '../src/frontLayout.ts';
 import type { Look } from '../src/scene.ts';
 
 const PIXELS_PER_METER = 160;
+/** Invented signs are many and small, and share their pictures. */
+const PLAIN_PIXELS_PER_METER = 90;
 const MAX_PIXELS = 2048;
 const ANISOTROPY = 8;
 const OUT = { board: 0.13, painted: 0.012 };
@@ -49,6 +51,12 @@ export const loadLettering = () =>
       .map((face) => document.fonts.load(face.replace('1px', '40px')))
   );
 
+/** Signs that no photo shows are lettered in any of these ways. */
+const PLAIN_FACES = [...FACES.sans, ...FACES.serif, ...FACES['raised letters']];
+const LIGHT_BOARDS = 0.3;
+const STREAKS = 9;
+const pictures = new Map<string, CanvasTexture>();
+
 const pick = <T>(choices: T[], seed: number) =>
   choices[Math.abs(Math.floor(seed)) % choices.length]!;
 
@@ -62,14 +70,78 @@ export const addSign = (
   seed: number
 ) => {
   const [wide, tall] = [right - left, bottom - top];
+  const turn = seed + text.length * 3;
   const lettering = look.lettering.find((entry) =>
     entry.text.toUpperCase().includes(text.toUpperCase().slice(0, 8))
   );
   const isPainted =
     lettering?.place === 'painted wall' ||
-    (!lettering && layout.columns.length === 0);
-  const ground = lettering?.ground ?? 'dark';
-  const scale = Math.min(PIXELS_PER_METER, MAX_PIXELS / wide);
+    (!lettering && layout.columns.length === 0 && !look.isPier);
+  const isLight = look.isPier || ((turn * 7) % 10) / 10 < LIGHT_BOARDS;
+  const ground = lettering?.ground ?? (isLight ? 'light' : 'dark');
+  const style = lettering
+    ? pick(FACES[lettering.style], turn)
+    : pick(look.isPier ? FACES.sans : PLAIN_FACES, turn);
+  const key = [
+    text,
+    ground,
+    style,
+    turn % 5,
+    (wide / tall).toFixed(),
+    isPainted,
+  ];
+  const known = lettering ? undefined : pictures.get(key.join());
+  const map =
+    known ??
+    drawSign(text, [wide, tall], {
+      ground,
+      style,
+      seed: turn % 5,
+      isPainted,
+      lettering,
+    });
+  if (!lettering) pictures.set(key.join(), map);
+
+  const mesh = new Mesh(
+    new PlaneGeometry(wide, tall),
+    new MeshStandardMaterial({
+      map,
+      transparent: isPainted,
+      opacity: isPainted ? 0.8 : 1,
+      roughness: 0.7,
+    })
+  );
+  mesh.position.set(
+    (left + right) / 2,
+    layout.wall[3] - (top + bottom) / 2,
+    isPainted ? OUT.painted : OUT.board
+  );
+  mesh.receiveShadow = true;
+  return mesh;
+};
+
+/** Paints the board and its letters. */
+const drawSign = (
+  text: string,
+  [wide, tall]: [number, number],
+  {
+    ground,
+    style,
+    seed,
+    isPainted,
+    lettering,
+  }: {
+    ground: 'dark' | 'light';
+    style: string;
+    seed: number;
+    isPainted: boolean;
+    lettering: Look['lettering'][number] | undefined;
+  }
+) => {
+  const scale = Math.min(
+    lettering ? PIXELS_PER_METER : PLAIN_PIXELS_PER_METER,
+    MAX_PIXELS / wide
+  );
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(wide * scale);
   canvas.height = Math.round(tall * scale);
@@ -90,9 +162,8 @@ export const addSign = (
     );
     context.globalAlpha = 1;
   }
-  const face = pick(FACES[lettering?.style ?? 'other'], seed);
   const size = canvas.height * 0.62;
-  context.font = face.replace('1px', `${size}px`);
+  context.font = style.replace('1px', `${size}px`);
   const natural = context.measureText(text).width || 1;
   const fit = Math.min(1.25, (canvas.width * 0.88) / natural);
   context.fillStyle = ink;
@@ -107,23 +178,24 @@ export const addSign = (
   }
   context.fillText(text, 0, 0);
 
+  // Rain and soot run down a board, and letters fade under them.
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  if (!lettering) {
+    for (let streak = 0; streak < STREAKS; streak += 1) {
+      const share = (Math.sin((seed + 1) * (streak + 3) * 12.9) + 1) / 2;
+      context.fillStyle =
+        streak % 3 ? 'rgba(20,18,15,0.10)' : 'rgba(190,180,160,0.07)';
+      if (!isPainted)
+        context.fillRect(
+          share * canvas.width,
+          0,
+          4 + share * 0.5 * scale,
+          canvas.height
+        );
+    }
+  }
   const map = new CanvasTexture(canvas);
   map.colorSpace = SRGBColorSpace;
   map.anisotropy = ANISOTROPY;
-  const mesh = new Mesh(
-    new PlaneGeometry(wide, tall),
-    new MeshStandardMaterial({
-      map,
-      transparent: isPainted,
-      opacity: isPainted ? 0.8 : 1,
-      roughness: 0.7,
-    })
-  );
-  mesh.position.set(
-    (left + right) / 2,
-    layout.wall[3] - (top + bottom) / 2,
-    isPainted ? OUT.painted : OUT.board
-  );
-  mesh.receiveShadow = true;
-  return mesh;
+  return map;
 };

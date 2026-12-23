@@ -7,6 +7,7 @@ import {
   type MeshStandardMaterialParameters,
 } from 'three';
 import { textures } from '../data/materials.json';
+import { STOCK_FILE } from '../src/windowStock.ts';
 
 const ANISOTROPY = 12;
 /** Every color picture has this mean, so a material's color shows as it is. */
@@ -73,8 +74,35 @@ export const kitMaterials = {
     roughness: 0.2,
     metalness: 0.9,
   }),
+  /** Small panes with nothing worth seeing behind them, as over a shop. */
+  transom: new MeshStandardMaterial({
+    vertexColors,
+    roughness: 0.18,
+    envMapIntensity: 2,
+  }),
   /** Car windows, with nothing worth seeing behind them. */
   pane: new MeshStandardMaterial({ vertexColors, roughness: 0.06 }),
   dark: new MeshStandardMaterial({ vertexColors, roughness: 1 }),
 };
 export type KitMaterial = keyof typeof kitMaterials;
+
+const stockPicture = loader.load(`/materials/${STOCK_FILE}`);
+stockPicture.colorSpace = SRGBColorSpace;
+stockPicture.anisotropy = ANISOTROPY;
+/**
+ * Photographed windows and doors, as drawn fronts wear them. The glass has a
+ * soft shine, stronger than real glass, for old panes show the sky.
+ */
+export const stockMaterials = {
+  glass: new MeshStandardMaterial({
+    map: stockPicture,
+    vertexColors,
+    roughness: 0.16,
+    envMapIntensity: 2.5,
+  }),
+  wood: new MeshStandardMaterial({
+    map: stockPicture,
+    vertexColors,
+    roughness: 0.75,
+  }),
+};

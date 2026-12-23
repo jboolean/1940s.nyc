@@ -32,7 +32,7 @@ export const WEATHER = {
    * is empty below the horizon, so without it shaded walls turn black and blue.
    */
   bounce: { sky: 0xdfe6ea, ground: 0xb0a596, strength: 1.7 },
-  backgroundStrength: 0.85,
+  backgroundStrength: 0.66,
   haze: { color: 0xc3ccd3, near: 45, far: 520 },
 };
 const SHADOW = { mapSize: 4096, reach: 170, bias: -0.0004, normalBias: 0.04 };

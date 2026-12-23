@@ -16,7 +16,7 @@ No model call of its own. It reuses the items that step 8 listed in each photo (
 1. A marked item is put on the map from its box in the photo (`sightItems`).
 2. Lamps, hydrants, trees and posts move to the curb, 0.45 m in from its edge. Pumps and ash cans keep near the building: 0.75 m and 0.4 m out from the building line.
 3. Sightings of one thing are joined.
-4. Lamps are added every 38 m where no photo shows one, clear of doors.
+4. Lamps are added every 38 m where no photo shows one, clear of doors; every 26 m on a street over 40 m wide.
 5. Every block corner gets street name signs, on the lamp if one is within 6 m, else on a post.
 6. A mailbox at one corner in four, a fire alarm box at two, ash cans before one house front in five.
 7. Anything that lands in a wall is moved up to 2.5 m, or dropped.
@@ -30,7 +30,7 @@ Sizes are estimated from the photos against doors, people and cars, to about one
 | Object | Evidence | Size | Colour | Place |
 | --- | --- | --- | --- | --- |
 | Bishop's crook lamp: fluted foot, scrolled crook, long housing, glass globe | 59 lot 10; 621 lots 44, 46, 69, 71 | 7.3 m; globe at 6.2 m, 0.34 m across, 0.74 m from the shaft | dark grey-green (inferred: reads dark), milk white globe | curb; sighted, else every 38 m, sides staggered |
-| Street name blades and one-way arrows | 59 lot 10; 621 lot 24 | blade 0.86 by 0.19 m, at 3.2 to 3.9 m | dark blue and white blades, white arrow plates (invented) | each block corner. **Direction of each arrow is invented**, one per street |
+| Street name blades | 59 lot 10; 621 lot 24 | blade 0.86 by 0.19 m, at 3.2 to 3.9 m | dark blue and white (invented) | each block corner. No one-way arrows: no photo shows which way any street ran |
 | Corner sign post, fluted foot | 621 lots 24, 33 | 3.6 m | as the lamp | a corner with no lamp |
 | Hydrant: fluted barrel, ribbed dome, side nozzles | 621 lots 29, 67; 59 lots 1, 21, 22 | 0.92 m, barrel 0.31 m | black (inferred); about 3 in 10 with a pale bonnet, as 59 lot 1 | curb, sighted only |
 | Two gas pumps with globes on an island | 59 lot 5 | 2.25 m | cream and dark (inferred) | by the garage wall, where the sighting says "globe" |

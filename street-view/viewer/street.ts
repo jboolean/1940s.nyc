@@ -16,7 +16,14 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { dot, inside, type PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneStreet } from '../src/scene.ts';
-import { crossingWidth, streetAxes, streetReach } from '../src/streetPlan.ts';
+import { seeded } from '../src/seed.ts';
+import {
+  crossingWidth,
+  findSlits,
+  streetAxes,
+  streetReach,
+} from '../src/streetPlan.ts';
+import { buildSlitWalls } from './bodies.ts';
 import { frontMatrix } from './fronts.ts';
 import {
   manholeCover,
@@ -56,14 +63,14 @@ const iron = new MeshStandardMaterial({
   metalness: 0.3,
 });
 const flags = surface('flagstone', {
-  color: new Color('#8d8a83'),
+  color: new Color('#76726a'),
   relief: 0.7,
 });
-const granite = surface('stone', { color: new Color('#9a968e'), relief: 0.8 });
+const granite = surface('stone', { color: new Color('#7c7870'), relief: 0.8 });
 const roads = {
   // The asphalt picture has one long crack, which repeated every 3 m. A plain
   // grain is used, and the wear is painted over it.
-  asphalt: surface('stucco', { color: new Color('#53514e'), relief: 2 }),
+  asphalt: surface('stucco', { color: new Color('#4b4946'), relief: 2 }),
   block: surface('block', { color: new Color('#6a665f'), relief: 1.4 }),
 };
 
@@ -260,16 +267,23 @@ const meeting = (
   return [p.from[0] + p.along[0] * share, p.from[1] + p.along[1] * share];
 };
 
+/** Covers lie in rows over the mains; a wide street has several. */
 const manholes = (street: SceneStreet) => {
   const { length, at } = streetAxes(street);
+  const { width, sidewalk, name } = street;
+  const paved = width - 2 * sidewalk;
+  const rows = Math.max(1, Math.round(paved / 14));
   const covers: BufferGeometry[] = [];
-  for (let x = 14; x < length; x += 41) {
-    const [px, pz] = at(x, street.width / 2 + 0.8);
-    covers.push(
-      new CircleGeometry(0.36, 32)
-        .rotateX(-Math.PI / 2)
-        .translate(px, -CURB + 0.006, pz)
-    );
+  for (let row = 0; row < rows; row += 1) {
+    const out = sidewalk + (paved * (row + 0.5)) / rows + 0.8;
+    for (let x = 14 + ((row * 17) % 41); x < length; x += 41) {
+      const [px, pz] = at(x + seeded(`${name}-${row}-${x}`) * 6, out);
+      covers.push(
+        new CircleGeometry(0.36, 32)
+          .rotateX(-Math.PI / 2)
+          .translate(px, -CURB + 0.006, pz)
+      );
+    }
   }
   if (covers.length === 0) return [];
   const mesh = new Mesh(mergeGeometries(covers), manholeCover());
@@ -277,14 +291,10 @@ const manholes = (street: SceneStreet) => {
   return [mesh];
 };
 
-export const buildStreets = ({
-  parts,
-  streets,
-  buildings,
-  masses,
-  items,
-}: Scene) => {
+export const buildStreets = (scene: Scene) => {
+  const { parts, streets, buildings, masses, items } = scene;
   const group = new Group();
+  group.add(buildSlitWalls(findSlits(scene)));
   const paving = streets.every((street) => street.paving === 'block')
     ? 'block'
     : 'asphalt';
