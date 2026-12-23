@@ -65,7 +65,7 @@ Step 4 usually fails the first time on a new block. It lists the lots that need 
 
 Before step 7, write `corrections.json` for the block if a source is wrong. It also names a side of the block (`sideStreets`) that no photo's address names. Before step 9 write `streets.json`, sometimes `heights.json` ([process/lay-out-streets.md](process/lay-out-streets.md)), and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
 
-Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far.
+Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far. To see which agents worked when, on which model and at what list price, see [process/see-the-work.md](process/see-the-work.md).
 
 `node src/check-speed.ts` is slow and heavy. Run it once when a block is finished, or after a change that adds a lot to draw, not after every change. [process/keep-it-fast.md](process/keep-it-fast.md) has the limits and what to do above them.
 
