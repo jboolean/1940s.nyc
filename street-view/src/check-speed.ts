@@ -12,7 +12,7 @@ import type { Scene } from './scene.ts';
 import { viewsOf } from './views.ts';
 
 /** For one frame of a fixed view, with its shadows drawn again. */
-const MOST = { draws: 1000, triangles: 2_000_000, megabytes: 25 };
+const MOST = { draws: 1000, triangles: 4_000_000, megabytes: 25 };
 const MEGABYTE = 1e6;
 const SIZE = { width: 1200, height: 750 };
 const BLOCKS = [59, 621];

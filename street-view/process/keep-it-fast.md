@@ -31,7 +31,7 @@ Each block's worst fixed view must stay under these. Both photo and drawn fronts
 | Count                                    | Limit     | Block 59  | Block 621 |
 | ---------------------------------------- | --------- | --------- | --------- |
 | Draw calls in a frame                    | 1,000     | 676       | 844       |
-| Triangles in a frame                     | 2,000,000 | 1,129,672 | 1,921,824 |
+| Triangles in a frame                     | 4,000,000 | 1,129,672 | 1,921,824 |
 | MB loaded (pictures, sky and scene data) | 25        | 13.6      | 18.7      |
 | Seconds to build the scene, not limited  |           | 5.4       | 6.3       |
 
@@ -70,7 +70,8 @@ New static things need nothing special: add them to a `Part` in `viewer/main.ts`
 
 - Block 621 is near both limits. A denser block, or cars, will need far rows of simpler houses.
 - Cars are not drawn yet and are not in these counts.
-- Frame times have not been measured on a laptop.
+- Frame times have not been measured on a laptop. The limits are guesses. The owner's MacBook M1 runs both blocks smoothly, so on December 23, 2026 the limit for triangles was doubled to 4 million. Frame times on real computers should replace it.
+- Photo walls are cheap: all of block 621's take about 12,000 triangles. The block's 1.7 million are nearly all in modelled detail: iron (fire escapes, fences) 0.41, stone 0.38, brick 0.37, paint 0.20, stucco 0.15. Distant walls carry as much detail as near ones, so that is the first place to save.
 - A thin fire escape or fence disappears at 95 m in one step.
 - Shadows end about 135 m from the walker on a usual screen; they ended at 170 m before.
 - Step 10 used to save its downloads as `NAME-normal.jpg` and `NAME-rough.jpg`. In an older store, rename those to `NAME-normal-original.jpg` and `NAME-rough-original.jpg` first, or it downloads them again.
