@@ -31,6 +31,8 @@ export type Restored = {
   notes?: string[];
   accepted: boolean;
   /** Every such picture is partly invented, and is marked so. */
+  /** Why a person took it against the check. */
+  overruled?: string;
   partlyInvented: true;
 };
 

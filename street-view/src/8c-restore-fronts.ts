@@ -399,6 +399,9 @@ const { values, positionals } = parseArgs({
     'dry-run': { type: 'boolean', default: false },
     /** Checks the pictures already made again. No image model is asked. */
     recheck: { type: 'boolean', default: false },
+    /** Takes this attempt after all, where a person overrules the check. */
+    accept: { type: 'string' },
+    why: { type: 'string' },
   },
 });
 const block = blockFromArgs(positionals);
@@ -410,7 +413,10 @@ const attempts = Number(values.attempts);
 const parallel = Math.max(1, Number(values.parallel) || 1);
 if (
   !ids.length ||
-  (!values.recheck && !values['dry-run'] && !Number.isInteger(limit)) ||
+  (!values.recheck &&
+    !values.accept &&
+    !values['dry-run'] &&
+    !Number.isInteger(limit)) ||
   !(maxCost > 0)
 ) {
   throw new Error(
@@ -462,6 +468,26 @@ const recheck = async () => {
     }
   }
 };
+
+if (values.accept) {
+  const [id] = ids;
+  if (ids.length !== 1 || !values.why)
+    throw new Error('--accept takes one front, and --why the reason');
+  const log = await readLog();
+  const line = log.findLast(
+    ({ front, attempt }) => front === id && attempt === Number(values.accept)
+  );
+  if (!line) throw new Error(`no attempt ${values.accept} for ${id}`);
+  const job = await prepare(block, id!, line.counted);
+  const picture = await readFile(restoredImageFile(id!, line.attempt));
+  await writeFile(restoredImageFile(id!), await trimWall(picture, job));
+  Object.assign(line, { accepted: true, overruled: values.why });
+  await writeFile(
+    restoredLogFile,
+    log.map((entry) => JSON.stringify(entry) + '\n').join('')
+  );
+  process.exit(0);
+}
 
 if (values.recheck) {
   await recheck();
