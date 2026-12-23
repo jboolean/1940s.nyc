@@ -1,0 +1,11 @@
+{
+  "stand": "lamp",
+  "why": "Lots 10, 25 and 39 show the humpback sign on a bishop's crook lamp. No photo here shows a post.",
+  "oneWay": [
+    {
+      "street": "Washington Street",
+      "toward": "south",
+      "why": "The arrow points left in lot 10, looking west, and right in lot 39, looking east."
+    }
+  ]
+}

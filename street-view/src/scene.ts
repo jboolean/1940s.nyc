@@ -96,6 +96,17 @@ export type SceneItem = {
   side: 'near' | 'far' | null;
   /** Lots whose photos show it. */
   lots: number[];
+  /** Street names on a lamp or a corner post. */
+  signs?: StreetSign[];
+};
+
+export type StreetSign = {
+  name: string;
+  crossing: string;
+  /** Along that street, away from the crossing: the way the plate sticks out. */
+  out: PlanPoint;
+  /** The way traffic goes, if a photo shows that it goes one way. */
+  toward: PlanPoint | null;
 };
 
 export type Scene = {

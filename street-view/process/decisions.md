@@ -39,14 +39,19 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - Record all of them, decide later whether to build or buy. Nothing is thrown out.
 - Trees come first. Traffic lights are wanted.
 - **Buy nothing for now.** The first cars, made by hand, were turned down. The proposal in [vehicle-models.md](vehicle-models.md) is on hold.
+- Street signs help people find their way, so they stay, but they must be good. No thin invented signs. See [street-signs.md](street-signs.md).
+- Signs must hang from something that could hold them, have some thickness, and hang a little differently each time: "it seems like they hung them any which way that they wanted".
+- No puddles on West Street: the owner took them for "weird splotches", and the day is dry.
 
 ## By-products
 
+- **A log with pictures of how this was built**, for a blog post at the end: [build-log](../build-log/README.md). Add to it whenever a step gives something worth showing.
 - Business names with a detailed description in plain words, such as "Polish soup restaurant", not "restaurant". No fixed categories: sorting them is a later project of its own.
 - Better photo locations, as a file for the owner to approve.
 
 ## Never, without asking the owner
 
+- Run many requests through OpenRouter. The owner gave the cloud environment a key, for one-off jobs such as a font sheet. "Don't run requests for a large portion of buildings."
 - Write to the production database. Reading is allowed.
 - Download a photo a second time onto the same machine. A new machine fetches what it needs from the originals, which are safe in S3.
 - Commit original photos, or other large files. There are terabytes of photos. Large data that has to be kept goes to S3, once the owner has given access; Git is for records and code.

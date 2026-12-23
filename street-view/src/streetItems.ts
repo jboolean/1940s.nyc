@@ -13,6 +13,12 @@ import { directionOf, dot } from './planMath.ts';
 import { seeded } from './seed.ts';
 import { FENCE, stoopOf } from './stoop.ts';
 import { roadAt, streetAxes } from './streetPlan.ts';
+import {
+  addStreetSigns,
+  blockCorners,
+  CORNER_IN,
+  type SignRecord,
+} from './streetSigns.ts';
 import type { SceneBuilding, SceneItem, SceneStreet } from './scene.ts';
 
 /** Things that stay where they are, so several photos can agree on one. */
@@ -326,10 +332,6 @@ const LAMP = {
 const CLEAR_OF_WALL = 0.3;
 /** How far a moved thing may go to get out of a wall. */
 const MOVES = [0.5, 1, 1.5, 2, 2.5];
-/** A corner post stands this far inside both curbs. */
-const CORNER_IN = 0.9;
-/** A lamp this near a corner carries the street names itself. */
-const SIGNS_ON_LAMP = 6;
 /** The share of house fronts with ash cans out. */
 const CAN_SHARE = 0.2;
 
@@ -382,32 +384,23 @@ const outOfWalls = (
   return null;
 };
 
-/** Street name posts, a mailbox and fire alarm boxes at the block's corners. */
-const addCorners = (items: SceneItem[], streets: SceneStreet[]) => {
-  let corners = 0;
-  for (const street of streets) {
-    // The street that ends where this one starts meets it in a corner.
-    const other = streets.find(
-      (next) => apartFrom(next.right, street.left) < 2.5
-    );
-    if (!other) continue;
-    const { at, along } = streetAxes(street);
-    const out = street.sidewalk - CORNER_IN;
-    const spot = at(CORNER_IN - other.sidewalk, out);
-    const what = `corner: ${street.name} | ${other.name}`;
-    const stand = { along, side: 'near' as const, lots: [] };
-    const lamp = items.find(
-      (item) => item.type === 'lamp' && apartFrom(item.at, spot) < SIGNS_ON_LAMP
-    );
-    if (lamp) lamp.what = what;
-    else items.push({ type: 'street-sign', what, at: spot, ...stand });
-    const extra = ['mailbox', 'fire alarm box', null, 'fire alarm box'][
-      corners % 4
+/** A mailbox and fire alarm boxes at the block's corners. */
+const addCornerBoxes = (items: SceneItem[], streets: SceneStreet[]) => {
+  for (const [index, { street }] of blockCorners(streets).entries()) {
+    const what = ['mailbox', 'fire alarm box', null, 'fire alarm box'][
+      index % 4
     ];
-    if (extra) {
-      items.push({ type: 'other', what: extra, at: at(2.5, out), ...stand });
-    }
-    corners += 1;
+    if (!what) continue;
+    const { at, along } = streetAxes(street);
+    const spot = at(2.5, street.sidewalk - CORNER_IN);
+    items.push({
+      type: 'other',
+      what,
+      at: spot,
+      along,
+      side: 'near',
+      lots: [],
+    });
   }
 };
 
@@ -459,7 +452,8 @@ const addAshCans = (items: SceneItem[], buildings: SceneBuilding[]) => {
 export const addLamps = (
   items: SceneItem[],
   streets: SceneStreet[],
-  buildings: SceneBuilding[]
+  buildings: SceneBuilding[],
+  signs: SignRecord
 ) => {
   const all = [...items];
   const doors = buildings
@@ -535,7 +529,8 @@ export const addLamps = (
       }
     }
   }
-  addCorners(all, streets);
+  addStreetSigns(all, streets, signs);
+  addCornerBoxes(all, streets);
   addAshCans(all, buildings);
   const rings = buildings.flatMap((building) => building.rings);
   return all.flatMap((item) => {

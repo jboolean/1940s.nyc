@@ -60219,6 +60219,44 @@
   ],
   "items": [
     {
+      "id": "lamp-nynyma_rec0040_1_00059_0010-03",
+      "type": "lamp",
+      "what": "corner: Washington Street | Dey Street",
+      "at": [
+        8.471356901912493,
+        -50.3129149779096
+      ],
+      "along": [
+        -0.8653070611677468,
+        -0.5012421469641568
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Washington Street",
+          "crossing": "Dey Street",
+          "out": [
+            0.2714142778482175,
+            -0.9624626173416454
+          ],
+          "toward": [
+            -0.2714142778482175,
+            0.9624626173416454
+          ]
+        },
+        {
+          "name": "Dey Street",
+          "crossing": "Washington Street",
+          "out": [
+            -0.8688402499348786,
+            -0.49509253689901017
+          ],
+          "toward": null
+        }
+      ]
+    },
+    {
       "type": "manhole",
       "what": "round iron manhole cover",
       "at": [
@@ -60269,23 +60307,6 @@
         22
       ],
       "id": "manhole-nynyma_rec0040_1_00059_0022-09"
-    },
-    {
-      "type": "lamp",
-      "what": "ornate bishop's-crook lamp, globe, street signs",
-      "at": [
-        60.61311759208595,
-        -21.140683458137282
-      ],
-      "along": [
-        -0.8688402499348786,
-        -0.49509253689901017
-      ],
-      "side": "far",
-      "lots": [
-        10
-      ],
-      "id": "lamp-nynyma_rec0040_1_00059_0010-03"
     },
     {
       "type": "car",
@@ -60661,6 +60682,26 @@
       "lots": [
         1
       ],
+      "signs": [
+        {
+          "name": "Cortlandt Street",
+          "crossing": "West Street",
+          "out": [
+            0.8799974339156867,
+            0.4749784377230263
+          ],
+          "toward": null
+        },
+        {
+          "name": "West Street",
+          "crossing": "Cortlandt Street",
+          "out": [
+            0.19087049164326347,
+            -0.981615227785235
+          ],
+          "toward": null
+        }
+      ],
       "id": "lamp-nynyma_rec0040_1_00059_0001-06"
     },
     {
@@ -60728,6 +60769,29 @@
       "side": "near",
       "lots": [
         25
+      ],
+      "signs": [
+        {
+          "name": "Washington Street",
+          "crossing": "Dey Street",
+          "out": [
+            -0.2714142778482175,
+            0.9624626173416454
+          ],
+          "toward": [
+            -0.2714142778482175,
+            0.9624626173416454
+          ]
+        },
+        {
+          "name": "Dey Street",
+          "crossing": "Washington Street",
+          "out": [
+            0.8688402499348786,
+            0.49509253689901017
+          ],
+          "toward": null
+        }
       ],
       "id": "lamp-nynyma_rec0040_1_00059_0025-06"
     },
@@ -60910,7 +60974,7 @@
     },
     {
       "type": "lamp",
-      "what": "usual spacing",
+      "what": "corner: Washington Street | Cortlandt Street",
       "at": [
         -18.10646330646127,
         28.439120301187284
@@ -60921,6 +60985,29 @@
       ],
       "side": "near",
       "lots": [],
+      "signs": [
+        {
+          "name": "Washington Street",
+          "crossing": "Cortlandt Street",
+          "out": [
+            0.2605234323190724,
+            -0.9654675246804989
+          ],
+          "toward": [
+            -0.2605234323190724,
+            0.9654675246804989
+          ]
+        },
+        {
+          "name": "Cortlandt Street",
+          "crossing": "Washington Street",
+          "out": [
+            -0.8799974339156867,
+            -0.4749784377230263
+          ],
+          "toward": null
+        }
+      ],
       "id": "lamp-59--181-284"
     },
     {
@@ -60937,21 +61024,6 @@
       "side": "far",
       "lots": [],
       "id": "lamp-59--452-355"
-    },
-    {
-      "type": "lamp",
-      "what": "usual spacing",
-      "at": [
-        -13.652449711789616,
-        -44.131288793126885
-      ],
-      "along": [
-        -0.8653070611677468,
-        -0.5012421469641568
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "lamp-59--137--441"
     },
     {
       "type": "lamp",
@@ -61029,7 +61101,75 @@
       "id": "lamp-59-635-447"
     },
     {
-      "type": "street-sign",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        51.71056829880817,
+        -6.762419690478099
+      ],
+      "along": [
+        -0.8688402499348786,
+        -0.49509253689901017
+      ],
+      "side": "near",
+      "lots": [],
+      "id": "lamp-59-517--68"
+    },
+    {
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        44.87292779854106,
+        -30.10993931011022
+      ],
+      "along": [
+        -0.8688402499348786,
+        -0.49509253689901017
+      ],
+      "side": "far",
+      "lots": [],
+      "id": "lamp-59-449--301"
+    },
+    {
+      "type": "lamp",
+      "what": "corner: Washington Street | Cortlandt Street",
+      "at": [
+        -7.835017268762968,
+        52.279660333088806
+      ],
+      "along": [
+        0.2605234323190724,
+        -0.9654675246804989
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Washington Street",
+          "crossing": "Cortlandt Street",
+          "out": [
+            -0.2605234323190724,
+            0.9654675246804989
+          ],
+          "toward": [
+            -0.2605234323190724,
+            0.9654675246804989
+          ]
+        },
+        {
+          "name": "Cortlandt Street",
+          "crossing": "Washington Street",
+          "out": [
+            0.8799974339156867,
+            0.4749784377230263
+          ],
+          "toward": null
+        }
+      ],
+      "id": "lamp-59--78-523"
+    },
+    {
+      "type": "lamp",
       "what": "corner: West Street | Dey Street",
       "at": [
         -58.63693415063229,
@@ -61041,7 +61181,132 @@
       ],
       "side": "near",
       "lots": [],
-      "id": "street-sign-59--586--680"
+      "signs": [
+        {
+          "name": "West Street",
+          "crossing": "Dey Street",
+          "out": [
+            -0.19087049164326347,
+            0.981615227785235
+          ],
+          "toward": null
+        },
+        {
+          "name": "Dey Street",
+          "crossing": "West Street",
+          "out": [
+            0.8653070611677468,
+            0.5012421469641568
+          ],
+          "toward": null
+        }
+      ],
+      "id": "lamp-59--586--680"
+    },
+    {
+      "type": "lamp",
+      "what": "corner: Greenwich Street | Cortlandt Street",
+      "at": [
+        58.260636167613626,
+        68.35019098962663
+      ],
+      "along": [
+        0.1990880154216699,
+        -0.9799816131517269
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Greenwich Street",
+          "crossing": "Cortlandt Street",
+          "out": [
+            0.1990880154216699,
+            -0.9799816131517269
+          ],
+          "toward": null
+        },
+        {
+          "name": "Cortlandt Street",
+          "crossing": "Greenwich Street",
+          "out": [
+            -0.878893980262652,
+            -0.47701716054883514
+          ],
+          "toward": null
+        }
+      ],
+      "id": "lamp-59-583-684"
+    },
+    {
+      "type": "lamp",
+      "what": "corner: Dey Street | Greenwich Street",
+      "at": [
+        71.99240655566675,
+        5.312742292809237
+      ],
+      "along": [
+        -0.8688402499348786,
+        -0.49509253689901017
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Dey Street",
+          "crossing": "Greenwich Street",
+          "out": [
+            -0.8688402499348786,
+            -0.49509253689901017
+          ],
+          "toward": null
+        },
+        {
+          "name": "Greenwich Street",
+          "crossing": "Dey Street",
+          "out": [
+            -0.1990880154216699,
+            0.9799816131517269
+          ],
+          "toward": null
+        }
+      ],
+      "id": "lamp-59-720-53"
+    },
+    {
+      "type": "lamp",
+      "what": "corner: Dey Street | Greenwich Street",
+      "at": [
+        92.62128111158349,
+        -3.419355654205062
+      ],
+      "along": [
+        -0.8688402499348786,
+        -0.49509253689901017
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Dey Street",
+          "crossing": "Greenwich Street",
+          "out": [
+            0.8688402499348786,
+            0.49509253689901017
+          ],
+          "toward": null
+        },
+        {
+          "name": "Greenwich Street",
+          "crossing": "Dey Street",
+          "out": [
+            0.1990880154216699,
+            -0.9799816131517269
+          ],
+          "toward": null
+        }
+      ],
+      "id": "lamp-59-926--34"
     },
     {
       "type": "other",
@@ -61074,36 +61339,6 @@
       "id": "other-59--672-14"
     },
     {
-      "type": "street-sign",
-      "what": "corner: Dey Street | Washington Street",
-      "at": [
-        5.6779309044675905,
-        -32.41382809421145
-      ],
-      "along": [
-        -0.8653070611677468,
-        -0.5012421469641568
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-59-57--324"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Washington Street | Cortlandt Street",
-      "at": [
-        -12.086130364250414,
-        30.417180202751926
-      ],
-      "along": [
-        0.2605234323190724,
-        -0.9654675246804989
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-59--121-304"
-    },
-    {
       "type": "other",
       "what": "fire alarm box",
       "at": [
@@ -61117,21 +61352,6 @@
       "side": "near",
       "lots": [],
       "id": "other-59--105-244"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Cortlandt Street | Washington Street",
-      "at": [
-        -4.072530053802035,
-        35.46343717821221
-      ],
-      "along": [
-        0.878893980262652,
-        0.47701716054883514
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-59--41-355"
     },
     {
       "type": "other",
@@ -61162,36 +61382,6 @@
       "side": "near",
       "lots": [],
       "id": "other-59-123--215"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Greenwich Street | Cortlandt Street",
-      "at": [
-        58.260636167613626,
-        68.35019098962663
-      ],
-      "along": [
-        0.1990880154216699,
-        -0.9799816131517269
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-59-583-684"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Dey Street | Greenwich Street",
-      "at": [
-        71.99240655566675,
-        5.312742292809237
-      ],
-      "along": [
-        -0.8688402499348786,
-        -0.49509253689901017
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-59-720-53"
     },
     {
       "type": "other",

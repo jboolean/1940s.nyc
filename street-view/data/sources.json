@@ -250,5 +250,53 @@
     "license": null,
     "credit": null,
     "limits": null
+  },
+  {
+    "id": "forgotten-ny-signs",
+    "name": "Forgotten New York: humpback street signs of Manhattan and the Bronx",
+    "status": "fact",
+    "usedFor": "Which posts carried street signs, their width, lettering and years",
+    "page": "https://forgotten-ny.com/2016/02/manhattan-bronx-classic-humpback-street-signs/",
+    "fetch": null,
+    "step": "9",
+    "license": "Read only; none of its pictures is used",
+    "credit": null,
+    "limits": "The author says his knowledge of the signs' history is sketchy"
+  },
+  {
+    "id": "real-street-signs",
+    "name": "Picture of eight enamelled street signs, sent by the owner",
+    "status": "method",
+    "usedFor": "The shapes of the letters, traced and redrawn",
+    "page": "https://www.1stdibs.com",
+    "fetch": null,
+    "step": "9",
+    "license": "not checked. The picture itself is not in the repository",
+    "credit": null,
+    "limits": "Some of the signs are later than 1940; where the picture was taken from is not certain"
+  },
+  {
+    "id": "weegee-one-way",
+    "name": "Photo by Weegee of two one-way arrows of the Police Department, sent by the owner",
+    "status": "method",
+    "usedFor": "The shape, lettering and rivets of the one-way arrows, redrawn by code",
+    "page": "https://www.icp.org",
+    "fetch": null,
+    "step": "9",
+    "license": "Getty Images / International Center of Photography. The photo is not in the repository",
+    "credit": null,
+    "limits": "Its date and place are not known to us"
+  },
+  {
+    "id": "sign-font-sheet",
+    "name": "Font sheet redrawn by an image model",
+    "status": "method",
+    "usedFor": "The lettering of street signs, in data/sign-letters.json",
+    "page": "https://openrouter.ai",
+    "fetch": null,
+    "step": "9",
+    "license": "not checked: terms of the model for its output",
+    "credit": null,
+    "limits": "Made once, for $0.24. Some letters and figures are invented in the style of the rest"
   }
 ]

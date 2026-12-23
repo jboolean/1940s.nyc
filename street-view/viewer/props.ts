@@ -19,6 +19,7 @@ import {
 import { seeded } from '../src/seed.ts';
 import type { SceneItem } from '../src/scene.ts';
 import { bar, box, Pieces } from './pieces.ts';
+import { addLampSigns, addPostSigns } from './streetSigns.ts';
 
 const IRON = '#23262a';
 const CHROME = '#b9bbb8';
@@ -196,39 +197,41 @@ const blade = (
     return mesh;
   });
 
-const short = (name: string) =>
-  name
-    .replace(/ Street$/, ' ST')
-    .replace(/ Avenue$/, ' AV')
-    .toUpperCase();
-
-/** Name blades for a corner. No photo shows which way each street ran. */
-const nameSigns = (what: string, top: number, aside: number) => {
-  const [first, second] = what.replace('corner: ', '').split(' | ');
-  return [first!, second!].flatMap((name, index) => {
-    // The first street runs along z here, the second along x.
-    const turn = index === 0 ? 0 : Math.PI / 2;
-    return blade(
-      plate(short(name), '#e6e4da', '#1f2c49', 4.6),
-      [0.86, 0.187],
-      [index * aside, top - index * 0.22, (1 - index) * aside],
-      turn
-    );
-  });
-};
-
+/**
+ * The low iron post of the West Village that carries street names: a wide
+ * round foot, a ringed collar, a thin shaft and a spike.
+ */
 const addCornerPost = (pieces: Pieces) => {
   pieces.add(
     'iron',
     POST,
-    ...postFoot(1.1),
-    // The blades sit on top, so the post stops under them.
     turned([
-      [0.055, 1.4],
-      [0.04, 3.1],
-      [0.07, 3.13],
-      [0.03, 3.14],
-      [0, 3.15],
+      [0.165, 0],
+      [0.165, 0.05],
+      [0.15, 0.07],
+      [0.15, 0.11],
+      [0.135, 0.15],
+      [0.102, 0.82],
+      [0.122, 0.84],
+      [0.122, 0.88],
+      [0.098, 0.91],
+      [0.098, 0.95],
+      [0.115, 0.97],
+      [0.115, 1.01],
+      [0.085, 1.05],
+      [0.062, 1.1],
+      [0.05, 2.62],
+      [0.066, 2.64],
+      [0.07, 2.68],
+      [0.05, 2.73],
+      // Hidden inside the frames of the two plates.
+      [0.012, 2.78],
+      [0.012, 3.2],
+      [0.034, 3.22],
+      [0.02, 3.26],
+      [0.028, 3.29],
+      [0.008, 3.34],
+      [0, 3.44],
     ])
   );
 };
@@ -785,15 +788,20 @@ const CURB = 0.15;
 
 /** One thing on the street, standing in its place. */
 export const buildItem = (item: SceneItem) => {
-  const { type, what, at, along, side } = item;
+  const { type, what, at, along, side, signs } = item;
   const seed = `${at[0].toFixed(1)}:${at[1].toFixed(1)}`;
   const pieces = new Pieces();
   const lettered: Mesh[] = [];
   const isVehicle = VEHICLES.includes(type);
-  const isCorner = what.startsWith('corner: ');
+  // `along` runs to the right as seen from the street, so traffic that keeps
+  // right goes with it at the far curb and against it at the near one.
+  const way = side === 'near' ? 1 : -1;
+  const [x, z] = [along[0] * way, along[1] * way];
+  // Curb objects point over the road instead.
+  const turn = isVehicle ? Math.atan2(-z, x) : Math.atan2(-z, x) - Math.PI / 2;
   if (type === 'lamp') {
     addLamp(pieces);
-    if (isCorner) lettered.push(...nameSigns(what, 3.9, 0.5));
+    if (signs) lettered.push(...addLampSigns(pieces, signs, turn, seed));
   } else if (type === 'hydrant') addHydrant(pieces, seed);
   else if (type === 'tree') addTree(pieces, seed);
   else if (type === 'ash-can') addAshCans(pieces, seed);
@@ -802,9 +810,9 @@ export const buildItem = (item: SceneItem) => {
   else if (type === 'gas-pump') {
     if (/globe/i.test(what)) addGlobePumps(pieces);
     else addPumpCart(pieces);
-  } else if (type === 'street-sign' && isCorner) {
+  } else if (type === 'street-sign' && signs) {
     addCornerPost(pieces);
-    lettered.push(...nameSigns(what, 3.46, 0));
+    lettered.push(...addPostSigns(pieces, signs, turn, seed));
   } else if (type === 'street-sign') {
     lettered.push(...addSignPost(pieces, what));
   } else if (type === 'police-post') addPolicePost(pieces);
@@ -820,12 +828,6 @@ export const buildItem = (item: SceneItem) => {
     );
   } else return null;
 
-  // `along` runs to the right as seen from the street, so traffic that keeps
-  // right goes with it at the far curb and against it at the near one.
-  const way = side === 'near' ? 1 : -1;
-  const [x, z] = [along[0] * way, along[1] * way];
-  // Curb objects point over the road instead.
-  const turn = isVehicle ? Math.atan2(-z, x) : Math.atan2(-z, x) - Math.PI / 2;
   const place = new Matrix4()
     .makeRotationY(turn)
     .setPosition(at[0], isVehicle ? -CURB : 0, at[1]);

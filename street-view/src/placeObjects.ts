@@ -19,6 +19,7 @@ import {
   toSightings,
   type Sighting,
 } from './streetItems.ts';
+import { readSignRecord } from './streetSigns.ts';
 import type { Photo } from './types.ts';
 
 const READER = { model: 'sonnet', effort: 'low' };
@@ -91,7 +92,12 @@ export const placeObjects = async (scene: Scene) => {
     toMap: planToMap(middle),
     sightings,
     seen,
-    items: addLamps(fromPhotos, scene.streets, scene.buildings),
+    items: addLamps(
+      fromPhotos,
+      scene.streets,
+      scene.buildings,
+      await readSignRecord(block)
+    ),
     kept: decisions.records,
     streets: scene.streets,
   });

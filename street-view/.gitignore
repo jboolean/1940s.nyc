@@ -11,3 +11,7 @@ site
 store
 *.sqlite
 *.db
+
+# Small pictures for the story of how it was built, and one source sheet
+!build-log/pictures/*.jpg
+!trials/sign-letters/font-sheet.png

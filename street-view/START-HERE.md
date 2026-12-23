@@ -22,7 +22,9 @@ Read, in this order:
 - Block 1049, Columbus Circle, was read as a test of hard shapes. It is not built. It has no map data yet.
 - `data/hard-photos.json` holds the test set. No script checks it; an agent compares by eye.
 
-The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). It shows the build with rich light of December 23, 2026. Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
+The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). It shows the build with rich light and real street signs of December 23, 2026. Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
+
+Every step worth showing goes into [build-log](build-log/README.md) with a picture. The owner may write a blog post from it.
 
 ## Set up a new machine
 

@@ -23,6 +23,10 @@ export const PROCESS_DIR = path.join(PROJECT_DIR, 'process');
 export const blockDir = (block: number) =>
   path.join(PROJECT_DIR, 'data', `block-${block}`);
 
+/** What the photos show of the block's street signs. */
+export const streetSignsFile = (block: number) =>
+  path.join(blockDir(block), 'street-signs.json');
+
 /** One line for each thing seen in the block's photos. */
 export const sightingsFile = (block: number) =>
   path.join(blockDir(block), 'sightings.jsonl');

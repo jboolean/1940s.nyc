@@ -95064,24 +95064,6 @@
       "id": "car-nynyma_rec0040_1_00621_0078-02"
     },
     {
-      "type": "lamp",
-      "what": "green post lamp, street signs",
-      "at": [
-        2.7841380741768322,
-        31.013670422271446
-      ],
-      "along": [
-        0.9804975891752028,
-        -0.19653111107815777
-      ],
-      "side": "near",
-      "lots": [
-        24,
-        33
-      ],
-      "id": "lamp-nynyma_rec0040_1_00621_0024-04"
-    },
-    {
       "type": "manhole",
       "what": "round cover in sidewalk",
       "at": [
@@ -96117,6 +96099,21 @@
       "type": "lamp",
       "what": "usual spacing",
       "at": [
+        14.016019277624132,
+        28.762350157151513
+      ],
+      "along": [
+        0.9804975891752028,
+        -0.19653111107815777
+      ],
+      "side": "near",
+      "lots": [],
+      "id": "lamp-621-140-288"
+    },
+    {
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
         90.00458243870234,
         13.531189048594285
       ],
@@ -96127,21 +96124,6 @@
       "side": "near",
       "lots": [],
       "id": "lamp-621-900-135"
-    },
-    {
-      "type": "lamp",
-      "what": "usual spacing",
-      "at": [
-        34.355294138332965,
-        33.55858807249078
-      ],
-      "along": [
-        0.9804975891752028,
-        -0.19653111107815777
-      ],
-      "side": "far",
-      "lots": [],
-      "id": "lamp-621-344-336"
     },
     {
       "type": "lamp",
@@ -96160,6 +96142,88 @@
     },
     {
       "type": "street-sign",
+      "what": "corner: Charles Street | Bleecker Street",
+      "at": [
+        -6.760918853957819,
+        32.4679326857718
+      ],
+      "along": [
+        0.9804975891752028,
+        -0.19653111107815777
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Charles Street",
+          "crossing": "Bleecker Street",
+          "out": [
+            0.9804975891752028,
+            -0.19653111107815777
+          ],
+          "toward": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ]
+        },
+        {
+          "name": "Bleecker Street",
+          "crossing": "Charles Street",
+          "out": [
+            -0.194035741258634,
+            -0.9809944602872191
+          ],
+          "toward": [
+            0.194035741258634,
+            0.9809944602872191
+          ]
+        }
+      ],
+      "id": "street-sign-621--68-325"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Charles Street | Bleecker Street",
+      "at": [
+        -13.99284776693689,
+        43.70844887488062
+      ],
+      "along": [
+        0.9804975891752028,
+        -0.19653111107815777
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Charles Street",
+          "crossing": "Bleecker Street",
+          "out": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ],
+          "toward": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ]
+        },
+        {
+          "name": "Bleecker Street",
+          "crossing": "Charles Street",
+          "out": [
+            0.194035741258634,
+            0.9809944602872191
+          ],
+          "toward": [
+            0.194035741258634,
+            0.9809944602872191
+          ]
+        }
+      ],
+      "id": "street-sign-621--140-437"
+    },
+    {
+      "type": "street-sign",
       "what": "corner: Charles Street | Hudson Street",
       "at": [
         -119.63937077920502,
@@ -96171,7 +96235,360 @@
       ],
       "side": "near",
       "lots": [],
+      "signs": [
+        {
+          "name": "Charles Street",
+          "crossing": "Hudson Street",
+          "out": [
+            0.9807144490533158,
+            -0.1954460780318991
+          ],
+          "toward": [
+            -0.9807144490533158,
+            0.1954460780318991
+          ]
+        },
+        {
+          "name": "Hudson Street",
+          "crossing": "Charles Street",
+          "out": [
+            0.0994365885054487,
+            -0.9950439009744234
+          ],
+          "toward": null
+        }
+      ],
       "id": "street-sign-621--1196-556"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Charles Street | Hudson Street",
+      "at": [
+        -142.20467702181304,
+        71.99009818484207
+      ],
+      "along": [
+        0.9807144490533158,
+        -0.1954460780318991
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Charles Street",
+          "crossing": "Hudson Street",
+          "out": [
+            -0.9807144490533158,
+            0.1954460780318991
+          ],
+          "toward": [
+            -0.9807144490533158,
+            0.1954460780318991
+          ]
+        },
+        {
+          "name": "Hudson Street",
+          "crossing": "Charles Street",
+          "out": [
+            -0.0994365885054487,
+            0.9950439009744234
+          ],
+          "toward": null
+        }
+      ],
+      "id": "street-sign-621--1422-720"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Perry Street | Bleecker Street",
+      "at": [
+        -29.792299030360883,
+        -29.427475629784574
+      ],
+      "along": [
+        -0.9794533050121632,
+        0.20167107700597625
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Perry Street",
+          "crossing": "Bleecker Street",
+          "out": [
+            -0.9794533050121632,
+            0.20167107700597625
+          ],
+          "toward": null
+        },
+        {
+          "name": "Bleecker Street",
+          "crossing": "Perry Street",
+          "out": [
+            0.2130793786519796,
+            0.977034891082855
+          ],
+          "toward": [
+            0.2130793786519796,
+            0.977034891082855
+          ]
+        }
+      ],
+      "id": "street-sign-621--298--294"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Perry Street | Bleecker Street",
+      "at": [
+        -22.987007291783776,
+        -40.873929890086224
+      ],
+      "along": [
+        -0.9794533050121632,
+        0.20167107700597625
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Perry Street",
+          "crossing": "Bleecker Street",
+          "out": [
+            0.9794533050121632,
+            -0.20167107700597625
+          ],
+          "toward": null
+        },
+        {
+          "name": "Bleecker Street",
+          "crossing": "Perry Street",
+          "out": [
+            -0.2130793786519796,
+            -0.977034891082855
+          ],
+          "toward": [
+            0.2130793786519796,
+            0.977034891082855
+          ]
+        }
+      ],
+      "id": "street-sign-621--230--409"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Hudson Street | Perry Street",
+      "at": [
+        -113.72382601079747,
+        -13.072625591545892
+      ],
+      "along": [
+        -0.0994365885054487,
+        0.9950439009744234
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Hudson Street",
+          "crossing": "Perry Street",
+          "out": [
+            -0.0994365885054487,
+            0.9950439009744234
+          ],
+          "toward": null
+        },
+        {
+          "name": "Perry Street",
+          "crossing": "Hudson Street",
+          "out": [
+            0.9794533050121632,
+            -0.20167107700597625
+          ],
+          "toward": null
+        }
+      ],
+      "id": "street-sign-621--1137--131"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Hudson Street | Perry Street",
+      "at": [
+        -133.51586619566586,
+        -24.695806131326478
+      ],
+      "along": [
+        -0.0994365885054487,
+        0.9950439009744234
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Hudson Street",
+          "crossing": "Perry Street",
+          "out": [
+            0.0994365885054487,
+            -0.9950439009744234
+          ],
+          "toward": null
+        },
+        {
+          "name": "Perry Street",
+          "crossing": "Hudson Street",
+          "out": [
+            -0.9794533050121632,
+            0.20167107700597625
+          ],
+          "toward": null
+        }
+      ],
+      "id": "street-sign-621--1335--247"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Perry Street | West 4 Street",
+      "at": [
+        105.73452494009797,
+        -55.183444757808765
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Perry Street",
+          "crossing": "West 4 Street",
+          "out": [
+            -0.9818891977456106,
+            0.18945607235050932
+          ],
+          "toward": null
+        },
+        {
+          "name": "West 4 Street",
+          "crossing": "Perry Street",
+          "out": [
+            0.2166747536633825,
+            0.9762438481879987
+          ],
+          "toward": null
+        }
+      ],
+      "id": "street-sign-621-1057--552"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: Perry Street | West 4 Street",
+      "at": [
+        111.47283258457499,
+        -65.55850260715769
+      ],
+      "along": [
+        -0.9818891977456106,
+        0.18945607235050932
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "Perry Street",
+          "crossing": "West 4 Street",
+          "out": [
+            0.9818891977456106,
+            -0.18945607235050932
+          ],
+          "toward": null
+        },
+        {
+          "name": "West 4 Street",
+          "crossing": "Perry Street",
+          "out": [
+            -0.2166747536633825,
+            -0.9762438481879987
+          ],
+          "toward": null
+        }
+      ],
+      "id": "street-sign-621-1115--656"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: West 4 Street | Charles Street",
+      "at": [
+        119.22003267206296,
+        5.9180347664964374
+      ],
+      "along": [
+        -0.2166747536633825,
+        -0.9762438481879987
+      ],
+      "side": "near",
+      "lots": [],
+      "signs": [
+        {
+          "name": "West 4 Street",
+          "crossing": "Charles Street",
+          "out": [
+            -0.2166747536633825,
+            -0.9762438481879987
+          ],
+          "toward": null
+        },
+        {
+          "name": "Charles Street",
+          "crossing": "West 4 Street",
+          "out": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ],
+          "toward": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ]
+        }
+      ],
+      "id": "street-sign-621-1192-59"
+    },
+    {
+      "type": "street-sign",
+      "what": "corner: West 4 Street | Charles Street",
+      "at": [
+        129.49540392032532,
+        14.274176836519256
+      ],
+      "along": [
+        -0.2166747536633825,
+        -0.9762438481879987
+      ],
+      "side": "far",
+      "lots": [],
+      "signs": [
+        {
+          "name": "West 4 Street",
+          "crossing": "Charles Street",
+          "out": [
+            0.2166747536633825,
+            0.9762438481879987
+          ],
+          "toward": null
+        },
+        {
+          "name": "Charles Street",
+          "crossing": "West 4 Street",
+          "out": [
+            0.9804975891752028,
+            -0.19653111107815777
+          ],
+          "toward": [
+            -0.9804975891752028,
+            0.19653111107815777
+          ]
+        }
+      ],
+      "id": "street-sign-621-1295-143"
     },
     {
       "type": "other",
@@ -96189,21 +96606,6 @@
       "id": "other-621--1127-542"
     },
     {
-      "type": "street-sign",
-      "what": "corner: Perry Street | Bleecker Street",
-      "at": [
-        -29.792299030360883,
-        -29.427475629784574
-      ],
-      "along": [
-        -0.9794533050121632,
-        0.20167107700597625
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621--298--294"
-    },
-    {
       "type": "other",
       "what": "fire alarm box",
       "at": [
@@ -96217,36 +96619,6 @@
       "side": "near",
       "lots": [],
       "id": "other-621--353--283"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Bleecker Street | Charles Street",
-      "at": [
-        -15.534116667249183,
-        33.873395576990276
-      ],
-      "along": [
-        -0.2130793786519796,
-        -0.977034891082855
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621--155-339"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Hudson Street | Perry Street",
-      "at": [
-        -113.72382601079747,
-        -13.072625591545892
-      ],
-      "along": [
-        -0.0994365885054487,
-        0.9950439009744234
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621--1137--131"
     },
     {
       "type": "other",
@@ -96264,21 +96636,6 @@
       "id": "other-621--1142--84"
     },
     {
-      "type": "street-sign",
-      "what": "corner: Perry Street | West 4 Street",
-      "at": [
-        105.73452494009797,
-        -55.183444757808765
-      ],
-      "along": [
-        -0.9818891977456106,
-        0.18945607235050932
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621-1057--552"
-    },
-    {
       "type": "other",
       "what": "mailbox",
       "at": [
@@ -96294,21 +96651,6 @@
       "id": "other-621-1006--542"
     },
     {
-      "type": "street-sign",
-      "what": "corner: Charles Street | Bleecker Street",
-      "at": [
-        -7.741416443133022,
-        32.66446379684996
-      ],
-      "along": [
-        0.9804975891752028,
-        -0.19653111107815777
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621--77-327"
-    },
-    {
       "type": "other",
       "what": "fire alarm box",
       "at": [
@@ -96322,36 +96664,6 @@
       "side": "near",
       "lots": [],
       "id": "other-621--23-316"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: Bleecker Street | Perry Street",
-      "at": [
-        -20.29371854240032,
-        -30.69965964694328
-      ],
-      "along": [
-        0.194035741258634,
-        0.9809944602872191
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621--203--307"
-    },
-    {
-      "type": "street-sign",
-      "what": "corner: West 4 Street | Charles Street",
-      "at": [
-        119.22003267206296,
-        5.9180347664964374
-      ],
-      "along": [
-        -0.2166747536633825,
-        -0.9762438481879987
-      ],
-      "side": "near",
-      "lots": [],
-      "id": "street-sign-621-1192-59"
     },
     {
       "type": "other",

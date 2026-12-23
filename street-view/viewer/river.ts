@@ -5,8 +5,6 @@ import {
   Mesh,
   MeshStandardMaterial,
   PlaneGeometry,
-  Shape,
-  ShapeGeometry,
   SphereGeometry,
   Vector3,
   type BufferGeometry,
@@ -51,17 +49,6 @@ const makers = {
     surface('block', { color: 0x47453f, relief: 1.6, ...lifted(-1) }),
   crossing: () =>
     surface('stone', { color: 0x97938a, relief: 0.6, ...lifted(-4) }),
-  puddle: () =>
-    new MeshStandardMaterial({
-      color: 0x1d1c1a,
-      roughness: 0.07,
-      transparent: true,
-      opacity: 0.72,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -5,
-      polygonOffsetUnits: -5,
-    }),
   iron: () =>
     new MeshStandardMaterial({
       color: 0x2b2c2a,
@@ -99,10 +86,10 @@ const laid = (
   return mesh;
 };
 
-/** What breaks up a very wide street: its middle, crossings and wet patches. */
+/** What breaks up a very wide street: its middle and crossings. */
 export const wideRoad = (street: SceneStreet, y: number) => {
   const { length } = streetAxes(street);
-  const { width, sidewalk, name } = street;
+  const { width, sidewalk } = street;
   const half = Math.min(MIDDLE_HALF, width / 2 - sidewalk - 4);
   const group = new Group();
   group.add(
@@ -122,28 +109,6 @@ export const wideRoad = (street: SceneStreet, y: number) => {
     )
   );
   group.add(laid(street, mergeGeometries(stones), 'crossing'));
-  const puddles = Array.from({ length: 70 }, (_, index) => {
-    const random = (detail: string) => seeded(name, 'puddle', index, detail);
-    const x = -60 + random('x') * (length + 120);
-    // Most lie in the gutters and the ruts.
-    const out = sidewalk + 0.5 + random('out') * (width - 2 * sidewalk - 1);
-    const long = 0.5 + random('long') ** 2 * 3.5;
-    const shape = new Shape();
-    for (let corner = 0; corner < 11; corner += 1) {
-      const angle = (corner / 11) * Math.PI * 2;
-      const reach = 0.55 + seeded(name, index, corner) * 0.6;
-      const [px, py] = [
-        Math.cos(angle) * long * reach,
-        Math.sin(angle) * long * 0.3 * reach,
-      ];
-      if (corner === 0) shape.moveTo(px, py);
-      else shape.lineTo(px, py);
-    }
-    return new ShapeGeometry(shape.closePath())
-      .rotateX(-Math.PI / 2)
-      .translate(x, y + 0.008, out);
-  });
-  group.add(laid(street, mergeGeometries(puddles), 'puddle'));
   return group;
 };
 

@@ -1,0 +1,17 @@
+{
+  "stand": "post",
+  "why": "Lots 24 and 33 show a short iron post with two flat plates at Bleecker and Charles. The other corners are assumed to be the same.",
+  "seen": ["Charles Street | Bleecker Street"],
+  "oneWay": [
+    {
+      "street": "Bleecker Street",
+      "toward": "south",
+      "why": "The arrow points left in lot 24, looking north-west."
+    },
+    {
+      "street": "Charles Street",
+      "toward": "west",
+      "why": "The arrow points left in lot 24, looking north-west."
+    }
+  ]
+}

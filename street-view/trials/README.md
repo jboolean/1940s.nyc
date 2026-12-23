@@ -6,3 +6,4 @@ Rough scripts from experiments, kept so that nobody has to work them out again. 
 - `flatten-walls.py`: turns those answers into flat walls, with the right-angle repair for side walls
 - `coloured-light.patch`: gives the light on photo walls a colour; see [light-and-colour.md](../process/light-and-colour.md)
 - `depth-model.py`, `segmentation.py`: looked for things in front of buildings; both did worse than asking
+- `sign-letters/`: how the lettering of the street signs was made; see [street-signs.md](../process/street-signs.md)
