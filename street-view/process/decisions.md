@@ -52,6 +52,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 ## The rebuild
 
 - The owner gave the go-ahead: "Encode the rules and prove that these blocks can be built with the rules. If successful, try block 289 as a challenge." Block 289 lies between the Bowery, Bayard, Chrystie and Division Streets.
+- Block 289 was chosen because it is hard: "Many of the photos were taken at bizarre angles, and there are a lot of protrusions. So I thought it would be a good challenge to find how to handle some oddities." The result that counts is a general way to handle such photos and things that stick out, tested here and written into the job sheets, not hand corrections for this one block.
 - The speed check runs once for a finished block, not after every change.
 
 ## Seeing the factory work
