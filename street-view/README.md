@@ -29,7 +29,7 @@ Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of th
 
 - Node 24, then `npm install`
 - `psql`, and an AWS login that can read the production database settings (step 1 only)
-- `claude`, logged in (steps 6 and 8)
+- `claude`, logged in (steps 6 and 8) and up to date. The code asks for `sonnet`, which means the newest one that the installed version knows, so an old version reads photos with an older model. `data/usage.jsonl` shows which model answered
 
 Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_VIEW_STORE` to move everything, or `STREET_VIEW_PHOTOS` to move only the photos. Each machine downloads a photo once and keeps it. Never commit photos: the originals are safe in S3.
 
