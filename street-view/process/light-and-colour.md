@@ -20,6 +20,12 @@ Planned, not built. One quick test was made.
 4. **Let glass mirror** those same pictures.
 5. **Break up flat paint.** White paint over brick is uneven: soot under sills, rust below iron, bricks that show through. Vary the guessed colour a little, slowly over metres and from brick to brick.
 
+## Who does the lighting
+
+The engine, for every wall by the same rules. No building is ever painted by hand. The scene already has a sun, a sky and shadows that the engine works out while drawing. Photo walls were left out of it because each photo holds the light of its own day, and lighting it again would light it twice.
+
+The better way is to take the photo's own light out first, as far as possible: even out the slow change from light to dark across a wall, and lift the shadows that the reader reports. Then the engine can light photo walls like all others, and moving the sun changes them too. Hard shadows, such as under a cornice, cannot be taken out fully. Overcast photos need little; sunny ones the most. Try it on two overcast and two sunny photos before choosing it over points 2 and 3 alone.
+
 ## Pass checks
 
 - In black and white, a view is the same before and after, to within 2 of 255 on average.
