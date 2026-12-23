@@ -305,6 +305,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Factory timeline</title>
+<meta name="claude:search" content="A timeline, or flame graph, of the agents and scripts that build the 1940 street view: who worked when, on which size of model, waiting times and list-price cost. Zoom and drag to look closer.">
 <body>
 <script>
 (${page.toString()})(${json.replaceAll('<', '\\u003c')});
