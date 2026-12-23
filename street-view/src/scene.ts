@@ -55,6 +55,13 @@ export type SceneFront = {
   } | null;
   /** Signs that hang out over the sidewalk, each with its own picture. */
   hanging?: SceneSign[];
+  /**
+   * The share of the wall that some photo shows well, from 0 to 1. Under
+   * HOPELESS in src/sight.ts, a front with a photo cannot be rescued by code.
+   */
+  shownWell?: number;
+  /** The photo of it is an image model's picture, partly invented. */
+  restored?: boolean;
 };
 
 export type SceneBuilding = {

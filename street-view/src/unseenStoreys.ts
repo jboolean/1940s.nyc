@@ -2,8 +2,8 @@ import { PIXELS_PER_METER } from './flattenFront.ts';
 import type { FrontLayout } from './frontLayout.ts';
 import type { StockWindow } from './stockWindows.ts';
 
-/** A row of windows counts as seen if this much of its band is. */
-const SEEN = 0.12;
+/** A window counts as seen if this much of it is. */
+const SEEN = 0.3;
 const DARKER = 0.62;
 /** The wall below the last sill, in metres. */
 const BELOW = 0.4;
@@ -24,15 +24,28 @@ export const addUnseenStoreys = (
 ) => {
   if (stock.length === 0) return;
   const px = (meters: number) => Math.round(meters * PIXELS_PER_METER);
-  const unseen = rows.filter(([top, bottom]) => {
-    let [seen, count] = [0, 0];
-    for (let y = Math.max(0, px(top)); y < Math.min(height, px(bottom)); y += 4)
-      for (let x = 0; x < width; x += 4) {
-        count += 1;
-        seen += covered[y * width + x]!;
-      }
-    return count > 0 && seen < count * SEEN;
-  });
+  // Window by window: along a slanted wall one end of a row shows, not all.
+  const unseen = rows.flatMap(([top, bottom]) =>
+    columns.flatMap(([left, right]) => {
+      let [seen, count] = [0, 0];
+      for (
+        let y = Math.max(0, px(top));
+        y < Math.min(height, px(bottom));
+        y += 4
+      )
+        for (
+          let x = Math.max(0, px(left));
+          x < Math.min(width, px(right));
+          x += 4
+        ) {
+          count += 1;
+          seen += covered[y * width + x]!;
+        }
+      return count > 0 && seen < count * SEEN
+        ? [{ top, bottom, left, right }]
+        : [];
+    })
+  );
   if (unseen.length === 0) return;
   const kind = stock[(width * 7 + height) % stock.length]!;
   const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
@@ -45,6 +58,14 @@ export const addUnseenStoreys = (
     steps.length ** 2;
   // By day a window is darker than its wall.
   const light = (wall * DARKER) / Math.max(1, usual);
+  // What little shows of such a window would only be a torn piece of it.
+  for (const { top, bottom, left, right } of unseen)
+    for (let y = Math.max(0, px(top)); y < Math.min(height, px(bottom)); y += 1)
+      covered.fill(
+        0,
+        y * width + Math.max(0, px(left)),
+        y * width + Math.min(width, px(right))
+      );
   // The wall itself first, or the light of the windows would spread into it.
   const isHole = covered.map((value) => 1 - value);
   const paint = (
@@ -63,17 +84,16 @@ export const addUnseenStoreys = (
   };
   paint(
     [0, width],
-    [0, px(Math.max(...unseen.map(([, bottom]) => bottom)) + BELOW)],
+    [0, px(Math.max(...unseen.map(({ bottom }) => bottom)) + BELOW)],
     () => wall
   );
-  for (const [top, bottom] of unseen)
-    for (const [left, right] of columns) {
-      const across: [number, number] = [px(left), px(right)];
-      paint(across, [px(top), px(bottom)], (x, y) => kind.at(x, y) * light);
-      const [sill, lintel] = [px(bottom), px(top)];
-      const wider: [number, number] = [px(left - 0.08), px(right + 0.08)];
-      paint(wider, [sill, sill + px(0.11)], () => wall * 1.12);
-      paint(wider, [sill + px(0.11), sill + px(0.18)], () => wall * 0.72);
-      paint(wider, [lintel - px(0.2), lintel], () => wall * 1.08);
-    }
+  for (const { top, bottom, left, right } of unseen) {
+    const across: [number, number] = [px(left), px(right)];
+    paint(across, [px(top), px(bottom)], (x, y) => kind.at(x, y) * light);
+    const [sill, lintel] = [px(bottom), px(top)];
+    const wider: [number, number] = [px(left - 0.08), px(right + 0.08)];
+    paint(wider, [sill, sill + px(0.11)], () => wall * 1.12);
+    paint(wider, [sill + px(0.11), sill + px(0.18)], () => wall * 0.72);
+    paint(wider, [lintel - px(0.2), lintel], () => wall * 1.08);
+  }
 };

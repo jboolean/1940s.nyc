@@ -27,6 +27,10 @@ export const blockDir = (block: number) =>
 export const heightsFile = (block: number) =>
   path.join(blockDir(block), 'heights.json');
 
+/** An image model's picture of a front that photos show too little of. */
+export const restoredFile = (id: string) =>
+  path.join(STORE_DIR, 'restored', `${id}.jpg`);
+
 /** What the photos show of the block's street signs. */
 export const streetSignsFile = (block: number) =>
   path.join(blockDir(block), 'street-signs.json');

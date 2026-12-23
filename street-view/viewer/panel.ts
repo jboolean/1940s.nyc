@@ -53,6 +53,14 @@ export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
   } else {
     panel.append(element('p', 'No photo survives. This building is invented.'));
   }
+  if (building.fronts.some(({ restored }) => restored)) {
+    panel.append(
+      element(
+        'p',
+        'This front is partly invented: photos show too little of it.'
+      )
+    );
+  }
   const list = element('dl');
   const color = {
     label: 'Color',

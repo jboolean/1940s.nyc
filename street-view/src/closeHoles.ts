@@ -1,4 +1,5 @@
 import { PIXELS_PER_METER } from './flattenFront.ts';
+import { fillCourses } from './patch.ts';
 
 /** Shop fronts and bases reach this high. */
 const STREET_METERS = 4.2;
@@ -7,15 +8,16 @@ const FOOT = 14;
 const SIDEWAYS = 14;
 /** Under a shop window stands a low wall, darker than the rest. */
 const BULKHEAD = { meters: 0.45, share: 0.72 };
-/** Down a streak fades into the light around the hole. */
-const FADE_METERS = 1.6;
+const EVEN_METERS = 2.5;
+/** Lower holes than this take what stands above; higher ones would streak. */
+const STREAK_METERS = 0.5;
 const GRAIN = 5;
 
 /**
  * Closes the last holes, for which no photo and no other part of the wall was
- * good enough. Cars hide the foot of a front: its piers, doors and panes are
- * carried on down to the sidewalk. Elsewhere the light around a hole spreads
- * into it. Works in place, and marks what it closed as covered.
+ * good enough. Cars hide the foot of a front: a low hole there is carried on
+ * down from above, and a higher one gets one plain tone, the wall's own.
+ * Elsewhere the light around a hole spreads into it. Works in place, and marks what it closed as covered.
  */
 export const closeHoles = (
   grey: Uint8Array,
@@ -50,24 +52,53 @@ export const closeHoles = (
       }
     return n > 0 ? sum / n : null;
   });
+  // The same brightness taken far sideways, which follows the wall's light
+  // and shows no streaks.
+  const tone = evened(carried, EVEN_METERS * PIXELS_PER_METER);
   const from = onlyStreet ? street : 0;
+  // A high hole at the foot is first built up from the wall beside it.
+  const deep = new Uint8Array(width * height);
+  for (let x = 0; x < width; x += 1)
+    if (height - feet[x]! > STREAK_METERS * PIXELS_PER_METER)
+      for (let y = Math.max(from, street, feet[x]!); y < height; y += 1)
+        deep[y * width + x] = 1;
+  fillCourses(grey, covered, deep, width, height);
   for (let y = from; y < height; y += 1)
     for (let x = 0; x < width; x += 1) {
       const at = y * width + x;
       if (covered[at]) continue;
-      const streak = y >= feet[x]! ? carried[x] : null;
-      const fade = Math.min(
-        0.75,
-        (y - feet[x]!) / PIXELS_PER_METER / FADE_METERS
-      );
+      const foot = feet[x]!;
+      const isDeep = height - foot > STREAK_METERS * PIXELS_PER_METER;
+      const streak = y >= foot ? carried[x] : null;
+      const plain = y >= foot && y >= street && isDeep ? tone[x] : null;
       const light =
-        typeof streak === 'number'
-          ? streak * (1 - fade) + soft(x, y) * fade
-          : soft(x, y);
+        typeof plain === 'number'
+          ? plain
+          : typeof streak === 'number'
+            ? streak
+            : soft(x, y);
       const base = y >= bulkhead && y >= feet[x]! ? BULKHEAD.share : 1;
       grey[at] = Math.min(255, light * base + grainAt(at) * GRAIN);
       covered[at] = 1;
     }
+};
+
+/** The mean of the values within reach of each place; null where none is. */
+const evened = (values: (number | null)[], reach: number) => {
+  const sums = [0];
+  const counts = [0];
+  for (const value of values) {
+    sums.push(sums.at(-1)! + (value ?? 0));
+    counts.push(counts.at(-1)! + (value === null ? 0 : 1));
+  }
+  return values.map((_, i) => {
+    const [from, to] = [
+      Math.max(0, i - reach),
+      Math.min(values.length, i + reach + 1),
+    ];
+    const count = counts[to]! - counts[from]!;
+    return count > 0 ? (sums[to]! - sums[from]!) / count : null;
+  });
 };
 
 /** An even scatter from -0.5 to 0.5, the same on every run. */

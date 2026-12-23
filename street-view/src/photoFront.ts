@@ -30,7 +30,7 @@ import {
   RAIL_METERS,
   type Stoop,
 } from './stoop.ts';
-import { fillFrom, type Layer } from './wallLayers.ts';
+import { fillFrom, patchSigns, type Layer } from './wallLayers.ts';
 import { readStockWindows } from './stockWindows.ts';
 import { addUnseenStoreys } from './unseenStoreys.ts';
 
@@ -544,7 +544,9 @@ export const photoFront = async (
   /** Things before the wall, from the reading of the photo. */
   free: Uint8Array | null,
   /** The same front in other photos, for what this one hides. */
-  others: Layer[]
+  others: Layer[],
+  /** 1 where a hanging sign stands before the wall in this photo. */
+  sign?: Uint8Array
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const size = width * height;
@@ -559,6 +561,11 @@ export const photoFront = async (
     projections.hasArea || projections.stoops.length > 0
       ? Math.max(0, height - Math.round(STREET_LEVEL_METERS * PIXELS_PER_METER))
       : height;
+  if (sign) {
+    own.sign = sign.map((value, i) => (value && own.usable[i] === 255 ? 1 : 0));
+    own.sign.forEach((value, i) => value && (own.usable[i] = 0));
+    await patchSigns(own, others, width, height);
+  }
   for (const other of others) await fillFrom(own, other, width, height, until);
   const wall = wallMask(measured.layout, width, height);
   const wallMedian =

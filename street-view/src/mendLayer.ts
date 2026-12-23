@@ -14,6 +14,10 @@ const ROUNDS = 3;
 const MAX_OFF = 34;
 const FEATHER_METERS = 0.12;
 
+/** White where the wall shows, and may be shown a second time. */
+const sourcesOf = ({ usable, once }: Layer) =>
+  once ? usable.map((value, index) => (once[index] ? 0 : value)) : usable;
+
 /**
  * Fills holes with other parts of the same wall. Windows and courses repeat,
  * so for each hole there is mostly a place that looks the same around it.
@@ -32,8 +36,8 @@ export const mendLayer = async (
   const w = Math.max(4, Math.round(width / scale));
   const h = Math.max(4, Math.round(height / scale));
   for (let round = 0; round < rounds; round += 1) {
-    const [grey, seen] = await Promise.all(
-      [layer.grey, layer.usable].map((data) =>
+    const [grey, seen, free] = await Promise.all(
+      [layer.grey, layer.usable, sourcesOf(layer)].map((data) =>
         sharp(data, { raw: { width, height, channels: 1 } })
           .resize(w, h, { fit: 'fill' })
           .greyscale()
@@ -41,12 +45,14 @@ export const mendLayer = async (
           .toBuffer()
       )
     );
-    const isWhole = Uint8Array.from(seen!, (value) => (value > 250 ? 1 : 0));
+    const [isWhole, isSource] = [seen!, free!].map((data) =>
+      Uint8Array.from(data, (value) => (value > 250 ? 1 : 0))
+    ) as [Uint8Array, Uint8Array];
     const move = new Int16Array(w * h * 2);
     const isMoved = new Uint8Array(w * h);
     for (const hole of holesIn(isWhole, w, h)) {
       if (hole.size > maxSquareMeters * COARSE ** 2) continue;
-      const shift = likenessOf(hole, grey!, isWhole, w, h, maxOff);
+      const shift = likenessOf(hole, grey!, isSource, w, h, maxOff);
       if (!shift) continue;
       for (const at of hole.cells) {
         move[at * 2] = shift[0];
@@ -143,7 +149,7 @@ const sizesOf = (isWhole: Uint8Array, w: number, h: number) => {
 const likenessOf = (
   { cells, ring }: Hole,
   grey: Uint8Array,
-  isWhole: Uint8Array,
+  isSource: Uint8Array,
   w: number,
   h: number,
   maxOff: number
@@ -165,13 +171,13 @@ const likenessOf = (
       let whole = 0;
       for (let index = 0; index < cells.length; index += skip) {
         const source = from(cells[index]!);
-        if (source >= 0 && isWhole[source]) whole += skip;
+        if (source >= 0 && isSource[source]) whole += skip;
       }
       if (whole < cells.length * MIN_WHOLE) continue;
       let [sum, n] = [0, 0];
       for (let index = 0; index < ring.length; index += step) {
         const source = from(ring[index]!);
-        if (source < 0 || !isWhole[source]) continue;
+        if (source < 0 || !isSource[source]) continue;
         const off = grey[ring[index]!]! - grey[source]!;
         sum += off * off;
         n += 1;
@@ -185,7 +191,7 @@ const likenessOf = (
 };
 
 const copyOver = async (
-  { grey, usable }: Layer,
+  { grey, usable, once }: Layer,
   width: number,
   height: number,
   moves: { move: Int16Array; isMoved: Uint8Array; w: number; h: number }
@@ -220,7 +226,7 @@ const copyOver = async (
       ];
       if (u < 0 || u >= width || v < 0 || v >= height) continue;
       const source = v * width + u;
-      if (whole[source] !== 255) continue;
+      if (whole[source] !== 255 || once?.[source]) continue;
       const share = isHole ? 1 : (soft[index]! / 255) * 0.9;
       grey[index] = before[index]! * (1 - share) + before[source]! * share;
       usable[index] = 255;
@@ -244,9 +250,11 @@ const GOOD_RHYTHM = 1.3;
 export const carryOn = async (
   layer: Layer,
   width: number,
-  height: number
+  height: number,
+  /** From this row down are shops, which no house has twice. */
+  until = height
 ): Promise<void> => {
-  const { grey, usable } = layer;
+  const { grey, usable, once } = layer;
   const w = Math.round((width / PIXELS_PER_METER) * RHYTHM);
   const h = Math.round((height / PIXELS_PER_METER) * RHYTHM);
   const [small, seen] = await Promise.all(
@@ -300,9 +308,10 @@ export const carryOn = async (
     while (source < from!) source += period;
     while (source > to!) source -= period;
     if (source < from!) continue;
-    for (let y = 0; y < height; y += 1) {
+    for (let y = 0; y < until; y += 1) {
       const at = y * width + x;
-      if (whole[at] === 255 || whole[y * width + source] !== 255) continue;
+      const from = y * width + source;
+      if (whole[at] === 255 || whole[from] !== 255 || once?.[from]) continue;
       grey[at] = before[y * width + source]!;
       usable[at] = 255;
     }

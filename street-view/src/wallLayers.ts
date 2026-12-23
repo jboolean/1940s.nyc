@@ -1,3 +1,4 @@
+import { fillCourses } from './patch.ts';
 import sharp from 'sharp';
 import {
   GRID_HEIGHT,
@@ -12,11 +13,50 @@ import {
   warp,
   type GreyImage,
 } from './flattenFront.ts';
-import { hangSign } from './hangingSigns.ts';
 import { readWalls, type WallReading } from './wallReading.ts';
 
-/** A face as one photo shows it. `usable` is 255 where it is the wall. */
-export type Layer = { grey: Uint8Array; usable: Uint8Array };
+/**
+ * A face as one photo shows it. `usable` is 255 where it is the wall. What is
+ * set in `once`, such as words and shops, is never repeated elsewhere.
+ */
+export type Layer = {
+  grey: Uint8Array;
+  usable: Uint8Array;
+  once?: Uint8Array;
+  /** 1 where a sign stands before the wall, and was cut out of `usable`. */
+  sign?: Uint8Array;
+};
+
+/** Whether a photo is of use at a spot, across and up in metres. */
+export type Shows = (x: number, y: number) => boolean;
+
+/** Spots are judged this far apart. */
+const SPOT_METERS = 0.25;
+
+/** Black where the photo is of no use, on a coarse grid of the picture. */
+const judged = async (
+  shows: Shows,
+  width: number,
+  top: number,
+  [w, h]: [number, number]
+) => {
+  const [across, down] = [width, top].map((meters) =>
+    Math.ceil(meters / SPOT_METERS)
+  ) as [number, number];
+  const spots = Uint8Array.from({ length: across * down }, (_, i) =>
+    shows(
+      (((i % across) + 0.5) / across) * width,
+      top - ((Math.floor(i / across) + 0.5) / down) * top
+    )
+      ? 255
+      : 0
+  );
+  return sharp(spots, { raw: { width: across, height: down, channels: 1 } })
+    .resize(w, h, { fit: 'fill' })
+    .greyscale()
+    .raw()
+    .toBuffer();
+};
 
 /** The rough black edge of the negative, as a share of the photo. */
 const NEGATIVE_EDGE = 0.025;
@@ -63,7 +103,6 @@ const polygon = (points: Point[], color: string, grow = 0) =>
 const maskOf = async (
   { width, height }: GreyImage,
   view: FaceView,
-  face: Pick<FaceRecord, 'width'>,
   reading: WallReading,
   taken: ReadonlySet<string>
 ): Promise<GreyImage> => {
@@ -80,17 +119,10 @@ const maskOf = async (
     ({ id, kind }) =>
       id !== view.wall && kind === 'front' && wall.kind === 'side'
   );
-  const signs = reading.attached.filter(
-    (thing) =>
-      thing.facing === 'along' &&
-      /sign/.test(thing.type) &&
-      // A sign that cannot be hung in 3D is better left in the photo.
-      hangSign(thing, view.pose, face.width)
-  );
   const edge = GRID_WIDTH * NEGATIVE_EDGE;
   const mask = await sharp(
     Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${GRID_WIDTH} ${GRID_HEIGHT}" preserveAspectRatio="none"><rect width="100%" height="100%"/>${own.map(({ outline }) => polygon(outline, 'white', 1)).join('')}${others.map(({ outline }) => polygon(outline, 'black')).join('')}${[...reading.free, ...signs].map(({ outline }) => polygon(outline, 'black', MARGIN)).join('')}<rect x="${edge / 2}" y="${edge / 2}" width="${GRID_WIDTH - edge}" height="${GRID_HEIGHT - edge}" fill="none" stroke="black" stroke-width="${edge}"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${GRID_WIDTH} ${GRID_HEIGHT}" preserveAspectRatio="none"><rect width="100%" height="100%"/>${own.map(({ outline }) => polygon(outline, 'white', 1)).join('')}${others.map(({ outline }) => polygon(outline, 'black')).join('')}${reading.free.map(({ outline }) => polygon(outline, 'black', MARGIN)).join('')}<rect x="${edge / 2}" y="${edge / 2}" width="${GRID_WIDTH - edge}" height="${GRID_HEIGHT - edge}" fill="none" stroke="black" stroke-width="${edge}"/></svg>`
     )
   )
     .flatten()
@@ -124,7 +156,10 @@ export const layerOf = async (
   top: number,
   /** `photo wall` of every wall that some face has. */
   taken: ReadonlySet<string> = new Set(),
-  fit: Fit = SAME
+  fit: Fit = SAME,
+  shows?: Shows,
+  /** Outlines in the photo of the signs that stand before the wall. */
+  standing: Point[][] = []
 ): Promise<Layer | null> => {
   const reading = await readWalls(view.identifier);
   if (!reading?.walls.some(({ id }) => id === view.wall)) return null;
@@ -144,12 +179,76 @@ export const layerOf = async (
   const height = Math.round(top * PIXELS_PER_METER);
   const grey = warp(photo, corners, width, height).data;
   const seen = warp(
-    await maskOf(photo, view, face, reading, taken),
+    await maskOf(photo, view, reading, taken),
     corners,
     width,
     height
   ).data;
-  return { grey, usable: await narrowed(seen, width, height) };
+  if (shows) {
+    const good = await judged(shows, face.width, top, [width, height]);
+    seen.forEach((_, i) => (seen[i] = good[i]! > 127 ? seen[i]! : 0));
+  }
+  const words = warp(
+    await wordsOf(photo, reading),
+    corners,
+    width,
+    height
+  ).data;
+  const usable = await narrowed(seen, width, height);
+  const cut = await signMask(photo, standing);
+  const sign =
+    standing.length > 0
+      ? warp(cut, corners, width, height).data.map((value, i) =>
+          value > SIGN_GROW && usable[i] === 255 ? 1 : 0
+        )
+      : undefined;
+  sign?.forEach((value, i) => value && (usable[i] = 0));
+  return {
+    grey,
+    usable,
+    sign,
+    once: words.map((value) => (value > 127 ? 1 : 0)),
+  };
+};
+
+/** White where a sign stands before the wall, in the photo. */
+export const signMask = async (
+  { width, height }: GreyImage,
+  outlines: Point[][]
+): Promise<GreyImage> => {
+  const mask = await sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${GRID_WIDTH} ${GRID_HEIGHT}" preserveAspectRatio="none"><rect width="100%" height="100%"/>${outlines.map((outline) => polygon(outline, 'white')).join('')}</svg>`
+    )
+  )
+    .flatten()
+    .blur(SIGN_BLUR)
+    .greyscale()
+    .raw()
+    .toBuffer();
+  return { data: new Uint8Array(mask), width, height };
+};
+
+/** The cut reaches about 10 cm beyond the sign's own outline. */
+const SIGN_BLUR = 6;
+export const SIGN_GROW = 20;
+
+/** White where the photo shows a sign that lies on a wall. */
+const wordsOf = async (
+  { width, height }: GreyImage,
+  { attached }: WallReading
+): Promise<GreyImage> => {
+  const signs = attached.filter(({ type }) => /sign|letter/i.test(type));
+  const mask = await sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${GRID_WIDTH} ${GRID_HEIGHT}" preserveAspectRatio="none"><rect width="100%" height="100%"/>${signs.map(({ outline }) => polygon(outline, 'white', MARGIN)).join('')}</svg>`
+    )
+  )
+    .flatten()
+    .greyscale()
+    .raw()
+    .toBuffer();
+  return { data: new Uint8Array(mask), width, height };
 };
 
 const GAIN = { min: 0.6, max: 1.7 };
@@ -271,7 +370,10 @@ export const fillFrom = async (
     if (taken === 0 || other.usable[index] !== 255) return;
     const filled = Math.min(255, other.grey[index]! * local(index));
     own.grey[index] = own.grey[index]! * (1 - taken) + filled * taken;
-    if (value === 255) own.usable[index] = 255;
+    if (value === 255) {
+      own.usable[index] = 255;
+      if (own.once) own.once[index] = other.once?.[index] ?? 0;
+    }
   });
 };
 
@@ -421,4 +523,29 @@ export const freeMask = async (
     .raw()
     .toBuffer();
   return { data: new Uint8Array(mask), width, height };
+};
+
+/**
+ * Takes the cut-out signs out of the first photo of a wall: the hole shows
+ * what another photo sees there, else the courses beside it. Where neither is
+ * any good, the photo stays as it was. Works in place.
+ */
+export const patchSigns = async (
+  own: Layer,
+  others: Layer[],
+  width: number,
+  height: number
+) => {
+  const { sign } = own;
+  if (!sign) return;
+  const copy: Layer = { grey: own.grey.slice(), usable: own.usable.slice() };
+  for (const other of others) await fillFrom(copy, other, width, height);
+  const covered = copy.usable.map((value) => (value === 255 ? 1 : 0));
+  const hole = sign.map((value, i) => (value && !covered[i] ? 1 : 0));
+  fillCourses(copy.grey, covered, hole, width, height);
+  sign.forEach((value, i) => {
+    if (!value) return;
+    if (covered[i]) own.grey[i] = copy.grey[i]!;
+    own.usable[i] = 255;
+  });
 };

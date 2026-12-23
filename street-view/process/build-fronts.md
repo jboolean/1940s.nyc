@@ -68,6 +68,30 @@ Name single lots only when the code has not changed for the others.
 
 What the viewer adds (`viewer/litPhoto.ts`, `viewer/fronts.ts`): grain of brick or stone on bare wall only, never on windows, doors, signs, cornice or the shop, as the layout marks them; a soft shine on glass; and sides of openings in the blurred tone of the wall beside them. Faces that were not laid out get no grain and no shine. Stoop treads are plain stone; the photo only covers the risers.
 
+## What a photo may be used for
+
+- A spot of a wall is taken from a photo only where the camera sees it well
+  (angle to the wall and pixels for a metre, `src/sight.ts`), more strictly
+  from the wall's own sidewalk, and not through an elevated railway that the
+  photo shows.
+- A street front never gets a second copy of a shop, door, sign or iron.
+  Storeys that no photo shows get stock windows; large holes at the foot get
+  one plain tone.
+- A hanging sign is found in all photos of a wall (`src/hangingSigns.ts`),
+  cut out of every photo of it, and hung as a board with the picture that
+  shows most of its face. Signs seen by two walls hang once (`src/oneSign.ts`).
+- A roof line that two photos of the main front agree on, one to 3.3 m below
+  the atlas's height, gives the house's height. Further off, step 9 prints the
+  front as probably matched to the wrong house.
+- `shownWell` in `scene.json` is the share of a front that photos show well.
+  Proposed: under 0.3 the front is hopeless for code (a matter for an image
+  model).
+- A picture in `<store>/restored/<front id>.jpg` (approved by its name) is
+  used as the front's photo, with no photo mixed in. The front is marked
+  `restored`, and the viewer says that it is partly invented.
+- A hanging sign is cut out only along its own outline. The hole shows another
+  photo, else the courses beside it, else the photo stays.
+
 ## The photo's camera
 
 The camera that step 8 finds can be several metres off, most of all if the photo looks along the street, and may then stand in a house across the street. `src/photoCamera.ts` moves it towards its front until it stands free with nothing in between. The build prints how many it moved. A moved camera sees its front larger than the photo does.
@@ -136,6 +160,10 @@ None in the code. The looking was done by an agent on Opus 5.6.
 | 80 pixels for a metre | shops looked soft close by; now 100, with cubic sampling. Better compression keeps the files nearly as small |
 | Asking twins for the same number of window columns | the coarse photo miscounts them (block 622, lot 66); comparing the pictures works |
 
+- Cutting what a railway hides by its place on the map alone threw away good
+  photos taken after it came down.
+- Filling large holes with similar parts of the wall repeated signs and shops.
+
 ## Known mistakes
 
 - Running step 7 again for block 622 gives its lots without a photo the style of the corrected lot 61, a brownstone with a stoop. Their records were kept as they were, since lots 56 and 59 are brick tenements. Step 7 should look for a neighbour of the same size.
@@ -153,3 +181,7 @@ None in the code. The looking was done by an agent on Opus 5.6.
 - Worn lettering is true to the photo (block 59, lot 2: an old painted sign that ends in TIN CO).
 - Half of a wall may be in the sun and half in shade, as on the day of the photo (Charles Street). It is left as it is.
 - No colour has a source yet; see the note in `src/palette.json`.
+- Holes left by a cut-out hanging sign in a shop front show as soft blurred
+  patches, large where a photo saw the sign at a slant.
+- Fire escapes are not cut out of the photos: they hide most of the wall from
+  every photo of it.
