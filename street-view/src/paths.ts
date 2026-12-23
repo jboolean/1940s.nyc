@@ -40,6 +40,10 @@ export const placementsFile = (block: number) =>
   path.join(blockDir(block), 'placements.jsonl');
 
 /** Made from the two files above, for searching. Safe to delete. */
+/** The houses that one of the helpers of step 9 has drawn. */
+export const drawnFile = (block: number, share: number) =>
+  path.join(STORE_DIR, 'cache', `${block}-drawn-${share}.json`);
+
 export const objectsDbFile = path.join(STORE_DIR, 'objects.db');
 
 /** Every answer a model ever gave about a photo, word for word. */

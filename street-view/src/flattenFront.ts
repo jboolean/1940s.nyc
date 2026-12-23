@@ -13,7 +13,19 @@ export const PIXELS_PER_METER = 100;
 
 export type GreyImage = { data: Uint8Array; width: number; height: number };
 
-export const readGreyPhoto = async (identifier: string): Promise<GreyImage> => {
+/** Each photo shows several houses, so the last ones stay at hand. */
+const KEPT_PHOTOS = 24;
+const kept = new Map<string, Promise<GreyImage>>();
+
+export const readGreyPhoto = (identifier: string): Promise<GreyImage> => {
+  const photo = kept.get(identifier) ?? decode(identifier);
+  kept.delete(identifier);
+  kept.set(identifier, photo);
+  if (kept.size > KEPT_PHOTOS) kept.delete(kept.keys().next().value!);
+  return photo;
+};
+
+const decode = async (identifier: string): Promise<GreyImage> => {
   const { data, info } = await sharp(photoFile(identifier))
     .greyscale()
     .raw()

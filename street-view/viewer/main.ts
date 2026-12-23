@@ -185,6 +185,14 @@ const drawFrame = () => {
   composer.render();
 };
 
+/** Heights at which a wall's top is level or rises for a while. */
+const LOW_METERS = 1.5;
+const lowRoofs = (crown: [number, number][]) =>
+  crown.slice(1).flatMap(([x, y], index) => {
+    const [before, from] = crown[index]!;
+    return x - before > LOW_METERS ? [Math.min(y, from) - 0.05] : [];
+  });
+
 const showBlock = async (block: number) => {
   const { default: scene } =
     await sceneFiles[`../data/block-${block}/scene.json`]!();
@@ -206,11 +214,16 @@ const showBlock = async (block: number) => {
   for (const building of scene.buildings) {
     const { rings, height, fronts, look } = building;
     const base = baseOf(heightAt, fronts, rings);
+    // Behind a gable or steps the building ends where the lowest part does.
+    const roof = Math.min(
+      height,
+      ...fronts.flatMap(({ photo }) => lowRoofs(photo?.crown ?? []))
+    );
     parts.push({ object: footing({ rings, fronts }), building, base });
     for (const ring of rings) {
       for (const object of buildBody(
         ring,
-        height,
+        roof,
         fronts,
         look.colors.wall,
         solids

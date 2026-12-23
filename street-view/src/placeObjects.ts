@@ -5,9 +5,10 @@ import {
   photographedFront,
   readMeasuredFront,
   settledPose,
-  type MeasuredFront,
 } from './measuredFront.ts';
 import { photosFile, streetsFile } from './paths.ts';
+import { readFaces } from './faceViews.ts';
+import type { FrontPose } from './camera.ts';
 import { readThings } from './photoThings.ts';
 import { planToMap } from './plan.ts';
 import { savedDecisions, saveObjects } from './saveObjects.ts';
@@ -33,13 +34,16 @@ export const placeObjects = async (scene: Scene) => {
   }>(streetsFile(block));
   const acrossBlocks = streets.flatMap(({ acrossBlock }) => acrossBlock ?? []);
   const sightings: Sighting[] = [];
-  const cameras = new Map<string, { measured: MeasuredFront; front: Front }>();
+  const cameras = new Map<
+    string,
+    { pose: FrontPose; front: Pick<Front, 'left' | 'right' | 'normal'> }
+  >();
   const lookFor = async (building: Building, fromBlock: number) => {
     const lot = building.lots[0]!;
     const measured = await readMeasuredFront(fromBlock, lot);
     const front = photographedFront(building);
     if (measured && front)
-      cameras.set(measured.identifier, { measured, front });
+      cameras.set(measured.identifier, { pose: settledPose(measured), front });
   };
   for (const { buildings } of parts) {
     for (const building of buildings) await lookFor(building, block);
@@ -48,6 +52,15 @@ export const placeObjects = async (scene: Scene) => {
     const { parts: across } = await readBuildings(other, project);
     for (const building of across.flatMap(({ buildings }) => buildings)) {
       await lookFor(building, other);
+    }
+  }
+  // Step 8b knows the camera of nearly every photo, from all of its walls.
+  const best = new Map<string, number>();
+  for (const face of await readFaces(block)) {
+    for (const { identifier, pose, fit, share } of face.views) {
+      if (fit * share <= (best.get(identifier) ?? 0)) continue;
+      best.set(identifier, fit * share);
+      cameras.set(identifier, { pose, front: face });
     }
   }
   // Every photo counts, also those of lots that got no front of their own.
@@ -67,7 +80,7 @@ export const placeObjects = async (scene: Scene) => {
       const camera = cameras.get(identifier);
       sightings.push(
         ...(camera
-          ? sightItems(seen, settledPose(camera.measured), camera.front)
+          ? sightItems(seen, camera.pose, camera.front)
           : seen.map((sighting) =>
               sighting.outcome === 'waiting'
                 ? {

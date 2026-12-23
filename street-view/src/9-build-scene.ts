@@ -1,5 +1,8 @@
-import { mkdir } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { mkdir, rm } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import sharp from 'sharp';
 import { blockFromArgs, readJson, writeJson } from './block.ts';
 import {
@@ -9,7 +12,7 @@ import {
   type StreetSide,
 } from './buildings.ts';
 import { readCorrections, type OpenLot } from './corrections.ts';
-import { projectFront, type Quad } from './frontPose.ts';
+import { type Quad } from './frontPose.ts';
 import { openCornerLot } from './openLot.ts';
 import { savedFrontMarks, type Lettering } from './frontMarks.ts';
 import { drawFront, wallGrey } from './drawFront.ts';
@@ -35,12 +38,13 @@ import {
   type MeasuredFront,
 } from './measuredFront.ts';
 import { agedColors, pickColors, type FrontColors } from './palette.ts';
-import { blockDir, frontImageFile, sceneFile } from './paths.ts';
+import { blockDir, drawnFile, frontImageFile, sceneFile } from './paths.ts';
 import {
   drawPhotoRegions,
-  facePixelsPerMeter,
+  finishFace,
   photoFace,
   photoFront,
+  readLayer,
   pixelsPerMeter,
   type PhotoFront,
   type Projections,
@@ -49,27 +53,46 @@ import {
 import { layGround } from './layGround.ts';
 import { rowTones, type HouseInRow } from './rowTone.ts';
 import { clearCameras } from './photoCamera.ts';
-import { secondFaces, turnsAway } from './secondFace.ts';
+import {
+  readFaces,
+  worthOf,
+  type FaceRecord,
+  type FaceView,
+} from './faceViews.ts';
+import { hangSign } from './hangingSigns.ts';
+import { align, MIN_ALIKE } from './alignLayers.ts';
+import { carryOn, mendLayer } from './mendLayer.ts';
+import { readWalls } from './wallReading.ts';
+import {
+  crownOf,
+  fillFrom,
+  freeMask,
+  layerOf,
+  roofIn,
+  type Fit,
+  type Layer,
+} from './wallLayers.ts';
 import { directionOf, dot, inside, type PlanPoint } from './planMath.ts';
-import { isSameSign } from './signText.ts';
 import {
   type Look,
   type Scene,
   type SceneBuilding,
   type SceneFront,
+  type SceneSign,
   type SceneStreet,
 } from './scene.ts';
 import { placeObjects } from './placeObjects.ts';
 import { RAIL_METERS, stoopOf, type Stoop } from './stoop.ts';
 import { tint } from './tint.ts';
 import { dressLikeTwins } from './twinFront.ts';
+import { GRID_HEIGHT, GRID_WIDTH, projectToPhoto } from './camera.ts';
 import {
-  GRID_HEIGHT,
-  GRID_WIDTH,
-  projectToPhoto,
-  type FrontPose,
-} from './camera.ts';
-import { readGreyPhoto } from './flattenFront.ts';
+  flattenFront,
+  PIXELS_PER_METER,
+  readGreyPhoto,
+  warp,
+} from './flattenFront.ts';
+import { readPaving } from './paving.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { Reading } from './schema.ts';
 
@@ -87,27 +110,21 @@ type StreetData = {
 };
 
 const READER = { model: 'sonnet', effort: 'low' };
-/** Where a photo has fewer pixels than this for a metre, it is a blur. */
-const MIN_PIXELS_PER_METER = 34;
+/**
+ * Below these, a view adds nothing to a face: no pixel shows, or hardly any of
+ * the wall. Every better one is used, however coarse. A face is drawn only if
+ * no photo shows it.
+ */
+const LEAST = { pixels: 9, share: 0.12, bareShare: 0.3 };
+/** A front laid out in its own photo is kept, unless another is so much better. */
+const MUCH_BETTER = 2.2;
+/** More views than this of one face only add seams. */
+const MOST_VIEWS = 4;
 /**
  * A fire escape stands out from the wall, so a slanted view smears it over
- * more of the wall than can be made good.
+ * more of the wall than can be made good. It then stays in the photo.
  */
 const MIN_PIXELS_WITH_FIRE_ESCAPE = 60;
-/** For a front taken from a neighbour's photo, which is never quite in line. */
-const MIN_PIXELS_BORROWED = 40;
-/**
- * For a face that was not laid out. Fences, stoops and iron before it are
- * never taken out, so a slanted view of them would stay as smears.
- */
-const MIN_PIXELS_UNMEASURED = 50;
-/** A photo that shows less of a front than this is not worth its seams. */
-const MIN_SEEN = 0.55;
-/**
- * The same for a face that was not laid out, as a second street front or a
- * front in a neighbour's photo: nothing is known to fill its holes with.
- */
-const MIN_SEEN_UNMEASURED = 0.8;
 /** A stoop that a car hides by more than this is drawn. */
 const MAX_STOOP_HIDDEN = 0.35;
 /** A stoop smaller than this in the photo has nothing to show. */
@@ -117,6 +134,10 @@ const JPEG_QUALITY = 82;
 
 const block = blockFromArgs();
 /** Lots to build again; the others are kept as they were built last. */
+/** Which share of the houses a helper draws; null for the program itself. */
+const share = process.env.STREET_VIEW_SHARE
+  ? Number(process.env.STREET_VIEW_SHARE)
+  : null;
 const only = process.argv.slice(3).map(Number);
 const { project, parts } = await readBuildings(block);
 const { streets: streetData } = await readJson<{ streets: StreetData[] }>(
@@ -280,18 +301,6 @@ const railingsIn = async (identifier: string) =>
     .filter(({ type, side }) => type === 'railing' && side !== 'near')
     .map(({ box }) => box);
 
-/** Everything a photo shows before the houses of any lot, in grid units. */
-const IN_THE_WAY = ['car', 'taxi', 'truck', 'bus', 'cart', 'person'];
-const obstaclesIn = async (identifier: string) => {
-  const marks = await savedFrontMarks(READER, identifier);
-  return [
-    ...(marks?.obstacles ?? []),
-    ...(marks?.street?.items ?? [])
-      .filter(({ type }) => IN_THE_WAY.includes(type))
-      .map(({ box }) => box),
-  ];
-};
-
 /** The outside steps cut from the photo, to be laid on the 3D ones. */
 const saveStoop = async (
   id: string,
@@ -432,34 +441,47 @@ const factsOf = (
 };
 
 type Face = Pick<Front, 'left' | 'right' | 'normal' | 'width'> & {
+  id: string;
   /** Null for a bare side wall. */
   street: string | null;
+  /** What step 8b knows of it. */
+  record: FaceRecord | null;
+  /** The photos that show it, the best one first. */
+  views: FaceView[];
 };
 
-/** The street fronts, and the side wall if the photo shows it. */
-const facesOf = (
-  building: Building,
-  measured: MeasuredFront | null,
-  neighbours: Building[]
-): { faces: Face[]; second: Face | null } => {
-  const front = photographedFront(building);
-  const shown = measured?.second;
-  if (!front || !shown || !turnsAway(shown))
-    return { faces: building.fronts, second: null };
-  if (shown.street) {
-    const second =
-      building.fronts.find(({ street }) => street === shown.street) ?? null;
-    return { faces: building.fronts, second };
-  }
-  const second =
-    secondFaces(building, front, neighbours).find(
-      ({ end }) => end === shown.end
-    ) ?? null;
-  return {
-    faces: second ? [...building.fronts, second] : building.fronts,
-    second,
-  };
-};
+const faceRecords = new Map(
+  (await readFaces(block)).map((face) => [face.key, face])
+);
+if (faceRecords.size === 0)
+  throw new Error(`Run step 8b first: node src/8b-find-walls.ts ${block}`);
+
+const usefulViews = (record: FaceRecord | undefined) =>
+  (record?.views ?? [])
+    .filter(
+      ({ pixels, share }) =>
+        pixels >= LEAST.pixels &&
+        share >= (record!.street ? LEAST.share : LEAST.bareShare)
+    )
+    .toSorted((a, b) => worthOf(b) - worthOf(a))
+    .slice(0, MOST_VIEWS);
+
+/** The street fronts, and every bare wall that a photo shows. */
+const facesOf = (building: Building, key: string): Face[] => [
+  ...building.fronts.map((front) => {
+    const id = `${key}-${slug(front.street)}`;
+    const record = faceRecords.get(id);
+    return { ...front, id, record: record ?? null, views: usefulViews(record) };
+  }),
+  ...[...faceRecords.values()].flatMap((record): Face[] => {
+    const views = usefulViews(record);
+    return !record.street &&
+      record.key.startsWith(`${key}-wall-`) &&
+      views.length > 0
+      ? [{ ...record, id: record.key, street: null, record, views }]
+      : [];
+  }),
+];
 
 /** A filling station: low wings along the party lines, the corner open. */
 const drawOpenLot = async (
@@ -513,53 +535,6 @@ const drawOpenLot = async (
   return { ...drawn, rings: [ring], fronts: [...fronts, ...plainEnds] };
 };
 
-/** The front's plane may differ this much from its neighbour's. */
-const SAME_LINE_METERS = 1;
-/** A camera's place is only sure enough this far beside its own front. */
-const BORROW_REACH_METERS = 12;
-
-/**
- * The best photo of a front that stands beside it in a neighbour's photo:
- * one photo often shows three houses. The camera is known from the
- * neighbour's front, and both stand in one line.
- */
-const neighbourView = async (
-  face: Face,
-  building: Building,
-  neighbours: Building[],
-  block: number,
-  height: number
-) => {
-  const along = directionOf(face);
-  let best: { identifier: string; pose: FrontPose; pixels: number } | null =
-    null;
-  for (const other of neighbours) {
-    if (other === building) continue;
-    const at = photographedFront(other);
-    if (!at || at.street !== face.street) continue;
-    const from: PlanPoint = [
-      face.left[0] - at.left[0],
-      face.left[1] - at.left[1],
-    ];
-    const shift = dot(from, along);
-    const gap = Math.max(shift - at.width, -shift - face.width);
-    if (
-      dot(at.normal, face.normal) < 0.99 ||
-      Math.abs(dot(from, face.normal)) > SAME_LINE_METERS ||
-      gap + face.width > BORROW_REACH_METERS
-    )
-      continue;
-    const measured = await readFront(other, block);
-    if (!measured) continue;
-    const own = settledPose(measured);
-    const pose = { ...own, across: own.across - shift, height };
-    const pixels = await pixelsPerMeter(measured.identifier, pose, face.width);
-    if (pixels >= MIN_PIXELS_BORROWED && pixels > (best?.pixels ?? 0))
-      best = { identifier: measured.identifier, pose, pixels };
-  }
-  return best;
-};
-
 /** Where an outline comes this far out before its front's line, it has a bay. */
 const BAY = { min: 0.3, max: 1.5, step: 0.05 };
 
@@ -604,6 +579,136 @@ const beforeBays = (face: Face, rings: PlanPoint[][]): Face => {
   };
 };
 
+/**
+ * The front as step 8 measured it is used only if step 8b, which looks at all
+ * the walls of the photo, finds the same wall at the same place.
+ */
+const SAME_PLACE = { grid: 45, height: 0.15 };
+const agrees = (measured: MeasuredFront, face: Face) => {
+  const view = face.record?.views.find(
+    ({ identifier }) => identifier === measured.identifier
+  );
+  if (!view || !face.record) return false;
+  const [own, found] = [settledPose(measured), view.pose].map((pose) =>
+    [0, face.width].map((x) => projectToPhoto(pose, [x, measured.height / 2]))
+  );
+  const gaps = own!.map(([x, y], end) =>
+    Math.hypot(x - found![end]![0], y - found![end]![1])
+  );
+  return (
+    Math.max(...gaps) < SAME_PLACE.grid &&
+    (!face.record.isHeightMeasured ||
+      Math.abs(measured.height / face.record.height - 1) < SAME_PLACE.height)
+  );
+};
+
+/** What the number of floors says counts as much as one middling photo. */
+const FLOORS_WEIGHT = 14;
+/** Photos of a wall further off than this from the floors are mistaken. */
+const MAX_OFF_FLOORS = 1.75;
+
+/** The height that most of the photos of a building agree on. */
+const heightIn = (faces: Face[], reading: Reading['building']) => {
+  const byFloors = estimateHeight(reading);
+  const votes = faces
+    .filter(({ street }) => street)
+    .flatMap((face) =>
+      face.views.flatMap((view) => {
+        const roof = roofIn(view, face.width);
+        const off = roof ? Math.max(roof / byFloors, byFloors / roof) : 9;
+        return roof && off < MAX_OFF_FLOORS
+          ? [{ roof, weight: worthOf(view) }]
+          : [];
+      })
+    );
+  if (votes.length === 0) return null;
+  votes.push({ roof: byFloors, weight: FLOORS_WEIGHT });
+  votes.sort((a, b) => a.roof - b.roof);
+  const whole = votes.reduce((sum, { weight }) => sum + weight, 0);
+  let sum = 0;
+  return votes.find(({ weight }) => (sum += weight) >= whole / 2)!.roof;
+};
+
+const sizeOf = (width: number, height: number): [number, number] => [
+  Math.round(width * PIXELS_PER_METER),
+  Math.round(height * PIXELS_PER_METER),
+];
+
+/** Makes room above a front for what stands up from its roof line. */
+const raisedTop = (measured: MeasuredFront, by: number): MeasuredFront => {
+  const { wall, height, layout } = measured;
+  const down = (wall[3] - wall[1]) / height;
+  const at = (y: number) => y + by;
+  const box = ([a, b, c, d]: Box): Box => [a, at(b), c, at(d)];
+  const span = ([a, b]: [number, number]): [number, number] => [at(a), at(b)];
+  return {
+    ...measured,
+    height: height + by,
+    wall: [wall[0], wall[1] - by * down, wall[2], wall[3]],
+    layout: {
+      ...layout,
+      wall: [0, 0, layout.wall[2], height + by],
+      rows: layout.rows.map(span),
+      cornice: null,
+      groundFloor: layout.groundFloor.map((part) => ({
+        ...part,
+        box: box(part.box),
+      })),
+      signs: layout.signs.map((sign) => ({ ...sign, box: box(sign.box) })),
+      fireEscape: layout.fireEscape && {
+        box: box(layout.fireEscape.box),
+        platforms: layout.fireEscape.platforms.map(at),
+      },
+      stoop: layout.stoop && { box: box(layout.stoop.box) },
+      obstacles: layout.obstacles.map((one) => ({ ...one, box: box(one.box) })),
+    },
+  };
+};
+
+/** Pictures of the signs that hang out before a face, from its best photo. */
+const saveSigns = async (
+  id: string,
+  [view]: FaceView[],
+  face: Face,
+  height: number,
+  curve: Uint8Array,
+  colors: FrontColors
+): Promise<SceneSign[]> => {
+  const reading = view && (await readWalls(view.identifier));
+  if (!reading) return [];
+  const photo = await readGreyPhoto(view.identifier);
+  const signs: SceneSign[] = [];
+  const paint = [1, 3, 5].map((at) =>
+    parseInt(colors.sign.slice(at, at + 2), 16)
+  );
+  for (const thing of reading.attached) {
+    if (
+      thing.wall !== view.wall ||
+      thing.facing !== 'along' ||
+      !/sign/.test(thing.type)
+    )
+      continue;
+    const sign = hangSign(thing, view.pose, face.width);
+    if (!sign || sign.bottom > height) continue;
+    const { corners, x, from, to, bottom, top, outline } = sign;
+    const [width, tall] = [sign.to - sign.from, sign.top - sign.bottom].map(
+      (meters) => Math.max(8, Math.round(meters * PIXELS_PER_METER))
+    );
+    const { data } = warp(photo, corners, width!, tall!);
+    const name = `${id}-sign-${signs.length + 1}`;
+    await saveFront(
+      name,
+      'photo',
+      data.map((value) => curve[value]!),
+      Uint8Array.from({ length: data.length * 3 }, (_, at) => paint[at % 3]!),
+      width!,
+      tall!
+    );
+    signs.push({ id: name, x, from, to, bottom, top, outline });
+  }
+  return signs;
+};
+
 const drawBuilding = async (
   building: Building,
   neighbours: Building[],
@@ -616,179 +721,140 @@ const drawBuilding = async (
   const reading = { ...record.reading.building, ...row?.wall };
   const { colors, basis } = pickColors(reading, row?.key ?? key);
   const seen = await readFront(building, block);
-  // Too coarse a view gives neither a picture nor a height.
-  const pixels =
+  const { openLots = [], roofLines = [] } = await readCorrections(block);
+  const faces = facesOf(building, key);
+  const mainStreet = photographedFront(building)?.street;
+  const main =
+    faces.find(({ street }) => street && street === mainStreet) ??
+    faces.find(({ street }) => street);
+  const ownPixels =
     seen &&
     (await pixelsPerMeter(seen.identifier, settledPose(seen), seen.width));
-  const { openLots = [], roofLines = [] } = await readCorrections(block);
-  const measured =
-    seen && pixels! >= MIN_PIXELS_PER_METER
-      ? await withRoofLine(
-          seen,
-          roofLines.find((roof) => roof.lot === lot)?.drop
-        )
-      : null;
-  // Iron that the record knows nothing of is a neighbour's, and only a strip.
-  const hasIron = Boolean(
-    measured?.layout.fireEscape && reading.fireEscape.value !== false
+  const isTrusted = Boolean(
+    seen &&
+    main &&
+    agrees(seen, main) &&
+    !main.views.some(
+      (view) => view.pixels * view.share > ownPixels! * MUCH_BETTER
+    )
   );
-  const isSmeared = hasIron && pixels! < MIN_PIXELS_WITH_FIRE_ESCAPE;
-  const { faces, second } = facesOf(building, seen, neighbours);
-  // A photo may look along one street and straight at the other.
-  const besidePixels =
-    seen?.second &&
-    second &&
-    (await facePixelsPerMeter(seen.identifier, seen.second, second.width));
-  const beside =
-    besidePixels && besidePixels >= MIN_PIXELS_UNMEASURED
-      ? { identifier: seen!.identifier, face: seen!.second! }
-      : null;
-  if (besidePixels)
-    console.log(
-      `lot ${lot}: ${besidePixels.toFixed()} pixels for a metre of its second face`
-    );
-  if (seen && !measured) {
-    console.log(
-      `lot ${lot}: drawn, its photo shows the front too sharply from the side`
-    );
-  }
+  const measured = isTrusted
+    ? await withRoofLine(
+        seen!,
+        roofLines.find((roof) => roof.lot === lot)?.drop
+      )
+    : null;
+  if (seen && !measured)
+    console.log(`lot ${lot}: put together from all its photos`);
+  const seenHeight = heightIn(faces, reading);
   const height =
     (await sharedHeight(block, lot)) ??
-    (measured ?? (beside && seen))?.height ??
+    measured?.height ??
     (outline.roofHeightFeet
       ? outline.roofHeightFeet * FEET_TO_METERS
-      : estimateHeight(reading));
+      : seenHeight) ??
+    estimateHeight(reading);
   const heightBasis = outline.roofHeightFeet
     ? 'city building footprints'
-    : measured
-      ? 'measured on the flattened photo'
+    : measured || seenHeight
+      ? 'measured in the photos'
       : 'inferred from the number of floors';
 
-  const mainFront = photographedFront(building) ?? building.fronts[0];
-  const isOnFront = ({ text }: { text: string }) =>
-    !measured ||
-    !second ||
-    measured.layout.signs.some((sign) => isSameSign(sign.text ?? '', text));
   let mainBays = { count: 1, inferred: true };
   const fronts: SceneFront[] = [];
-  // The main front comes first, because the second one is toned after it.
+  // The main front comes first, because the others are toned after it.
   let mainWall: number | undefined;
   for (const face of faces.toSorted(
-    (a, b) => Number(b === mainFront) - Number(a === mainFront)
+    (a, b) => Number(b === main) - Number(a === main)
   )) {
-    const id = `${key}-${face.street ? slug(face.street) : 'side-wall'}`;
-    const isMain = face === mainFront;
+    const { id, views } = face;
+    const isMain = face === main;
     const bays = pickBays(
       isMain ? reading.bays.value : reading.sideBays.value,
       face.width
     );
     if (isMain) mainBays = bays;
-    let minSeen = MIN_SEEN;
-    const own = {
-      ...reading,
-      signs: reading.signs.filter((sign) =>
-        isMain ? isOnFront(sign) : face === second && !isOnFront(sign)
-      ),
-    };
+    // Nothing shows what a drawn front was lettered with, so it has no signs.
+    const silent = { ...reading, signs: [] };
     let plain = face.street
-      ? kitLayout(own, face.width, height, bays.count, isMain, id)
-      : blankLayout(face.width, height, own.signs);
+      ? kitLayout(silent, face.width, height, bays.count, isMain, id)
+      : blankLayout(face.width, height, []);
+    const crown = await crownOf(views, face.width, height);
+    const top = Math.max(height, ...(crown ?? []).map(([, y]) => y));
 
     let photo: PhotoFront | null = null;
     let photoLayout = plain;
+    let stoop: Awaited<ReturnType<typeof saveStoop>> = null;
     if (measured && isMain) {
+      // Iron that the record knows nothing of is a neighbour's, and only a
+      // strip. Iron seen from the side stays in the photo.
+      const isClear =
+        reading.fireEscape.value !== false &&
+        ownPixels! >= MIN_PIXELS_WITH_FIRE_ESCAPE;
+      const raised = crown ? raisedTop(measured, top - height) : measured;
       const layout = {
-        ...measured.layout,
-        fireEscape: hasIron ? measured.layout.fireEscape : null,
+        ...raised.layout,
+        fireEscape: isClear ? raised.layout.fireEscape : null,
       };
       photoLayout = layout;
-      photo = await drawFromPhoto(measured, reading, colors, id, {
-        stoops: await stoopsBefore(building, neighbours, block),
-        hasArea: hasArea(reading),
-        railings:
-          reading.groundFloor.value === 'residential'
-            ? await railingsIn(measured.identifier)
-            : [],
-      });
-      mainWall = photo.wall;
-      // The photo still tells where the windows and doors are.
-      const needsDrawing =
-        isSmeared ||
-        // Without a bare window to copy, little but a shop is left to keep.
-        (photo.cleared?.copied === 0 &&
-          photo.cleared.fromStock > 0 &&
-          reading.groundFloor.value !== 'storefront');
-      if (photo.own < MIN_SEEN) plain = layout;
-      else if (needsDrawing) {
-        // Its marks near the ground are as unsure as the photo is, but the
-        // number of window columns is not.
-        const { length } = layout.columns;
-        if (length > 0)
-          plain = kitLayout(own, face.width, height, length, true, id);
-        console.log(`${id}: drawn, its fire escape hides too much of the wall`);
-        photo = null;
-      }
-    } else if (beside && face === second) {
-      minSeen = MIN_SEEN_UNMEASURED;
-      photoLayout = blankLayout(face.width, height, []);
-      photo = await drawFaceFromPhoto(
-        beside.identifier,
+      const own = views.filter(
+        ({ identifier }) => identifier !== measured.identifier
+      );
+      photo = await drawFromPhoto(
+        { ...raised, layout },
+        reading,
+        colors,
+        id,
         {
-          ...beside.face,
-          obstacles: [
-            ...beside.face.obstacles,
-            ...(await obstaclesIn(beside.identifier)),
-          ],
+          stoops: await stoopsBefore(building, neighbours, block),
+          hasArea: hasArea(reading),
+          railings:
+            reading.groundFloor.value === 'residential'
+              ? await railingsIn(measured.identifier)
+              : [],
         },
+        await layersOf(
+          own,
+          face,
+          height,
+          top,
+          await readLayer(raised, ...sizeOf(face.width, top))
+        )
+      );
+      const { length } = layout.columns;
+      plain =
+        length > 0
+          ? kitLayout(silent, face.width, height, length, true, id)
+          : plain;
+      stoop = await saveStoop(id, measured, photo.curve, colors);
+    } else if (views.length > 0) {
+      photoLayout = blankLayout(face.width, top, []);
+      photo = await drawFromViews(
+        await layersOf(views, face, height, top, null),
         photoLayout,
         reading,
         colors,
         id,
-        undefined,
+        !face.street && (await isLettered(views)),
         mainWall
       );
-    } else if (face.street && !(isMain && seen)) {
-      const view = await neighbourView(
-        face,
-        building,
-        neighbours,
-        block,
-        height
-      );
-      const obstacles = view ? await obstaclesIn(view.identifier) : [];
-      if (view && !hasArea(reading)) {
-        minSeen = MIN_SEEN_UNMEASURED;
-        photoLayout = blankLayout(face.width, height, []);
-        photo = await drawFaceFromPhoto(
-          view.identifier,
-          {
-            end: 'left',
-            street: face.street,
-            pose: view.pose,
-            corners: projectFront(view.pose, face.width),
-            obstacles,
-          },
-          photoLayout,
-          reading,
-          colors,
-          id
-        );
-      }
-      if (view && photo) {
-        console.log(
-          `${id}: taken from a neighbour's photo, ${view.pixels.toFixed()} pixels for a metre`
-        );
-      }
     }
-    if (photo && photo.own < minSeen) {
-      console.log(
-        `${id}: drawn, its photo shows ${Math.round(photo.own * 100)}% of it`
-      );
-      photo = null;
-    }
+    if (isMain) mainWall = photo?.wall;
+    if (!photo) console.log(`${id}: drawn, no photo shows it`);
     const { left, right } = face.street
       ? beforeBays(face, building.rings)
       : face;
+    const from = [
+      ...new Set([
+        ...(measured && isMain ? [measured.identifier] : []),
+        ...views.map(({ identifier }) => identifier),
+      ]),
+    ];
+    const shown =
+      (measured &&
+        isMain &&
+        views.find(({ identifier }) => identifier === measured.identifier)) ||
+      views[0];
     fronts.push({
       id,
       street: face.street,
@@ -798,15 +864,19 @@ const drawBuilding = async (
       layout: plain,
       photo: photo && {
         layout: photoLayout,
-        stoop:
-          isMain && measured
-            ? await saveStoop(id, measured, photo.curve, colors)
-            : null,
+        stoop,
         own: photo.own,
         drawn: photo.drawn,
+        crown,
+        from,
       },
+      hanging:
+        photo && shown
+          ? await saveSigns(id, [shown], face, height, photo.curve, colors)
+          : [],
     });
   }
+  const mainFront = photographedFront(building);
   const drawn: SceneBuilding = {
     block,
     lots: building.lots,
@@ -830,6 +900,112 @@ const drawBuilding = async (
   };
   const open = openLots.find((entry) => entry.lot === lot);
   return open ? drawOpenLot(building, open, drawn, block) : drawn;
+};
+
+const isLettered = async (views: FaceView[]) => {
+  for (const { identifier, wall } of views) {
+    const reading = await readWalls(identifier);
+    if (reading?.walls.find(({ id }) => id === wall)?.lettering) return true;
+  }
+  return false;
+};
+
+/** The walls that step 8b gave to some face. */
+const taken = new Set(
+  [...faceRecords.values()].flatMap(({ views }) =>
+    views.map(({ identifier, wall }) => `${identifier} ${wall}`)
+  )
+);
+
+/**
+ * Lays more photos of a face over the first one, if there is one. A photo that
+ * shows the wall elsewhere is moved onto the first; one that shows something
+ * else there is left out.
+ */
+const layersOf = async (
+  views: FaceView[],
+  face: Face,
+  height: number,
+  top: number,
+  first: Layer | null
+): Promise<Layer[]> => {
+  const [width, tall] = [face.width, top].map((meters) =>
+    Math.round(meters * PIXELS_PER_METER)
+  );
+  const flatten = (view: FaceView, fit?: Fit) =>
+    layerOf(view, face, height, top, taken, fit);
+  let base = first;
+  const layers: Layer[] = [];
+  let shown = views;
+  if (!base) {
+    const [best, second] = views;
+    base = best ? await flatten(best) : null;
+    if (!base) return [];
+    shown = views.slice(1);
+    // A photo that cuts off the roof cannot tell how high the wall is.
+    if (best!.cut.includes('top') && second && !second.cut.includes('top')) {
+      const other = await flatten(second);
+      const fit = other && (await align(other, base, width!, tall!));
+      if (fit && fit.alike > MIN_ALIKE) base = (await flatten(best!, fit))!;
+      else if (other && second.share > 0.5) {
+        base = other;
+        shown = views.filter((view) => view !== second);
+      }
+    }
+    layers.push(base);
+  }
+  for (const view of shown) {
+    const other = await flatten(view);
+    if (!other) continue;
+    const fit = await align(base, other, width!, tall!);
+    if (fit && fit.alike < MIN_ALIKE) {
+      console.log(
+        `${face.id}: ${view.identifier} is left out, ${fit.alike.toFixed(2)} alike`
+      );
+      continue;
+    }
+    const moved = fit ? await flatten(view, fit) : other;
+    if (moved) layers.push(moved);
+  }
+  return layers;
+};
+
+/** These the wall mends best itself, in the light of its own photo. */
+const SMALL_HOLES = { rounds: 1, maxOff: 20, maxSquareMeters: 7 };
+
+/** Even a poor likeness is better than a blank. */
+const LAST_HOLES = { rounds: 2, maxOff: 58, maxSquareMeters: 25 };
+
+/** A face put together from every photo that shows it, the best one first. */
+const drawFromViews = async (
+  [own, ...others]: Layer[],
+  layout: FrontLayout,
+  reading: Reading['building'],
+  colors: FrontColors,
+  id: string,
+  /** A painted wall, whose words must not appear twice. */
+  isLettered: boolean,
+  otherWall?: number
+) => {
+  if (!own) return null;
+  const backing = await drawFront(layout, plainWall(reading), colors, id, true);
+  const { width, height } = backing;
+  if (!isLettered) await mendLayer(own, width, height, SMALL_HOLES);
+  for (const other of others) await fillFrom(own, other, width, height);
+  if (!isLettered) {
+    await carryOn(own, width, height);
+    await mendLayer(own, width, height);
+    await mendLayer(own, width, height, LAST_HOLES);
+  }
+  const photo = await finishFace(
+    own,
+    backing,
+    backing.regions,
+    reading,
+    otherWall
+  );
+  await saveFront(id, 'photo', photo.grey, photo.regions, width, height);
+  return photo;
 };
 
 /**
@@ -878,7 +1054,8 @@ const drawFromPhoto = async (
   reading: Building['record']['reading']['building'],
   colors: FrontColors,
   id: string,
-  projections: Projections
+  projections: Projections,
+  others: Layer[]
 ) => {
   // Lettering that something hid is left out: it could only be misplaced.
   const signs = measured.layout.signs.map((sign) => ({ ...sign, text: '' }));
@@ -896,13 +1073,28 @@ const drawFromPhoto = async (
     backing.width,
     backing.height
   );
+  const mask = await freeMask(measured.identifier);
+  const free =
+    mask &&
+    flattenFront(
+      mask,
+      measured.pose,
+      measured.wall,
+      backing.width,
+      backing.height
+    ).data.map((value) => (value > 200 ? 255 : 0));
   const result = await photoFront(
-    measured,
+    // True outlines take the place of the loose boxes.
+    free
+      ? { ...measured, layout: { ...measured.layout, obstacles: [] } }
+      : measured,
     backing,
     regions,
     reading,
     projections,
-    id
+    id,
+    free,
+    others
   );
   await saveFront(
     id,
@@ -913,6 +1105,17 @@ const drawFromPhoto = async (
     backing.height
   );
   return result;
+};
+
+/** What the photos show counts for more than what `streets.json` supposes. */
+const MIN_PAVING_PHOTOS = 2;
+const paved = await readPaving(block);
+for (const [name, { paving, for: yes, against }] of paved)
+  if (share === null)
+    console.log(`${name}: ${paving} in ${yes} photos, not in ${against}`);
+const pavingOf = ({ name, paving }: StreetData) => {
+  const seen = paved.get(name);
+  return seen && seen.for >= MIN_PAVING_PHOTOS ? seen.paving : paving;
 };
 
 const toStreet = (
@@ -932,7 +1135,7 @@ const toStreet = (
     normal: side.normal,
     width: data.width,
     sidewalk: data.sidewalk,
-    paving: data.paving,
+    paving: pavingOf(data),
     elevatedRailway: data.elevatedRailway ?? false,
     facing: data.facing,
   };
@@ -977,12 +1180,49 @@ const touchesAny = (outline: PlanPoint[], others: PlanPoint[][]) => {
   );
 };
 
+/**
+ * Drawing the houses is nearly all the work, and no house needs another one.
+ * So helpers, which are this same program, each draw a share of them first.
+ */
+const HELPERS = Math.min(4, availableParallelism());
+const drawnBefore = new Map<string, SceneBuilding>();
+const own: Record<string, SceneBuilding> = {};
+if (share === null && only.length === 0) {
+  const shares = Array.from({ length: HELPERS }, (_, index) => index);
+  await Promise.all(
+    shares.map((index) =>
+      promisify(execFile)(
+        process.execPath,
+        [import.meta.filename, String(block)],
+        { env: { ...process.env, STREET_VIEW_SHARE: String(index) } }
+      ).then(({ stdout }) => process.stdout.write(stdout))
+    )
+  );
+  for (const index of shares) {
+    const drawn = await readJson<Record<string, SceneBuilding>>(
+      drawnFile(block, index)
+    );
+    Object.entries(drawn).forEach((entry) => drawnBefore.set(...entry));
+    await rm(drawnFile(block, index));
+  }
+}
+let turn = 0;
+
 const last = only.length > 0 ? await readJson<Scene>(sceneFile(block)) : null;
 const buildOrKeep = async (
   building: Building,
   neighbours: Building[],
   fromBlock: number
 ) => {
+  const key = `${fromBlock}-${building.lots[0]!}`;
+  if (share !== null) {
+    turn += 1;
+    if (turn % HELPERS === share)
+      own[key] = await drawBuilding(building, neighbours, fromBlock);
+    return null;
+  }
+  const before = drawnBefore.get(key);
+  if (before) return before;
   const kept = last?.buildings.find(
     ({ block: other, lots }) =>
       other === fromBlock && lots[0] === building.lots[0]
@@ -1072,9 +1312,10 @@ for (const { sides, buildings } of parts) {
   faced.push(...streets.filter((street) => !isInner(street)));
   const houses = await findTones(buildings, block);
   for (const building of buildings) {
-    scene.buildings.push(await buildOrKeep(building, buildings, block));
+    const drawn = await buildOrKeep(building, buildings, block);
+    if (drawn) scene.buildings.push(drawn);
   }
-  await dressRow(houses, block);
+  if (share === null) await dressRow(houses, block);
 }
 const acrossBlocks = streetData.flatMap(({ acrossBlock }) => acrossBlock ?? []);
 for (const other of acrossBlocks) {
@@ -1083,10 +1324,17 @@ for (const other of acrossBlocks) {
     const houses = await findTones(buildings, other);
     for (const building of buildings) {
       if (building.fronts.length === 0) continue;
-      scene.buildings.push(await buildOrKeep(building, buildings, other));
+      const drawn = await buildOrKeep(building, buildings, other);
+      if (drawn) scene.buildings.push(drawn);
     }
-    await dressRow(houses, other);
+    if (share === null) await dressRow(houses, other);
   }
+}
+
+if (share !== null) {
+  await mkdir(path.dirname(drawnFile(block, share)), { recursive: true });
+  await writeJson(drawnFile(block, share), own);
+  process.exit();
 }
 
 const built = scene.buildings.flatMap(({ rings }) => rings);

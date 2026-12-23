@@ -1,4 +1,5 @@
-import type { FrontPose } from './camera.ts';
+import type { FrontPose, Point } from './camera.ts';
+import type { HangingSign } from './hangingSigns.ts';
 import type { GroundGrid } from './ground.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { ColorBasis, FrontColors } from './palette.ts';
@@ -23,6 +24,10 @@ export type Look = {
   isPier?: boolean;
 };
 
+export type SceneSign = Omit<HangingSign, 'corners' | 'isWallLeft'> & {
+  id: string;
+};
+
 /** What the browser loads for one block. Metres, x east and z south. */
 export type SceneFront = {
   /** Names the front's pictures, for example `59-31-dey`. */
@@ -43,7 +48,13 @@ export type SceneFront = {
     /** Shares of the front's surface, from 0 to 1. */
     own: number;
     drawn: number;
+    /** The wall's true top, from left to right, where it is not level. */
+    crown?: Point[] | null;
+    /** Photos that it was put together from, the main one first. */
+    from?: string[];
   } | null;
+  /** Signs that hang out over the sidewalk, each with its own picture. */
+  hanging?: SceneSign[];
 };
 
 export type SceneBuilding = {

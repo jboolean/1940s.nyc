@@ -1,6 +1,8 @@
 import {
+  BoxGeometry,
   BufferGeometry,
   Color,
+  ExtrudeGeometry,
   Float32BufferAttribute,
   Group,
   Matrix4,
@@ -10,6 +12,7 @@ import {
   ShapeGeometry,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -17,7 +20,7 @@ import { projectToPhoto, type Point } from '../src/camera.ts';
 import { fireEscapeOf } from '../src/fireEscape.ts';
 import type { FrontLayout } from '../src/frontLayout.ts';
 import type { PlanPoint } from '../src/planMath.ts';
-import type { Look, SceneFront } from '../src/scene.ts';
+import type { Look, SceneFront, SceneSign } from '../src/scene.ts';
 import { stoopOf, type Stoop } from '../src/stoop.ts';
 import { addFireEscape, facade, openingsOf, outline } from './facade.ts';
 import { IN_DEPTH, litPhoto } from './litPhoto.ts';
@@ -35,6 +38,8 @@ const RECESS = {
 };
 const CURVE_STEPS = 8;
 const CORNICE_DEPTH = 0.45;
+const CROWN_DEPTH = 0.3;
+const BEHIND = 0.02;
 const ANISOTROPY = 12;
 
 const loader = new TextureLoader();
@@ -90,22 +95,43 @@ const quad = (corners: [Corner, Corner, Corner, Corner]) => {
   return geometry;
 };
 
+const CORNERS = (width: number, height: number): Point[] => [
+  [0, height],
+  [width, height],
+];
+
 /**
  * The wall wearing its photo. The windows and doors are set back and wear the
  * photo too.
  */
-const skin = (layout: FrontLayout, look: Look) => {
+const skin = (
+  layout: FrontLayout,
+  look: Look,
+  crown: Point[] | null = null
+) => {
   const [, , width, height] = layout.wall;
-  const wall = new Shape()
-    .moveTo(0, 0)
-    .lineTo(width, 0)
-    .lineTo(width, height)
-    .lineTo(0, height)
-    .closePath();
+  const wall = new Shape().moveTo(0, 0).lineTo(width, 0);
+  for (const [x, y] of (crown ?? CORNERS(width, height)).toReversed())
+    wall.lineTo(x, y);
+  wall.closePath();
   const faces: BufferGeometry[] = [];
   const u = (x: number) => x / width;
   const v = (y: number) => y / height;
+  const roofAt = (x: number) =>
+    Math.min(
+      ...(crown ?? []).flatMap(([ax, ay], index, all) => {
+        const [bx, by] = all[index + 1] ?? [ax, ay];
+        return ax <= x + 0.3 && bx >= x - 0.3 ? [ay, by] : [];
+      }),
+      height
+    );
   for (const opening of openingsOf(layout, look)) {
+    // An opening may not cut through a stepped or sloping top.
+    if (
+      opening.top >
+      Math.min(roofAt(opening.left), roofAt(opening.right)) - 0.1
+    )
+      continue;
     const { left, right, bottom, top, kind } = opening;
     const depth = RECESS[kind];
     wall.holes.push(outline(new Path(), { ...opening, arch: 0 }));
@@ -228,12 +254,12 @@ const wearPhoto = (
   look: Look,
   surroundings: Surroundings
 ) => {
-  const { layout, stoop: seenStoop } = front.photo!;
+  const { layout, stoop: seenStoop, crown } = front.photo!;
   const [, , width, height] = layout.wall;
   const group = new Group();
   group.add(
     new Mesh(
-      skin(layout, look),
+      skin(layout, look, crown),
       litPhoto(loadTexture(front.id, 'photo'), surroundings, {
         material: look.material,
         layout,
@@ -271,11 +297,107 @@ const wearPhoto = (
   if (look.fence && front.street) {
     addFence(pieces, width, stoop, look.colors.iron);
   }
+  // What stands up above the roof has a back.
+  if (crown) {
+    const back = new Shape([
+      new Vector2(0, 0),
+      new Vector2(width, 0),
+      ...crown.toReversed().map(([x, y]) => new Vector2(x, y)),
+    ]);
+    pieces.add(
+      'brick',
+      look.colors.wall,
+      new ExtrudeGeometry(back, {
+        depth: CROWN_DEPTH,
+        bevelEnabled: false,
+      }).translate(0, 0, -CROWN_DEPTH - BEHIND)
+    );
+  }
+  for (const sign of front.hanging ?? [])
+    group.add(hangingSign(sign, pieces, surroundings));
   group.add(pieces.build());
   group.traverse((object) => {
     object.castShadow = true;
     object.receiveShadow = true;
   });
+  return group;
+};
+
+/** Sheet metal on a frame. */
+const SIGN_THICK = 0.1;
+const SIGN_IRON = '#2c2a28';
+
+/** A sign on its brackets, with the photo of it on both sides. */
+const hangingSign = (
+  sign: SceneSign,
+  pieces: Pieces,
+  surroundings: Surroundings
+) => {
+  const { x, from, to, bottom, top, outline } = sign;
+  const shape = new ShapeGeometry(
+    new Shape(outline.map(([out, y]) => new Vector2(out, y)))
+  );
+  const group = new Group();
+  const texture = loadTexture(sign.id, 'photo');
+  const material = litPhoto(texture, surroundings);
+  for (const side of [1, -1]) {
+    const face = shape.clone();
+    const uv = face.getAttribute('uv');
+    const position = face.getAttribute('position');
+    // Seen from the front's right (side 1) the wall is on the right, and the
+    // other way round. Lettering reads from left to right on both sides.
+    const isWallFirst = side === -1;
+    for (let index = 0; index < uv.count; index += 1) {
+      const [out, y] = [position.getX(index), position.getY(index)];
+      const across = (out - from) / (to - from);
+      const u = isWallFirst ? across : 1 - across;
+      uv.setXY(index, u, (y - bottom) / (top - bottom));
+      position.setXYZ(index, x + (side * SIGN_THICK) / 2, y, out);
+    }
+    // The outline runs either way round; each face has to look outwards.
+    const order = face.toNonIndexed();
+    order.computeVertexNormals();
+    const facing = Math.sign(order.getAttribute('normal').getX(0));
+    const mesh = new Mesh(order, material);
+    if (facing !== side) {
+      const at = order.getAttribute('position');
+      const map = order.getAttribute('uv');
+      for (let index = 0; index < at.count; index += 3) {
+        const swap = (part: typeof at) => {
+          const [a, b] = [index + 1, index + 2];
+          const size = part.itemSize;
+          for (let axis = 0; axis < size; axis += 1) {
+            const kept = part.getComponent(a, axis);
+            part.setComponent(a, axis, part.getComponent(b, axis));
+            part.setComponent(b, axis, kept);
+          }
+        };
+        swap(at);
+        swap(map);
+      }
+      order.computeVertexNormals();
+    }
+    group.add(mesh);
+  }
+  // The rim, and two brackets that hold it to the wall.
+  outline.forEach(([out, y], index) => {
+    const [nextOut, nextY] = outline.at(index - 1)!;
+    const size = Math.hypot(nextOut - out, nextY - y);
+    pieces.add(
+      'paint',
+      SIGN_IRON,
+      new BoxGeometry(SIGN_THICK, 0.02, size)
+        .rotateX(-Math.atan2(nextY - y, nextOut - out))
+        .translate(x, (y + nextY) / 2, (out + nextOut) / 2)
+    );
+  });
+  const middle = (from + to) / 2;
+  for (const y of [top - (top - bottom) * 0.15, bottom + (top - bottom) * 0.15])
+    pieces.add(
+      'paint',
+      SIGN_IRON,
+      box([x - 0.02, y - 0.02, 0], [x + 0.02, y + 0.02, middle])
+    );
   return group;
 };
 

@@ -311,8 +311,11 @@ const settle = (
   return poseOf(parameterValues);
 };
 
-/** A bare wall is seldom taken for a front, or a front for a bare wall. */
-const WRONG_KIND = 0.6;
+/**
+ * A front is seldom taken for a bare wall. The long side of a corner house is,
+ * so what was read as a side may well be a front.
+ */
+const WRONG_KIND = { front: 0.6, side: 0.92 };
 const MIN_SCORE = 0.2;
 /** So much of a second house has to lie in the wall that holds both. */
 const MIN_SHARED = 0.7;
@@ -356,7 +359,7 @@ const pairUp = (
         Math.sqrt(filled) *
         (1 - tilt / 2) *
         (1 - reach / 300) *
-        (isKind ? 1 : WRONG_KIND);
+        (isKind ? 1 : WRONG_KIND[wall.kind === 'front' ? 'front' : 'side']);
       return [{ wall, face, score, filled, covered }];
     });
   });

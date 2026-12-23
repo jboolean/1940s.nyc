@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { closeHoles } from './closeHoles.ts';
 import { clearIron } from './clearIron.ts';
 import { wallGrey, type DrawnFront } from './drawFront.ts';
 import {
@@ -29,6 +30,7 @@ import {
   RAIL_METERS,
   type Stoop,
 } from './stoop.ts';
+import { fillFrom, type Layer } from './wallLayers.ts';
 import { readStockWindows } from './stockWindows.ts';
 
 /** The rough black edge of the negative, as a share of the photo. */
@@ -133,8 +135,6 @@ export const facePixelsPerMeter = async (
     : pixelsPerMeter(identifier, face.pose, width);
 };
 
-type Layer = { grey: Uint8Array; usable: Uint8Array };
-
 const inPixels = ([a, b, c, d]: Box, width: number, height: number) => [
   Math.max(0, Math.floor(a * PIXELS_PER_METER)),
   Math.max(0, Math.floor(b * PIXELS_PER_METER)),
@@ -200,7 +200,7 @@ const withoutEdge = ({ width, height }: GreyImage): GreyImage => {
 };
 
 /** The front as its photo shows it, without what stands before it. */
-const readLayer = async (
+export const readLayer = async (
   { identifier, pose, wall, layout, roof }: MeasuredFront,
   width: number,
   height: number
@@ -290,6 +290,8 @@ export type Projections = {
   railings: Box[];
 };
 
+/** Steps and fences stand before this much of a house. */
+const STREET_LEVEL_METERS = 4;
 /** Railings are only sought this low on the wall, or beside a stoop. */
 const RAILING_BAND_METERS = 1.6;
 
@@ -537,13 +539,26 @@ export const photoFront = async (
   photoRegions: Uint8Array,
   building: Reading['building'],
   projections: Projections,
-  key: string
+  key: string,
+  /** Things before the wall, from the reading of the photo. */
+  free: Uint8Array | null,
+  /** The same front in other photos, for what this one hides. */
+  others: Layer[]
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const size = width * height;
   const own = await readLayer(measured, width, height);
+  free?.forEach((value, index) => {
+    if (value === 0) own.usable[index] = 0;
+  });
   hideSky(own, width);
   await hideProjections(own, measured, projections, width, height);
+  // Below, another photo shows the same steps and fences at another place.
+  const until =
+    projections.hasArea || projections.stoops.length > 0
+      ? Math.max(0, height - Math.round(STREET_LEVEL_METERS * PIXELS_PER_METER))
+      : height;
+  for (const other of others) await fillFrom(own, other, width, height, until);
   const wall = wallMask(measured.layout, width, height);
   const wallMedian =
     median(
@@ -580,13 +595,15 @@ export const photoFront = async (
   );
   mendOpenings(grey, covered, measured.layout, width, height);
   mendFromSelf(grey, covered, measured.layout, width, height);
+  const shown = covered.reduce((sum, value) => sum + value, 0) / size;
+  closeHoles(grey, covered, width, height, { onlyStreet: true });
   return {
     ...(await overlay(grey, covered, photoRegions, drawn)),
     wall: wallMedian,
     curve,
     cleared,
     own: ownPixels / size,
-    drawn: 1 - covered.reduce((sum, value) => sum + value, 0) / size,
+    drawn: 1 - shown,
   };
 };
 
@@ -649,6 +666,18 @@ export const photoFace = async (
     ),
   };
   hideSky(own, width);
+  return finishFace(own, drawn, photoRegions, building, otherWall);
+};
+
+/** Tones a flattened face and fills what no photo of it shows. */
+export const finishFace = async (
+  own: Layer,
+  drawn: DrawnFront,
+  photoRegions: Uint8Array,
+  building: Reading['building'],
+  otherWall?: number
+): Promise<PhotoFront> => {
+  const { width, height } = drawn;
   const seen = sampleWhere(
     width * height,
     (index) => own.usable[index] === 255,
@@ -666,9 +695,11 @@ export const photoFace = async (
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
   const share =
     covered.reduce((sum, value) => sum + value, 0) / (width * height);
+  const grey = own.grey.map((value) => curve[value]!);
+  closeHoles(grey, covered, width, height);
   return {
     ...(await overlay(
-      own.grey.map((value) => curve[value]!),
+      grey,
       covered,
       photoRegions,
       drawn,
