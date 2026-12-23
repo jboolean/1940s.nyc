@@ -99,6 +99,8 @@ A block passes through these jobs. Each sheet is meant for an agent with no cont
 
 [Keep everything](process/keep-everything.md): save every answer whole, mark what is not used instead of deleting it, and push after every step.
 
+[Sources](process/sources.md): every source goes into `data/sources.json` before it is used, for a credits page and so that others can fetch it again.
+
 The order that worked: street layout and photo fronts first, then drawn fronts and street objects, then speed, then the test. Send the tester's list back to the job that owns each fault, and test again with a fresh tester. Last comes [learn.md](process/learn.md): a block is not finished before its lessons are written down and proved.
 
 ## Where the work stands

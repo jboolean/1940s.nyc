@@ -26,6 +26,8 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - A tester who built nothing checks each block. The owner cannot check everything.
 - Tell the owner when a tested version of good quality exists, not at every step.
 
+- Keep track of every source, for a credits page later and so that agents can fetch from it again: [sources.md](sources.md).
+
 ## Look
 
 - Colour by default, with a switch to black and white. Colours may be slightly brighter than in the first version, but carefully: almost everything in it is brown.
