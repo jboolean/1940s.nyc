@@ -56,6 +56,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 ## Seeing the factory work
 
+- The main agent is the lead: "You don't need to do everything. You're supposed to delegate and run the factory." It hands each job to an agent with one job sheet and the smallest model that does it well, runs independent jobs at the same time, checks what comes back, and decides. It does not match photos, inspect sheets or fix single lots itself.
 - The owner wants to see how the agents and the steps run, "to know that it's a factory and not just one Opus agent": a flame graph or something like it, from data we have or from a service such as Datadog. It must show whether work runs in parallel, whether time and money are spent well, and whether each task has a model of the right size.
 
 ## By-products
