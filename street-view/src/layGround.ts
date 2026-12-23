@@ -27,6 +27,24 @@ const STEP = 10;
 /** Metres around the block that the grid covers. */
 const REACH = 260;
 
+/** No street climbs steeper than this over so few metres, as a share. */
+const STEEPEST = 0.1;
+const STEP_UP = 1.5;
+/** One low spot may be a cellar or a railway cut; so many are the ground. */
+const ENOUGH_LOWER = 3;
+
+/** Leaves out the spots on bridges and ramps, which the city counts as ground. */
+const withoutBridges = (spots: Height[]) =>
+  spots.filter(
+    ({ at, height }) =>
+      spots.filter(
+        (other) =>
+          height - other.height >
+          STEP_UP +
+            STEEPEST * Math.hypot(at[0] - other.at[0], at[1] - other.at[1])
+      ).length < ENOUGH_LOWER
+  );
+
 /** The block's ground, level zero at the middle of the plan. */
 export const layGround = async (block: number): Promise<GroundGrid> => {
   const { project } = await readBuildings(block);
@@ -49,12 +67,17 @@ export const layGround = async (block: number): Promise<GroundGrid> => {
     const { features } = await readJson<
       FeatureCollection<Point, { elevation: string; sub_code: string }>
     >(cityDataFile(block, 'heights'));
-    known = features
+    const spots = features
       .filter(({ properties }) => properties.sub_code === GROUND_SPOT)
       .map(({ geometry, properties }) => ({
         at: project(geometry.coordinates),
         height: Number(properties.elevation) * METERS_PER_FOOT,
       }));
+    known = withoutBridges(spots);
+    if (known.length < spots.length)
+      console.log(
+        `ground: ${spots.length - known.length} heights stand on bridges and are left out`
+      );
   }
   const heightAt = groundThrough(
     known,

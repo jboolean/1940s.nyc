@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 1,
+    "rightPercent": 49,
+    "why": "Gabled corner building above the board; address match uncertain",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": 2,
+      "confidence": "medium"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "pitched",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "medium"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "Edelbräu Beer",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "Edelbräu Brewery Inc Evergreen 8-7900",
+        "place": "painted-on-wall"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Gable end with a painted advertisement and arched attic window faces the cross street; a bracketed cornice tops the storefront on both faces."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "People wear overcoats and hats."
+  }
+}

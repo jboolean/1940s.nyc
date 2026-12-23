@@ -1,0 +1,791 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "left store",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                14,
+                665
+              ],
+              [
+                60,
+                690
+              ],
+              [
+                180,
+                682
+              ],
+              [
+                176,
+                760
+              ],
+              [
+                168,
+                900
+              ],
+              [
+                155,
+                1048
+              ],
+              [
+                14,
+                1044
+              ]
+            ],
+            "level": [
+              [
+                [
+                  112,
+                  744
+                ],
+                [
+                  170,
+                  741
+                ]
+              ],
+              [
+                [
+                  112,
+                  846
+                ],
+                [
+                  170,
+                  843
+                ]
+              ],
+              [
+                [
+                  20,
+                  1018
+                ],
+                [
+                  150,
+                  1025
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  174,
+                  750
+                ],
+                [
+                  170,
+                  850
+                ]
+              ],
+              [
+                [
+                  167,
+                  870
+                ],
+                [
+                  156,
+                  1040
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "…EUT… HS …RLS &… …IORS"
+          },
+          {
+            "id": 2,
+            "building": "Abramowitz",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                180,
+                682
+              ],
+              [
+                240,
+                660
+              ],
+              [
+                450,
+                632
+              ],
+              [
+                703,
+                606
+              ],
+              [
+                765,
+                640
+              ],
+              [
+                765,
+                1092
+              ],
+              [
+                625,
+                1084
+              ],
+              [
+                440,
+                1070
+              ],
+              [
+                150,
+                1050
+              ],
+              [
+                168,
+                900
+              ],
+              [
+                176,
+                760
+              ]
+            ],
+            "level": [
+              [
+                [
+                  178,
+                  721
+                ],
+                [
+                  696,
+                  673
+                ]
+              ],
+              [
+                [
+                  178,
+                  763
+                ],
+                [
+                  696,
+                  719
+                ]
+              ],
+              [
+                [
+                  445,
+                  1027
+                ],
+                [
+                  615,
+                  1036
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  195,
+                  795
+                ],
+                [
+                  186,
+                  1045
+                ]
+              ],
+              [
+                [
+                  614,
+                  745
+                ],
+                [
+                  619,
+                  1080
+                ]
+              ],
+              [
+                [
+                  757,
+                  765
+                ],
+                [
+                  759,
+                  1088
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "32 COATS M. ABRAMOWITZ SUITS … Abramowitz 32 \"COATS\" Abramowitz \"DRESSES\""
+          },
+          {
+            "id": 3,
+            "building": "S. Ble",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                762,
+                627
+              ],
+              [
+                860,
+                613
+              ],
+              [
+                985,
+                600
+              ],
+              [
+                985,
+                1098
+              ],
+              [
+                765,
+                1092
+              ],
+              [
+                765,
+                760
+              ]
+            ],
+            "level": [
+              [
+                [
+                  805,
+                  698
+                ],
+                [
+                  983,
+                  690
+                ]
+              ],
+              [
+                [
+                  807,
+                  795
+                ],
+                [
+                  983,
+                  791
+                ]
+              ],
+              [
+                [
+                  808,
+                  1046
+                ],
+                [
+                  983,
+                  1054
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  767,
+                  800
+                ],
+                [
+                  768,
+                  1088
+                ]
+              ],
+              [
+                [
+                  803,
+                  700
+                ],
+                [
+                  807,
+                  1045
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "top"
+            ],
+            "lettering": "S. BLE… 36 DRESSES"
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                697,
+                630
+              ],
+              [
+                725,
+                630
+              ],
+              [
+                738,
+                655
+              ],
+              [
+                778,
+                680
+              ],
+              [
+                787,
+                700
+              ],
+              [
+                787,
+                745
+              ],
+              [
+                762,
+                762
+              ],
+              [
+                745,
+                725
+              ],
+              [
+                697,
+                718
+              ]
+            ],
+            "out": 1.2,
+            "facing": "along",
+            "text": "36 …"
+          },
+          {
+            "type": "fire escape",
+            "wall": 2,
+            "outline": [
+              [
+                258,
+                672
+              ],
+              [
+                330,
+                652
+              ],
+              [
+                440,
+                648
+              ],
+              [
+                545,
+                645
+              ],
+              [
+                550,
+                682
+              ],
+              [
+                490,
+                690
+              ],
+              [
+                486,
+                762
+              ],
+              [
+                450,
+                765
+              ],
+              [
+                448,
+                695
+              ],
+              [
+                262,
+                698
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 3,
+            "outline": [
+              [
+                762,
+                628
+              ],
+              [
+                860,
+                615
+              ],
+              [
+                985,
+                603
+              ],
+              [
+                985,
+                665
+              ],
+              [
+                880,
+                668
+              ],
+              [
+                775,
+                678
+              ]
+            ],
+            "out": 0.5,
+            "facing": null,
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway structure",
+            "outline": [
+              [
+                12,
+                12
+              ],
+              [
+                985,
+                12
+              ],
+              [
+                985,
+                590
+              ],
+              [
+                760,
+                605
+              ],
+              [
+                600,
+                625
+              ],
+              [
+                400,
+                645
+              ],
+              [
+                215,
+                668
+              ],
+              [
+                140,
+                690
+              ],
+              [
+                125,
+                650
+              ],
+              [
+                60,
+                620
+              ],
+              [
+                12,
+                615
+              ]
+            ],
+            "hides": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "elevated railway column with arched bracket",
+            "outline": [
+              [
+                12,
+                615
+              ],
+              [
+                60,
+                620
+              ],
+              [
+                125,
+                628
+              ],
+              [
+                145,
+                660
+              ],
+              [
+                130,
+                700
+              ],
+              [
+                112,
+                800
+              ],
+              [
+                100,
+                1048
+              ],
+              [
+                105,
+                1055
+              ],
+              [
+                105,
+                1102
+              ],
+              [
+                38,
+                1102
+              ],
+              [
+                38,
+                1055
+              ],
+              [
+                50,
+                1048
+              ],
+              [
+                70,
+                900
+              ],
+              [
+                90,
+                740
+              ],
+              [
+                70,
+                670
+              ],
+              [
+                40,
+                635
+              ],
+              [
+                12,
+                635
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "street lamp post",
+            "outline": [
+              [
+                14,
+                845
+              ],
+              [
+                28,
+                860
+              ],
+              [
+                36,
+                890
+              ],
+              [
+                34,
+                915
+              ],
+              [
+                27,
+                925
+              ],
+              [
+                27,
+                1075
+              ],
+              [
+                12,
+                1078
+              ],
+              [
+                12,
+                845
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                291,
+                1126
+              ],
+              [
+                434,
+                1130
+              ],
+              [
+                450,
+                1104
+              ],
+              [
+                465,
+                1132
+              ],
+              [
+                610,
+                1142
+              ],
+              [
+                609,
+                1209
+              ],
+              [
+                452,
+                1200
+              ],
+              [
+                448,
+                1478
+              ],
+              [
+                442,
+                1478
+              ],
+              [
+                444,
+                1198
+              ],
+              [
+                286,
+                1192
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway spanning overhead above the sidewalk and street",
+            "why": "Listed only as an object; needs deck, girders, open ties and columns casting striped shadows.",
+            "outline": [
+              [
+                12,
+                12
+              ],
+              [
+                985,
+                12
+              ],
+              [
+                985,
+                590
+              ],
+              [
+                600,
+                625
+              ],
+              [
+                215,
+                668
+              ],
+              [
+                12,
+                615
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Recessed arched shop entrance with deep display windows",
+            "why": "Flat wall loses the deep vestibule between the COATS and DRESSES windows.",
+            "outline": [
+              [
+                322,
+                800
+              ],
+              [
+                350,
+                775
+              ],
+              [
+                390,
+                762
+              ],
+              [
+                425,
+                772
+              ],
+              [
+                450,
+                800
+              ],
+              [
+                450,
+                1050
+              ],
+              [
+                322,
+                1055
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "M. Abramowitz",
+            "lettering": "COATS M. ABRAMOWITZ SUITS / Abramowitz 32 \"COATS\" / Abramowitz \"DRESSES\"",
+            "full": "COATS M. ABRAMOWITZ SUITS / Abramowitz 32 COATS / Abramowitz DRESSES",
+            "trade": "coats, suits and dresses shop",
+            "wall": 2,
+            "number": "32",
+            "at": [
+              435,
+              718
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "S. BLE… / DRESSES",
+            "full": "DRESSES",
+            "trade": "dress shop",
+            "wall": 3,
+            "number": "36",
+            "at": [
+              893,
+              730
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "…EUT… HS / …RLS & … / …IORS",
+            "full": "",
+            "trade": "clothing shop",
+            "wall": 1,
+            "number": "30",
+            "at": [
+              100,
+              800
+            ],
+            "sure": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

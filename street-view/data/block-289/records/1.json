@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 1,
+  "address": "1-29 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0001",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": 1978
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "floors not visible",
+    "cornice not visible",
+    "9 feet per bay is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 21,
+      "rightPercent": 98.5,
+      "why": "Corner fur shop above pointer; Bowery face runs left.",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "high"
+      },
+      "bays": {
+        "value": 4,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "2-over-2",
+        "confidence": "medium"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "cornice": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "low"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "WILLIAM'S FURS",
+          "place": "over-storefront"
+        },
+        {
+          "text": "2 WILLIAM'S FURS 2",
+          "place": "over-storefront"
+        },
+        {
+          "text": "WILLIAM'S FURS 2",
+          "place": "projecting"
+        },
+        {
+          "text": "FUR Shop",
+          "place": "in-window"
+        },
+        {
+          "text": "2 DIVISION ST.",
+          "place": "in-window"
+        },
+        {
+          "text": "FOLLOW THE ARROW",
+          "place": "in-window"
+        },
+        {
+          "text": "CLOTH",
+          "place": "in-window"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "other": "Narrow chamfered corner face, one window wide, with projecting shop cornice and sign."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "rolled-up",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Strong sun; people in suits and light jackets; woman sitting outdoors."
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 46,
+  "address": "62-68 Division Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0046",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "unsure which building it is",
+    "11 feet per bay is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 1,
+      "rightPercent": 48.5,
+      "why": "Only tall building near the pointer matching six floors and width",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "bays": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "low"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "high"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "medium"
+      },
+      "signs": [
+        {
+          "text": "New England Fur Co. HIGH GRADE FURS AT LOWEST PRICES A SATISFIED CUSTOMER IS OUR BEST GUARANTEE",
+          "place": "over-storefront"
+        },
+        {
+          "text": "ENGLAND FUR CO. FURS",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "low"
+      },
+      "other": "Corner building with a narrow angled corner face; middle storeys are hidden by the elevated railway."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "open",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Man wears a long overcoat and hat."
+    }
+  }
+}

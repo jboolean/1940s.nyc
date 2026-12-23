@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 26,
+    "rightPercent": 72,
+    "why": "Signs lettered 38; board and pointer below this storefront.",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "WILDMAN & GOLBE Your Personal FURRIERS",
+        "place": "over-storefront"
+      },
+      {
+        "text": "38",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "storefrontLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "other": "Large light signboard above angled glass show windows with recessed entry; ornamented iron pier at right."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "rolled-up",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "Strong high sun casting sharp shadows through the elevated tracks."
+  }
+}

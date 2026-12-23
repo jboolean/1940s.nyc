@@ -32,6 +32,7 @@ import {
 } from './stoop.ts';
 import { fillFrom, type Layer } from './wallLayers.ts';
 import { readStockWindows } from './stockWindows.ts';
+import { addUnseenStoreys } from './unseenStoreys.ts';
 
 /** The rough black edge of the negative, as a share of the photo. */
 const NEGATIVE_EDGE = 0.025;
@@ -675,7 +676,9 @@ export const finishFace = async (
   drawn: DrawnFront,
   photoRegions: Uint8Array,
   building: Reading['building'],
-  otherWall?: number
+  otherWall?: number,
+  /** Where the windows of storeys go that no photo shows. */
+  rows?: Pick<FrontLayout, 'rows' | 'columns'>
 ): Promise<PhotoFront> => {
   const { width, height } = drawn;
   const seen = sampleWhere(
@@ -696,6 +699,17 @@ export const finishFace = async (
   const share =
     covered.reduce((sum, value) => sum + value, 0) / (width * height);
   const grey = own.grey.map((value) => curve[value]!);
+  if (rows) {
+    addUnseenStoreys(
+      grey,
+      covered,
+      rows,
+      curve[typical]!,
+      await readStockWindows(),
+      width,
+      height
+    );
+  }
   closeHoles(grey, covered, width, height);
   return {
     ...(await overlay(

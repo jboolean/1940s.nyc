@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 7,
+  "address": "17 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0007",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "unsure which building it is"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 40,
+      "rightPercent": 48,
+      "why": "Pointer and estimated 30-foot spacing beyond the near \"21\" building",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "bays": {
+        "value": 4,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "low"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "medium"
+      },
+      "signs": [
+        {
+          "text": "MARATHON HOTEL 25¢ ROOMS 25¢",
+          "place": "projecting"
+        },
+        {
+          "text": "25 PRIVATE ROOMS 25",
+          "place": "projecting"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "low"
+      },
+      "other": "Seen at a steep angle and in haze, so details and edges are very uncertain."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Pedestrians wear overcoats and caps."
+    }
+  }
+}

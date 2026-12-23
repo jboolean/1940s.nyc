@@ -10,12 +10,13 @@ import { readJson } from './block.ts';
 import { sceneFile } from './paths.ts';
 import type { Scene } from './scene.ts';
 import { viewsOf } from './views.ts';
+import { BLOCKS as built } from '../viewer/blocks.ts';
 
 /** For one frame of a fixed view, with its shadows drawn again. */
 const MOST = { draws: 1000, triangles: 4_000_000, megabytes: 25 };
 const MEGABYTE = 1e6;
 const SIZE = { width: 1200, height: 750 };
-const BLOCKS = [59, 621];
+const BLOCKS = built.map(({ block }) => block);
 
 const wanted = process.argv.slice(2).map(Number);
 let isOver = false;

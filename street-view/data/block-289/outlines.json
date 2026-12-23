@@ -12,8 +12,12 @@
               40.71424045249036
             ],
             [
-              -73.99728924036026,
-              40.71412456911118
+              -73.9972597360611,
+              40.71416726301119
+            ],
+            [
+              -73.99722889065742,
+              40.714128635198065
             ],
             [
               -73.99707332253456,
@@ -37,11 +41,11 @@
         "footprintYear": null,
         "plutoYearBuilt": 1978,
         "plutoFloors": 5,
-        "frontFeet": 47.4,
+        "frontFeet": 36.1,
         "roofHeightFeet": null,
         "groundElevationFeet": null,
         "atlasStories": null,
-        "note": "The printed length of the front is not legible, so it was measured on the map."
+        "note": "The corner is cut off in the photo; the atlas draws it sharp. The printed length of the front is not legible, so it was measured on the map."
       }
     },
     {
@@ -1633,20 +1637,12 @@
               40.71450271413008
             ],
             [
-              -73.99552434682846,
-              40.71443969010941
+              -73.99555385112762,
+              40.71444985527807
             ],
             [
-              -73.99550557136536,
-              40.71447221864365
-            ],
-            [
-              -73.99543046951294,
-              40.71445087179485
-            ],
-            [
-              -73.99539023637772,
-              40.71453117657147
+              -73.9954948425293,
+              40.71456472157607
             ],
             [
               -73.9956584572792,
@@ -1666,7 +1662,7 @@
         "roofHeightFeet": null,
         "groundElevationFeet": null,
         "atlasStories": "5S",
-        "note": "6 storeys on Bayard Street."
+        "note": "Shortened: the photo from across Bayard Street shows a fenced empty lot behind the tall house."
       }
     },
     {
@@ -1735,14 +1731,6 @@
               40.71440106245435
             ],
             [
-              -73.99525478482246,
-              40.714487466388604
-            ],
-            [
-              -73.99539023637772,
-              40.71453117657147
-            ],
-            [
               -73.99543985724449,
               40.71443765707549
             ],
@@ -1768,7 +1756,7 @@
         "roofHeightFeet": null,
         "groundElevationFeet": null,
         "atlasStories": "6S",
-        "note": null
+        "note": "Without the wing on Bayard Street, which the same photo shows gone."
       }
     },
     {

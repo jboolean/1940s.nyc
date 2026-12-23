@@ -1,10 +1,16 @@
 {
   "photoFronts": [],
   "houses": [],
-  "sameBuilding": [],
+  "sameBuilding": [
+    {
+      "lots": [22, 21],
+      "photoLot": 22,
+      "why": "The photos of lots 22 and 24 show one low brick garage from the five-storey house to the poultry market. The atlas still has a three-storey house on lot 21."
+    }
+  ],
   "sideStreets": [
     {
-      "lots": [41, 47],
+      "lots": [41],
       "street": "Bayard Street",
       "why": "Printed on the 1930 atlas. The photos of this part have addresses on Chrystie and Division Streets only."
     },
@@ -12,6 +18,169 @@
       "lots": [46],
       "street": "Florence Place",
       "why": "Printed on the 1930 atlas."
+    }
+  ],
+  "cleared": [
+    {
+      "lots": [18, 19],
+      "why": "The photo of lot 17 shows its side wall bare, with a sign for the Bayard Super Service Station beside it. The atlas still has two houses there."
+    }
+  ],
+  "floors": [
+    {
+      "lot": 11,
+      "floors": 1,
+      "why": "The photos of lots 8 and 10 show Harry's Clothing at number 25 as a low shop."
+    },
+    {
+      "lot": 41,
+      "floors": 7,
+      "why": "The photos of lot 40 show seven rows of windows and shops; the atlas printed five storeys."
+    },
+    {
+      "lot": 10,
+      "floors": 5,
+      "why": "Seen from lots 8, 9 and 10, the tall house with the arched windows is twice as wide as the shop at number 25, so it holds numbers 23 and 21."
+    }
+  ],
+  "leaveOut": [
+    {
+      "photo": "nynyma_rec0040_1_00289_0013a",
+      "why": "No board. It shows a house being pulled down, which is not the corner house of the photo of lot 13."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0012a",
+      "why": "No board, and not the street of the photo of lot 12."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0008",
+      "why": "Taken along the row; its camera could not be found. The photos of lots 7, 9 and 10 show the same houses."
+    }
+  ],
+  "knownWalls": [
+    {
+      "photo": "nynyma_rec0040_1_00289_0001",
+      "walls": {
+        "2": ["1-bowery"],
+        "3": ["1-wall-1"],
+        "4": ["1-division"]
+      },
+      "why": "The fur shop has its door across the corner."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0004",
+      "walls": {
+        "1": ["5-bowery"],
+        "2": ["4-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0005",
+      "walls": {
+        "1": ["7-bowery", "6-bowery"],
+        "2": ["5-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0006",
+      "walls": {
+        "1": ["8-bowery"],
+        "2": ["7-bowery", "6-bowery"],
+        "3": ["5-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0007",
+      "walls": {
+        "1": ["9-bowery"],
+        "2": ["8-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0009",
+      "walls": {
+        "1": ["12-bowery"],
+        "2": [],
+        "4": ["10-bowery", "9-bowery"],
+        "5": ["8-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0010",
+      "walls": {
+        "1": ["12-bowery"],
+        "3": ["10-bowery", "9-bowery"],
+        "4": ["8-bowery"],
+        "2": ["11-bowery"]
+      },
+      "why": "The house numbers on the signs: 27 is the Plaza Hotel, 25 is Harry's, 23 the noodle maker, 21 the laundry, 19 the bar and 17 the Homer Hotel."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0011",
+      "walls": {
+        "1": ["13-bayard"],
+        "2": ["13-bowery"]
+      },
+      "why": "The corner house with the beer sign, seen across Bayard Street."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0012",
+      "walls": {
+        "1": ["13-bayard"],
+        "2": ["13-bowery"]
+      },
+      "why": "The same corner house."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0022",
+      "walls": {
+        "1": ["20-chrystie"],
+        "2": ["22-chrystie"],
+        "3": ["24-chrystie"],
+        "4": ["24-wall-1"]
+      },
+      "why": "The poultry market, the garage and the five-storey house, as in the photos of lots 20 and 24."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0040",
+      "walls": {
+        "1": ["41-chrystie"],
+        "2": ["41-wall-1"],
+        "3": ["40-chrystie"],
+        "4": ["52-chrystie"]
+      },
+      "why": "The tall corner house is number 8, beside the low number 6 of the board."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0040a",
+      "walls": {
+        "1": ["41-bayard"],
+        "2": ["41-chrystie"]
+      },
+      "why": "The same tall house, seen across Bayard Street."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0040b",
+      "walls": {
+        "1": ["41-chrystie"],
+        "2": ["41-wall-1"],
+        "3": ["40-chrystie"],
+        "4": ["52-chrystie"]
+      },
+      "why": "As in the other photo of lot 40."
+    },
+    {
+      "photo": "nynyma_rec0040_1_00289_0046",
+      "walls": {
+        "1": ["46-division"],
+        "3": ["46-florence-place"]
+      },
+      "why": "The white corner house behind the railway."
     }
   ]
 }

@@ -275,6 +275,12 @@ export const fillFrom = async (
   });
 };
 
+/**
+ * A street front is not this much lower at one place than at another. Such an
+ * outline comes from a wall seen at a slant, or from the next house. Bare walls
+ * may follow a pitched roof.
+ */
+const LOWEST_ON_STREET = 0.8;
 const DEVIATION = { meters: 0.4, over: 0.8, most: 5, least: 0.55 };
 const SIMPLE = 0.12;
 const SLANTED_END = 2;
@@ -347,7 +353,8 @@ const isSky = async (
 export const crownOf = async (
   views: FaceView[],
   width: number,
-  height: number
+  height: number,
+  isStreet: boolean
 ): Promise<Point[] | null> => {
   const [best] = views
     .filter(
@@ -387,6 +394,8 @@ export const crownOf = async (
     tops.forEach((top, index) => (tops[index] = Math.min(top, height)));
   const off = tops.filter((top) => Math.abs(top - height) > DEVIATION.meters);
   if (off.length * STEP_METERS < DEVIATION.over) return null;
+  if (isStreet && Math.min(...tops) < Math.max(...tops) * LOWEST_ON_STREET)
+    return null;
   const line = tops.map((top, index): Point => [
     Math.min(width, (index + 0.5) * STEP_METERS),
     Math.abs(top - height) < 0.15 ? height : top,

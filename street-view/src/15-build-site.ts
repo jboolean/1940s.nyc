@@ -10,8 +10,9 @@ import { build, preview } from 'vite';
 import { readJson } from './block.ts';
 import { sceneFile, STORE_DIR } from './paths.ts';
 import type { Scene } from './scene.ts';
+import { BLOCKS as built } from '../viewer/blocks.ts';
 
-const BLOCKS = [59, 621];
+const BLOCKS = built.map(({ block }) => block);
 const PATIENCE = 120_000;
 
 const outDir = path.resolve(process.argv[2] ?? '');

@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 23.5,
+    "rightPercent": 77.5,
+    "why": "Number 20 lettered on sign and door, above lot board",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 2,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "medium"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "20 FUR HOP 20",
+        "place": "over-storefront"
+      },
+      {
+        "text": "20",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Display window on left, recessed door with tiled step on right, projecting sign at centre."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": ""
+  }
+}

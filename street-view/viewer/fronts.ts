@@ -100,6 +100,25 @@ const CORNERS = (width: number, height: number): Point[] => [
   [width, height],
 ];
 
+/** The openings of a front, without any that a stepped or sloping top cuts. */
+const openingsUnder = (
+  layout: FrontLayout,
+  look: Look,
+  crown: Point[] | null
+) => {
+  const roofAt = (x: number) =>
+    Math.min(
+      ...(crown ?? []).flatMap(([ax, ay], index, all) => {
+        const [bx, by] = all[index + 1] ?? [ax, ay];
+        return ax <= x + 0.3 && bx >= x - 0.3 ? [ay, by] : [];
+      }),
+      layout.wall[3]
+    );
+  return openingsOf(layout, look).filter(
+    ({ left, right, top }) => top <= Math.min(roofAt(left), roofAt(right)) - 0.1
+  );
+};
+
 /**
  * The wall wearing its photo. The windows and doors are set back and wear the
  * photo too.
@@ -117,21 +136,7 @@ const skin = (
   const faces: BufferGeometry[] = [];
   const u = (x: number) => x / width;
   const v = (y: number) => y / height;
-  const roofAt = (x: number) =>
-    Math.min(
-      ...(crown ?? []).flatMap(([ax, ay], index, all) => {
-        const [bx, by] = all[index + 1] ?? [ax, ay];
-        return ax <= x + 0.3 && bx >= x - 0.3 ? [ay, by] : [];
-      }),
-      height
-    );
-  for (const opening of openingsOf(layout, look)) {
-    // An opening may not cut through a stepped or sloping top.
-    if (
-      opening.top >
-      Math.min(roofAt(opening.left), roofAt(opening.right)) - 0.1
-    )
-      continue;
+  for (const opening of openingsUnder(layout, look, crown)) {
     const { left, right, bottom, top, kind } = opening;
     const depth = RECESS[kind];
     wall.holes.push(outline(new Path(), { ...opening, arch: 0 }));
@@ -304,6 +309,9 @@ const wearPhoto = (
       new Vector2(width, 0),
       ...crown.toReversed().map(([x, y]) => new Vector2(x, y)),
     ]);
+    // Doors and windows lie behind the wall, so the back is open there.
+    for (const opening of openingsUnder(layout, look, crown))
+      back.holes.push(outline(new Path(), { ...opening, arch: 0 }));
     pieces.add(
       'brick',
       look.colors.wall,

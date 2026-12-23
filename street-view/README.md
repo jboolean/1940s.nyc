@@ -8,10 +8,11 @@ New here? Read [START-HERE.md](START-HERE.md) first: the state of the work, how 
 
 ## What exists
 
-| Block | Where                                                                                                     | State    |
-| ----- | --------------------------------------------------------------------------------------------------------- | -------- |
-| 621   | West Village: Hudson, Perry, W 4th and Charles, split by Bleecker                                         | walkable |
-| 59    | Radio Row: West, Dey, Greenwich and Cortlandt, split by Washington; demolished for the World Trade Center | walkable |
+| Block | Where                                                                                                     | State                             |
+| ----- | --------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| 621   | West Village: Hudson, Perry, W 4th and Charles, split by Bleecker                                         | walkable                          |
+| 59    | Radio Row: West, Dey, Greenwich and Cortlandt, split by Washington; demolished for the World Trade Center | walkable                          |
+| 289   | The Bowery: Bowery, Bayard, Chrystie and Division, with two elevated railways                             | walkable, weak on the Bowery side |
 
 To walk around, once the steps below have run:
 

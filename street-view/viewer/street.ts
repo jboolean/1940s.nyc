@@ -10,6 +10,7 @@ import {
   Path,
   PlaneGeometry,
   Shape,
+  ShapeGeometry,
   Vector2,
   type Material,
 } from 'three';
@@ -91,6 +92,17 @@ const roads = new Map<string, Material>();
 const roadOf = (paving: keyof typeof makeRoad) => {
   const road = roads.get(paving) ?? makeRoad[paving]();
   roads.set(paving, road);
+  return road;
+};
+
+/** The same, drawn over the ground wherever the two are too near to tell. */
+const overRoads = new Map<string, Material>();
+const overRoadOf = (paving: keyof typeof makeRoad) => {
+  const road = overRoads.get(paving) ?? makeRoad[paving]();
+  road.polygonOffset = true;
+  road.polygonOffsetFactor = -1;
+  road.polygonOffsetUnits = -1;
+  overRoads.set(paving, road);
   return road;
 };
 
@@ -308,6 +320,30 @@ const manholes = (street: SceneStreet) => {
   return [mesh];
 };
 
+/** A road of another stone than the ground, laid over it. */
+const otherRoad = (
+  street: SceneStreet,
+  [from, to]: [number, number],
+  material: Material
+) => {
+  const { width, sidewalk } = street;
+  const { at } = streetAxes(street);
+  const geometry = new ShapeGeometry(
+    new Shape(
+      toShape([
+        at(from, sidewalk),
+        at(to, sidewalk),
+        at(to, width - sidewalk),
+        at(from, width - sidewalk),
+      ])
+    )
+  ).rotateX(-Math.PI / 2);
+  const mesh = new Mesh(geometry, material);
+  mesh.position.y = -CURB + 0.0015;
+  mesh.receiveShadow = true;
+  return mesh;
+};
+
 export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
   const { parts, streets, buildings, masses, items } = scene;
   const group = new Group();
@@ -360,7 +396,7 @@ export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
     const { normal, width, sidewalk, elevatedRailway } = street;
     const axes = streetAxes(street);
     const { length, at } = axes;
-    const isBlock = paving === 'block';
+    const isBlock = street.paving === 'block';
     const facesPart = streets.some(
       (other) =>
         other !== street &&
@@ -380,6 +416,13 @@ export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
         ? [length + after!.crossing, length + after!.meters + BEYOND_PAVING]
         : [0, 0],
     ];
+    if (street.paving !== paving) {
+      const reach: [number, number] = [
+        Math.min(0, spans[0]![0]),
+        Math.max(length, spans[2]![1]),
+      ];
+      group.add(otherRoad(street, reach, overRoadOf(street.paving)));
+    }
     for (const [index, span] of spans.entries()) {
       const isBeside = index === 1;
       if (span[0] === span[1]) continue;

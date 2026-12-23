@@ -63,13 +63,32 @@ let warned = 0;
 
 await mkdir(recordsDir(block), { recursive: true });
 const lots = await readLots(block);
+const { floors: givenFloors = [] } = await readCorrections(block);
+
+/** Storeys as corrected by hand, else as read, else as printed on the map. */
+const withFloors = (reading: Reading, outline: Outline): Reading => {
+  const given = givenFloors.find(({ lot }) => lot === outline.lot)?.floors;
+  const { floors } = reading.building;
+  const value = given ?? floors.value ?? mapFloors(outline);
+  return value === floors.value
+    ? reading
+    : {
+        ...reading,
+        building: {
+          ...reading.building,
+          floors: { value, confidence: given ? 'high' : 'low' },
+        },
+      };
+};
+
 for (const lot of lots) {
   const { photo, otherPhotos, outline } = lot;
-  const reading = await savedReading(reader, recordAnswerName(lot));
-  if (!reading) {
+  const saved = await savedReading(reader, recordAnswerName(lot));
+  if (!saved) {
     missing.push(photo.lot);
     continue;
   }
+  const reading = withFloors(saved, outline);
   const record = BuildingRecord.parse({
     schemaVersion: SCHEMA_VERSION,
     block,
@@ -116,8 +135,9 @@ if (missing.length > 0) {
  * neighbour, with the floors on the map and no signs.
  */
 async function inventMissing() {
-  const { sameBuilding } = await readCorrections(block);
+  const { sameBuilding, cleared = [] } = await readCorrections(block);
   const covered = new Set([
+    ...cleared.flatMap((group) => group.lots),
     ...lots.map(({ photo }) => photo.lot),
     ...sameBuilding.flatMap((group) => group.lots),
   ]);
@@ -159,7 +179,10 @@ async function inventMissing() {
           ...style.building,
           floors: {
             value: Math.floor(
-              mapFloors(outline) ?? style.building.floors.value ?? 3
+              givenFloors.find(({ lot }) => lot === outline.lot)?.floors ??
+                mapFloors(outline) ??
+                style.building.floors.value ??
+                3
             ),
             confidence: 'low',
           },

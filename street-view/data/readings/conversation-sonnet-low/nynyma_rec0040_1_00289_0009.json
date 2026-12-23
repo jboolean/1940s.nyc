@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 45,
+    "rightPercent": 54,
+    "why": "Past Harry's (25) and low neighbour; tall building, 31 feet",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 6,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "low"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "low"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": "arched",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "low"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "low"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "CHINESE LAUNDRY",
+        "place": "projecting"
+      },
+      {
+        "text": "MFG. CO.",
+        "place": "projecting"
+      },
+      {
+        "text": "TOM LEE LAUNDRY",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "other": "Its plain brick side wall rises above the lower neighbour at 23."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "open",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "Pedestrians wear coats; pavement looks damp."
+  }
+}

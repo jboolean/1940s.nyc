@@ -3,6 +3,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { blockFromArgs, readJson, writeJson } from './block.ts';
 import { readBuildings } from './buildings.ts';
+import { readCorrections } from './corrections.ts';
 import { GRID_HEIGHT, GRID_WIDTH, type Point } from './camera.ts';
 import {
   pixelsAlong,
@@ -76,6 +77,11 @@ const cameras = await knownCameras(all);
 const doubtful = new Set<FaceView>();
 const found = new Map<string, FaceView[]>();
 const lost: string[] = [];
+const corrections = await Promise.all([block, ...across].map(readCorrections));
+const leftOut = new Set(
+  corrections.flatMap(({ leaveOut = [] }) => leaveOut.map(({ photo }) => photo))
+);
+const knownWalls = corrections.flatMap(({ knownWalls: known = [] }) => known);
 const unread: string[] = [];
 const pictures: Buffer[] = [];
 
@@ -122,6 +128,7 @@ for (const from of [block, ...across]) {
   for (const { identifier, lot, street } of await readJson<Photo[]>(
     photosFile(from)
   )) {
+    if (leftOut.has(identifier)) continue;
     const reading = await readWalls(identifier);
     if (!reading) {
       unread.push(identifier);
@@ -135,6 +142,11 @@ for (const from of [block, ...across]) {
     );
     const board = reading.free.find(({ type }) => /board/i.test(type));
     const xs = board?.outline.map(([x]) => x);
+    const known = Object.fromEntries(
+      Object.entries(
+        knownWalls.find(({ photo }) => photo === identifier)?.walls ?? {}
+      ).map(([id, keys]) => [id, keys.map((key) => `${from}-${key}`)])
+    );
     const result = findWalls(
       identifier,
       reading.walls,
@@ -142,7 +154,8 @@ for (const from of [block, ...across]) {
       own,
       street,
       faces,
-      cameras.find((camera) => camera.identifier === identifier) ?? null
+      cameras.find((camera) => camera.identifier === identifier) ?? null,
+      known
     );
     if (!result) {
       lost.push(identifier);
@@ -168,7 +181,8 @@ for (const from of [block, ...across]) {
           median(topsOf(shown, face.width))
         ),
       };
-      if (face.street && !roofFits(wall, pose, face)) doubtful.add(view);
+      if (face.street && !known[wall.id] && !roofFits(wall, pose, face))
+        doubtful.add(view);
       found.set(key, [...(found.get(key) ?? []), view]);
     }
     pictures.push(

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 15,
+  "address": "29-31 Bayard Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0015",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 36.5,
+      "rightPercent": 60,
+      "why": "Five-storey tenement between three-storey neighbours, 27 on left",
+      "confidence": "high"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "medium"
+      },
+      "windowHead": {
+        "value": "hooded",
+        "confidence": "high"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "B. KAMINETSKY 29 SHOES",
+          "place": "in-window"
+        },
+        {
+          "text": "29 B. KAMINETSKY NEW & SECOND HAND SHOES",
+          "place": "projecting"
+        },
+        {
+          "text": "Coca-Cola",
+          "place": "over-storefront"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "high"
+      },
+      "other": "Exposed left side wall with a tall chimney rises above number 27; storefront has its own bracketed cornice."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Pedestrians wear long coats and hats; pavement looks damp."
+    }
+  }
+}

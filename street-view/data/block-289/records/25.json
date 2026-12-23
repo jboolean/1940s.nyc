@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 25,
+  "address": "44 Division Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0025",
+    "otherPhotos": [
+      "nynyma_rec0040_1_00289_0025a"
+    ],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [],
+  "reading": {
+    "target": {
+      "leftPercent": 20,
+      "rightPercent": 89,
+      "why": "Four-storey corner under elevated, 44 sign, pointer below shop",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 4,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 4,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": 3,
+        "confidence": "high"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "1-over-1",
+        "confidence": "medium"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "Spinnell's Ultra Modern FURS DISTINCTIVE discriminating FUR-MINDED",
+          "place": "painted-on-wall"
+        },
+        {
+          "text": "SPINNELL'S FUR SHOP",
+          "place": "over-storefront"
+        },
+        {
+          "text": "FURS",
+          "place": "projecting"
+        },
+        {
+          "text": "PERSIANS",
+          "place": "over-storefront"
+        },
+        {
+          "text": "FURS",
+          "place": "in-window"
+        },
+        {
+          "text": "44",
+          "place": "projecting"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "high"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "other": "Addressed front recedes left under the elevated; the broad facing wall with fire escape is the Chrystie Street side."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Pedestrian wears a long coat."
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 41,
+  "address": null,
+  "status": "invented",
+  "sources": {
+    "photo": null,
+    "otherPhotos": [],
+    "readBy": null,
+    "photoWidth": null,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "style copied from lot 40"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 54,
+      "rightPercent": 85,
+      "why": "Only two-storey house, right of tall corner building",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 7,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "high"
+      },
+      "windowPanes": {
+        "value": "6-over-6",
+        "confidence": "high"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "none",
+        "confidence": "medium"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "low"
+      },
+      "wallLightness": {
+        "value": "dark",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "other": ""
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "bare",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": "Man by the far car wears a dark coat."
+    }
+  }
+}

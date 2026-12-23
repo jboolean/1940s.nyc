@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 21,
+  "address": null,
+  "status": "invented",
+  "sources": {
+    "photo": null,
+    "otherPhotos": [],
+    "readBy": null,
+    "photoWidth": null,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [],
+  "warnings": [
+    "style copied from lot 20"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 30,
+      "rightPercent": 62.5,
+      "why": "Board pointer stands below the Wing Sang poultry market",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": true,
+        "confidence": "high"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "none",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": true,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "high"
+      },
+      "trimLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "other": ""
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "none-in-view",
+      "otherSeasonClues": ""
+    }
+  }
+}

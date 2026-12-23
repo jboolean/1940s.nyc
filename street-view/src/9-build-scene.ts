@@ -122,7 +122,7 @@ const LEAST = {
   pixels: 9,
   share: 0.12,
   bareShare: 0.3,
-  bareShown: 0.25,
+  bareShown: 0.4,
 };
 /** A front laid out in its own photo is kept, unless another is so much better. */
 const MUCH_BETTER = 2.2;
@@ -732,7 +732,11 @@ const drawBuilding = async (
   const reading = { ...record.reading.building, ...row?.wall };
   const { colors, basis } = pickColors(reading, row?.key ?? key);
   const seen = await readFront(building, block);
-  const { openLots = [], roofLines = [] } = await readCorrections(block);
+  const {
+    openLots = [],
+    roofLines = [],
+    floors: countedFloors = [],
+  } = await readCorrections(block);
   const faces = facesOf(building, key);
   const mainStreet = photographedFront(building)?.street;
   const main =
@@ -757,7 +761,10 @@ const drawBuilding = async (
     : null;
   if (seen && !measured)
     console.log(`lot ${lot}: put together from all its photos`);
-  const seenHeight = heightIn(faces, reading);
+  const counted = countedFloors.some((entry) => entry.lot === lot);
+  const seenHeight = counted
+    ? estimateHeight(reading)
+    : heightIn(faces, reading);
   const height =
     (await sharedHeight(block, lot)) ??
     measured?.height ??
@@ -790,7 +797,12 @@ const drawBuilding = async (
     let plain = face.street
       ? kitLayout(silent, face.width, height, bays.count, isMain, id)
       : blankLayout(face.width, height, []);
-    const crown = await crownOf(views, face.width, height);
+    const crown = await crownOf(
+      views,
+      face.width,
+      height,
+      Boolean(face.street)
+    );
     const top = Math.max(height, ...(crown ?? []).map(([, y]) => y));
 
     let photo: PhotoFront | null = null;
@@ -847,7 +859,8 @@ const drawBuilding = async (
         colors,
         id,
         !face.street && (await isLettered(views)),
-        mainWall
+        mainWall,
+        face.street ? movedDown(plain, top - height) : undefined
       );
     }
     if (isMain) mainWall = photo?.wall;
@@ -991,6 +1004,12 @@ const SMALL_HOLES = { rounds: 1, maxOff: 20, maxSquareMeters: 7 };
 /** Even a poor likeness is better than a blank. */
 const LAST_HOLES = { rounds: 2, maxOff: 58, maxSquareMeters: 25 };
 
+/** The same windows, on a picture that starts so much higher. */
+const movedDown = ({ rows, columns }: FrontLayout, by: number) => ({
+  columns,
+  rows: rows.map(([top, bottom]): [number, number] => [top + by, bottom + by]),
+});
+
 /** A face put together from every photo that shows it, the best one first. */
 const drawFromViews = async (
   [own, ...others]: Layer[],
@@ -1000,7 +1019,8 @@ const drawFromViews = async (
   id: string,
   /** A painted wall, whose words must not appear twice. */
   isLettered: boolean,
-  otherWall?: number
+  otherWall?: number,
+  storeys?: Pick<FrontLayout, 'rows' | 'columns'>
 ) => {
   if (!own) return null;
   const backing = await drawFront(layout, plainWall(reading), colors, id, true);
@@ -1017,7 +1037,8 @@ const drawFromViews = async (
     backing,
     backing.regions,
     reading,
-    otherWall
+    otherWall,
+    storeys
   );
   await saveFront(id, 'photo', photo.grey, photo.regions, width, height);
   return photo;

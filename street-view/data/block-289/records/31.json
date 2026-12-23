@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 31,
+  "address": "28 Division Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0031",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "bays not visible",
+    "cornice not visible"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 18.5,
+      "rightPercent": 77,
+      "why": "Central entrance building between Fishman's and house with 30/32 signs",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "high"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "roofline": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "cornice": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "PARIS COAT & SUIT HOUSE",
+          "place": "over-storefront"
+        },
+        {
+          "text": "DEUTSCH'S COATS Of the Better Kind FOR GIRLS & JUNIORS",
+          "place": "over-storefront"
+        },
+        {
+          "text": "APARTMENTS REAL ESTATE",
+          "place": "projecting"
+        }
+      ],
+      "wallMaterial": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "low"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "other": "Central residential doorway framed by tall carved scroll brackets, with a shopfront on each side."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Men in jackets without overcoats; strong sunlight."
+    }
+  }
+}

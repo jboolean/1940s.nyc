@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 5,
+  "address": "13 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0005",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "unsure which building it is",
+    "cornice not visible"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 51,
+      "rightPercent": 57,
+      "why": "Just beyond the 15 Bowery sidewalk sign, near the pointer",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 6,
+        "confidence": "low"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "low"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "cornice": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "medium"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "trimLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "low"
+      },
+      "other": "Seen at a sharp angle, with the front largely hidden by projecting fire escapes."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "People wear coats and caps."
+    }
+  }
+}

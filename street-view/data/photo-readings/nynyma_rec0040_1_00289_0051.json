@@ -1,0 +1,884 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "left shop",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                10,
+                265
+              ],
+              [
+                150,
+                325
+              ],
+              [
+                298,
+                388
+              ],
+              [
+                288,
+                600
+              ],
+              [
+                268,
+                1108
+              ],
+              [
+                10,
+                1145
+              ]
+            ],
+            "level": [
+              [
+                [
+                  12,
+                  340
+                ],
+                [
+                  290,
+                  452
+                ]
+              ],
+              [
+                [
+                  12,
+                  548
+                ],
+                [
+                  238,
+                  605
+                ]
+              ],
+              [
+                [
+                  14,
+                  1018
+                ],
+                [
+                  236,
+                  1000
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  12,
+                  660
+                ],
+                [
+                  13,
+                  1140
+                ]
+              ],
+              [
+                [
+                  244,
+                  730
+                ],
+                [
+                  238,
+                  1105
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "WE SELL Separate FUR COLLARS AND CAPES"
+          },
+          {
+            "id": 2,
+            "building": "Brodsky Bros",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                298,
+                388
+              ],
+              [
+                450,
+                465
+              ],
+              [
+                600,
+                540
+              ],
+              [
+                700,
+                590
+              ],
+              [
+                780,
+                628
+              ],
+              [
+                778,
+                1022
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                487,
+                1035
+              ],
+              [
+                268,
+                1108
+              ],
+              [
+                288,
+                600
+              ]
+            ],
+            "level": [
+              [
+                [
+                  320,
+                  497
+                ],
+                [
+                  490,
+                  563
+                ]
+              ],
+              [
+                [
+                  314,
+                  668
+                ],
+                [
+                  480,
+                  709
+                ]
+              ],
+              [
+                [
+                  268,
+                  1107
+                ],
+                [
+                  487,
+                  1068
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  318,
+                  480
+                ],
+                [
+                  300,
+                  1070
+                ]
+              ],
+              [
+                [
+                  774,
+                  640
+                ],
+                [
+                  776,
+                  1020
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "50 B…PPE… / 50 BRODSKY BROS. / BRODSKY BROS 50"
+          },
+          {
+            "id": 3,
+            "building": "far building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                780,
+                628
+              ],
+              [
+                830,
+                660
+              ],
+              [
+                945,
+                720
+              ],
+              [
+                945,
+                998
+              ],
+              [
+                780,
+                1020
+              ]
+            ],
+            "level": [
+              [
+                [
+                  785,
+                  672
+                ],
+                [
+                  818,
+                  690
+                ]
+              ],
+              [
+                [
+                  835,
+                  1002
+                ],
+                [
+                  940,
+                  985
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  782,
+                  700
+                ],
+                [
+                  784,
+                  1015
+                ]
+              ],
+              [
+                [
+                  825,
+                  780
+                ],
+                [
+                  826,
+                  1010
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top",
+              "right"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": false,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                470,
+                608
+              ],
+              [
+                505,
+                603
+              ],
+              [
+                505,
+                578
+              ],
+              [
+                550,
+                550
+              ],
+              [
+                630,
+                548
+              ],
+              [
+                655,
+                565
+              ],
+              [
+                700,
+                570
+              ],
+              [
+                700,
+                645
+              ],
+              [
+                668,
+                650
+              ],
+              [
+                640,
+                720
+              ],
+              [
+                495,
+                720
+              ],
+              [
+                470,
+                672
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "50 BRODSKY BROS."
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                471,
+                727
+              ],
+              [
+                674,
+                716
+              ],
+              [
+                678,
+                705
+              ],
+              [
+                740,
+                703
+              ],
+              [
+                741,
+                743
+              ],
+              [
+                672,
+                746
+              ],
+              [
+                672,
+                752
+              ],
+              [
+                472,
+                760
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "BRODSKY BROS 50"
+          },
+          {
+            "type": "awning",
+            "wall": 1,
+            "outline": [
+              [
+                232,
+                460
+              ],
+              [
+                272,
+                462
+              ],
+              [
+                268,
+                600
+              ],
+              [
+                276,
+                650
+              ],
+              [
+                262,
+                690
+              ],
+              [
+                258,
+                722
+              ],
+              [
+                238,
+                728
+              ],
+              [
+                240,
+                620
+              ],
+              [
+                248,
+                560
+              ]
+            ],
+            "out": 0.2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                335
+              ],
+              [
+                292,
+                448
+              ],
+              [
+                292,
+                463
+              ],
+              [
+                10,
+                352
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "other",
+            "wall": 3,
+            "outline": [
+              [
+                783,
+                722
+              ],
+              [
+                832,
+                716
+              ],
+              [
+                832,
+                747
+              ],
+              [
+                795,
+                748
+              ]
+            ],
+            "out": 0.8,
+            "facing": null,
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway deck and girders",
+            "outline": [
+              [
+                10,
+                25
+              ],
+              [
+                985,
+                25
+              ],
+              [
+                985,
+                520
+              ],
+              [
+                830,
+                510
+              ],
+              [
+                700,
+                530
+              ],
+              [
+                650,
+                540
+              ],
+              [
+                500,
+                440
+              ],
+              [
+                300,
+                380
+              ],
+              [
+                10,
+                230
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "elevated railway column with arched braces",
+            "outline": [
+              [
+                700,
+                520
+              ],
+              [
+                985,
+                455
+              ],
+              [
+                985,
+                560
+              ],
+              [
+                940,
+                610
+              ],
+              [
+                915,
+                700
+              ],
+              [
+                915,
+                1065
+              ],
+              [
+                920,
+                1070
+              ],
+              [
+                920,
+                1165
+              ],
+              [
+                828,
+                1163
+              ],
+              [
+                826,
+                1080
+              ],
+              [
+                837,
+                1072
+              ],
+              [
+                832,
+                700
+              ],
+              [
+                815,
+                640
+              ],
+              [
+                770,
+                580
+              ],
+              [
+                700,
+                565
+              ]
+            ],
+            "hides": [
+              2,
+              3
+            ]
+          },
+          {
+            "type": "ornate iron post",
+            "outline": [
+              [
+                955,
+                600
+              ],
+              [
+                970,
+                600
+              ],
+              [
+                972,
+                810
+              ],
+              [
+                985,
+                850
+              ],
+              [
+                978,
+                880
+              ],
+              [
+                982,
+                1030
+              ],
+              [
+                948,
+                1030
+              ],
+              [
+                950,
+                880
+              ],
+              [
+                940,
+                850
+              ],
+              [
+                955,
+                810
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "parked car front with licence plate",
+            "outline": [
+              [
+                893,
+                1060
+              ],
+              [
+                915,
+                1032
+              ],
+              [
+                950,
+                1024
+              ],
+              [
+                985,
+                1030
+              ],
+              [
+                990,
+                1050
+              ],
+              [
+                990,
+                1190
+              ],
+              [
+                955,
+                1185
+              ],
+              [
+                950,
+                1172
+              ],
+              [
+                890,
+                1160
+              ],
+              [
+                885,
+                1138
+              ],
+              [
+                895,
+                1130
+              ],
+              [
+                885,
+                1115
+              ],
+              [
+                885,
+                1083
+              ],
+              [
+                898,
+                1080
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "lot board on stand",
+            "outline": [
+              [
+                390,
+                1105
+              ],
+              [
+                534,
+                1108
+              ],
+              [
+                549,
+                1083
+              ],
+              [
+                566,
+                1109
+              ],
+              [
+                718,
+                1118
+              ],
+              [
+                720,
+                1188
+              ],
+              [
+                554,
+                1180
+              ],
+              [
+                555,
+                1480
+              ],
+              [
+                545,
+                1480
+              ],
+              [
+                546,
+                1180
+              ],
+              [
+                387,
+                1172
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway roofing the sidewalk and street",
+            "why": "Needs a deep open steel deck on riveted columns with arched braces, shading the storefronts.",
+            "outline": [
+              [
+                10,
+                25
+              ],
+              [
+                985,
+                25
+              ],
+              [
+                985,
+                560
+              ],
+              [
+                915,
+                700
+              ],
+              [
+                915,
+                1165
+              ],
+              [
+                828,
+                1163
+              ],
+              [
+                832,
+                700
+              ],
+              [
+                770,
+                580
+              ],
+              [
+                500,
+                440
+              ],
+              [
+                10,
+                230
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Deep recessed shop entrance with angled display windows",
+            "why": "Ground floor of the flat front steps far back into a glazed vestibule with mannequins.",
+            "outline": [
+              [
+                310,
+                690
+              ],
+              [
+                775,
+                740
+              ],
+              [
+                778,
+                1022
+              ],
+              [
+                680,
+                1040
+              ],
+              [
+                487,
+                1000
+              ],
+              [
+                487,
+                1035
+              ],
+              [
+                300,
+                1065
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Brodsky Bros",
+            "lettering": "50 BRODSKY BROS. / BRODSKY BROS 50 / 50",
+            "full": "50 BRODSKY BROS. / BRODSKY BROS 50 / 50",
+            "trade": "women's clothing shop",
+            "wall": 2,
+            "number": "50",
+            "at": [
+              567,
+              640
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "WE SELL Separate FUR COLLARS AND CAPES",
+            "full": "WE SELL Separate FUR COLLARS AND CAPES",
+            "trade": "clothing shop selling fur collars and capes",
+            "wall": 1,
+            "number": null,
+            "at": [
+              186,
+              968
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

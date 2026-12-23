@@ -1,0 +1,96 @@
+{
+  "target": {
+    "leftPercent": 42.3,
+    "rightPercent": 51.8,
+    "why": "Corner building above pointer; its Bayard Street sign side faces camera",
+    "confidence": "low"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "medium"
+    },
+    "sideBays": {
+      "value": 2,
+      "confidence": "low"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "2-over-2",
+      "confidence": "low"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "pitched",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "simple",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "Edelbräu Beer Edelbräu Brewery Inc. Evergreen 8-7900",
+        "place": "painted-on-wall"
+      },
+      {
+        "text": "MORRIS",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Gabled end wall on the cross street has an attic window and a bracketed cornice above the shopfronts."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "open",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "Men wear overcoats and hats; pavement is wet."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 6,
+  "address": "15 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0006",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "bays not visible"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 51,
+      "rightPercent": 60,
+      "why": "15 Bowery board and pointer; beyond 19 and 17",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "medium"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "low"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "bracketed",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "low"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "trimLightness": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Seen at a steep angle; iron fire escapes cover much of the upper front."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "open",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Men wear overcoats, hats and caps."
+    }
+  }
+}

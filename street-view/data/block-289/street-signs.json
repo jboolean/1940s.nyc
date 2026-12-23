@@ -1,0 +1,11 @@
+{
+  "stand": "lamp",
+  "why": "Lots 25 and 40 show the humpback sign on a bishop's crook lamp.",
+  "oneWay": [
+    {
+      "street": "Bayard Street",
+      "toward": "east",
+      "why": "In the photo of lot 13, looking south along the Bowery, the arrow on the railway's pillar points left."
+    }
+  ]
+}

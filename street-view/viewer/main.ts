@@ -24,6 +24,7 @@ import { buildFront, type FrontVersion } from './fronts.ts';
 import { lightWorld } from './light.ts';
 import { richLight } from './litPhoto.ts';
 import { makeMovement } from './movement.ts';
+import { BLOCKS } from './blocks.ts';
 import { showPanel } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
 import { roofThings } from './roofs.ts';
@@ -45,10 +46,6 @@ import { setToneCurve } from './toneCurve.ts';
 const sceneFiles = import.meta.glob<{ default: Scene }>(
   '../data/block-*/scene.json'
 );
-const BLOCKS = [
-  { block: 59, name: 'Radio Row' },
-  { block: 621, name: 'West Village' },
-];
 /** Same as the tax photographers' lens; see FOCAL_LENGTH in src/camera.ts. */
 const PHOTO_FIELD_OF_VIEW = (2 * Math.atan(750 / 1400) * 180) / Math.PI;
 const FIELD_OF_VIEW = 62;

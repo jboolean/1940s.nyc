@@ -1,0 +1,104 @@
+{
+  "target": {
+    "leftPercent": 34.5,
+    "rightPercent": 66.8,
+    "why": "BLECHER 36 signs match the address",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "low"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "BLECHER'S 36",
+        "place": "projecting"
+      },
+      {
+        "text": "BLECHER 36 DRESSES & COATS 36",
+        "place": "over-storefront"
+      },
+      {
+        "text": "BLECHER DRESSES",
+        "place": "over-storefront"
+      },
+      {
+        "text": "Est. 1906",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "medium"
+    },
+    "wallPainted": {
+      "value": true,
+      "confidence": "low"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "medium"
+    },
+    "trimLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "high"
+    },
+    "other": "Dark ornamented pilasters frame a recessed entrance right of the show window, under a projecting storefront cornice."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "open",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": ""
+  }
+}

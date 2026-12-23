@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 11,
+  "address": "25 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0011",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "unsure which building it is",
+    "cornice not visible",
+    "10 feet per bay is unlikely"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 40,
+      "rightPercent": 49,
+      "why": "Second building past corner, above pointer; numbering runs southward",
+      "confidence": "low"
+    },
+    "building": {
+      "floors": {
+        "value": 1,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": 3,
+        "confidence": "low"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "double-hung",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "low"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": true,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "medium"
+      },
+      "wallPainted": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Shopfront has a band of small transom panes above the display window."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "open",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Men wear overcoats and hats."
+    }
+  }
+}

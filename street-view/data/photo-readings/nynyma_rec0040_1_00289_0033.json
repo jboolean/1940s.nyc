@@ -1,0 +1,932 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "Wolzer's shop, No. 20",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                10,
+                600
+              ],
+              [
+                255,
+                665
+              ],
+              [
+                255,
+                775
+              ],
+              [
+                250,
+                1140
+              ],
+              [
+                10,
+                1170
+              ]
+            ],
+            "level": [
+              [
+                [
+                  10,
+                  750
+                ],
+                [
+                  250,
+                  776
+                ]
+              ],
+              [
+                [
+                  10,
+                  878
+                ],
+                [
+                  245,
+                  890
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  245,
+                  895
+                ],
+                [
+                  238,
+                  1100
+                ]
+              ],
+              [
+                [
+                  182,
+                  650
+                ],
+                [
+                  180,
+                  750
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "…OLZER'S …R SHOP 20"
+          },
+          {
+            "id": 2,
+            "building": "Levine & Smith, Nos. 22-24",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                255,
+                665
+              ],
+              [
+                420,
+                700
+              ],
+              [
+                720,
+                720
+              ],
+              [
+                720,
+                1108
+              ],
+              [
+                500,
+                1118
+              ],
+              [
+                250,
+                1140
+              ],
+              [
+                255,
+                775
+              ]
+            ],
+            "level": [
+              [
+                [
+                  515,
+                  1087
+                ],
+                [
+                  695,
+                  1082
+                ]
+              ],
+              [
+                [
+                  278,
+                  1110
+                ],
+                [
+                  450,
+                  1100
+                ]
+              ],
+              [
+                [
+                  255,
+                  877
+                ],
+                [
+                  420,
+                  889
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  271,
+                  895
+                ],
+                [
+                  271,
+                  1120
+                ]
+              ],
+              [
+                [
+                  699,
+                  920
+                ],
+                [
+                  701,
+                  1100
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "22 LEVINE & SMITH LEVINE & SMITH 22 CLOAKS · LE… & SMITH 24 … & SMITH · DRESSES"
+          },
+          {
+            "id": 3,
+            "building": "Store right of Levine & Smith",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                720,
+                860
+              ],
+              [
+                985,
+                885
+              ],
+              [
+                985,
+                1095
+              ],
+              [
+                720,
+                1108
+              ]
+            ],
+            "level": [
+              [
+                [
+                  725,
+                  955
+                ],
+                [
+                  795,
+                  953
+                ]
+              ],
+              [
+                [
+                  800,
+                  942
+                ],
+                [
+                  980,
+                  950
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  722,
+                  900
+                ],
+                [
+                  724,
+                  1095
+                ]
+              ],
+              [
+                [
+                  796,
+                  900
+                ],
+                [
+                  796,
+                  1040
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "top"
+            ],
+            "lettering": "…KS"
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "marquee",
+            "wall": 2,
+            "outline": [
+              [
+                255,
+                765
+              ],
+              [
+                298,
+                735
+              ],
+              [
+                300,
+                705
+              ],
+              [
+                345,
+                690
+              ],
+              [
+                420,
+                705
+              ],
+              [
+                500,
+                718
+              ],
+              [
+                500,
+                820
+              ],
+              [
+                430,
+                815
+              ],
+              [
+                350,
+                825
+              ],
+              [
+                258,
+                848
+              ]
+            ],
+            "out": 2.5,
+            "facing": "street",
+            "text": "22 …VINE & SMITH"
+          },
+          {
+            "type": "marquee",
+            "wall": 2,
+            "outline": [
+              [
+                505,
+                760
+              ],
+              [
+                525,
+                730
+              ],
+              [
+                570,
+                712
+              ],
+              [
+                660,
+                720
+              ],
+              [
+                740,
+                740
+              ],
+              [
+                820,
+                775
+              ],
+              [
+                895,
+                825
+              ],
+              [
+                900,
+                890
+              ],
+              [
+                820,
+                860
+              ],
+              [
+                700,
+                825
+              ],
+              [
+                600,
+                815
+              ],
+              [
+                510,
+                830
+              ]
+            ],
+            "out": 3,
+            "facing": "street",
+            "text": "LEVINE & SMITH"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 1,
+            "outline": [
+              [
+                117,
+                790
+              ],
+              [
+                185,
+                765
+              ],
+              [
+                182,
+                868
+              ],
+              [
+                114,
+                887
+              ]
+            ],
+            "out": 1.2,
+            "facing": "along",
+            "text": "WOLZER'S FUR SHOP ← 20"
+          },
+          {
+            "type": "flat sign",
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                747
+              ],
+              [
+                260,
+                778
+              ],
+              [
+                247,
+                892
+              ],
+              [
+                10,
+                878
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "…OLZER'S …R SHOP 20 →"
+          },
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                12,
+                665
+              ],
+              [
+                55,
+                672
+              ],
+              [
+                92,
+                645
+              ],
+              [
+                95,
+                745
+              ],
+              [
+                12,
+                735
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "awning",
+            "wall": 3,
+            "outline": [
+              [
+                797,
+                915
+              ],
+              [
+                815,
+                895
+              ],
+              [
+                840,
+                892
+              ],
+              [
+                860,
+                905
+              ],
+              [
+                865,
+                945
+              ],
+              [
+                797,
+                948
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway overhead structure",
+            "outline": [
+              [
+                10,
+                20
+              ],
+              [
+                980,
+                20
+              ],
+              [
+                980,
+                650
+              ],
+              [
+                900,
+                720
+              ],
+              [
+                780,
+                735
+              ],
+              [
+                720,
+                700
+              ],
+              [
+                640,
+                690
+              ],
+              [
+                540,
+                720
+              ],
+              [
+                500,
+                760
+              ],
+              [
+                450,
+                710
+              ],
+              [
+                350,
+                680
+              ],
+              [
+                180,
+                640
+              ],
+              [
+                10,
+                600
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "elevated railway column",
+            "outline": [
+              [
+                470,
+                740
+              ],
+              [
+                510,
+                740
+              ],
+              [
+                508,
+                1112
+              ],
+              [
+                517,
+                1120
+              ],
+              [
+                517,
+                1180
+              ],
+              [
+                462,
+                1180
+              ],
+              [
+                462,
+                1120
+              ],
+              [
+                468,
+                1112
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "type": "parked car, left",
+            "outline": [
+              [
+                10,
+                965
+              ],
+              [
+                80,
+                965
+              ],
+              [
+                140,
+                983
+              ],
+              [
+                185,
+                1020
+              ],
+              [
+                205,
+                1048
+              ],
+              [
+                260,
+                1065
+              ],
+              [
+                285,
+                1125
+              ],
+              [
+                318,
+                1140
+              ],
+              [
+                328,
+                1190
+              ],
+              [
+                300,
+                1195
+              ],
+              [
+                290,
+                1225
+              ],
+              [
+                218,
+                1232
+              ],
+              [
+                205,
+                1290
+              ],
+              [
+                160,
+                1312
+              ],
+              [
+                110,
+                1295
+              ],
+              [
+                85,
+                1260
+              ],
+              [
+                10,
+                1268
+              ]
+            ],
+            "hides": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "car, right",
+            "outline": [
+              [
+                715,
+                1120
+              ],
+              [
+                725,
+                1070
+              ],
+              [
+                772,
+                1058
+              ],
+              [
+                776,
+                1040
+              ],
+              [
+                805,
+                1035
+              ],
+              [
+                815,
+                1000
+              ],
+              [
+                870,
+                990
+              ],
+              [
+                960,
+                988
+              ],
+              [
+                983,
+                1000
+              ],
+              [
+                983,
+                1125
+              ],
+              [
+                940,
+                1135
+              ],
+              [
+                912,
+                1140
+              ],
+              [
+                908,
+                1172
+              ],
+              [
+                885,
+                1175
+              ],
+              [
+                870,
+                1142
+              ],
+              [
+                775,
+                1142
+              ],
+              [
+                768,
+                1170
+              ],
+              [
+                748,
+                1165
+              ],
+              [
+                743,
+                1138
+              ],
+              [
+                715,
+                1135
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                380,
+                1198
+              ],
+              [
+                515,
+                1198
+              ],
+              [
+                530,
+                1172
+              ],
+              [
+                546,
+                1198
+              ],
+              [
+                689,
+                1202
+              ],
+              [
+                690,
+                1268
+              ],
+              [
+                536,
+                1265
+              ],
+              [
+                538,
+                1478
+              ],
+              [
+                529,
+                1478
+              ],
+              [
+                528,
+                1265
+              ],
+              [
+                378,
+                1261
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Steel elevated railway spanning street and sidewalk",
+            "why": "One outline gives no deck height, girder lattice, column spacing or dappled light through ties.",
+            "outline": [
+              [
+                10,
+                20
+              ],
+              [
+                980,
+                20
+              ],
+              [
+                980,
+                650
+              ],
+              [
+                720,
+                700
+              ],
+              [
+                500,
+                760
+              ],
+              [
+                350,
+                680
+              ],
+              [
+                10,
+                600
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Ornate curved, lit store marquees wrapping around column",
+            "why": "Flat marquee outlines miss the curved plan, bulb-studded soffit and deep recessed storefront beneath.",
+            "outline": [
+              [
+                255,
+                765
+              ],
+              [
+                345,
+                690
+              ],
+              [
+                500,
+                718
+              ],
+              [
+                570,
+                712
+              ],
+              [
+                740,
+                740
+              ],
+              [
+                895,
+                825
+              ],
+              [
+                900,
+                890
+              ],
+              [
+                700,
+                825
+              ],
+              [
+                510,
+                830
+              ],
+              [
+                258,
+                848
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Wolzer's Fur Shop",
+            "lettering": "…OLZE… / …R SHOP 20 / WOLZER'S FUR SHOP 20 / 20 / FURS",
+            "full": "WOLZER'S FUR SHOP / FURS",
+            "trade": "fur shop",
+            "wall": 1,
+            "number": "20",
+            "at": [
+              150,
+              825
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Levine & Smith",
+            "lettering": "…VINE & SMITH / LEVINE & SM…TH / 22 CLOAKS · LE… / 22 LEV… / & SMITH 24 / & SMITH · DRESSES 24",
+            "full": "LEVINE & SMITH / CLOAKS / DRESSES",
+            "trade": "ladies' cloaks and dresses shop",
+            "wall": 2,
+            "number": "22",
+            "at": [
+              640,
+              775
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "…URS",
+            "full": "FURS",
+            "trade": "fur shop",
+            "wall": 3,
+            "number": null,
+            "at": [
+              755,
+              912
+            ],
+            "sure": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

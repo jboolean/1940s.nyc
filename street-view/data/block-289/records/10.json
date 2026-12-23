@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 10,
+  "address": "23 Bowery",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0010",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "bays not visible"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 44,
+      "rightPercent": 64,
+      "why": "Noodle sign lettered 23, between Harry's 25 and laundry",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 5,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "roofline": {
+        "value": "flat",
+        "confidence": "medium"
+      },
+      "cornice": {
+        "value": "simple",
+        "confidence": "low"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "high"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "groundFloor": {
+        "value": "storefront",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "KEE HONG NOODLE MFG. CO. 23 行麵香奇",
+          "place": "projecting"
+        },
+        {
+          "text": "行麵香",
+          "place": "in-window"
+        }
+      ],
+      "wallMaterial": {
+        "value": "stucco",
+        "confidence": "low"
+      },
+      "wallPainted": {
+        "value": true,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "light",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "light",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "other": "Low front with horizontal bands and sloping-in-view parapet; taller blank brick wall rises behind."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Pedestrian wears a long dark coat and hat."
+    }
+  }
+}

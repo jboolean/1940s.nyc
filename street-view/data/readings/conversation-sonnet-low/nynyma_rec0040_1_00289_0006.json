@@ -1,0 +1,87 @@
+{
+  "target": {
+    "leftPercent": 51,
+    "rightPercent": 60,
+    "why": "15 Bowery board and pointer; beyond 19 and 17",
+    "confidence": "medium"
+  },
+  "building": {
+    "floors": {
+      "value": 5,
+      "confidence": "medium"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "low"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "low"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "low"
+    },
+    "trimLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Seen at a steep angle; iron fire escapes cover much of the upper front."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "open",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": "Men wear overcoats, hats and caps."
+  }
+}

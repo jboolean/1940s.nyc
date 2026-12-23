@@ -12,6 +12,7 @@ import { openViewer } from './browser.ts';
 import { PHOTO_DIR, sceneFile } from './paths.ts';
 import type { PlanPoint } from './planMath.ts';
 import type { Scene } from './scene.ts';
+import { BLOCKS as built } from '../viewer/blocks.ts';
 
 declare global {
   interface Window {
@@ -25,8 +26,8 @@ declare global {
 if (process.env.NODE_TEST_CONTEXT) process.exit(0);
 
 /** Small, because drawing without a GPU takes long. */
-const WIDTH = 480;
-const HEIGHT = 300;
+const WIDTH = 720;
+const HEIGHT = 450;
 const MIDDLE = { x: WIDTH / 2, y: HEIGHT / 2 };
 const PATIENCE = 60_000;
 /** LOOK_SPEED in viewer/movement.ts, in radians for each pixel. */
@@ -38,7 +39,7 @@ const WALK = 4;
 const MAX_FRAME = 0.1;
 /** Colour spread of a black and white picture, out of 255. */
 const GREY = 6;
-const BLOCKS = [59, 621];
+const BLOCKS = built.map(({ block }) => block);
 
 const wanted = process.argv.slice(2).map(Number);
 const blocks = wanted.length > 0 ? wanted : BLOCKS;
@@ -205,8 +206,10 @@ const testGroundClick = async (scene: Scene) => {
         [place[0], heightAt(...place), place[1]]
       );
       if (Math.abs(x) > 0.9 || Math.abs(y) > 0.9 || depth > 1) continue;
+      const spot = [((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT] as const;
+      if (!(await isStreetAt(...spot))) continue;
       tried += 1;
-      await page.mouse.click(((x + 1) / 2) * WIDTH, ((1 - y) / 2) * HEIGHT);
+      await page.mouse.click(...spot);
       await wait(GLIDE);
       const panel = page.locator('#panel');
       if (await panel.isVisible()) await panel.locator('.close').click();
@@ -220,6 +223,13 @@ const testGroundClick = async (scene: Scene) => {
   report('a click on the ground steps there', false, `${tried} places tried`);
 };
 
+/** Whether the street is on top there. In a small window, buttons may be. */
+const isStreetAt = (x: number, y: number) =>
+  page.evaluate(
+    (at) => document.elementFromPoint(at[0]!, at[1]!)?.id === 'view',
+    [x, y]
+  );
+
 const testPanel = async () => {
   const panel = page.locator('#panel');
   for (const [x, y] of [
@@ -227,8 +237,13 @@ const testPanel = async () => {
     [0.4, 0.25],
     [0.6, 0.25],
     [0.5, 0.15],
+    [0.75, 0.3],
+    [0.25, 0.3],
+    [0.75, 0.45],
+    [0.25, 0.45],
   ] as const) {
     if (await panel.isVisible()) break;
+    if (!(await isStreetAt(WIDTH * x, HEIGHT * y))) continue;
     await page.mouse.click(WIDTH * x, HEIGHT * y);
     await wait(0.1);
   }

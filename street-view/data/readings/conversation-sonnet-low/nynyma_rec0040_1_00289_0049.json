@@ -1,0 +1,100 @@
+{
+  "target": {
+    "leftPercent": 9.5,
+    "rightPercent": 74,
+    "why": "Lettered 54 and 56 on Wolosky's sign above board.",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "raisedBasement": {
+      "value": false,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowPanes": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowHead": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "roofline": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "cornice": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "stoop": {
+      "value": false,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": true,
+      "confidence": "medium"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "WOLOSKY'S FUR SHOP",
+        "place": "over-storefront"
+      },
+      {
+        "text": "54",
+        "place": "over-storefront"
+      },
+      {
+        "text": "56",
+        "place": "over-storefront"
+      }
+    ],
+    "wallMaterial": {
+      "value": "limestone",
+      "confidence": "low"
+    },
+    "wallPainted": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "wallLightness": {
+      "value": "light",
+      "confidence": "low"
+    },
+    "trimLightness": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "storefrontLightness": {
+      "value": "mid",
+      "confidence": "medium"
+    },
+    "other": "Recessed central shop entrance between two display windows; separate door with two steps at left."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "intact",
+    "otherSeasonClues": ""
+  }
+}

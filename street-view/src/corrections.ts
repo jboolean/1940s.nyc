@@ -46,6 +46,22 @@ export type Corrections = {
    * lots that all stand on it.
    */
   sideStreets?: { lots: number[]; street: string; why: string }[];
+  /** Houses on the atlas that were gone when the photos were taken. */
+  cleared?: { lots: number[]; why: string }[];
+  /** Storeys that the reader got wrong, or could not see in the lot's photo. */
+  floors?: { lot: number; floors: number; why: string }[];
+  /** Photos filed under the wrong lot, or taken when the lot had changed. */
+  leaveOut?: { photo: string; why: string }[];
+  /**
+   * Which houses a wall in a photo is of, where the match went wrong. Taken
+   * from what can be read in the photo, such as house numbers. The faces are
+   * keys of walls.json without the block; an empty list leaves the wall out.
+   */
+  knownWalls?: {
+    photo: string;
+    walls: Record<string, string[]>;
+    why: string;
+  }[];
   /** Fronts marked too high, with the metres from there down to the roof. */
   roofLines?: { lot: number; drop: number; why: string }[];
 };

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "block": 289,
+  "lot": 22,
+  "address": "5-7 Chrystie Street",
+  "status": "observed",
+  "sources": {
+    "photo": "nynyma_rec0040_1_00289_0022",
+    "otherPhotos": [],
+    "readBy": "v2-sonnet-720-low",
+    "photoWidth": 720,
+    "outline": "atlas-1930"
+  },
+  "years": {
+    "footprint": null,
+    "pluto": null
+  },
+  "differsFromToday": [
+    "the building is gone"
+  ],
+  "warnings": [
+    "bays not visible",
+    "1 floors, but 3 on the map"
+  ],
+  "reading": {
+    "target": {
+      "leftPercent": 35,
+      "rightPercent": 72,
+      "why": "Pointer below garage; right of tall tenement; about 50 feet.",
+      "confidence": "medium"
+    },
+    "building": {
+      "floors": {
+        "value": 1,
+        "confidence": "high"
+      },
+      "raisedBasement": {
+        "value": false,
+        "confidence": "high"
+      },
+      "bays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "sideBays": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowType": {
+        "value": "industrial-sash",
+        "confidence": "medium"
+      },
+      "windowPanes": {
+        "value": null,
+        "confidence": "not-visible"
+      },
+      "windowHead": {
+        "value": "flat",
+        "confidence": "high"
+      },
+      "roofline": {
+        "value": "shaped-parapet",
+        "confidence": "high"
+      },
+      "cornice": {
+        "value": "none",
+        "confidence": "high"
+      },
+      "stoop": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "fireEscape": {
+        "value": false,
+        "confidence": "high"
+      },
+      "groundFloor": {
+        "value": "garage",
+        "confidence": "high"
+      },
+      "signs": [
+        {
+          "text": "Mobilgas SOCONY-VACUUM",
+          "place": "projecting"
+        },
+        {
+          "text": "FLATS BATTERIES RECHARGED",
+          "place": "projecting"
+        }
+      ],
+      "wallMaterial": {
+        "value": "brick",
+        "confidence": "high"
+      },
+      "wallPainted": {
+        "value": false,
+        "confidence": "medium"
+      },
+      "wallLightness": {
+        "value": "mid",
+        "confidence": "medium"
+      },
+      "trimLightness": {
+        "value": "mid",
+        "confidence": "low"
+      },
+      "storefrontLightness": {
+        "value": "dark",
+        "confidence": "medium"
+      },
+      "other": "Two tall open vehicle doorways with a window between; stepped parapet; gooseneck lamps."
+    },
+    "photo": {
+      "snow": "none",
+      "trees": "none-in-view",
+      "awnings": "none",
+      "elevatedRailway": "intact",
+      "otherSeasonClues": "Overcast sky; standing man wears a hat and jacket."
+    }
+  }
+}

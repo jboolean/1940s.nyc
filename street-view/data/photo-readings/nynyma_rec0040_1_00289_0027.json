@@ -1,0 +1,682 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "No. 38",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                8,
+                590
+              ],
+              [
+                100,
+                578
+              ],
+              [
+                215,
+                563
+              ],
+              [
+                213,
+                700
+              ],
+              [
+                208,
+                765
+              ],
+              [
+                202,
+                900
+              ],
+              [
+                198,
+                1078
+              ],
+              [
+                100,
+                1062
+              ],
+              [
+                8,
+                1048
+              ]
+            ],
+            "level": [
+              [
+                [
+                  8,
+                  640
+                ],
+                [
+                  205,
+                  606
+                ]
+              ],
+              [
+                [
+                  8,
+                  774
+                ],
+                [
+                  190,
+                  766
+                ]
+              ],
+              [
+                [
+                  40,
+                  1028
+                ],
+                [
+                  155,
+                  1040
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  190,
+                  800
+                ],
+                [
+                  181,
+                  1070
+                ]
+              ],
+              [
+                [
+                  55,
+                  845
+                ],
+                [
+                  50,
+                  1020
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "…& GOLBE …IERS 38"
+          },
+          {
+            "id": 2,
+            "building": "No. 40",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                215,
+                563
+              ],
+              [
+                400,
+                537
+              ],
+              [
+                600,
+                511
+              ],
+              [
+                750,
+                495
+              ],
+              [
+                763,
+                560
+              ],
+              [
+                760,
+                850
+              ],
+              [
+                760,
+                1143
+              ],
+              [
+                550,
+                1122
+              ],
+              [
+                405,
+                1108
+              ],
+              [
+                198,
+                1078
+              ],
+              [
+                202,
+                900
+              ],
+              [
+                208,
+                765
+              ],
+              [
+                213,
+                700
+              ]
+            ],
+            "level": [
+              [
+                [
+                  218,
+                  599
+                ],
+                [
+                  600,
+                  553
+                ]
+              ],
+              [
+                [
+                  224,
+                  743
+                ],
+                [
+                  558,
+                  729
+                ]
+              ],
+              [
+                [
+                  200,
+                  1034
+                ],
+                [
+                  405,
+                  1052
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  186,
+                  800
+                ],
+                [
+                  178,
+                  1070
+                ]
+              ],
+              [
+                [
+                  584,
+                  625
+                ],
+                [
+                  570,
+                  1100
+                ]
+              ],
+              [
+                [
+                  741,
+                  610
+                ],
+                [
+                  737,
+                  1120
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "40 BARNET WIDELOCK 40 HOUSE FOR COATS & SUITS"
+          },
+          {
+            "id": 3,
+            "building": "Jay Brenner",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                750,
+                495
+              ],
+              [
+                870,
+                480
+              ],
+              [
+                980,
+                466
+              ],
+              [
+                980,
+                800
+              ],
+              [
+                980,
+                1165
+              ],
+              [
+                870,
+                1154
+              ],
+              [
+                760,
+                1143
+              ],
+              [
+                760,
+                850
+              ],
+              [
+                763,
+                560
+              ]
+            ],
+            "level": [
+              [
+                [
+                  835,
+                  646
+                ],
+                [
+                  980,
+                  643
+                ]
+              ],
+              [
+                [
+                  838,
+                  735
+                ],
+                [
+                  980,
+                  731
+                ]
+              ],
+              [
+                [
+                  843,
+                  1089
+                ],
+                [
+                  980,
+                  1097
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  764,
+                  620
+                ],
+                [
+                  761,
+                  1130
+                ]
+              ],
+              [
+                [
+                  836,
+                  690
+                ],
+                [
+                  843,
+                  1090
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "top"
+            ],
+            "lettering": "JAY… JAY BRENNER INC. 42"
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": false,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "cornice",
+            "wall": 3,
+            "outline": [
+              [
+                735,
+                498
+              ],
+              [
+                980,
+                470
+              ],
+              [
+                980,
+                535
+              ],
+              [
+                900,
+                540
+              ],
+              [
+                830,
+                548
+              ],
+              [
+                765,
+                552
+              ],
+              [
+                750,
+                520
+              ]
+            ],
+            "out": 0.6,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 2,
+            "outline": [
+              [
+                615,
+                515
+              ],
+              [
+                677,
+                508
+              ],
+              [
+                675,
+                690
+              ],
+              [
+                614,
+                694
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "awning",
+            "wall": 1,
+            "outline": [
+              [
+                8,
+                778
+              ],
+              [
+                168,
+                775
+              ],
+              [
+                188,
+                768
+              ],
+              [
+                175,
+                800
+              ],
+              [
+                160,
+                860
+              ],
+              [
+                150,
+                855
+              ],
+              [
+                155,
+                815
+              ],
+              [
+                110,
+                795
+              ],
+              [
+                8,
+                800
+              ]
+            ],
+            "out": 0.5,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "awning",
+            "wall": 2,
+            "outline": [
+              [
+                216,
+                645
+              ],
+              [
+                560,
+                608
+              ],
+              [
+                566,
+                625
+              ],
+              [
+                218,
+                662
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 3,
+            "outline": [
+              [
+                830,
+                646
+              ],
+              [
+                980,
+                642
+              ],
+              [
+                980,
+                688
+              ],
+              [
+                832,
+                692
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway structure",
+            "outline": [
+              [
+                8,
+                25
+              ],
+              [
+                978,
+                25
+              ],
+              [
+                978,
+                462
+              ],
+              [
+                750,
+                495
+              ],
+              [
+                600,
+                512
+              ],
+              [
+                400,
+                537
+              ],
+              [
+                200,
+                566
+              ],
+              [
+                8,
+                592
+              ]
+            ],
+            "hides": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                307,
+                1115
+              ],
+              [
+                449,
+                1127
+              ],
+              [
+                466,
+                1102
+              ],
+              [
+                482,
+                1130
+              ],
+              [
+                632,
+                1147
+              ],
+              [
+                628,
+                1217
+              ],
+              [
+                466,
+                1200
+              ],
+              [
+                454,
+                1480
+              ],
+              [
+                447,
+                1480
+              ],
+              [
+                458,
+                1199
+              ],
+              [
+                298,
+                1183
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway deck roofing over sidewalk and street",
+            "why": "Its height, steel girders, open track gaps and striped shadows need modelling; columns are out of view.",
+            "outline": [
+              [
+                8,
+                25
+              ],
+              [
+                978,
+                25
+              ],
+              [
+                978,
+                462
+              ],
+              [
+                600,
+                512
+              ],
+              [
+                8,
+                592
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "… & Golbe",
+            "lettering": "…& GOLBE / …IERS / 38",
+            "full": "& GOLBE 38",
+            "trade": "clothing shop",
+            "wall": 1,
+            "number": "38",
+            "at": [
+              60,
+              665
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": "Barnet Widelock",
+            "lettering": "40 BARNET WIDELOCK 40 / HOUSE FOR COATS & SUITS",
+            "full": "40 BARNET WIDELOCK 40 / HOUSE FOR COATS & SUITS",
+            "trade": "coats and suits house",
+            "wall": 2,
+            "number": "40",
+            "at": [
+              390,
+              690
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Jay Brenner Inc.",
+            "lettering": "JAY… / JAY BRENNER INC. -42-",
+            "full": "JAY BRENNER INC. 42",
+            "trade": "women's clothing shop",
+            "wall": 3,
+            "number": "42",
+            "at": [
+              802,
+              865
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

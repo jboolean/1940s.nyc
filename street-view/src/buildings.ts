@@ -119,6 +119,7 @@ export const readBuildings = async (block: number, from?: Project) => {
     photoFronts,
     sameBuilding,
     sideStreets = [],
+    cleared = [],
   } = await readCorrections(block);
   const coordinates = features.flatMap((lot) => polygonsOf(lot)[0]![0]!);
   const middle = [0, 1].map(
@@ -130,7 +131,11 @@ export const readBuildings = async (block: number, from?: Project) => {
   const project = from ?? planProjection(middle);
 
   const parts = await Promise.all(
-    splitByStreets(features).map(async (lots) => {
+    splitByStreets(features).map(async (all) => {
+      const lots = all.filter(
+        ({ properties: { lot } }) =>
+          !cleared.some((group) => group.lots.includes(lot))
+      );
       const rings = lots.map((lot) =>
         polygonsOf(lot).map((polygon) => polygon[0]!.map(project))
       );

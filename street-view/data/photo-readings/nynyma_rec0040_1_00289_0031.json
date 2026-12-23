@@ -1,0 +1,1114 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "left corner shop",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                35,
+                440
+              ],
+              [
+                110,
+                455
+              ],
+              [
+                188,
+                475
+              ],
+              [
+                188,
+                590
+              ],
+              [
+                190,
+                700
+              ],
+              [
+                180,
+                1077
+              ],
+              [
+                15,
+                1095
+              ],
+              [
+                15,
+                650
+              ],
+              [
+                30,
+                560
+              ]
+            ],
+            "level": [
+              [
+                [
+                  32,
+                  578
+                ],
+                [
+                  180,
+                  603
+                ]
+              ],
+              [
+                [
+                  32,
+                  607
+                ],
+                [
+                  180,
+                  632
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  186,
+                  610
+                ],
+                [
+                  176,
+                  1070
+                ]
+              ],
+              [
+                [
+                  128,
+                  770
+                ],
+                [
+                  123,
+                  1000
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "…RS / FISHMAN"
+          },
+          {
+            "id": 2,
+            "building": "Paris and Deutsch's building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                188,
+                475
+              ],
+              [
+                300,
+                510
+              ],
+              [
+                450,
+                555
+              ],
+              [
+                600,
+                600
+              ],
+              [
+                775,
+                650
+              ],
+              [
+                772,
+                800
+              ],
+              [
+                768,
+                1032
+              ],
+              [
+                600,
+                1044
+              ],
+              [
+                500,
+                1052
+              ],
+              [
+                413,
+                1062
+              ],
+              [
+                180,
+                1077
+              ],
+              [
+                190,
+                700
+              ],
+              [
+                188,
+                590
+              ]
+            ],
+            "level": [
+              [
+                [
+                  200,
+                  588
+                ],
+                [
+                  470,
+                  648
+                ]
+              ],
+              [
+                [
+                  195,
+                  694
+                ],
+                [
+                  478,
+                  731
+                ]
+              ],
+              [
+                [
+                  229,
+                  1025
+                ],
+                [
+                  412,
+                  1021
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  238,
+                  762
+                ],
+                [
+                  228,
+                  1024
+                ]
+              ],
+              [
+                [
+                  411,
+                  785
+                ],
+                [
+                  407,
+                  1020
+                ]
+              ],
+              [
+                [
+                  755,
+                  828
+                ],
+                [
+                  752,
+                  1028
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "PARIS COAT & SUIT HOUSE / DEUTSCH'S COATS Of the Better Kind FOR GIRLS & JUNIORS"
+          },
+          {
+            "id": 3,
+            "building": "Amowitz building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                775,
+                650
+              ],
+              [
+                880,
+                678
+              ],
+              [
+                985,
+                695
+              ],
+              [
+                985,
+                1015
+              ],
+              [
+                768,
+                1032
+              ],
+              [
+                772,
+                800
+              ]
+            ],
+            "level": [
+              [
+                [
+                  800,
+                  745
+                ],
+                [
+                  980,
+                  766
+                ]
+              ],
+              [
+                [
+                  795,
+                  808
+                ],
+                [
+                  980,
+                  822
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  777,
+                  740
+                ],
+                [
+                  772,
+                  1025
+                ]
+              ],
+              [
+                [
+                  936,
+                  830
+                ],
+                [
+                  935,
+                  905
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "top"
+            ],
+            "lettering": "32 COATS … / DEUTSCH'S FOR GIRLS & JUNIORS / 30 / AMOWIT… / DRESSES"
+          }
+        ],
+        "road": "asphalt",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                35,
+                495
+              ],
+              [
+                200,
+                515
+              ],
+              [
+                190,
+                535
+              ],
+              [
+                165,
+                575
+              ],
+              [
+                70,
+                558
+              ],
+              [
+                35,
+                545
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 2,
+            "outline": [
+              [
+                190,
+                532
+              ],
+              [
+                300,
+                548
+              ],
+              [
+                500,
+                594
+              ],
+              [
+                470,
+                628
+              ],
+              [
+                400,
+                625
+              ],
+              [
+                190,
+                585
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 2,
+            "outline": [
+              [
+                480,
+                560
+              ],
+              [
+                680,
+                608
+              ],
+              [
+                680,
+                672
+              ],
+              [
+                628,
+                664
+              ],
+              [
+                618,
+                745
+              ],
+              [
+                590,
+                740
+              ],
+              [
+                590,
+                650
+              ],
+              [
+                480,
+                628
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 3,
+            "outline": [
+              [
+                850,
+                672
+              ],
+              [
+                985,
+                695
+              ],
+              [
+                985,
+                740
+              ],
+              [
+                850,
+                718
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                793,
+                745
+              ],
+              [
+                896,
+                736
+              ],
+              [
+                909,
+                741
+              ],
+              [
+                909,
+                798
+              ],
+              [
+                793,
+                803
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "DEUTSCH'S FOR GIRLS & JUNIORS"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                778,
+                714
+              ],
+              [
+                866,
+                728
+              ],
+              [
+                866,
+                748
+              ],
+              [
+                793,
+                745
+              ],
+              [
+                778,
+                740
+              ]
+            ],
+            "out": 1.2,
+            "facing": "along",
+            "text": "32 COATS …"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                514,
+                804
+              ],
+              [
+                545,
+                804
+              ],
+              [
+                545,
+                846
+              ],
+              [
+                514,
+                846
+              ]
+            ],
+            "out": 0.5,
+            "facing": "along",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway structure",
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                985,
+                0
+              ],
+              [
+                985,
+                695
+              ],
+              [
+                800,
+                660
+              ],
+              [
+                600,
+                600
+              ],
+              [
+                400,
+                540
+              ],
+              [
+                190,
+                470
+              ],
+              [
+                60,
+                425
+              ],
+              [
+                40,
+                480
+              ],
+              [
+                0,
+                500
+              ]
+            ],
+            "hides": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "type": "elevated railway column",
+            "outline": [
+              [
+                0,
+                300
+              ],
+              [
+                60,
+                300
+              ],
+              [
+                45,
+                420
+              ],
+              [
+                38,
+                480
+              ],
+              [
+                30,
+                560
+              ],
+              [
+                15,
+                700
+              ],
+              [
+                10,
+                900
+              ],
+              [
+                0,
+                900
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "parked car",
+            "outline": [
+              [
+                0,
+                885
+              ],
+              [
+                25,
+                890
+              ],
+              [
+                55,
+                930
+              ],
+              [
+                72,
+                982
+              ],
+              [
+                120,
+                995
+              ],
+              [
+                145,
+                1020
+              ],
+              [
+                160,
+                1080
+              ],
+              [
+                165,
+                1135
+              ],
+              [
+                207,
+                1128
+              ],
+              [
+                220,
+                1190
+              ],
+              [
+                180,
+                1200
+              ],
+              [
+                180,
+                1220
+              ],
+              [
+                120,
+                1248
+              ],
+              [
+                50,
+                1250
+              ],
+              [
+                60,
+                1290
+              ],
+              [
+                140,
+                1305
+              ],
+              [
+                130,
+                1330
+              ],
+              [
+                0,
+                1340
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "parked car",
+            "outline": [
+              [
+                985,
+                902
+              ],
+              [
+                940,
+                905
+              ],
+              [
+                915,
+                925
+              ],
+              [
+                905,
+                960
+              ],
+              [
+                850,
+                972
+              ],
+              [
+                840,
+                995
+              ],
+              [
+                820,
+                1000
+              ],
+              [
+                785,
+                1020
+              ],
+              [
+                773,
+                1045
+              ],
+              [
+                767,
+                1070
+              ],
+              [
+                790,
+                1078
+              ],
+              [
+                797,
+                1105
+              ],
+              [
+                825,
+                1108
+              ],
+              [
+                840,
+                1090
+              ],
+              [
+                945,
+                1092
+              ],
+              [
+                955,
+                1125
+              ],
+              [
+                980,
+                1137
+              ],
+              [
+                985,
+                1130
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "man standing",
+            "outline": [
+              [
+                150,
+                882
+              ],
+              [
+                165,
+                880
+              ],
+              [
+                173,
+                895
+              ],
+              [
+                170,
+                912
+              ],
+              [
+                185,
+                930
+              ],
+              [
+                187,
+                975
+              ],
+              [
+                180,
+                1010
+              ],
+              [
+                172,
+                1015
+              ],
+              [
+                175,
+                1100
+              ],
+              [
+                163,
+                1103
+              ],
+              [
+                153,
+                1030
+              ],
+              [
+                143,
+                1000
+              ],
+              [
+                128,
+                995
+              ],
+              [
+                135,
+                950
+              ],
+              [
+                152,
+                910
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "woman standing",
+            "outline": [
+              [
+                52,
+                912
+              ],
+              [
+                65,
+                909
+              ],
+              [
+                73,
+                922
+              ],
+              [
+                72,
+                940
+              ],
+              [
+                80,
+                955
+              ],
+              [
+                80,
+                980
+              ],
+              [
+                60,
+                978
+              ],
+              [
+                52,
+                940
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "man behind car",
+            "outline": [
+              [
+                870,
+                905
+              ],
+              [
+                885,
+                900
+              ],
+              [
+                895,
+                912
+              ],
+              [
+                892,
+                928
+              ],
+              [
+                905,
+                940
+              ],
+              [
+                905,
+                962
+              ],
+              [
+                850,
+                975
+              ],
+              [
+                855,
+                945
+              ],
+              [
+                872,
+                930
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                363,
+                1120
+              ],
+              [
+                505,
+                1122
+              ],
+              [
+                521,
+                1096
+              ],
+              [
+                537,
+                1125
+              ],
+              [
+                689,
+                1130
+              ],
+              [
+                689,
+                1199
+              ],
+              [
+                525,
+                1192
+              ],
+              [
+                520,
+                1470
+              ],
+              [
+                512,
+                1470
+              ],
+              [
+                516,
+                1190
+              ],
+              [
+                360,
+                1186
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway running over the street and sidewalk",
+            "why": "Needs steel girders, columns and open track deck overhead, casting striped light; hides upper floors.",
+            "outline": [
+              [
+                0,
+                0
+              ],
+              [
+                985,
+                0
+              ],
+              [
+                985,
+                695
+              ],
+              [
+                800,
+                660
+              ],
+              [
+                600,
+                600
+              ],
+              [
+                400,
+                540
+              ],
+              [
+                190,
+                470
+              ],
+              [
+                60,
+                425
+              ],
+              [
+                40,
+                480
+              ],
+              [
+                0,
+                500
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Fishman",
+            "lettering": "FISHMAN / …RS",
+            "full": "FISHMAN",
+            "trade": "clothing shop, apparently furs",
+            "wall": 1,
+            "number": null,
+            "at": [
+              112,
+              900
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Paris Coat & Suit House",
+            "lettering": "PARIS / COAT & SUIT HOUSE",
+            "full": "PARIS COAT & SUIT HOUSE",
+            "trade": "coat and suit shop",
+            "wall": 2,
+            "number": null,
+            "at": [
+              325,
+              650
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Deutsch's",
+            "lettering": "DEUTSCH'S COATS Of the Better Kind FOR GIRLS & JUNIORS / DEUTSCH'S FOR GIRLS & JUNIORS / 30",
+            "full": "DEUTSCH'S COATS Of the Better Kind FOR GIRLS & JUNIORS",
+            "trade": "girls' and juniors' coat shop",
+            "wall": 2,
+            "number": "30",
+            "at": [
+              688,
+              750
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "APARTMENTS / REAL ESTATE",
+            "full": "APARTMENTS REAL ESTATE",
+            "trade": "real estate office",
+            "wall": 2,
+            "number": null,
+            "at": [
+              528,
+              825
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": "Amowit…",
+            "lettering": "AMOWIT… / 32 COATS … / DRESSE…",
+            "full": "COATS DRESSES",
+            "trade": "coat and dress shop",
+            "wall": 3,
+            "number": "32",
+            "at": [
+              950,
+              758
+            ],
+            "sure": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

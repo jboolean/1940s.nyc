@@ -89,6 +89,16 @@ Nothing in the scene may show half a word as if it were the whole sign. The firs
 
 `lettering` is what shows, `full` is what it must have said. Keep both: only `lettering` is evidence.
 
+## Which wall of the map is it
+
+Step 8b matches the walls a reader found with the walls on the map. What it goes by, and what to do when it is wrong:
+
+- The surveyor's board stands before the photographed lot, but it may stand beyond the nearest house. Trust the board, not the largest house. On the Bowery the nearest house filled half of the picture, and the shop numbers proved the board right.
+- A wall cut off at the top of the photo says nothing about its roof, so its height is not compared. Under an elevated railway that is most walls.
+- Look at the contact sheet and at pictures of the matched walls. If a photo is matched wrongly, read a house number or shop name in it, find that lot in the database, and write it into `knownWalls` in `corrections.json`. An empty list leaves a wall out.
+- A photo filed under the wrong lot, or taken after the lot changed, goes into `leaveOut`.
+- Storeys that no photo shows get photographed windows from the stock (`src/unseenStoreys.ts`). How many storeys comes from the atlas; `floors` in `corrections.json` overrules it.
+
 ## Paving
 
 One photo is not enough: on West 59 Street two photos gave stone block and four gave asphalt. Take the most frequent answer on a street among those with `roadSure: true`. If they disagree, look at the two clearest photos. Write the lots into `source` in `streets.json`.

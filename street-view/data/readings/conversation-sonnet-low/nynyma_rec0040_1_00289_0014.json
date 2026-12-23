@@ -1,0 +1,108 @@
+{
+  "target": {
+    "leftPercent": 23.5,
+    "rightPercent": 61.5,
+    "why": "Three floors, 33 on basement sign, beside five-storey building",
+    "confidence": "high"
+  },
+  "building": {
+    "floors": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "raisedBasement": {
+      "value": true,
+      "confidence": "high"
+    },
+    "bays": {
+      "value": 3,
+      "confidence": "high"
+    },
+    "sideBays": {
+      "value": null,
+      "confidence": "not-visible"
+    },
+    "windowType": {
+      "value": "double-hung",
+      "confidence": "high"
+    },
+    "windowPanes": {
+      "value": "1-over-1",
+      "confidence": "medium"
+    },
+    "windowHead": {
+      "value": "flat",
+      "confidence": "medium"
+    },
+    "roofline": {
+      "value": "flat",
+      "confidence": "high"
+    },
+    "cornice": {
+      "value": "bracketed",
+      "confidence": "high"
+    },
+    "stoop": {
+      "value": true,
+      "confidence": "high"
+    },
+    "fireEscape": {
+      "value": false,
+      "confidence": "high"
+    },
+    "groundFloor": {
+      "value": "storefront",
+      "confidence": "high"
+    },
+    "signs": [
+      {
+        "text": "SCHATT BROS. CLOTHING 33",
+        "place": "over-storefront"
+      },
+      {
+        "text": "REFINER GOLD SILVER & PLATINUM",
+        "place": "in-window"
+      },
+      {
+        "text": "WE BUY SILVER PLATINUM DENTAL SCRAP PAINTERS WASTE FALSE TEETH",
+        "place": "in-window"
+      },
+      {
+        "text": "SILVER PLATINUM",
+        "place": "projecting"
+      },
+      {
+        "text": "OLD GOLD BOUGHT",
+        "place": "projecting"
+      }
+    ],
+    "wallMaterial": {
+      "value": "brick",
+      "confidence": "high"
+    },
+    "wallPainted": {
+      "value": false,
+      "confidence": "medium"
+    },
+    "wallLightness": {
+      "value": "mid",
+      "confidence": "high"
+    },
+    "trimLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "storefrontLightness": {
+      "value": "dark",
+      "confidence": "medium"
+    },
+    "other": "Shop window sits above a basement shop, with the entrance door and stoop at the right and iron railings in front."
+  },
+  "photo": {
+    "snow": "none",
+    "trees": "none-in-view",
+    "awnings": "none",
+    "elevatedRailway": "none-in-view",
+    "otherSeasonClues": "Man in coat and hat; wet pavement."
+  }
+}

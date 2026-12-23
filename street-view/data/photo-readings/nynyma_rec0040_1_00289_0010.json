@@ -1,0 +1,1371 @@
+{
+  "runs": [
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "Plaza Hotel",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                95,
+                27
+              ],
+              [
+                330,
+                27
+              ],
+              [
+                430,
+                170
+              ],
+              [
+                430,
+                515
+              ],
+              [
+                482,
+                545
+              ],
+              [
+                470,
+                585
+              ],
+              [
+                435,
+                600
+              ],
+              [
+                435,
+                925
+              ],
+              [
+                360,
+                965
+              ],
+              [
+                95,
+                975
+              ]
+            ],
+            "level": [
+              [
+                [
+                  250,
+                  517
+                ],
+                [
+                  478,
+                  575
+                ]
+              ],
+              [
+                [
+                  355,
+                  200
+                ],
+                [
+                  428,
+                  258
+                ]
+              ],
+              [
+                [
+                  220,
+                  840
+                ],
+                [
+                  360,
+                  842
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  402,
+                  310
+                ],
+                [
+                  402,
+                  490
+                ]
+              ],
+              [
+                [
+                  209,
+                  520
+                ],
+                [
+                  209,
+                  850
+                ]
+              ],
+              [
+                [
+                  432,
+                  610
+                ],
+                [
+                  432,
+                  910
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "PLAZA HOTEL; …ABLE SHIRT SHOP SHOES & …; …E FOR CLOTHING; 4.95 SUITS 6.95 8.95; PAWN BROKER SUITS & TOP COATS 3.92; CLOTHING SHIRTS SHOES"
+          },
+          {
+            "id": 2,
+            "building": "Harry's Clothing building",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                430,
+                170
+              ],
+              [
+                520,
+                285
+              ],
+              [
+                640,
+                430
+              ],
+              [
+                640,
+                900
+              ],
+              [
+                555,
+                912
+              ],
+              [
+                435,
+                925
+              ],
+              [
+                435,
+                600
+              ],
+              [
+                470,
+                585
+              ],
+              [
+                482,
+                545
+              ],
+              [
+                430,
+                515
+              ]
+            ],
+            "level": [
+              [
+                [
+                  433,
+                  492
+                ],
+                [
+                  630,
+                  598
+                ]
+              ],
+              [
+                [
+                  535,
+                  650
+                ],
+                [
+                  630,
+                  686
+                ]
+              ],
+              [
+                [
+                  555,
+                  874
+                ],
+                [
+                  632,
+                  871
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  632,
+                  610
+                ],
+                [
+                  632,
+                  870
+                ]
+              ],
+              [
+                [
+                  546,
+                  705
+                ],
+                [
+                  546,
+                  840
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "HARRY'S 25 CLOTHING AND GENTS FURNISHINGS Reasonable Prices"
+          },
+          {
+            "id": 3,
+            "building": "Laundry building with fire escape",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                640,
+                430
+              ],
+              [
+                700,
+                505
+              ],
+              [
+                755,
+                550
+              ],
+              [
+                755,
+                890
+              ],
+              [
+                640,
+                900
+              ]
+            ],
+            "level": [
+              [
+                [
+                  650,
+                  590
+                ],
+                [
+                  750,
+                  640
+                ]
+              ],
+              [
+                [
+                  645,
+                  648
+                ],
+                [
+                  750,
+                  696
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  642,
+                  460
+                ],
+                [
+                  642,
+                  590
+                ]
+              ],
+              [
+                [
+                  727,
+                  700
+                ],
+                [
+                  727,
+                  870
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "NEE HING NOODLE MFG CO -23- 行裝香奇; CHINESE LAUNDRY; TOM LEE LAUNDRY"
+          },
+          {
+            "id": 4,
+            "building": "Far row of buildings",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                755,
+                550
+              ],
+              [
+                800,
+                580
+              ],
+              [
+                862,
+                660
+              ],
+              [
+                862,
+                720
+              ],
+              [
+                835,
+                740
+              ],
+              [
+                835,
+                885
+              ],
+              [
+                755,
+                890
+              ]
+            ],
+            "level": [
+              [
+                [
+                  757,
+                  645
+                ],
+                [
+                  845,
+                  695
+                ]
+              ],
+              [
+                [
+                  757,
+                  705
+                ],
+                [
+                  835,
+                  735
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  760,
+                  720
+                ],
+                [
+                  760,
+                  870
+                ]
+              ],
+              [
+                [
+                  828,
+                  640
+                ],
+                [
+                  828,
+                  730
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top",
+              "right"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "type": "hanging sign",
+            "wall": 1,
+            "outline": [
+              [
+                190,
+                148
+              ],
+              [
+                217,
+                145
+              ],
+              [
+                217,
+                158
+              ],
+              [
+                242,
+                165
+              ],
+              [
+                242,
+                215
+              ],
+              [
+                232,
+                222
+              ],
+              [
+                232,
+                410
+              ],
+              [
+                265,
+                410
+              ],
+              [
+                290,
+                420
+              ],
+              [
+                290,
+                500
+              ],
+              [
+                265,
+                498
+              ],
+              [
+                110,
+                517
+              ],
+              [
+                108,
+                445
+              ],
+              [
+                160,
+                425
+              ],
+              [
+                167,
+                410
+              ],
+              [
+                167,
+                220
+              ],
+              [
+                162,
+                200
+              ],
+              [
+                165,
+                160
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "PLAZA HOTEL"
+          },
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                205,
+                27
+              ],
+              [
+                260,
+                27
+              ],
+              [
+                395,
+                135
+              ],
+              [
+                398,
+                160
+              ],
+              [
+                345,
+                170
+              ],
+              [
+                345,
+                270
+              ],
+              [
+                403,
+                370
+              ],
+              [
+                402,
+                462
+              ],
+              [
+                345,
+                472
+              ],
+              [
+                232,
+                385
+              ],
+              [
+                232,
+                222
+              ],
+              [
+                285,
+                110
+              ]
+            ],
+            "out": 0.9,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "fire escape",
+            "wall": 1,
+            "outline": [
+              [
+                97,
+                27
+              ],
+              [
+                190,
+                27
+              ],
+              [
+                190,
+                150
+              ],
+              [
+                165,
+                160
+              ],
+              [
+                167,
+                420
+              ],
+              [
+                97,
+                420
+              ]
+            ],
+            "out": 0.9,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "cornice",
+            "wall": 1,
+            "outline": [
+              [
+                290,
+                462
+              ],
+              [
+                482,
+                545
+              ],
+              [
+                470,
+                585
+              ],
+              [
+                425,
+                570
+              ],
+              [
+                290,
+                515
+              ]
+            ],
+            "out": 0.5,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "type": "awning",
+            "wall": 1,
+            "outline": [
+              [
+                250,
+                512
+              ],
+              [
+                423,
+                582
+              ],
+              [
+                423,
+                603
+              ],
+              [
+                395,
+                597
+              ],
+              [
+                410,
+                715
+              ],
+              [
+                390,
+                715
+              ],
+              [
+                360,
+                600
+              ],
+              [
+                252,
+                545
+              ],
+              [
+                250,
+                670
+              ],
+              [
+                222,
+                685
+              ],
+              [
+                215,
+                660
+              ],
+              [
+                240,
+                550
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "…ABLE SHIRT SHOP SHOES & …"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 2,
+            "outline": [
+              [
+                454,
+                597
+              ],
+              [
+                531,
+                589
+              ],
+              [
+                533,
+                705
+              ],
+              [
+                455,
+                709
+              ]
+            ],
+            "out": 1.3,
+            "facing": "along",
+            "text": "HARRY'S 25 CLOTHING AND GENTS FURNISHINGS Reasonable Prices"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                582,
+                666
+              ],
+              [
+                657,
+                663
+              ],
+              [
+                658,
+                718
+              ],
+              [
+                582,
+                719
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "NEE HING NOODLE MFG CO -23- 行裝香奇"
+          },
+          {
+            "type": "hanging sign",
+            "wall": 3,
+            "outline": [
+              [
+                663,
+                724
+              ],
+              [
+                711,
+                722
+              ],
+              [
+                712,
+                757
+              ],
+              [
+                663,
+                758
+              ]
+            ],
+            "out": 1,
+            "facing": "along",
+            "text": "CHINESE LAUNDRY"
+          },
+          {
+            "type": "fire escape",
+            "wall": 3,
+            "outline": [
+              [
+                650,
+                585
+              ],
+              [
+                720,
+                585
+              ],
+              [
+                735,
+                610
+              ],
+              [
+                785,
+                680
+              ],
+              [
+                780,
+                700
+              ],
+              [
+                720,
+                690
+              ],
+              [
+                700,
+                650
+              ],
+              [
+                650,
+                615
+              ]
+            ],
+            "out": 0.9,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "railing",
+            "wall": 1,
+            "outline": [
+              [
+                364,
+                842
+              ],
+              [
+                382,
+                840
+              ],
+              [
+                385,
+                855
+              ],
+              [
+                465,
+                852
+              ],
+              [
+                468,
+                838
+              ],
+              [
+                478,
+                840
+              ],
+              [
+                476,
+                935
+              ],
+              [
+                465,
+                935
+              ],
+              [
+                462,
+                890
+              ],
+              [
+                385,
+                892
+              ],
+              [
+                382,
+                960
+              ],
+              [
+                364,
+                960
+              ]
+            ],
+            "out": 1.3,
+            "facing": null,
+            "text": null
+          },
+          {
+            "type": "railing",
+            "wall": 2,
+            "outline": [
+              [
+                446,
+                775
+              ],
+              [
+                468,
+                775
+              ],
+              [
+                470,
+                760
+              ],
+              [
+                518,
+                765
+              ],
+              [
+                521,
+                920
+              ],
+              [
+                447,
+                925
+              ]
+            ],
+            "out": 1,
+            "facing": null,
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "type": "elevated railway structure",
+            "outline": [
+              [
+                325,
+                27
+              ],
+              [
+                985,
+                27
+              ],
+              [
+                985,
+                715
+              ],
+              [
+                925,
+                715
+              ],
+              [
+                920,
+                600
+              ],
+              [
+                870,
+                605
+              ],
+              [
+                868,
+                680
+              ],
+              [
+                850,
+                680
+              ],
+              [
+                845,
+                630
+              ],
+              [
+                805,
+                595
+              ],
+              [
+                825,
+                580
+              ],
+              [
+                760,
+                520
+              ],
+              [
+                640,
+                400
+              ],
+              [
+                530,
+                280
+              ],
+              [
+                430,
+                170
+              ]
+            ],
+            "hides": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "elevated railway column",
+            "outline": [
+              [
+                12,
+                27
+              ],
+              [
+                97,
+                27
+              ],
+              [
+                95,
+                840
+              ],
+              [
+                87,
+                1150
+              ],
+              [
+                105,
+                1185
+              ],
+              [
+                140,
+                1390
+              ],
+              [
+                140,
+                1485
+              ],
+              [
+                12,
+                1485
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "parked truck",
+            "outline": [
+              [
+                835,
+                735
+              ],
+              [
+                870,
+                722
+              ],
+              [
+                985,
+                715
+              ],
+              [
+                985,
+                1110
+              ],
+              [
+                870,
+                1100
+              ],
+              [
+                800,
+                1100
+              ],
+              [
+                795,
+                1180
+              ],
+              [
+                755,
+                1180
+              ],
+              [
+                745,
+                1095
+              ],
+              [
+                728,
+                1085
+              ],
+              [
+                728,
+                1070
+              ],
+              [
+                750,
+                1060
+              ],
+              [
+                750,
+                1025
+              ],
+              [
+                725,
+                940
+              ],
+              [
+                765,
+                928
+              ],
+              [
+                815,
+                935
+              ],
+              [
+                818,
+                905
+              ],
+              [
+                840,
+                895
+              ],
+              [
+                838,
+                850
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "type": "lot board with stand",
+            "outline": [
+              [
+                418,
+                942
+              ],
+              [
+                737,
+                953
+              ],
+              [
+                737,
+                1018
+              ],
+              [
+                578,
+                1012
+              ],
+              [
+                574,
+                1270
+              ],
+              [
+                662,
+                1482
+              ],
+              [
+                650,
+                1482
+              ],
+              [
+                572,
+                1300
+              ],
+              [
+                560,
+                1482
+              ],
+              [
+                548,
+                1482
+              ],
+              [
+                560,
+                1315
+              ],
+              [
+                495,
+                1482
+              ],
+              [
+                485,
+                1482
+              ],
+              [
+                558,
+                1265
+              ],
+              [
+                570,
+                1010
+              ],
+              [
+                418,
+                1003
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "type": "free-standing sandwich sign",
+            "outline": [
+              [
+                259,
+                857
+              ],
+              [
+                360,
+                855
+              ],
+              [
+                362,
+                965
+              ],
+              [
+                260,
+                962
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "type": "stairway railing with laundry sign",
+            "outline": [
+              [
+                647,
+                858
+              ],
+              [
+                671,
+                855
+              ],
+              [
+                672,
+                852
+              ],
+              [
+                737,
+                855
+              ],
+              [
+                762,
+                860
+              ],
+              [
+                762,
+                895
+              ],
+              [
+                737,
+                900
+              ],
+              [
+                737,
+                908
+              ],
+              [
+                647,
+                900
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "type": "iron post",
+            "outline": [
+              [
+                540,
+                842
+              ],
+              [
+                548,
+                836
+              ],
+              [
+                554,
+                845
+              ],
+              [
+                552,
+                932
+              ],
+              [
+                540,
+                934
+              ],
+              [
+                543,
+                880
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "type": "person walking",
+            "outline": [
+              [
+                813,
+                825
+              ],
+              [
+                822,
+                817
+              ],
+              [
+                830,
+                826
+              ],
+              [
+                837,
+                850
+              ],
+              [
+                834,
+                897
+              ],
+              [
+                815,
+                897
+              ],
+              [
+                808,
+                860
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway over the sidewalk and street",
+            "why": "Needs a 3D steel deck, girders and columns overhead, casting shade; outlines alone give no depth.",
+            "outline": [
+              [
+                325,
+                27
+              ],
+              [
+                985,
+                27
+              ],
+              [
+                985,
+                715
+              ],
+              [
+                868,
+                680
+              ],
+              [
+                805,
+                595
+              ],
+              [
+                640,
+                400
+              ],
+              [
+                430,
+                170
+              ]
+            ],
+            "landmark": null
+          }
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Plaza Hotel",
+            "lettering": "PLAZA HOTEL",
+            "full": "PLAZA HOTEL",
+            "trade": "hotel",
+            "wall": 1,
+            "number": null,
+            "at": [
+              187,
+              465
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Harry's",
+            "lettering": "HARRY'S 25 CLOTHING AND GENTS FURNISHINGS Reasonable Prices / Harry's … CLOTHING SHIRTS SHOES / PAWN BROKER SUITS & TOP COATS 3.95 UP",
+            "full": "HARRY'S 25 CLOTHING AND GENTS FURNISHINGS Reasonable Prices / Harry's CLOTHING SHIRTS SHOES / PAWN BROKER SUITS & TOP COATS 3.95 UP",
+            "trade": "men's clothing and furnishings shop",
+            "wall": 1,
+            "number": "25",
+            "at": [
+              492,
+              645
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Kee Hong Noodle Mfg. Co.",
+            "lettering": "KEE HONG NOODLE MFG. CO. 23 行麵香奇",
+            "full": "KEE HONG NOODLE MFG. CO. 23 行麵香奇",
+            "trade": "Chinese noodle manufacturer",
+            "wall": 3,
+            "number": "23",
+            "at": [
+              619,
+              690
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Tom Lee Laundry",
+            "lettering": "TOM LEE LAUNDRY / CHINESE LAUNDRY",
+            "full": "TOM LEE LAUNDRY / CHINESE LAUNDRY",
+            "trade": "Chinese laundry",
+            "wall": 3,
+            "number": null,
+            "at": [
+              702,
+              882
+            ],
+            "sure": "high"
+          }
+        ]
+      }
+    }
+  ]
+}
