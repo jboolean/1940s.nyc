@@ -1,0 +1,58 @@
+# What the owner decided
+
+These hold until the owner changes them. Add each new one here on the day it is made; a chat is not a place to keep it. The owner makes only the large choices, about look, scope and money, and expects the rest to be decided by whoever does the work.
+
+## The goal
+
+- A walkable, plausible street view of New York in **January 1940**, made from the 1940 tax photos. Sunny, dry streets. Snow may come later as a setting.
+- "More Google Street View than Mario Kart", and "better than a 90s video game". It is not a game.
+- Two things have to come out of the pilot: working code, and a process that can later cover the whole city. The second counts as much as the first.
+- The process must be **much cheaper** than the first build, which ran all night.
+- It must **learn** from every block: new shapes, objects, landmarks, odd things, and its own mistakes. See [learn.md](learn.md).
+
+## Photos
+
+- The photos lead. Wherever a photo shows a wall, the scene shows the photo. Drawing is only for what no photo shows. Reject as few photos as possible.
+- One photo gives several faces of several buildings, blank side walls with painted advertisements included. Walls are rarely plain rectangles: follow crowns, steps, curves and things that stick out.
+- No invented or generic signs. Never show half a word of a sign that is partly hidden.
+- What stands in front of a building must not be pressed flat into its wall.
+- Paving comes from the photos.
+
+## How to work
+
+- One agent for each photo, in one conversation, with several questions. Never two agents for one photo.
+- Prefer one pass with a better model to many loops.
+- Keep everything that was read, and push it: [keep-everything.md](keep-everything.md).
+- A tester who built nothing checks each block. The owner cannot check everything.
+- Tell the owner when a tested version of good quality exists, not at every step.
+
+## Look
+
+- Colour by default, with a switch to black and white. Colours may be slightly brighter than in the first version, but carefully: almost everything in it is brown.
+- Stepping from point to point by default, with free walking as an option. A sky.
+
+## Street objects
+
+- Record all of them, decide later whether to build or buy. Nothing is thrown out.
+- Trees come first. Traffic lights are wanted.
+- **Buy nothing for now.** The first cars, made by hand, were turned down. The proposal in [vehicle-models.md](vehicle-models.md) is on hold.
+
+## By-products
+
+- Business names with a detailed description in plain words, such as "Polish soup restaurant", not "restaurant". No fixed categories: sorting them is a later project of its own.
+- Better photo locations, as a file for the owner to approve.
+
+## Never, without asking the owner
+
+- Write to the production database. Reading is allowed.
+- Download a photo a second time.
+- Ask Google Street View for pictures. Its terms rule out this use.
+- Buy anything, or raise a subscription.
+- Open a pull request, or publish anything where others can see it.
+- Read block and lot from the sign in the photo. The database has them.
+
+## Open for the owner
+
+- Build or buy, for each type of object.
+- Rights: commercial use of the tax photos may need a contract with the Municipal Archives. To settle before a public launch.
+- A lasting place for photos, apart from Git.

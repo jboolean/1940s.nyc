@@ -4,7 +4,7 @@ Builds a walkable New York as it stood in January 1940, one tax block at a time,
 
 This folder does not depend on `frontend/`, `backend/` or `edge/`.
 
-Start here if you are adding a block. The scene rules are in [process/scene.md](process/scene.md).
+New here? Read [START-HERE.md](START-HERE.md) first: the state of the work, how to set up a machine, and what the owner decided. The scene rules are in [process/scene.md](process/scene.md).
 
 ## What exists
 
@@ -55,6 +55,8 @@ Each step takes a Manhattan tax block number. Run them in order.
 | 14. Cut the stock of windows          | `node src/14-make-window-stock.ts`       | once for all blocks; needed before step 9 on a new store                |
 | 15. Pack the site                     | `node src/15-build-site.ts FOLDER`       | it prints the count; the folder can go on any web host                  |
 
+To place the street objects again without step 9, run `node src/place-objects.ts 621`. `node src/objects-db.ts` shows what is wanted; see [process/objects-wanted.md](process/objects-wanted.md).
+
 After every step 9, run `node src/check-scene.ts` and `node src/check-speed.ts`. Each exits 1 on a problem.
 
 Step 4 usually fails the first time on a new block. It lists the lots that need tracing. Follow [process/trace-atlas.md](process/trace-atlas.md), then run it again.
@@ -101,6 +103,8 @@ The order that worked: street layout and photo fronts first, then drawn fronts a
 
 ## Where the work stands
 
+Paused by the owner. See [START-HERE.md](START-HERE.md).
+
 Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `scene.json` until models are chosen.
 
 Next:
@@ -109,8 +113,7 @@ Next:
 2. Change step 9 to build the shapes and protrusions of that sheet, and to stop drawing buildings that have a photo.
 3. Fix the paving from the photos.
 4. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-5. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first. Decide what to build and what to buy once it is complete.
-   Every step has to print the sightings it drops.
+5. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
 6. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
 7. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
@@ -131,6 +134,12 @@ Next:
 | `data/readings/`                           | raw answers from step 6, by prompt version, model, photo width and effort |
 | `data/truth.json`                          | 20 labelled photos for comparing models; labelled by an AI, not a person  |
 | `data/usage.jsonl`                         | tokens for each model call                                                |
+| `data/block-N/sightings.jsonl`             | every object seen in a photo, and what became of it                       |
+| `data/block-N/placements.jsonl`            | every object on the map, and who decided                                  |
+| `data/object-types.json`                   | types of objects, in the order to make them                               |
+| `data/answers/`                            | every model answer, word for word                                         |
+| `data/photo-readings/`                     | answers from the trials of the new questions                              |
+| `data/hard-photos.json`                    | the test set for changes of prompts                                       |
 
 ## Limits
 

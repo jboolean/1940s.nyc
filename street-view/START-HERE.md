@@ -1,0 +1,44 @@
+# Start here
+
+For a person or an agent who knows nothing of what came before. Everything needed is in this folder; if something is missing, that is a fault of these documents, so add it.
+
+Read, in this order:
+
+1. This page: where things stand, and how to set up
+2. [process/decisions.md](process/decisions.md): what the owner wants, and what never to do
+3. [README.md](README.md): the steps, the job sheets, the files
+4. The one job sheet for your job. Not all of them
+
+## State on 23 December 2026
+
+**Building is paused by the owner.** Do not start the work under "Next" in the README before the owner says so. Improving these documents is fine.
+
+- Blocks 621 and 59 can be walked. They were made by the **old** way: steps 6 to 9 as the code has them.
+- The last test failed: the views scored 3.1 and 3.2 of 5. The walk, the scene and the speed passed. 42 building faces are drawn although a photo shows the building. The owner found the same faults: 544 and 550 Hudson Street, 122 West Street.
+- The **new** way is written and tried, but no step runs it: three questions for each photo in one conversation ([process/read-walls.md](process/read-walls.md)). On 11 hard photos about 35 of 40 walls came out right. It costs about $0.11 a photo. The scripts are in [trials](trials/README.md), the answers in `data/photo-readings`.
+- The learning step ([process/learn.md](process/learn.md)) is an instruction for an agent. It has not run on a whole block.
+- Object records work ([process/objects-wanted.md](process/objects-wanted.md)). 21 photos of blocks 59 and 621 were not read for objects; `node src/place-objects.ts 621` lists them.
+- Saving every full answer (`src/askClaude.ts`) is written but has not met a real photo yet.
+- Block 1049, Columbus Circle, was read as a test of hard shapes. It is not built. It has no map data yet.
+- `data/hard-photos.json` holds the test set. No script checks it; an agent compares by eye.
+
+The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). It shows the old build. Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
+
+## Set up a new machine
+
+All work is on the branch `claude/admiring-margulis-109993-u5ur45`. It is not in `master`.
+
+1. Check out that branch, use Node 24, and run `npm install` in this folder.
+2. Get the store. It holds the photos, and they must not be downloaded again. Ask the owner for two archives: `1940s-street-view.zip` (blocks 59, 621 and 622, with maps and fronts) and `photos-block-1049.zip` (20 photos, for `photos/full`). Unpack them and set `STREET_VIEW_STORE` to the folder that holds `photos`.
+3. If surfaces are missing, run step 10. If photo fronts are missing, run step 14 once and then step 9 for each block; it takes a few minutes.
+4. Check: `npm test`, `node src/check-scene.ts 621`, then `npm start`.
+
+In a cloud session, the network must allow `photos.1940s.nyc` and `api.1940s.nyc` for new photos. Step 1 needs the database, which a cloud session cannot reach; for block 1049 the list came from `https://api.1940s.nyc/photos/<identifier>` instead, one photo record for each lot. The trials with other models also needed `huggingface.co` and its download hosts; the factory does not.
+
+Commands run in this folder. A cloud machine can vanish at any time: commit and push after every step.
+
+## Tried and dropped
+
+- A depth model and a segmentation model to find what stands before a building: both did worse than plain questions with better instructions. One well-known depth model was left out because its licence forbids commercial use.
+- A stronger model for reading: about the same answers at twice the price.
+- Drawing cars by hand: looked like toys.
