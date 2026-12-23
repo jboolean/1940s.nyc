@@ -37,19 +37,19 @@ A warning asks for a second look at that field. It does not make the record wron
 
 Percentage right. All runs used low effort.
 
-| Field | Haiku 720 | Sonnet 720 | Opus 720 | Sonnet full size | Sonnet 720, prompt 2 |
-| --- | --- | --- | --- | --- | --- |
-| right building | 60 | 90 | 90 | 90 | 95 |
-| floors | 30 | 70 | 65 | 80 | 100 |
-| window columns | 21 | 58 | 63 | 63 | 53 |
-| stoop | 60 | 95 | 100 | 90 | 95 |
-| fire escape | 50 | 95 | 95 | 100 | 90 |
-| ground floor use | 50 | 90 | 90 | 95 | 95 |
-| cornice | 50 | 90 | 95 | 90 | 95 |
-| roofline | 60 | 90 | 90 | 95 | 95 |
-| wall material | 68 | 95 | 95 | 95 | 100 |
-| raised basement | 63 | 100 | 100 | 95 | 89 |
-| sign words | 50 | 88 | 92 | 88 | 88 |
+| Field            | Haiku 720 | Sonnet 720 | Opus 720 | Sonnet full size | Sonnet 720, prompt 2 |
+| ---------------- | --------- | ---------- | -------- | ---------------- | -------------------- |
+| right building   | 60        | 90         | 90       | 90               | 95                   |
+| floors           | 30        | 70         | 65       | 80               | 100                  |
+| window columns   | 21        | 58         | 63       | 63               | 53                   |
+| stoop            | 60        | 95         | 100      | 90               | 95                   |
+| fire escape      | 50        | 95         | 95       | 100              | 90                   |
+| ground floor use | 50        | 90         | 90       | 95               | 95                   |
+| cornice          | 50        | 90         | 95       | 90               | 95                   |
+| roofline         | 60        | 90         | 90       | 95               | 95                   |
+| wall material    | 68        | 95         | 95       | 95               | 100                  |
+| raised basement  | 63        | 100        | 100      | 95               | 89                   |
+| sign words       | 50        | 88         | 92       | 88               | 88                   |
 
 Window columns on a side street were scored on only two photos: one right out of two for every setting except Haiku, which got none.
 

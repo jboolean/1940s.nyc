@@ -6,9 +6,9 @@ Run by an agent that can look at pictures. No model call from code.
 
 ## Inputs, outputs and commands
 
-| | |
-| --- | --- |
-| In | `data/block-N/scene.json`, and the photos and fronts in the store |
+|     |                                                                           |
+| --- | ------------------------------------------------------------------------- |
+| In  | `data/block-N/scene.json`, and the photos and fronts in the store         |
 | Out | a report: scores, the walk test, and a list of faults, each with an owner |
 
     export STREET_VIEW_STORE=/path/to/store
@@ -25,13 +25,13 @@ Without a GPU, a view takes about 5 s and the walk test and the speed check 2 to
 
 Look at every picture at full size: a contact sheet hides smears, gaps and floating parts. Judge as someone who has never seen the project. Give each view three marks from 1 to 5; its score is their mean.
 
-| Mark | Photograph, not game | January 1940, New York | Free of visible faults |
-| --- | --- | --- | --- |
-| 5 | could be a street photo at first glance | nothing to question | none found |
-| 4 | a photo except for small parts | one small doubt | only found by searching |
-| 3 | plainly made by computer, but believable | something expected is missing | one or two seen at once |
-| 2 | looks like a game | wrong place or period | a large one in the foreground |
-| 1 | toy or empty scene | impossible in 1940 | broken |
+| Mark | Photograph, not game                     | January 1940, New York        | Free of visible faults        |
+| ---- | ---------------------------------------- | ----------------------------- | ----------------------------- |
+| 5    | could be a street photo at first glance  | nothing to question           | none found                    |
+| 4    | a photo except for small parts           | one small doubt               | only found by searching       |
+| 3    | plainly made by computer, but believable | something expected is missing | one or two seen at once       |
+| 2    | looks like a game                        | wrong place or period         | a large one in the foreground |
+| 1    | toy or empty scene                       | impossible in 1940            | broken                        |
 
 If the owner has left something out on purpose, such as vehicles, give a second score that leaves only that aside. The pass line counts the score as it stands.
 
@@ -41,13 +41,13 @@ The fixed views stand in the middle of the road and hide what a visitor meets on
 
 `11-compare.ts` puts the photo on the left, the drawn front in the middle and the photo front on the right. Take lots from every street, corners and drawn fronts included. Score the right-hand picture:
 
-| Score | Meaning |
-| --- | --- |
-| 5 | same building at once: storeys, windows, signs, cornice, door and stoop |
-| 4 | same building, with one part wrong |
-| 3 | right size and kind, several parts wrong |
-| 2 | another building of the same size |
-| 1 | wrong building |
+| Score | Meaning                                                                 |
+| ----- | ----------------------------------------------------------------------- |
+| 5     | same building at once: storeys, windows, signs, cornice, door and stoop |
+| 4     | same building, with one part wrong                                      |
+| 3     | right size and kind, several parts wrong                                |
+| 2     | another building of the same size                                       |
+| 1     | wrong building                                                          |
 
 The tool passes over a lot with no photo front. Judge such a lot with `block=621&lot=621-58&view=photo&color=on`, in a window of 640 by 960, beside `photos/full/` in the store. It stands where the photographer stood, whether the front is drawn or not. A lot without `camera` in `scene.json` has no such view; find a fixed view that shows it.
 

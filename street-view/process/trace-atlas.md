@@ -23,17 +23,17 @@ Give neighbours exactly the same pixel for a shared corner.
 
 ## Reading the atlas
 
-| Mark | Meaning | Checked against |
-| --- | --- | --- |
-| number with a line under it, `3`, `5` | storeys | PLUTO floors, and the photos |
-| `S` after it, `4S` | with a shop | the photos |
-| `B` after it, `3B` | with a half-sunk basement, which the number leaves out | the photos and PLUTO floors |
-| number in a circle | depth of the building in feet | PLUTO building depth, for example lots 13, 40 and 44 on block 621 |
-| small number on a side, `25.6` | length in feet and inches | scale of the map |
-| larger number inside the lot | tax lot | the database |
-| number in the street beside the lot | house number | the database |
-| pink | brick or stone building | the photos |
-| buff or white | open ground | the photos |
+| Mark                                  | Meaning                                                | Checked against                                                   |
+| ------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| number with a line under it, `3`, `5` | storeys                                                | PLUTO floors, and the photos                                      |
+| `S` after it, `4S`                    | with a shop                                            | the photos                                                        |
+| `B` after it, `3B`                    | with a half-sunk basement, which the number leaves out | the photos and PLUTO floors                                       |
+| number in a circle                    | depth of the building in feet                          | PLUTO building depth, for example lots 13, 40 and 44 on block 621 |
+| small number on a side, `25.6`        | length in feet and inches                              | scale of the map                                                  |
+| larger number inside the lot          | tax lot                                                | the database                                                      |
+| number in the street beside the lot   | house number                                           | the database                                                      |
+| pink                                  | brick or stone building                                | the photos                                                        |
+| buff or white                         | open ground                                            | the photos                                                        |
 
 ## How to work
 

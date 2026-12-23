@@ -44,7 +44,7 @@ Sizes are estimated from the photos against doors, people and cars, to about one
 | Police call post                                                            | marked by the reader               | 1.65 m                                                      | pale plate (invented)                                               | sighted only                                                                  |
 | Manholes, drains                                                            | 621 lot 67; 59 lot 2               | drawn by `viewer/street.ts`, not from this job              |                                                                     |                                                                               |
 
-What is still wanted, in order, is in [objects-wanted.md](objects-wanted.md). Seen in photos and not drawn: traffic lights (621 lot 8), pushcarts, barrows, baby carriages, newsstand boards, pipe posts beside the pumps (59 lot 5), people.
+How objects are recorded, and how to see what is wanted, is in [objects-wanted.md](objects-wanted.md). Seen in photos and not drawn: traffic lights (621 lot 8), pushcarts, barrows, baby carriages, newsstand boards, pipe posts beside the pumps (59 lot 5), people.
 
 ## Pass checks
 

@@ -5,6 +5,7 @@ List every wall of every building that shows clearly, not only the building with
 Two faces of one building are two walls. Two buildings are never one wall, even in a row of like houses, unless you cannot find the line between them; then give the row as one wall and use "splits".
 
 For each wall:
+
 - "id": 1, 2, 3 …
 - "building": a short name. Every wall of the same building has exactly the same name
 - "kind": "front", "side" or "rear"
@@ -18,6 +19,7 @@ For each wall:
 - "lettering": words painted on the wall or on boards fixed flat to it, or null. Put "…" where letters are covered or cut off
 
 Also give the ground:
+
 - "road": what the roadway is made of where cars drive, not the sidewalk: "stone block", "asphalt", "asphalt over block", or null if too little of it shows or snow covers it
 - "roadSure": true or false
 - "tracks": true if streetcar rails show

@@ -9,7 +9,7 @@ Files:
 | File                                   | Holds                                                                           |
 | -------------------------------------- | ------------------------------------------------------------------------------- |
 | [lessons.md](lessons.md)               | every lesson, one row each, open ones first                                     |
-| [objects-wanted.md](objects-wanted.md) | street objects and special structures that the scenes need, in order            |
+| [objects-wanted.md](objects-wanted.md) | how street objects are recorded and placed, and how to see what is wanted       |
 | `data/hard-photos.json`                | the test set: photos that broke something once, and what a good answer must say |
 
 ## 1. Notice
@@ -24,7 +24,7 @@ Collect from five places. None of them needs someone who knows the block.
 | The tester      | faults in the views, from [test-block.md](test-block.md)                                                                    |
 | The owner       | every remark, word for word                                                                                                 |
 
-Things that go missing without a word are the worst. Each step must print what it dropped and why. Eight tree sightings on Perry Street became three trees, and no one was told.
+Things that go missing without a word are the worst. Each step must write down what it left out and why ([keep-everything.md](keep-everything.md)). Eight tree sightings on Perry Street became three trees, and no one was told. For objects, look at what is `waiting`.
 
 ## 2. Find the cause
 
@@ -35,7 +35,7 @@ Follow the fault back to the first step that got it wrong: photo, reading, flatt
 | The fault is                                                     | Cure                                                                                             |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | a fact about one lot                                             | an entry in `corrections.json`. No rule                                                          |
-| something new that will come again, such as an object or a shape | a row in the list of objects or in the table of shapes in [read-walls.md](read-walls.md)         |
+| something new that will come again, such as an object or a shape | a type in `data/object-types.json` or in the table of shapes in [read-walls.md](read-walls.md)   |
 | something the reader misses or misreads                          | the prompt                                                                                       |
 | something the reader had right and we lost                       | the code. Never the prompt                                                                       |
 | a landmark or a structure like no other                          | made by hand once, as a model of its own, from all photos of it. Ask the owner if it costs money |
