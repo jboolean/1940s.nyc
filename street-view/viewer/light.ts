@@ -39,6 +39,16 @@ export const WEATHER = {
   backgroundStrength: 0.66,
   haze: { color: 0xc3ccd3, near: 40, far: 400 },
 };
+/**
+ * The same weather with more colour in it: a warm, low sun against blue shade.
+ * What it does to photographed walls is in litPhoto.ts.
+ */
+const RICH = {
+  sunColor: 0xffd3a1,
+  sunStrength: 6.2,
+  bounce: { sky: 0xa9c6f2, ground: 0xc09a72, strength: 1.35 },
+  haze: 0xb9c6dc,
+};
 const SHADOW = { mapSize: 4096, bias: -0.0004, normalBias: 0.04 };
 
 const DEGREES = Math.PI / 180;
@@ -98,10 +108,12 @@ export const lightWorld = async (world: World) => {
   world.backgroundIntensity = WEATHER.backgroundStrength * SKY_RANGE;
   world.environmentIntensity = WEATHER.skyStrength;
   const { color, near, far } = WEATHER.haze;
-  world.fog = new Fog(color, near, far);
+  const fog = new Fog(color, near, far);
+  world.fog = fog;
 
   const { sky: above, ground, strength } = WEATHER.bounce;
-  world.add(new HemisphereLight(above, ground, strength));
+  const bounce = new HemisphereLight(above, ground, strength);
+  world.add(bounce);
 
   const sun = new SunLight(WEATHER.sunColor, WEATHER.sunStrength);
   sun.position.copy(sunDirection);
@@ -112,5 +124,15 @@ export const lightWorld = async (world: World) => {
   shadow.bias = SHADOW.bias;
   shadow.normalBias = SHADOW.normalBias;
   world.add(sun);
-  return shadow;
+  /** Changes between the rich light and the plain one. */
+  const setRich = (isRich: boolean) => {
+    const { sunColor, sunStrength, bounce: thrown } = isRich ? RICH : WEATHER;
+    sun.color.set(sunColor);
+    sun.intensity = sunStrength;
+    bounce.color.set(thrown.sky);
+    bounce.groundColor.set(thrown.ground);
+    bounce.intensity = thrown.strength;
+    fog.color.set(isRich ? RICH.haze : color);
+  };
+  return { shadow, setRich };
 };

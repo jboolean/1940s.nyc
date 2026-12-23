@@ -20,6 +20,7 @@ import { buildBody } from './bodies.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { buildFront, type FrontVersion } from './fronts.ts';
 import { lightWorld } from './light.ts';
+import { richLight } from './litPhoto.ts';
 import { makeMovement } from './movement.ts';
 import { showPanel } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
@@ -35,6 +36,7 @@ import {
 } from './still.ts';
 import { makeShadowPass } from './stillShadow.ts';
 import { buildStreets } from './street.ts';
+import { lookAround } from './surroundings.ts';
 import { setToneCurve } from './toneCurve.ts';
 
 const sceneFiles = import.meta.glob<{ default: Scene }>(
@@ -84,7 +86,10 @@ const world = new World();
 setToneCurve(renderer);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = PCFShadowMap;
-const [shadow] = await Promise.all([lightWorld(world), loadLettering()]);
+const [{ shadow, setRich }] = await Promise.all([
+  lightWorld(world),
+  loadLettering(),
+]);
 const drawShadows = makeShadowPass(renderer, world, shadow);
 
 const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 700);
@@ -132,6 +137,7 @@ let switched = new Map<FrontVersion, Still>();
 let photographed: {
   part: Part;
   show: ReturnType<typeof buildFront>['show'];
+  wall: Parameters<typeof lookAround>[2][number];
 }[] = [];
 
 const shownSets = () =>
@@ -151,6 +157,16 @@ const showFronts = () => {
     drawn.visible = key === version;
   });
   shadow.isStale = true;
+};
+/** Needs every picture, since the walls light each other. */
+const lightWalls = async () => {
+  await picturesLoaded();
+  drawFrame();
+  lookAround(
+    renderer,
+    world,
+    photographed.map(({ wall }) => wall)
+  );
 };
 /** Everything that is drawn, shadows first where they are due. */
 const drawFrame = () => {
@@ -198,10 +214,15 @@ const showBlock = async (block: number) => {
       }
     }
     for (const front of fronts) {
-      const { holder, show } = buildFront(front, look, seeded(front.id) * 1000);
+      const { holder, show, surroundings } = buildFront(
+        front,
+        look,
+        seeded(front.id) * 1000
+      );
       const part = { object: holder, building };
       if (front.photo) {
-        photographed.push({ part, show });
+        const wall = { surroundings, normal: front.normal };
+        photographed.push({ part, show, wall });
       } else {
         show('kit');
         parts.push(part);
@@ -272,7 +293,7 @@ for (const { block, name } of BLOCKS) {
   button.dataset.block = String(block);
   button.addEventListener('click', () => {
     query.delete('lot');
-    void showBlock(block);
+    void showBlock(block).then(lightWalls);
   });
   byId('blocks').append(button);
 }
@@ -291,6 +312,11 @@ const setVersion = (next: FrontVersion) => {
   byId('fronts').textContent =
     version === 'photo' ? 'Drawn fronts (F)' : 'Photo fronts (F)';
 };
+const setLight = (isRich: boolean) => {
+  richLight.value = isRich ? 1 : 0;
+  setRich(isRich);
+  byId('light').textContent = isRich ? 'Plain light (L)' : 'Rich light (L)';
+};
 const setMovement = (next: 'step' | 'walk') => {
   movement.setMode(next);
   byId('movement').textContent =
@@ -303,10 +329,12 @@ const setMovement = (next: 'step' | 'walk') => {
 const toggles: Record<string, () => void> = {
   b: () => setColor(!isInColor()),
   f: () => setVersion(version === 'photo' ? 'kit' : 'photo'),
+  l: () => setLight(richLight.value === 0),
   m: () => setMovement(movement.mode === 'step' ? 'walk' : 'step'),
 };
 byId('color').addEventListener('click', () => toggles.b!());
 byId('fronts').addEventListener('click', () => toggles.f!());
+byId('light').addEventListener('click', () => toggles.l!());
 byId('movement').addEventListener('click', () => toggles.m!());
 window.addEventListener('keydown', ({ key, metaKey, ctrlKey, repeat }) => {
   if (!metaKey && !ctrlKey && !repeat) toggles[key.toLowerCase()]?.();
@@ -332,6 +360,7 @@ setColor(
     : localStorage.getItem(COLOR_KEY) !== 'off'
 );
 setVersion(version);
+setLight(query.get('light') !== 'plain');
 if (isStill) {
   document.body.classList.add('no-interface');
   movement.markers.visible = false;
@@ -339,7 +368,7 @@ if (isStill) {
   setMovement('step');
 }
 
-await picturesLoaded();
+await lightWalls();
 
 const SETTLING_FRAMES = 2;
 if (isStill) {
@@ -368,6 +397,7 @@ if (isStill) {
     query = new URLSearchParams((event as CustomEvent<string>).detail);
     resize();
     setVersion(query.get('fronts') === 'kit' ? 'kit' : 'photo');
+    setLight(query.get('light') !== 'plain');
     standAt(shown!, query.get('lot'));
     void picturesLoaded()
       .then(drawSettled)

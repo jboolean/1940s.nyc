@@ -10,6 +10,7 @@ import {
 import { textures } from '../data/materials.json';
 import type { Box, FrontLayout } from '../src/frontLayout.ts';
 import { sunDirection } from './light.ts';
+import type { Surroundings } from './surroundings.ts';
 
 /**
  * A photo already holds the light of its own day, so the scene's sun must not
@@ -32,6 +33,30 @@ const ACROSS = '0.16, 0.15, 0.14';
 const SKY = '0.36, 0.39, 0.43';
 const SHINE = { facing: 0.05, glancing: 0.4 };
 const ANISOTROPY = 12;
+
+/**
+ * Rich light: the photo gives brightness, and the hue comes from the material
+ * and from the light. The sun and the surroundings are mixed as they would
+ * light a plain wall, then only the hue of that mix is used.
+ */
+export const richLight = { value: 1 };
+const RICH = {
+  /** Above 1, the hues of the light are stronger than in nature. */
+  hue: 1.3,
+  /** The same for the guessed colour of the wall. */
+  wall: 1.45,
+  /** Blue light turns brown stone grey, so in shade the wall needs more. */
+  wallInShade: 2.3,
+  /** Pale walls lose most of the cream of src/tint.ts: the sun gives it. */
+  pale: 0.5,
+  inShadow: 0.46,
+  away: 0.68,
+  /**
+   * A camera set for sunlight shows a white wall in the sun as nearly white,
+   * and shade as blue. This is how far it is set: 1 leaves no warmth at all.
+   */
+  balance: 0.42,
+};
 
 const GRAIN_OF: Record<string, string> = {
   brick: 'brick',
@@ -132,6 +157,7 @@ export const IN_DEPTH = 8;
 
 export const litPhoto = (
   map: Texture,
+  surroundings: Surroundings,
   wall?: { material: string; layout: FrontLayout }
 ) => {
   const material = new MeshLambertMaterial({ map });
@@ -140,6 +166,11 @@ export const litPhoto = (
   material.defines = grain ? { WALL_GRAIN: '' } : {};
   material.onBeforeCompile = (shader) => {
     shader.uniforms.toSun = { value: sunDirection };
+    shader.uniforms.rich = richLight;
+    shader.uniforms.around = { value: surroundings.light };
+    shader.uniforms.corner = { value: surroundings.corner };
+    shader.uniforms.along = { value: surroundings.along };
+    shader.uniforms.wallHeight = { value: surroundings.height };
     if (grain) {
       shader.uniforms.grain = { value: grain.map };
       shader.uniforms.grainScale = {
@@ -154,6 +185,14 @@ export const litPhoto = (
       .replace(
         'void main() {',
         `uniform vec3 toSun;
+        uniform float rich;
+        uniform vec3 around[4];
+        uniform vec2 corner;
+        uniform vec2 along;
+        uniform float wallHeight;
+        float lumaOf(vec3 color) {
+          return dot(color, vec3(0.2126, 0.7152, 0.0722));
+        }
         #ifdef WALL_GRAIN
           uniform sampler2D grain;
           uniform sampler2D parts;
@@ -182,14 +221,45 @@ export const litPhoto = (
         float facing = dot(normal, sunView);
         float full = max(facing, 0.0) * RECIPROCAL_PI * sunLights[0].color.g;
         float lit = clamp(reflectedLight.directDiffuse.g / max(1e-4, diffuseColor.g * full), 0.0, 1.0);
-        float light = mix(${AWAY.toFixed(2)}, mix(${IN_SHADOW.toFixed(2)}, 1.0, lit), smoothstep(0.02, 0.2, facing));
-        vec3 outgoingLight = diffuseColor.rgb * light * ${GAIN.toFixed(2)};
+        float towards = smoothstep(0.02, 0.2, facing);
+        float light = mix(
+          mix(${AWAY.toFixed(2)}, ${RICH.away.toFixed(2)}, rich),
+          mix(mix(${IN_SHADOW.toFixed(2)}, ${RICH.inShadow.toFixed(2)}, rich), 1.0, lit),
+          towards
+        );
+        vec3 plain = diffuseColor.rgb;
+        // Shade within the photo: much darker than the wall around it.
+        float tone = lumaOf(plain);
+        float wide = lumaOf(textureLod(map, fract(vMapUv), 5.0).rgb);
+        float inSun = smoothstep(0.2, 0.75, tone / max(wide, 0.01));
+        vec3 place = cameraPosition + (vec4(-vViewPosition, 0.0) * viewMatrix).xyz;
+        vec2 spot = clamp(vec2(
+          dot(place.xz - corner, along) / dot(along, along),
+          place.y / wallHeight
+        ), 0.0, 1.0);
+        vec3 fill = mix(
+          mix(around[0], around[1], spot.x),
+          mix(around[2], around[3], spot.x),
+          spot.y
+        );
+        vec3 falling = fill + sunLights[0].color * RECIPROCAL_PI
+          * max(facing, 0.0) * lit * towards * inSun;
+        falling /= mix(vec3(1.0), sunLights[0].color / lumaOf(sunLights[0].color), ${RICH.balance.toFixed(2)});
+        vec3 hue = pow(falling / max(lumaOf(falling), 1e-4), vec3(${RICH.hue.toFixed(2)}));
+        float own = mix(${RICH.wallInShade.toFixed(2)}, ${RICH.wall.toFixed(2)}, lit * towards);
+        float vivid = mix(own, ${RICH.pale.toFixed(2)}, smoothstep(0.2, 0.6, tone));
+        vec3 colored = max(mix(vec3(tone), plain, vivid), 0.0) * hue;
+        // The photo's own brightness again, whatever the hues did to it.
+        colored *= tone / max(lumaOf(colored), 1e-4);
+        vec3 outgoingLight = mix(plain, colored, rich) * light * ${GAIN.toFixed(2)};
         #ifdef WALL_GRAIN
           vec3 toEye = normalize(vViewPosition);
           vec3 mirrored = (vec4(reflect(-toEye, normal), 0.0) * viewMatrix).xyz;
           float glancing = pow(1.0 - clamp(dot(toEye, normal), 0.0, 1.0), 3.0);
           // Low down the glass shows the houses across the street, above them the sky.
-          vec3 sky = mix(vec3(${ACROSS}), vec3(${SKY}), smoothstep(0.05, 0.45, mirrored.y));
+          float up = smoothstep(0.05, 0.45, mirrored.y);
+          vec3 sky = mix(vec3(${ACROSS}), vec3(${SKY}), up);
+          sky = mix(sky, mix(fill * 0.6, vec3(0.24, 0.38, 0.62), up), rich);
           outgoingLight += part.g * (${SHINE.facing} + ${SHINE.glancing} * glancing) * (sky - outgoingLight);
         #endif
         `

@@ -21,6 +21,7 @@ import type { Look, SceneFront } from '../src/scene.ts';
 import { stoopOf, type Stoop } from '../src/stoop.ts';
 import { addFireEscape, facade, openingsOf, outline } from './facade.ts';
 import { IN_DEPTH, litPhoto } from './litPhoto.ts';
+import { surroundingsOf, type Surroundings } from './surroundings.ts';
 import { box, Pieces } from './pieces.ts';
 import { addFence, addRails, addStoop, stoopSteps } from './stoops.ts';
 
@@ -222,14 +223,18 @@ const photographedSteps = (
 const worn = (stone: string) =>
   `#${new Color(stone).multiplyScalar(0.6).getHexString()}`;
 
-const wearPhoto = (front: SceneFront, look: Look) => {
+const wearPhoto = (
+  front: SceneFront,
+  look: Look,
+  surroundings: Surroundings
+) => {
   const { layout, stoop: seenStoop } = front.photo!;
   const [, , width, height] = layout.wall;
   const group = new Group();
   group.add(
     new Mesh(
       skin(layout, look),
-      litPhoto(loadTexture(front.id, 'photo'), {
+      litPhoto(loadTexture(front.id, 'photo'), surroundings, {
         material: look.material,
         layout,
       })
@@ -255,7 +260,9 @@ const wearPhoto = (front: SceneFront, look: Look) => {
   const stoop = stoopOf(layout);
   if (stoop && seenStoop) {
     const { seen, unseen } = photographedSteps(stoop, seenStoop);
-    group.add(new Mesh(seen, litPhoto(loadTexture(front.id, 'stoop'))));
+    group.add(
+      new Mesh(seen, litPhoto(loadTexture(front.id, 'stoop'), surroundings))
+    );
     pieces.add('stucco', worn(look.colors.stone), unseen);
     addRails(pieces, stoop, look.colors.iron);
   } else if (stoop) {
@@ -279,14 +286,19 @@ export const buildFront = (front: SceneFront, look: Look, seed: number) => {
   const holder = new Group();
   holder.applyMatrix4(frontMatrix(front));
   const built = new Map<FrontVersion, Group>();
+  const surroundings = surroundingsOf({
+    ...front,
+    height: (front.photo?.layout ?? front.layout).wall[3],
+  });
   return {
     holder,
+    surroundings,
     show: (wanted: FrontVersion) => {
       const version = front.photo ? wanted : 'kit';
       if (!built.has(version)) {
         const group =
           version === 'photo'
-            ? wearPhoto(front, look)
+            ? wearPhoto(front, look, surroundings)
             : facade(front.layout, look, seed, front.street === null);
         built.set(version, group);
         holder.add(group);

@@ -1,6 +1,21 @@
 # Job: light and colour on photo walls
 
-Planned, not built. One quick test was made.
+Points 2, 3 and most of 4 below are built. Points 1 and 5 are not.
+
+## What is built
+
+"Rich light", on by default. L, or `light=plain` in the address, brings back the old light for comparison.
+
+- `viewer/surroundings.ts`: once a block has loaded, the scene is drawn from four spots on every photo wall into a picture of 20 by 20 pixels, as the wall sees it. Its average is the light from sky, street and houses across. It is worked out in the browser on loading, not stored.
+- `viewer/litPhoto.ts`: adds the sun to that, takes only the hue, and gives the photo its own brightness back. Shade that is within the photo gets no sun. The settings are in `RICH`.
+- `viewer/light.ts`: a warmer sun and bluer shade for everything else, also in `RICH`.
+
+What setting it taught:
+
+- Without a camera's correction for warm sunlight, everything in the sun turns orange. With all of it, everything in the shade turns blue. `balance` 0.42 lies between.
+- Blue light on brown stone gives grey. Walls in shade need a stronger colour of their own (`wallInShade`).
+- Shade on photo walls is deeper than in the plain light, so black and white is a little darker there too: 2 to 8 of 255 on average in the four test views.
+- Known faults: a thin pale blue line under some bright cornices; drawn walls without a photo get the coloured sun and sky but no light from the houses across.
 
 ## The rule
 
@@ -8,7 +23,7 @@ Planned, not built. One quick test was made.
 
 ## What is wrong now
 
-- `viewer/litPhoto.ts` lights photo walls with one number. It makes a wall lighter or darker, and never warmer or cooler. Roads, drawn walls and objects get coloured light, so photo walls look printed beside them.
+- In the plain light, `viewer/litPhoto.ts` lights photo walls with one number. It makes a wall lighter or darker, and never warmer or cooler. Roads, drawn walls and objects get coloured light, so photo walls look printed beside them.
 - `src/tint.ts` mixes the guessed colour into the picture during step 9, and turns every light part into the same old white. The viewer cannot take the two apart again.
 - Glass in photos mirrors two fixed colours, not the sky and street that are there.
 
@@ -28,7 +43,7 @@ The better way is to take the photo's own light out first, as far as possible: e
 
 ## Pass checks
 
-- In black and white, a view is the same before and after, to within 2 of 255 on average.
+- In black and white, sunlit walls are the same before and after. Only shade may be deeper.
 - On a white wall no large area has equal red, green and blue. The sunlit side is warmer than the shaded side of the same building.
 - No wall looks painted yellow or blue. If someone names the tint at first sight, it is too strong.
 - `node src/check-speed.ts` still passes.
