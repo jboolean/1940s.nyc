@@ -8,10 +8,10 @@ Start here if you are adding a block. The scene rules are in [process/scene.md](
 
 ## What exists
 
-| Block | Where | State |
-| --- | --- | --- |
-| 621 | West Village: Hudson, Perry, W 4th and Charles, split by Bleecker | walkable; 65 buildings, 7 with a photo front |
-| 59 | Radio Row: West, Dey, Greenwich and Cortlandt, split by Washington; demolished for the World Trade Center | walkable; 29 buildings, 10 with a photo front |
+| Block | Where                                                                                                     | State    |
+| ----- | --------------------------------------------------------------------------------------------------------- | -------- |
+| 621   | West Village: Hudson, Perry, W 4th and Charles, split by Bleecker                                         | walkable |
+| 59    | Radio Row: West, Dey, Greenwich and Cortlandt, split by Washington; demolished for the World Trade Center | walkable |
 
 To walk around, once the steps below have run:
 
@@ -19,11 +19,11 @@ To walk around, once the steps below have run:
 
 Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of that lot was taken.
 
-| Key | Does |
-| --- | --- |
-| M | switches between stepping from point to point and walking freely |
-| F | switches between photo fronts and drawn fronts |
-| B | switches between colour and black and white; the choice is remembered |
+| Key | Does                                                                  |
+| --- | --------------------------------------------------------------------- |
+| M   | switches between stepping from point to point and walking freely      |
+| F   | switches between photo fronts and drawn fronts                        |
+| B   | switches between colour and black and white; the choice is remembered |
 
 ## Before the first run
 
@@ -37,19 +37,25 @@ Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_V
 
 Each step takes a Manhattan tax block number. Run them in order.
 
-| Step | Command | Done when |
-| --- | --- | --- |
-| 1. List the block's photos | `src/1-export-photos.sh 621` | `data/block-621/photos.json` lists them |
-| 2. Download the photos | `node src/2-download-photos.ts 621` | it prints the count in the store |
-| 3. Fetch the 1930 atlas and city data | `node src/3-fetch-map-sources.ts 621` | it prints the count of tiles |
-| 4. Build the outlines | `node src/4-build-outlines.ts 621` | it exits without a problem list, and the check image it names lines up |
-| 5. Place the photos | `node src/5-resolve-locations.ts 621` | no photo is `UNRESOLVED` |
-| 6. Read the photos | `node src/6-read-photos.ts 621` | no photo is listed as having no valid reading |
-| 7. Build the records | `node src/7-build-records.ts 621` | it prints one record per photographed lot |
-| 8. Measure the fronts | `node src/8-measure-fronts.ts 621 73 74` | it prints a line for each lot; leave the lots out to do the whole block |
-| 9. Build the scene | `node src/9-build-scene.ts 621` | it prints how much of each photo front is photo |
-| 10. Make the street surfaces | `node src/10-make-surfaces.ts` | it prints the count; needs the fronts named in `data/surfaces.json` |
-| 11. Compare with the photos | `node src/11-compare.ts 621 73` | it prints the pictures: photo, drawn, photo front |
+| Step                                  | Command                                  | Done when                                                               |
+| ------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
+| 1. List the block's photos            | `src/1-export-photos.sh 621`             | `data/block-621/photos.json` lists them                                 |
+| 2. Download the photos                | `node src/2-download-photos.ts 621`      | it prints the count in the store                                        |
+| 3. Fetch the 1930 atlas and city data | `node src/3-fetch-map-sources.ts 621`    | it prints the count of tiles                                            |
+| 4. Build the outlines                 | `node src/4-build-outlines.ts 621`       | it exits without a problem list, and the check image it names lines up  |
+| 5. Place the photos                   | `node src/5-resolve-locations.ts 621`    | no photo is `UNRESOLVED`                                                |
+| 6. Read the photos                    | `node src/6-read-photos.ts 621`          | no photo is listed as having no valid reading                           |
+| 7. Build the records                  | `node src/7-build-records.ts 621`        | it prints one record per photographed lot                               |
+| 8. Measure the fronts                 | `node src/8-measure-fronts.ts 621 73 74` | it prints a line for each lot; leave the lots out to do the whole block |
+| 9. Build the scene                    | `node src/9-build-scene.ts 621`          | it prints how much of each photo front is photo                         |
+| 10. Make the street surfaces          | `node src/10-make-surfaces.ts`           | it prints the count; sources and licenses are in `data/materials.json`  |
+| 11. Compare with the photos           | `node src/11-compare.ts 621 73`          | it prints the pictures: photo, drawn, photo front                       |
+| 12. Take the fixed views              | `node src/12-take-views.ts 621`          | it prints a picture for each view                                       |
+| 13. Test the walk                     | `node src/13-walk.ts 621`                | it exits without a failed check                                         |
+| 14. Cut the stock of windows          | `node src/14-make-window-stock.ts`       | once for all blocks; needed before step 9 on a new store                |
+| 15. Pack the site                     | `node src/15-build-site.ts FOLDER`       | it prints the count; the folder can go on any web host                  |
+
+After every step 9, run `node src/check-scene.ts` and `node src/check-speed.ts`. Each exits 1 on a problem.
 
 Step 4 usually fails the first time on a new block. It lists the lots that need tracing. Follow [process/trace-atlas.md](process/trace-atlas.md), then run it again.
 
@@ -70,41 +76,52 @@ If a download step says a `.part` file exists, another run is active or one cras
 
 If a usage limit stops step 6 or 8, the finished answers are already saved.
 
+## Job sheets
+
+A block passes through these jobs. Each sheet is meant for an agent with no context, and several can work side by side if each keeps to its own files.
+
+| Job                                               | Sheet                                                  |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| Trace the atlas                                   | [trace-atlas.md](process/trace-atlas.md)               |
+| Read the photos                                   | [read-photo.md](process/read-photo.md)                 |
+| Measure the fronts                                | [measure-front.md](process/measure-front.md)           |
+| Build the photo fronts                            | [build-fronts.md](process/build-fronts.md)             |
+| Draw fronts, shops and invented buildings         | [draw-fronts.md](process/draw-fronts.md)               |
+| Lay out the streets                               | [lay-out-streets.md](process/lay-out-streets.md)       |
+| Street objects                                    | [street-accessories.md](process/street-accessories.md) |
+| Vehicle models                                    | [vehicle-models.md](process/vehicle-models.md)         |
+| Keep it fast                                      | [keep-it-fast.md](process/keep-it-fast.md)             |
+| Test the block, by an agent that built none of it | [test-block.md](process/test-block.md)                 |
+
+The order that worked: street layout and photo fronts first, then drawn fronts and street objects, then speed, then the test. Send the tester's list back to the job that owns each fault, and test again with a fresh tester.
+
 ## Where the work stands
 
-Done:
+Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `scene.json` until models are chosen.
 
-- All 101 photographed fronts of blocks 59 and 621 and the odd side of Perry Street (block 622) are measured. Every one was checked by eye against its photo.
-- `corrections.json` names the right house for each lot where the reader took a neighbour, or two houses as one. Seven records described the wrong house or had a neighbour's stoop: block 621 lots 19, 21, 30, 46, 47 and 54, and block 622 lot 161. Lots 55 (block 621) and 61 (block 622) were read again to be sure.
-- The viewer has a photographed sky, sun, soft shadows, haze, worn roads and sidewalks, drawn fronts in full 3D, and one 3D object in place of each photographed stoop, fence and fire escape.
-- Cars are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `scene.json`, for when there are period models.
+Next:
 
-Next, in this order:
-
-1. Look at Perry Street after the rebuild, from the two benchmark views: `?block=621&eye=3.6,1.7,-41.5&toward=33,2.3,-49.5&fov=60` and `?block=621&eye=26.5,1.6,-44.2&toward=30.6,3.4,-36&fov=60`. Check the mended walls behind fire escapes and fences, and the brightness of the shaded side.
-2. Add the fixed set of views with one command, and the automatic checks on every scene build.
-3. Give block 59 lots 5 and 7, one garage, the same height, and build block 621 lot 1 as an open filling station.
-4. Write `geocodes.json` for each block, the job sheets, and the rest of this documentation.
-
-Photos marked before street items were asked for could be read again for them: about 19 calls and 115,000 tokens. That has not been approved or run.
+1. Decide on the vehicle models.
+2. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+3. Have fresh agents rebuild both blocks from these sheets alone, then run a new neighborhood and measure the tokens per block.
 
 ## Files
 
-| Path | Contents |
-| --- | --- |
-| `data/block-N/photos.json` | database export |
-| `data/block-N/atlas-trace.json` | corners traced from the atlas, by a model or a person |
-| `data/block-N/outlines.json` | GeoJSON, one building outline per lot, with its source |
-| `data/block-N/locations.json` | where each photo belongs, and why |
-| `data/block-N/records/LOT.json` | one building record; the format is `BuildingRecord` in `src/schema.ts` |
-| `data/block-N/corrections.json` | facts about single lots that the sources get wrong, each with a reason |
-| `data/block-N/streets.json` | street widths, paving and what stands opposite |
-| `data/block-N/fronts/LOT.json` | a measured front: camera position, edges, windows, signs |
-| `data/block-N/scene.json` | what the browser loads |
-| `data/front-marks/`, `data/front-layouts/` | raw answers from step 8 |
-| `data/readings/` | raw answers from step 6, by prompt version, model, photo width and effort |
-| `data/truth.json` | 20 labelled photos for comparing models; labelled by an AI, not a person |
-| `data/usage.jsonl` | tokens for each model call |
+| Path                                       | Contents                                                                  |
+| ------------------------------------------ | ------------------------------------------------------------------------- |
+| `data/block-N/photos.json`                 | database export                                                           |
+| `data/block-N/atlas-trace.json`            | corners traced from the atlas, by a model or a person                     |
+| `data/block-N/outlines.json`               | GeoJSON, one building outline per lot, with its source                    |
+| `data/block-N/locations.json`              | where each photo belongs, and why                                         |
+| `data/block-N/records/LOT.json`            | one building record; the format is `BuildingRecord` in `src/schema.ts`    |
+| `data/block-N/corrections.json`            | facts about single lots that the sources get wrong, each with a reason    |
+| `data/block-N/streets.json`                | street widths, paving and what stands opposite                            |
+| `data/block-N/fronts/LOT.json`             | a measured front: camera position, edges, windows, signs                  |
+| `data/block-N/scene.json`                  | what the browser loads                                                    |
+| `data/front-marks/`, `data/front-layouts/` | raw answers from step 8                                                   |
+| `data/readings/`                           | raw answers from step 6, by prompt version, model, photo width and effort |
+| `data/truth.json`                          | 20 labelled photos for comparing models; labelled by an AI, not a person  |
+| `data/usage.jsonl`                         | tokens for each model call                                                |
 
 ## Limits
 

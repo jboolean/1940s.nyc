@@ -71,8 +71,12 @@ export const sunDirection = new Vector3(0, 1, 0);
 export const lightWorld = async (world: World) => {
   // Made by src/10-make-surfaces.ts: one picture for light, one to look at.
   const [sky, view] = await Promise.all([
-    new HDRLoader().loadAsync(`/materials/${WEATHER.sky}-light.hdr`),
-    new TextureLoader().loadAsync(`/materials/${WEATHER.sky}-view.jpg`),
+    new HDRLoader().loadAsync(
+      `${import.meta.env.BASE_URL}materials/${WEATHER.sky}-light.hdr`
+    ),
+    new TextureLoader().loadAsync(
+      `${import.meta.env.BASE_URL}materials/${WEATHER.sky}-view.jpg`
+    ),
   ]);
   sky.mapping = EquirectangularReflectionMapping;
   view.mapping = EquirectangularReflectionMapping;

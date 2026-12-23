@@ -35,7 +35,9 @@ const grains = new Map<string, Texture>();
 const grainOf = (material: string) => {
   const name = GRAIN_OF[material] ?? 'stucco';
   if (!grains.has(name)) {
-    const map = loader.load(`/materials/${name}-color.jpg`);
+    const map = loader.load(
+      `${import.meta.env.BASE_URL}materials/${name}-color.jpg`
+    );
     map.wrapS = RepeatWrapping;
     map.wrapT = RepeatWrapping;
     map.anisotropy = ANISOTROPY;

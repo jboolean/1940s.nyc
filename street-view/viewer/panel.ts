@@ -47,7 +47,7 @@ export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
   );
   if (building.photo) {
     const image = element('img');
-    image.src = `/photos/720/${building.photo}.jpg`;
+    image.src = `${import.meta.env.BASE_URL}photos/720/${building.photo}.jpg`;
     image.alt = `Tax photo of ${building.address ?? 'this building'}`;
     panel.append(image);
   } else {

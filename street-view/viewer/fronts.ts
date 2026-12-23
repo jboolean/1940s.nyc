@@ -38,7 +38,9 @@ const ANISOTROPY = 12;
 const loader = new TextureLoader();
 
 const loadTexture = (id: string, version: 'photo' | 'stoop') => {
-  const texture = loader.load(`/fronts/${id}.${version}.jpg`);
+  const texture = loader.load(
+    `${import.meta.env.BASE_URL}fronts/${id}.${version}.jpg`
+  );
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = ANISOTROPY;
   return texture;

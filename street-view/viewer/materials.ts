@@ -20,7 +20,7 @@ const loaded = new Map<string, Texture>();
 const load = (file: string, meters: number) => {
   const known = loaded.get(file);
   if (known) return known;
-  const texture = loader.load(`/materials/${file}`);
+  const texture = loader.load(`${import.meta.env.BASE_URL}materials/${file}`);
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
   texture.repeat.set(1 / meters, 1 / meters);
@@ -92,7 +92,9 @@ export const kitMaterials = {
 };
 export type KitMaterial = keyof typeof kitMaterials;
 
-const stockPicture = loader.load(`/materials/${STOCK_FILE}`);
+const stockPicture = loader.load(
+  `${import.meta.env.BASE_URL}materials/${STOCK_FILE}`
+);
 stockPicture.colorSpace = SRGBColorSpace;
 stockPicture.anisotropy = ANISOTROPY;
 /**
