@@ -35,7 +35,9 @@ These hold until the owner changes them. Add each new one here on the day it is 
 
 ## Look
 
-- Colour by default, with a switch to black and white. Colours may be slightly brighter than in the first version, but carefully: almost everything in it is brown.
+- **Black and white by default** (23 December 2026). The owner gave up on colour: "you just made everything orange rather than having actual differentiated color." Judge every picture in black and white. The switch to colour stays.
+- **Colour from colourised photos only.** Never pay a model to colourise photos for this. But visitors of the site have had many colourised already: `https://photos.1940s.nyc/colorized/<photo id>.jpg`, small pictures (about 450 by 680). 88 of the 176 photos of blocks 59, 289, 621, 622 and 1049 have one. They show what our guesses lack: red beside cream beside brown, and grey streets. A photo without one gives 404. Never ask the site's API for one: that would order and charge a new one.
+- The owner on 23 December: the Bowery "looks pretty darn good", and the signs that stick out are "much better".
 - Photos give brightness only. Hue comes from our guessed colours and from the light around: sun, sky, and what the surroundings reflect. A white building must not look plain grey. See [light-and-colour.md](light-and-colour.md). Shadows stay where the photos have them. The light should be dramatic and colourful.
 - Do not make the scene poorer to save triangles. The owner found the structures "incredibly simple" and the limit too low; it runs smoothly on a MacBook M1. See [keep-it-fast.md](keep-it-fast.md).
 - Stepping from point to point by default, with free walking as an option. A sky.

@@ -366,17 +366,19 @@ for (const block of blocks) {
   await testToggle('f', 'fronts');
   await testToggle('b', 'color');
   await setDrawing(true);
-  const inColor = await colorSpread();
+  const atFirst = await colorSpread();
   await page.keyboard.press('b');
   await wait(0.1);
-  const inGrey = await colorSpread();
+  const inColor = await colorSpread();
   await viewer.open(`block=${block}`);
   await findCamera();
   const afterReload = await colorSpread();
   report(
-    'B turns the picture grey and is remembered after a reload',
-    inColor > GREY && inGrey < GREY && afterReload < GREY,
-    [inColor, inGrey, afterReload].map((spread) => spread.toFixed(1)).join(', ')
+    'opens in grey; B turns on colour, which is remembered after a reload',
+    atFirst < GREY && inColor > GREY && afterReload > GREY,
+    [atFirst, inColor, afterReload]
+      .map((spread) => spread.toFixed(1))
+      .join(', ')
   );
   await page.keyboard.press('b');
   await setDrawing(false);

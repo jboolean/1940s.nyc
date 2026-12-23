@@ -28,7 +28,7 @@ for (const { block: ownBlock, lots, photo, fronts } of buildings) {
       .toBuffer(),
   ];
   for (const version of ['kit', 'photo']) {
-    const query = `block=${block}&lot=${name}&view=photo&fronts=${version}&color=on`;
+    const query = `block=${block}&lot=${name}&view=photo&fronts=${version}`;
     await (isOpen ? viewer.look(query) : viewer.open(query));
     isOpen = true;
     pictures.push(Buffer.from(await viewer.page.screenshot()));

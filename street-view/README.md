@@ -24,7 +24,7 @@ Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of th
 | --- | --------------------------------------------------------------------- |
 | M   | switches between stepping from point to point and walking freely      |
 | F   | switches between photo fronts and drawn fronts                        |
-| B   | switches between colour and black and white; the choice is remembered |
+| B   | switches between black and white and colour; the choice is remembered |
 
 ## Before the first run
 
@@ -115,11 +115,10 @@ Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `s
 
 Next:
 
-1. Separate brightness from hue on photo walls, and give the light a colour: [process/light-and-colour.md](process/light-and-colour.md).
-2. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
-3. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
-4. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
-5. Run a new neighborhood with fresh agents, from these sheets alone, and measure the tokens per block.
+1. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
+2. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
+3. Write `geocodes.json` for each block: old location, new location, distance and confidence. Nothing goes into the database without approval.
+4. Run a new neighborhood with fresh agents, from these sheets alone, and measure the tokens per block.
 
 ## Files
 

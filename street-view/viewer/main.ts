@@ -52,7 +52,7 @@ const FIELD_OF_VIEW = 62;
 /** Grain and soft photos hide what more pixels would show. */
 const MAX_PIXEL_RATIO = 1.5;
 const AMBIENT_SHADE = { aoRadius: 1.6, distanceFalloff: 1, intensity: 2.6 };
-const COLOR_KEY = 'street-view-color';
+const COLOR_KEY = 'color-chosen';
 
 let isLoading = false;
 DefaultLoadingManager.onStart = () => {
@@ -338,7 +338,6 @@ for (const { block, name } of BLOCKS) {
 
 const setColor = (inColor: boolean) => {
   film.uniforms.grey!.value = inColor ? 0 : 1;
-  localStorage.setItem(COLOR_KEY, inColor ? 'on' : 'off');
   byId('color').textContent = inColor ? 'Black and white (B)' : 'Color (B)';
 };
 const isInColor = () => film.uniforms.grey!.value === 0;
@@ -365,7 +364,10 @@ const setMovement = (next: 'step' | 'walk') => {
       : 'W A S D or arrows to walk, Shift to hurry. Drag to look. Click a building for its photo.';
 };
 const toggles: Record<string, () => void> = {
-  b: () => setColor(!isInColor()),
+  b: () => {
+    setColor(!isInColor());
+    localStorage.setItem(COLOR_KEY, isInColor() ? 'on' : 'off');
+  },
   f: () => setVersion(version === 'photo' ? 'kit' : 'photo'),
   l: () => setLight(richLight.value === 0),
   m: () => setMovement(movement.mode === 'step' ? 'walk' : 'step'),
@@ -394,8 +396,8 @@ resize();
 await showBlock(Number(query.get('block')) || BLOCKS[0]!.block);
 setColor(
   query.has('color')
-    ? query.get('color') !== 'off'
-    : localStorage.getItem(COLOR_KEY) !== 'off'
+    ? query.get('color') === 'on'
+    : localStorage.getItem(COLOR_KEY) === 'on'
 );
 setVersion(version);
 setLight(query.get('light') !== 'plain');

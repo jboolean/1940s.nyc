@@ -24,7 +24,7 @@ const viewer = await openViewer(WIDTH, HEIGHT);
 await mkdir(path.dirname(viewImageFile('')), { recursive: true });
 let isOpen = false;
 for (const { name, query } of views) {
-  await (isOpen ? viewer.look(query) : viewer.open(`${query}&color=on`));
+  await (isOpen ? viewer.look(query) : viewer.open(`${query}`));
   isOpen = true;
   const file = viewImageFile(name);
   await viewer.page.screenshot({ path: file, timeout: 120_000 });
