@@ -190,7 +190,9 @@ const standAt = (scene: Scene, lotName: string | null) => {
   const start =
     photographed.find(({ block, lots }) =>
       [String(lots[0]), `${block}-${lots[0]}`].includes(lotName ?? '')
-    ) ?? photographed[0]!;
+    ) ??
+    photographed.find(({ fronts }) => fronts.some(({ photo }) => photo)) ??
+    photographed[0]!;
   const { position, direction } = isPhotoView
     ? start.camera!
     : viewOf(scene, start);
@@ -292,9 +294,11 @@ if (isStill) {
     resize();
     setVersion(query.get('fronts') === 'kit' ? 'kit' : 'photo');
     standAt(shown!, query.get('lot'));
-    void drawSettled().then(() => {
-      document.body.dataset.ready = 'yes';
-    });
+    void picturesLoaded()
+      .then(drawSettled)
+      .then(() => {
+        document.body.dataset.ready = 'yes';
+      });
   });
   window.addEventListener('resize', draw);
 } else {
