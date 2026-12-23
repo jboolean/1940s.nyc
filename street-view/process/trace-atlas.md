@@ -53,7 +53,7 @@ Then open the check image that step 4 names. Blue is traced and green is a city 
 
 - The atlas is about ten years older than the photos. Lots may have merged since. On block 59, the building at 81 Dey St is recorded as lot 10, and in its photo it also covers lots 11 to 14.
 - Houses may have been pulled down since. If the photos show a gap, name the lots under `cleared` in `corrections.json`. On block 289 these were lots 18 and 19, by then a filling station.
-- The city's ground heights include bridges. The approach of the Manhattan Bridge made a hill of 18 m on Division Street. Step 9 now drops heights that stand far above their neighbours (`withoutBridges` in `src/layGround.ts`).
+- The city's ground heights include bridges. The approach of the Manhattan Bridge made a hill of 18 m on Division Street. Step 9 now drops heights that stand far above their neighbours (`withoutBridges` in `src/layGround.ts`). A ramp that starts gently has to be named under `ramps` in `corrections.json`: compare the slope of the streets with the photos.
 - Lot numbers can change. Lot 7 on block 59 is printed as 6.
 - The atlas lies about 3.5 m from the true position near block 621. Step 4 measures and corrects this, so trace what is printed. It needs at least 8 old buildings that still stand. If the block has fewer, it uses those of the blocks around it: on block 289 one lone building had put the atlas 8 m off.
 

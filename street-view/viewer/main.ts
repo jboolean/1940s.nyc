@@ -299,15 +299,19 @@ const standAt = (scene: Scene, lotName: string | null) => {
     movement.stand(position!, target!.sub(position!));
     return;
   }
+  // A block whose fronts were not measured one by one has no cameras.
   const withCamera = scene.buildings.filter(({ camera: spot }) => spot);
+  const known = withCamera.length > 0 ? withCamera : scene.buildings;
   const start =
-    withCamera.find(({ block, lots }) =>
+    known.find(({ block, lots }) =>
       [String(lots[0]), `${block}-${lots[0]}`].includes(lotName ?? '')
     ) ??
-    withCamera.find(({ fronts }) => fronts.some(({ photo }) => photo)) ??
-    withCamera[0]!;
+    known.find(({ fronts }) =>
+      fronts.some(({ photo, street }) => photo && street)
+    ) ??
+    known[0]!;
   const { position, direction } = structuredClone(
-    isPhotoView ? start.camera! : viewOf(scene, start)
+    (isPhotoView && start.camera) || viewOf(scene, start)
   );
   const [x, y, z] = position;
   const base = baseOf(heightAt, start.fronts, start.rings);

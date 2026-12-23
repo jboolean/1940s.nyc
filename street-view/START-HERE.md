@@ -16,6 +16,7 @@ Read, in this order:
 - One conversation reads each photo once: record, walls, things, businesses (step 6). It costs about $0.11 a photo.
 - Step 8b finds which wall of the map every wall in a photo is. Step 9 builds each face from all photos that show it. A face is drawn only if no photo shows it. See [process/read-walls.md](process/read-walls.md) and [process/build-fronts.md](process/build-fronts.md).
 - How the blocks came out, with numbers, is in [process/lessons.md](process/lessons.md) and [build-log](build-log/README.md).
+- Next, in this order: (1) walk test of 289: a click on the ground finds no place to step to, the other 14 checks pass; (2) look at the fixed views of all three blocks; (3) a timeline of the factory's work, see "Seeing the factory work" in [process/decisions.md](process/decisions.md); (4) a fresh tester; (5) update the owner's page.
 - The learning step ([process/learn.md](process/learn.md)) is an instruction for an agent.
 - Object records work ([process/objects-wanted.md](process/objects-wanted.md)).
 - Block 1049, Columbus Circle, was read as a test of hard shapes. It is not built. It has no map data yet.

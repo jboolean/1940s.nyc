@@ -54,6 +54,10 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - The owner gave the go-ahead: "Encode the rules and prove that these blocks can be built with the rules. If successful, try block 289 as a challenge." Block 289 lies between the Bowery, Bayard, Chrystie and Division Streets.
 - The speed check runs once for a finished block, not after every change.
 
+## Seeing the factory work
+
+- The owner wants to see how the agents and the steps run, "to know that it's a factory and not just one Opus agent": a flame graph or something like it, from data we have or from a service such as Datadog. It must show whether work runs in parallel, whether time and money are spent well, and whether each task has a model of the right size.
+
 ## By-products
 
 - **A log with pictures of how this was built**, for a blog post at the end: [build-log](../build-log/README.md). Add to it whenever a step gives something worth showing.

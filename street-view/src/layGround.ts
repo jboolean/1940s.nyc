@@ -1,6 +1,7 @@
 import type { FeatureCollection, Point } from 'geojson';
 import { readJson } from './block.ts';
 import { readBuildings } from './buildings.ts';
+import { readCorrections } from './corrections.ts';
 import { groundThrough, type GroundGrid, type Height } from './ground.ts';
 import { fromWorldPixel } from './mapProjection.ts';
 import { atlasOriginFile, cityDataFile, heightsFile } from './paths.ts';
@@ -73,7 +74,17 @@ export const layGround = async (block: number): Promise<GroundGrid> => {
         at: project(geometry.coordinates),
         height: Number(properties.elevation) * METERS_PER_FOOT,
       }));
-    known = withoutBridges(spots);
+    const { ramps = [] } = await readCorrections(block);
+    known = withoutBridges(spots).filter(
+      ({ at, height }) =>
+        !ramps.some(
+          ({ from, to, above }) =>
+            height > above &&
+            [0, 1].every(
+              (axis) => at[axis]! >= from[axis]! && at[axis]! <= to[axis]!
+            )
+        )
+    );
     if (known.length < spots.length)
       console.log(
         `ground: ${spots.length - known.length} heights stand on bridges and are left out`

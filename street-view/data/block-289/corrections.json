@@ -182,5 +182,13 @@
       },
       "why": "The white corner house behind the railway."
     }
+  ],
+  "ramps": [
+    {
+      "from": [5, -260],
+      "to": [260, 100],
+      "above": 14.5,
+      "why": "The approach of the Manhattan Bridge climbs from 15 to 30 m here. The photos of Bayard Street show a level road at about 12 m."
+    }
   ]
 }

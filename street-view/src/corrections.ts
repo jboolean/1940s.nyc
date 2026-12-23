@@ -62,6 +62,17 @@ export type Corrections = {
     walls: Record<string, string[]>;
     why: string;
   }[];
+  /**
+   * Ramps that the city's heights count as ground, and that rise too gently to
+   * be found by themselves: plan metres, and the city's metres above which a
+   * height in the box is the ramp.
+   */
+  ramps?: {
+    from: [number, number];
+    to: [number, number];
+    above: number;
+    why: string;
+  }[];
   /** Fronts marked too high, with the metres from there down to the roof. */
   roofLines?: { lot: number; drop: number; why: string }[];
 };
