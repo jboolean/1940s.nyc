@@ -1,5 +1,6 @@
 import {
   BufferGeometry,
+  Color,
   Float32BufferAttribute,
   Group,
   Matrix4,
@@ -19,7 +20,7 @@ import type { PlanPoint } from '../src/planMath.ts';
 import type { Look, SceneFront } from '../src/scene.ts';
 import { stoopOf, type Stoop } from '../src/stoop.ts';
 import { addFireEscape, facade, openingsOf, outline } from './facade.ts';
-import { litPhoto } from './litPhoto.ts';
+import { IN_DEPTH, litPhoto } from './litPhoto.ts';
 import { box, Pieces } from './pieces.ts';
 import { addFence, addRails, addStoop, stoopSteps } from './stoops.ts';
 
@@ -100,8 +101,7 @@ const skin = (layout: FrontLayout, look: Look) => {
     .lineTo(width, height)
     .lineTo(0, height)
     .closePath();
-  const walls: BufferGeometry[] = [];
-  const panes: BufferGeometry[] = [];
+  const faces: BufferGeometry[] = [];
   const u = (x: number) => x / width;
   const v = (y: number) => y / height;
   for (const opening of openingsOf(layout, look)) {
@@ -115,7 +115,7 @@ const skin = (layout: FrontLayout, look: Look) => {
       u(x),
       v(y),
     ];
-    panes.push(
+    faces.push(
       quad([
         at(left, bottom, -depth),
         at(right, bottom, -depth),
@@ -123,8 +123,8 @@ const skin = (layout: FrontLayout, look: Look) => {
         at(left, top, -depth),
       ])
     );
-    // The reveals repeat the wall just outside the opening.
-    const OUT = 0.05;
+    // The sides take the tone of the wall just outside the opening.
+    const OUT = 0.2;
     const reveal = (
       a: [number, number],
       b: [number, number],
@@ -135,10 +135,10 @@ const skin = (layout: FrontLayout, look: Look) => {
         x,
         y,
         z,
-        u(x + shiftX),
-        v(y + shiftY),
+        Math.min(1, Math.max(0, u(x + shiftX))) + IN_DEPTH,
+        Math.min(1, Math.max(0, v(y + shiftY))),
       ];
-      walls.push(
+      faces.push(
         quad([corner(a, 0), corner(a, -depth), corner(b, -depth), corner(b, 0)])
       );
     };
@@ -152,11 +152,11 @@ const skin = (layout: FrontLayout, look: Look) => {
   for (let index = 0; index < uv.count; index += 1) {
     uv.setXY(index, u(uv.getX(index)), v(uv.getY(index)));
   }
-  walls.push(face);
+  faces.push(face);
   if (layout.cornice) {
     const top = height - layout.cornice[0];
     const bottom = height - layout.cornice[1];
-    panes.push(
+    faces.push(
       quad([
         [0, bottom, CORNICE_DEPTH * 0.6, 0, v(bottom)],
         [width, bottom, CORNICE_DEPTH * 0.6, 1, v(bottom)],
@@ -165,12 +165,7 @@ const skin = (layout: FrontLayout, look: Look) => {
       ])
     );
   }
-  const joined = (pieces: BufferGeometry[]) =>
-    mergeGeometries(pieces.map((piece) => piece.toNonIndexed()));
-  return {
-    walls: joined(walls),
-    panes: panes.length > 0 ? joined(panes) : null,
-  };
+  return mergeGeometries(faces.map((piece) => piece.toNonIndexed()));
 };
 
 /**
@@ -197,9 +192,11 @@ const photographedSteps = (
     const toCamera = new Vector3(pose.across, pose.eyeHeight, pose.away).sub(
       point
     );
-    const faces =
-      toCamera.dot(new Vector3().fromBufferAttribute(normal, face)) > 0;
-    (faces ? seen : unseen).push(face, face + 1, face + 2);
+    const facing = new Vector3().fromBufferAttribute(normal, face);
+    // From the height of an eye a tread is a thin line in the photo, which
+    // would be drawn out into stripes.
+    const isShown = facing.y < 0.5 && toCamera.dot(facing) > 0;
+    (isShown ? seen : unseen).push(face, face + 1, face + 2);
   }
   for (let index = 0; index < position.count; index += 1) {
     const [x, y]: Point = projectToPhoto(
@@ -221,16 +218,23 @@ const photographedSteps = (
   return { seen: only(seen), unseen: only(unseen) };
 };
 
+/** The treads are as dark as the photographed risers between them. */
+const worn = (stone: string) =>
+  `#${new Color(stone).multiplyScalar(0.6).getHexString()}`;
+
 const wearPhoto = (front: SceneFront, look: Look) => {
   const { layout, stoop: seenStoop } = front.photo!;
   const [, , width, height] = layout.wall;
   const group = new Group();
-  const { walls, panes } = skin(layout, look);
-  const photo = loadTexture(front.id, 'photo');
   group.add(
-    new Mesh(walls, litPhoto(photo, { material: look.material, width, height }))
+    new Mesh(
+      skin(layout, look),
+      litPhoto(loadTexture(front.id, 'photo'), {
+        material: look.material,
+        layout,
+      })
+    )
   );
-  if (panes) group.add(new Mesh(panes, litPhoto(photo)));
 
   const pieces = new Pieces();
   // The flat one was taken out of the photo, see src/clearIron.ts.
@@ -252,7 +256,7 @@ const wearPhoto = (front: SceneFront, look: Look) => {
   if (stoop && seenStoop) {
     const { seen, unseen } = photographedSteps(stoop, seenStoop);
     group.add(new Mesh(seen, litPhoto(loadTexture(front.id, 'stoop'))));
-    pieces.add('stucco', look.colors.stone, unseen);
+    pieces.add('stucco', worn(look.colors.stone), unseen);
     addRails(pieces, stoop, look.colors.iron);
   } else if (stoop) {
     addStoop(pieces, stoop, look);

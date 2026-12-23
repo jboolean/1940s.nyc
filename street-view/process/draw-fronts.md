@@ -39,17 +39,21 @@ Run in `street-view/`, with `STREET_VIEW_STORE` set.
 
 ## How a front is made
 
-| Part                    | Where                                | Rule                                                                                                                       |
-| ----------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Which walls get a front | `src/dressMass.ts`                   | only those with a street before them; the others stay bare brick                                                           |
-| House                   | `src/dressMass.ts`                   | a photographed house of the block, with the window heads or the cornice of another                                         |
-| Shops                   | `src/kitLayout.ts`                   | one for each 9 m. Bay width, door place, sign band, foot and stairs door vary within the limits that measured shops show   |
-| Signs                   | `src/shopNames.ts`                   | they say only what is sold. The trades follow the real signs of the block, so Radio Row gets radio shops                   |
-| Goods                   | `viewer/shopfront.ts`                | the trade is read off the sign, real or invented, and picks the pictures                                                   |
-| Awnings, shutters       | `viewer/shopfront.ts`                | January: about half have an awning, nearly all rolled up; one shop in eleven is shut                                       |
-| Wall                    | `viewer/drawnWall.ts`                | cut into patches, so that soot can lie under sills and cornice, and damp vary                                              |
-| Glass                   | `viewer/glazing.ts`                  | one mesh for all windows of a front, with a soft shine of the sky                                                          |
-| Pier sheds              | `src/pier.ts`, `viewer/pierFront.ts` | two storeys of sheet metal, a row of cargo doors, few windows, some low gables. Numbers are invented and rise to the north |
+| Part                     | Where                                | Rule                                                                                                                                                                                                                                                                     |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Which walls get a front  | `src/dressMass.ts`                   | only those with a street before them; the others stay bare brick                                                                                                                                                                                                         |
+| House                    | `src/dressMass.ts`                   | a photographed house of the block, with the window heads or the cornice of another                                                                                                                                                                                       |
+| Shops                    | `src/kitLayout.ts`                   | one for each 9 m. Bay width, door place, sign band, foot and stairs door vary within the limits that measured shops show                                                                                                                                                 |
+| Signs                    | `src/shopNames.ts`                   | they say only what is sold. The trades follow the real signs of the block, so Radio Row gets radio shops                                                                                                                                                                 |
+| Goods                    | `viewer/shopfront.ts`                | the trade is read off the sign, real or invented, and picks the pictures                                                                                                                                                                                                 |
+| Awnings, shutters        | `viewer/shopfront.ts`                | January: about half have an awning, nearly all rolled up; one shop in eleven is shut                                                                                                                                                                                     |
+| Wall                     | `viewer/drawnWall.ts`                | cut into patches, so that soot can lie under sills and cornice, and damp vary                                                                                                                                                                                            |
+| Glass                    | `viewer/glazing.ts`                  | one mesh for all windows of a front, with a soft shine of the sky                                                                                                                                                                                                        |
+| Pier sheds               | `src/pier.ts`, `viewer/pierFront.ts` | built whole, sides and roof too: doors of two panelled leaves set back between pilasters, some run open; a deep cornice, canopies, an arched or gabled head house for each pier. 30 m sheds with 10 m slips of water between. Numbers are invented and rise to the north |
+| River                    | `viewer/river.ts`                    | water past the bulkhead, ships or masts in most slips, a timber edge and bollards. A walker cannot go past the edge (`viewer/places.ts`)                                                                                                                                 |
+| Roofs across the streets | `viewer/roofs.ts`                    | chimneys, stair heads, water tanks on the taller ones                                                                                                                                                                                                                    |
+| Shop variety             | `viewer/shopfront.ts`                | wide or narrow panes, some blinds part drawn, doorway sides in the shop's paint                                                                                                                                                                                          |
+| Garage signs             | `src/dressMass.ts`                   | a garage gets GARAGE, TRUCKING and the like, never a shop's trade                                                                                                                                                                                                        |
 
 Every choice comes from the front's id through `seeded`, so a front never changes from one build to the next.
 
@@ -92,4 +96,5 @@ None at run time. An agent on Opus 5.6 chose the windows.
 - Reflections and lamps in them belong to the day of their own photo.
 - Colours of goods, awnings and boards are invented.
 - Awnings are placed by chance, not from the block's photos (`reading.photo.awnings` is there to be used).
-- The sheds stand in one unbroken line, without the slips between the piers.
+- Sheds, ships and river are all invented; no photo or map in the store shows them. The sheds share one plan and differ in paint, height and head.
+- Shop goods are still soft close by.

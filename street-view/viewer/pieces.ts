@@ -200,6 +200,24 @@ const sizeOf = (geometry: BufferGeometry): Size => {
   return across! < SMALL ? 'small' : 'broad';
 };
 
+/** Narrower than this from front to back, a ledge. */
+const LEDGE = 0.35;
+
+/**
+ * The top of a narrow ledge, seen from across a street, is less than a pixel
+ * high and mirrors the bright sky at that shallow angle: it showed as a row of
+ * white dashes. It is lit as if it faced mostly forwards.
+ */
+const turnLedges = (geometry: BufferGeometry) => {
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox!;
+  const normal = geometry.getAttribute('normal');
+  if (!normal || max.z - min.z >= LEDGE) return;
+  for (let index = 0; index < normal.count; index += 1) {
+    if (normal.getY(index) > 0.5) normal.setXYZ(index, 0, 0.2, 0.98);
+  }
+};
+
 /**
  * Collects the parts of something and joins those of one material, so that a
  * whole front costs only a few draws.
@@ -225,6 +243,7 @@ export class Pieces {
       for (let index = 0; index < count; index += 1) {
         colors.set([r, g, b], index * 3);
       }
+      turnLedges(flat);
       flat.setAttribute('color', new Float32BufferAttribute(colors, 3));
       flat.deleteAttribute('uv');
       const key = `${material}-${size}`;

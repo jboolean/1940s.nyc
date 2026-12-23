@@ -6,11 +6,11 @@ No model reads anything for this job. The check is code. The work was done by Cl
 
 ## Inputs
 
-| Input | From |
-| --- | --- |
-| `data/block-N/scene.json` | step 9 |
+| Input                                     | From                              |
+| ----------------------------------------- | --------------------------------- |
+| `data/block-N/scene.json`                 | step 9                            |
 | Fixed views, both ways along every street | `src/views.ts`, `data/views.json` |
-| Surfaces and sky, made small | `node src/10-make-surfaces.ts` |
+| Surfaces and sky, made small              | `node src/10-make-surfaces.ts`    |
 
 ## Output
 
@@ -28,12 +28,12 @@ Run in `street-view/`, with `STREET_VIEW_STORE` set.
 
 Each block's worst fixed view must stay under these. Both photo and drawn fronts are counted, each with its shadows drawn again, which is the dearest frame there is.
 
-| Count | Limit | Block 59 | Block 621 |
-| --- | --- | --- | --- |
-| Draw calls in a frame | 1,000 | 651 | 886 |
-| Triangles in a frame | 2,000,000 | 1,046,789 | 1,848,689 |
-| MB loaded (pictures, sky and scene data) | 25 | 12.3 | 16.6 |
-| Seconds to build the scene, not limited | | 4.6 | 5.6 |
+| Count                                    | Limit     | Block 59  | Block 621 |
+| ---------------------------------------- | --------- | --------- | --------- |
+| Draw calls in a frame                    | 1,000     | 676       | 844       |
+| Triangles in a frame                     | 2,000,000 | 1,129,672 | 1,921,824 |
+| MB loaded (pictures, sky and scene data) | 25        | 13.6      | 18.7      |
+| Seconds to build the scene, not limited  |           | 5.4       | 6.3       |
 
 Before this job a frame of block 59 took about 11,000 draw calls and 7 million triangles, and block 621 loaded 58 MB. The code and lettering add about 0.6 MB, which the check leaves out.
 
@@ -61,6 +61,7 @@ New static things need nothing special: add them to a `Part` in `viewer/main.ts`
 
 ## What was tried
 
+- White dashes along sills and shop bases looked like cracks. They were the tops of narrow ledges mirroring the sky at a shallow angle, under a pixel high. `turnLedges` in `viewer/pieces.ts` lights them as if they faced forwards. Shadow bias and ambient shade made no difference.
 - The shadow maps of three.js as they come. They follow the view, so they were drawn again in each of the three passes over the scene. That was a large part of the draw calls.
 - Passes of their own for glass and road wear, which the ambient shade adds by itself. They are off (`transparencyAware: false`), and the pictures look the same.
 - Joining alone. It cured the draw calls but left 5.3 million triangles in the worst view; the hidden faces and the sunny side of the shadow shapes had to go.

@@ -37,7 +37,7 @@ export const WEATHER = {
    */
   bounce: { sky: 0xdfe6ea, ground: 0xb0a596, strength: 1.7 },
   backgroundStrength: 0.66,
-  haze: { color: 0xc3ccd3, near: 45, far: 520 },
+  haze: { color: 0xc3ccd3, near: 40, far: 400 },
 };
 const SHADOW = { mapSize: 4096, bias: -0.0004, normalBias: 0.04 };
 

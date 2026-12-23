@@ -15,6 +15,7 @@ import {
   findSlits,
   FRONT_DEPTH,
   overlapArea,
+  roadAt,
   streetAxes,
   streetReach,
 } from './streetPlan.ts';
@@ -121,17 +122,7 @@ const checkItems = ({ items, streets, buildings, masses }: Scene) => {
     if (IN_ROAD.includes(type)) return [];
     const name = `${type} at ${spot(at)}`;
     if (rings.some((ring) => inside(at, ring))) return [`${name} is in a wall`];
-    const road = streets.find((street) => {
-      const { along, length } = streetAxes(street);
-      const from: PlanPoint = [at[0] - street.left[0], at[1] - street.left[1]];
-      const [across, out] = [dot(from, along), dot(from, street.normal)];
-      return (
-        across > 0 &&
-        across < length &&
-        out > street.sidewalk + 0.1 &&
-        out < street.width - street.sidewalk - 0.1
-      );
-    });
+    const road = roadAt(at, streets);
     return road ? [`${name} is in the road of ${road.name}`] : [];
   });
 };

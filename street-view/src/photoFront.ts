@@ -19,6 +19,7 @@ import { settledPose, type MeasuredFront } from './measuredFront.ts';
 import { mendFromSelf, mendOpenings } from './mendFront.ts';
 import { cv } from './openCv.ts';
 import type { FrontColors } from './palette.ts';
+import { findRoofLine, raiseRoof, skyBeyond } from './roofLine.ts';
 import type { Reading } from './schema.ts';
 import type { Quad } from './frontPose.ts';
 import { isCutOff, type MeasuredSecondFace } from './secondFace.ts';
@@ -46,6 +47,12 @@ const MAX_BEND = 1.8;
 const RANGE = { black: 18, white: 226 };
 /** Sky above a front that is not level: this bright, at most this far down. */
 const SKY = { brightness: 190, depthMeters: 2 };
+/** Takes this much of the front above its top windows for its roof. */
+const ROOF = { clearOfWindow: 0.1, unmeasured: 1.8 };
+/** How much of the way deep shade is lifted to the wall's brightness. */
+const SHADE = { share: 0.55, max: 1.9 };
+/** Brings out what the photo has of letters and goods in a shop window. */
+const SHARPEN = { reach: 1.4, strength: 0.7 };
 /** How far around a drawn part the photo sets its brightness. */
 const TONE_REACH_METERS = 1.2;
 const TONE_SCALE = 8;
@@ -73,6 +80,57 @@ export const pixelsPerMeter = async (
     );
   };
   return Math.min(at(0), at(Math.max(0, width - 1)));
+};
+
+/**
+ * The same for a face known only by its four corners. A side edge that looks
+ * half as long stands twice as far away.
+ */
+const pixelsPerMeterInQuad = (
+  photo: GreyImage,
+  [topLeft, topRight, bottomRight, bottomLeft]: Quad,
+  width: number
+) => {
+  const scale = photo.width / GRID_WIDTH;
+  const length = (a: number[], b: number[]) =>
+    Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
+  const far = [
+    1 / Math.max(1, length(topLeft, bottomLeft)),
+    1 / Math.max(1, length(topRight, bottomRight)),
+  ] as const;
+  const ends = [
+    [topLeft, bottomLeft],
+    [topRight, bottomRight],
+  ].map(([top, bottom]) =>
+    [0, 1].map((axis) => (top![axis]! + bottom![axis]!) / 2)
+  );
+  const at = (share: number) => {
+    const [a, b] = [(1 - share) * far[0], share * far[1]];
+    return [0, 1].map(
+      (axis) => (a * ends[0]![axis]! + b * ends[1]![axis]!) / (a + b)
+    );
+  };
+  const step = Math.min(1, 1 / width);
+  return Math.min(length(at(0), at(step)), length(at(1 - step), at(1))) * scale;
+};
+
+/**
+ * Where the photo shows a whole street front, its four marked corners are
+ * surer than a camera worked out from the other front.
+ */
+const markedCorners = (face: MeasuredSecondFace) =>
+  face.street && !isCutOff(face) ? face.corners : null;
+
+/** How many pixels a second face has for a metre, where it has the fewest. */
+export const facePixelsPerMeter = async (
+  identifier: string,
+  face: MeasuredSecondFace,
+  width: number
+) => {
+  const marked = markedCorners(face);
+  return marked
+    ? pixelsPerMeterInQuad(await readGreyPhoto(identifier), marked, width)
+    : pixelsPerMeter(identifier, face.pose, width);
 };
 
 type Layer = { grey: Uint8Array; usable: Uint8Array };
@@ -143,7 +201,7 @@ const withoutEdge = ({ width, height }: GreyImage): GreyImage => {
 
 /** The front as its photo shows it, without what stands before it. */
 const readLayer = async (
-  { identifier, pose, wall, layout }: MeasuredFront,
+  { identifier, pose, wall, layout, roof }: MeasuredFront,
   width: number,
   height: number
 ): Promise<Layer> => {
@@ -156,6 +214,10 @@ const readLayer = async (
     width,
     height
   );
+  if (roof) {
+    raiseRoof({ data: grey, width, height }, roof);
+    raiseRoof({ data: usable, width, height }, roof);
+  }
   for (const { box } of layout.obstacles) {
     const [a, b, c, d] = box;
     const margin = OBSTACLE_MARGIN_METERS;
@@ -169,6 +231,54 @@ const readLayer = async (
   }
   return { grey, usable };
 };
+
+/**
+ * Moves the front's top down to the roof line that its photo shows, where
+ * sky, a sign frame or a stair on the roof stands above it.
+ */
+export const withRoofLine = async (
+  measured: MeasuredFront,
+  /** How far down the roof line lies, if it was corrected by hand. */
+  known?: number
+): Promise<MeasuredFront> => {
+  const { identifier, pose, wall, layout, width, height } = measured;
+  const top = Math.min(
+    ...layout.rows.map(([from]) => from),
+    ...layout.groundFloor.map(({ box }) => box[1]),
+    height / 2
+  );
+  const until = top - ROOF.clearOfWindow;
+  const roof = known
+    ? { left: known, right: known, until }
+    : findRoofLine(
+        flattenFront(
+          await readGreyPhoto(identifier),
+          pose,
+          wall,
+          Math.round(width * PIXELS_PER_METER),
+          Math.round(height * PIXELS_PER_METER)
+        ),
+        until
+      );
+  if (!roof) return measured;
+  const drop = (roof.left + roof.right) / 2;
+  const raised = (y: number) =>
+    y < roof.until
+      ? Math.max(0, ((y - drop) * roof.until) / (roof.until - drop))
+      : y;
+  const { cornice } = layout;
+  const lowest = cornice ? raised(cornice[1]) : 0;
+  return {
+    ...measured,
+    roof,
+    layout: {
+      ...layout,
+      // A cornice that was only marked around the sky is none.
+      cornice: cornice && lowest > MIN_CORNICE_METERS ? [0, lowest] : null,
+    },
+  };
+};
+const MIN_CORNICE_METERS = 0.25;
 
 /** What stands before a wall and is built in 3D instead. */
 export type Projections = {
@@ -297,7 +407,7 @@ const toneCurve = (
 };
 
 /** How much darker or lighter a building's second wall may be. */
-const BESIDE = { min: 0.65, max: 1.25 };
+const BESIDE = { min: 0.85, max: 1.2 };
 
 const SAMPLE_STEP = 37;
 
@@ -352,6 +462,57 @@ const dimShopWindows = (
   }
 };
 
+/**
+ * Lifts what lies in deep shade in the photo, as shops under an awning do.
+ * Someone who stands before them sees into the shade; a print does not.
+ */
+const liftShade = (
+  grey: Uint8Array,
+  covered: Uint8Array,
+  /** The brightness of the front's wall. */
+  wall: number,
+  width: number,
+  height: number
+) => {
+  const shown = Float32Array.from(grey, (value, index) =>
+    covered[index] === 1 ? value : wall
+  );
+  blurred(shown, width, height).forEach((near, index) => {
+    const lift = Math.min(
+      SHADE.max,
+      Math.max(1, (wall / Math.max(1, near)) ** SHADE.share)
+    );
+    // The brightest parts, such as lettering, stay as they are.
+    const value = grey[index]!;
+    grey[index] = value + value * (lift - 1) * (1 - value / 255);
+  });
+};
+
+/** Sharpens the shop, the doors and the signs, but not the grain of walls. */
+const sharpenShop = async (
+  grey: Uint8Array,
+  { groundFloor, signs }: FrontLayout,
+  width: number,
+  height: number
+) => {
+  const soft = await sharp(grey, { raw: { width, height, channels: 1 } })
+    .blur(SHARPEN.reach)
+    .greyscale()
+    .raw()
+    .toBuffer();
+  const boxes = [...groundFloor, ...signs].map(({ box }) => box);
+  const wanted = new Uint8Array(width * height);
+  boxes.forEach((box) => fillBox(wanted, width, height, box, 1));
+  wanted.forEach((value, index) => {
+    if (value === 0) return;
+    const from = grey[index]!;
+    grey[index] = Math.max(
+      0,
+      Math.min(255, from + (from - soft[index]!) * SHARPEN.strength)
+    );
+  });
+};
+
 export type PhotoFront = {
   grey: Uint8Array;
   regions: Uint8Array;
@@ -402,8 +563,10 @@ export const photoFront = async (
     wallGrey(building)
   );
   const grey = own.grey.map((value) => curve[value]!);
-  dimShopWindows(grey, measured.layout, width, height);
+  await sharpenShop(grey, measured.layout, width, height);
   const covered = own.usable.map((value) => (value === 255 ? 1 : 0));
+  dimShopWindows(grey, measured.layout, width, height);
+  liftShade(grey, covered, curve[wallMedian]!, width, height);
   const ownPixels = covered.reduce((sum, value) => sum + value, 0);
 
   const cleared = clearIron(
@@ -427,6 +590,28 @@ export const photoFront = async (
   };
 };
 
+/** Cuts a share off one end and stretches the rest over the whole width. */
+const withoutEnd = async (
+  { data, width, height }: GreyImage,
+  share: number,
+  end: 'left' | 'right'
+): Promise<GreyImage> => {
+  const cut = Math.round(width * share);
+  if (cut === 0) return { data, width, height };
+  const kept = await sharp(data, { raw: { width, height, channels: 1 } })
+    .extract({
+      left: end === 'left' ? cut : 0,
+      top: 0,
+      width: width - cut,
+      height,
+    })
+    .resize({ width, height, fit: 'fill' })
+    .greyscale()
+    .raw()
+    .toBuffer();
+  return { data: new Uint8Array(kept), width, height };
+};
+
 /** The same for a face beside the front, seen in the front's own photo. */
 export const photoFace = async (
   identifier: string,
@@ -442,16 +627,24 @@ export const photoFace = async (
   const { width, height } = drawn;
   const photo = await readGreyPhoto(identifier);
   const box: Box = [0, 0, width / PIXELS_PER_METER, height / PIXELS_PER_METER];
-  // Where the photo shows a whole street front, its four marked corners are
-  // surer than a camera worked out from the other front.
-  const marked = quad ?? (face.street && !isCutOff(face) ? face.corners : null);
-  const flatten = (image: GreyImage) =>
+  const marked = quad ?? markedCorners(face);
+  const flattenWhole = (image: GreyImage) =>
     marked
-      ? warp(image, marked, width, height).data
-      : flattenFront(image, face.pose, box, width, height).data;
+      ? warp(image, marked, width, height)
+      : flattenFront(image, face.pose, box, width, height);
+  // The street's far corner is often marked on the next house.
+  const whole = flattenWhole(photo);
+  const beyond = face.street && !quad ? skyBeyond(whole, face.end) : 0;
+  const cropped = await withoutEnd(whole, beyond, face.end);
+  const roof = quad ? null : findRoofLine(cropped, ROOF.unmeasured);
+  const flatten = async (image: GreyImage) => {
+    const flat = await withoutEnd(flattenWhole(image), beyond, face.end);
+    if (roof) raiseRoof(flat, roof);
+    return flat.data;
+  };
   const own: Layer = {
-    grey: flatten(photo),
-    usable: flatten(await faceMask(photo, face)).map((value) =>
+    grey: await flatten(photo),
+    usable: (await flatten(await faceMask(photo, face))).map((value) =>
       value === 255 ? 255 : 0
     ),
   };

@@ -62,6 +62,7 @@ About 4,500 to mark a front and 3,600 to lay it out: 8,100 per front with Sonnet
 
 ## Known mistakes
 
+- The reader may take the next house for the one that is meant, and the layout then looks good but squeezed (block 622, lot 61: a 50-foot front on 19 feet). Compare the width on the map with the number of windows, and correct it in `corrections.json` under `houses`. Move the old `-checked` answers of steps 6 and 8 away first, or they are used again.
 - The front is taken to be the one on the lot's address. A corner photo may show the other street. Put that in `corrections.json`.
 - A photo taken along the street gives a soft picture, because few of its pixels fall on the front. Step 9 then draws the front (block 621, lots 16, 29 and 30).
 - Signs and fire escapes that stick out are flat on the wall, and lean as they did from the camera.

@@ -100,8 +100,16 @@ const inventReading = (
     seeded(key, detail) < share ? theirs : own;
   const heads = pick(examples, key, 'head').windowHead;
   const cornices = pick(examples, key, 'cornice from').cornice;
+  // A far row that closes a view is told apart by its tones alone.
+  const tone = key.includes('-cap-') && {
+    wallLightness: {
+      value: pick(['dark', 'mid', 'light'] as const, key, 'tone'),
+      confidence: 'low' as const,
+    },
+  };
   return {
     ...example,
+    ...tone,
     floors: {
       value: Math.max(1, Math.round((height - 1) / STOREY_METERS)),
       confidence: 'low',
@@ -125,7 +133,21 @@ export const dressMass = (
   lookOf: (reading: Building, colors: FrontColors) => Look
 ): SceneMass => {
   const roads = streets.map((street) => corridorOf(street, streets));
-  const faces = openFaces(ring, others, roads);
+  const open = openFaces(ring, others, roads);
+  // A shed's sides are over the water and need no front of their own.
+  const faces = isPier
+    ? open.filter(({ left, right, normal }) =>
+        roads.some((road) =>
+          inside(
+            [
+              (left[0] + right[0]) / 2 + normal[0] * STREET_REACH_METERS,
+              (left[1] + right[1]) / 2 + normal[1] * STREET_REACH_METERS,
+            ],
+            road
+          )
+        )
+      )
+    : open;
   const isShed = height < 2 * STOREY_METERS && ring.length === 5;
   const reading: Building = isPier
     ? pierReading(examples[0]!, key)
@@ -136,6 +158,14 @@ export const dressMass = (
   const realSigns = examples.flatMap(({ signs }) =>
     signs.map(({ text }) => text)
   );
+  /** A way in for carts and trucks takes no barber's or laundry's sign. */
+  const isGarage = reading.groundFloor.value === 'garage';
+  const garageSign = () =>
+    pick(
+      ['GARAGE', 'AUTO REPAIRS', 'TRUCKING', 'STORAGE', '', ''],
+      key,
+      'sign'
+    );
   const layoutFor = ({ width, left, right }: Face, id: string): FrontLayout => {
     if (isPier) {
       return pierLayout(width, height, id, (left[1] + right[1]) / 2);
@@ -145,7 +175,9 @@ export const dressMass = (
       {
         ...reading,
         signs: Array.from({ length: shops }, (_, shop) => ({
-          text: inventSign(`${key}-${shop}`, realSigns),
+          text: isGarage
+            ? garageSign()
+            : inventSign(`${key}-${shop}`, realSigns),
           place: 'over-storefront' as const,
         })),
       },

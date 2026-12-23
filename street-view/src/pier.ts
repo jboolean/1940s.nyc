@@ -5,17 +5,21 @@ import { seeded } from './seed.ts';
 type Building = Reading['building'];
 
 /** Cargo doors stand in a close row, wide and high enough for a truck. */
-const DOOR = { step: 5.6, width: 4.3, height: 4.8 };
-const WINDOW = { width: 1.5, height: 1.3, top: 2.6 };
-/** Most of the upper floor is plain panels. */
-const WINDOW_SHARE = 0.4;
-const SIGN = { width: 9, height: 1.5, top: 1 };
-const CORNICE_METERS = 0.8;
+const DOOR = { step: 4.8, width: 3.4, height: 4.6 };
+const WINDOW = { width: 1.9, height: 1.5, top: 3 };
+/** The middle of each front rises into a head house with a wide way in. */
+export const HEAD_HOUSE = 12;
+const GATE = { width: 6, height: 5.4 };
+const SIGN = { width: 7, height: 1.2 };
+const SHED_HEAD_METERS = 0.5;
 
-/** Hudson piers were numbered from south to north, about one to a shed. */
-const PIERS = { first: 14, meters: 28 };
+/**
+ * Hudson piers were numbered from south to north, about one to a shed. The
+ * numbers here are invented.
+ */
+const PIERS = { first: 14, meters: 40 };
 
-/** A long two-storey shed on the bulkhead: cargo doors below, panels above. */
+/** A two-storey shed on the bulkhead, its doors below and windows above. */
 export const pierLayout = (
   width: number,
   height: number,
@@ -23,60 +27,60 @@ export const pierLayout = (
   /** How far south of the block's middle it stands, in metres. */
   south: number
 ): FrontLayout => {
-  const count = Math.max(1, Math.floor(width / DOOR.step));
-  const step = width / count;
-  const middles = Array.from(
-    { length: count },
-    (_, index) => (index + 0.5) * step
+  const head = Math.min(HEAD_HOUSE, width - 4);
+  const wing = (width - head) / 2;
+  const count = Math.max(1, Math.floor(wing / DOOR.step));
+  const step = wing / count;
+  const middles = [0, width - wing].flatMap((from) =>
+    Array.from({ length: count }, (_, index) => from + (index + 0.5) * step)
   );
-  const isLong = width > SIGN.width * 2;
   const number = Math.max(1, PIERS.first - Math.round(south / PIERS.meters));
-  const hasWindow = (index: number) =>
-    seeded(key, 'window', index) < WINDOW_SHARE &&
-    Math.abs(middles[index]! - width / 2) > (isLong ? SIGN.width / 2 + 1 : 0);
+  const door = Math.min(DOOR.width, step - 0.9);
+  const at = (
+    middle: number,
+    wide: number,
+    top: number,
+    tall: number
+  ): [number, number, number, number] => [
+    middle - wide / 2,
+    top,
+    middle + wide / 2,
+    top + tall,
+  ];
+  const signTop = height - GATE.height - 3.9;
   return {
     wall: [0, 0, width, height],
     columns: [],
     rows: [],
-    cornice: [0, CORNICE_METERS],
-    groundFloor: middles.flatMap((middle, index) => [
+    cornice: [0, SHED_HEAD_METERS],
+    groundFloor: [
+      ...middles.flatMap((middle) => [
+        {
+          kind: 'garage-door' as const,
+          box: at(middle, door, height - DOOR.height, DOOR.height),
+        },
+        {
+          kind: 'window' as const,
+          box: at(
+            middle,
+            Math.min(WINDOW.width, door * 0.7),
+            WINDOW.top + seeded(key, 'window') * 0.4,
+            WINDOW.height
+          ),
+        },
+      ]),
       {
         kind: 'garage-door' as const,
-        box: [
-          middle - DOOR.width / 2,
-          height - DOOR.height,
-          middle + DOOR.width / 2,
-          height,
-        ] as [number, number, number, number],
+        box: at(width / 2, GATE.width, height - GATE.height, GATE.height),
       },
-      ...(hasWindow(index)
-        ? [
-            {
-              kind: 'window' as const,
-              box: [
-                middle - WINDOW.width / 2,
-                WINDOW.top,
-                middle + WINDOW.width / 2,
-                WINDOW.top + WINDOW.height,
-              ] as [number, number, number, number],
-            },
-          ]
-        : []),
-    ]),
-    signs: isLong
-      ? [
-          {
-            text: `PIER ${number}`,
-            box: [
-              (width - SIGN.width) / 2,
-              SIGN.top,
-              (width + SIGN.width) / 2,
-              SIGN.top + SIGN.height,
-            ],
-            hanging: false,
-          },
-        ]
-      : [],
+    ],
+    signs: [
+      {
+        text: `PIER ${number}`,
+        box: at(width / 2, SIGN.width, signTop, SIGN.height),
+        hanging: false,
+      },
+    ],
     fireEscape: null,
     stoop: null,
     obstacles: [],

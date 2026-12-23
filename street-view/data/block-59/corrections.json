@@ -24,6 +24,13 @@
       "why": "Both photos show one garage with one level parapet across the two lots. Lot 7 was measured from straight ahead; the photo of lot 5 gave a wrong foot."
     }
   ],
+  "roofLines": [
+    {
+      "lot": 9,
+      "drop": 1,
+      "why": "The front was marked up to a shed and a stair that stand on the roof; the wall ends a metre lower"
+    }
+  ],
   "houses": [
     {
       "lot": 3,

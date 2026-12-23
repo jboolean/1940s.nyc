@@ -31,7 +31,8 @@ const UNEVEN_LOTS = 0.16;
 const ROW_DEPTH_METERS = 14;
 const ROW_FLOORS = { min: 3, max: 5 };
 const STOREY_METERS = 3.4;
-const PIER_SHED = { width: 28, height: 11 };
+/** One pier to each stretch of bulkhead, with a slip of water between sheds. */
+const PIER_SHED = { width: 40, gap: 10, height: 11 };
 /** Rows run on past the corner, to close the view down the cross streets. */
 const OVERRUN_METERS = 45;
 
@@ -71,17 +72,18 @@ export const inventRow = (
         start +
         step * (isEven || kind === 'pier' ? wall : wallAt(name, wall, count))
     ) as [number, number];
+    const slip = kind === 'pier' ? PIER_SHED.gap / 2 : 0;
     const near = width;
     const far = width + ROW_DEPTH_METERS;
     const floors =
       ROW_FLOORS.min +
       Math.floor(seeded(name, index) * (ROW_FLOORS.max - ROW_FLOORS.min + 1));
     const ring = [
-      at(from, near),
-      at(to, near),
-      at(to, far),
-      at(from, far),
-      at(from, near),
+      at(from + slip, near),
+      at(to - slip, near),
+      at(to - slip, far),
+      at(from + slip, far),
+      at(from + slip, near),
     ];
     return {
       ring,
@@ -93,7 +95,15 @@ export const inventRow = (
 };
 
 /** What closes the view at the far end of a street. */
-const CAP = { depth: 16, heights: [17, 26] };
+const CAP = {
+  depth: 16,
+  /** Tenements to lofts and a tower now and then, no two widths alike. */
+  widths: [7, 24],
+  heights: [12, 27],
+  tower: { share: 0.14, height: 40 },
+  /** Some stand a little back, so that the row is not one wall. */
+  setback: 4,
+};
 /** How far an outline may run over a building line before it is in the way. */
 const SLACK_METERS = 1;
 const SLACK_AREA = 2;
@@ -173,9 +183,10 @@ export const continueStreet = (
         const floors =
           ROW_FLOORS.min +
           Math.floor(seeded(key) * (ROW_FLOORS.max - ROW_FLOORS.min + 1));
+        const slip = isPier ? PIER_SHED.gap / 2 : 0;
         return block(
           key,
-          span(from, to),
+          span(from + slip, to - slip),
           side === 0
             ? [-ROW_DEPTH_METERS, 0]
             : [width, width + ROW_DEPTH_METERS],
@@ -184,22 +195,31 @@ export const continueStreet = (
         );
       });
     });
-    const [low, high] = CAP.heights as [number, number];
-    const CAPS = 4;
     const reach = width + 2 * ROW_DEPTH_METERS;
-    const caps = Array.from({ length: CAPS }, (_, index) => {
-      const key = `${name}-${left[0].toFixed()}-${end}-cap-${index}`;
-      const from = -ROW_DEPTH_METERS + (reach * index) / CAPS;
-      return block(
-        key,
-        span(
-          crossing + BEYOND.reach + BEYOND.capGap,
-          crossing + BEYOND.reach + BEYOND.capGap + CAP.depth
-        ),
-        [from, from + reach / CAPS],
-        low + seeded(key) * (high - low)
+    const [narrow, wide] = CAP.widths as [number, number];
+    const [low, high] = CAP.heights as [number, number];
+    const caps: Mass[] = [];
+    let from = -ROW_DEPTH_METERS;
+    while (from < width + ROW_DEPTH_METERS) {
+      const key = `${name}-${left[0].toFixed()}-${end}-cap-${caps.length}`;
+      const rest = width + ROW_DEPTH_METERS - from;
+      let size = narrow + seeded(key, 'width') ** 1.5 * (wide - narrow);
+      // The last one takes what is left, rather than leave a sliver.
+      if (rest - size < narrow) size = Math.min(rest, reach);
+      const near =
+        crossing +
+        BEYOND.reach +
+        BEYOND.capGap +
+        seeded(key, 'back') * CAP.setback;
+      const height =
+        seeded(key, 'tower') < CAP.tower.share
+          ? CAP.tower.height
+          : low + seeded(key) * (high - low);
+      caps.push(
+        block(key, span(near, near + CAP.depth), [from, from + size], height)
       );
-    });
+      from += size;
+    }
     return [...rows, ...caps];
   });
   return clearOfRoads(rowsAndCaps, streets);

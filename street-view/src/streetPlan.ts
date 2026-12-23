@@ -199,3 +199,20 @@ export const findSlits = ({ buildings, masses }: Scene): Slit[] => {
     });
   });
 };
+
+/**
+ * The street in whose road a point lies, if any. A road runs on through its
+ * crossings, so a thing at a corner can stand in the road of the other street.
+ */
+export const roadAt = (at: PlanPoint, streets: SceneStreet[]) =>
+  streets.find((street) => {
+    const { along, length } = streetAxes(street);
+    const from: PlanPoint = [at[0] - street.left[0], at[1] - street.left[1]];
+    const [across, out] = [dot(from, along), dot(from, street.normal)];
+    return (
+      across > -streetReach(street, streets, 'left').meters &&
+      across < length + streetReach(street, streets, 'right').meters &&
+      out > street.sidewalk + 0.1 &&
+      out < street.width - street.sidewalk - 0.1
+    );
+  });

@@ -40,6 +40,8 @@ export type Corrections = {
   /** Lots under one roof that keep a front each; the first gives the height. */
   sameHeight?: { lots: number[]; why: string }[];
   openLots?: OpenLot[];
+  /** Fronts marked too high, with the metres from there down to the roof. */
+  roofLines?: { lot: number; drop: number; why: string }[];
 };
 
 export const readCorrections = (block: number) =>

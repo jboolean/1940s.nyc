@@ -1,7 +1,7 @@
 import { directionOf, dot, inside, type PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneBuilding } from '../src/scene.ts';
 import { FENCE, stoopOf } from '../src/stoop.ts';
-import { streetAxes } from '../src/streetPlan.ts';
+import { facesRiver, streetAxes } from '../src/streetPlan.ts';
 
 const SPACING = 10;
 /** Far enough back to see a whole front, as the photographers stood. */
@@ -160,7 +160,22 @@ export const makeGround = (scene: Scene) => {
     min: Math.min(...points.map((point) => point[axis]!)) - EDGE,
     max: Math.max(...points.map((point) => point[axis]!)) + EDGE,
   }));
+  /** Past the pier line is water, between the sheds too. */
+  const rivers = scene.streets.filter(facesRiver).map((street) => ({
+    street,
+    ...streetAxes(street),
+  }));
+  const isWet = ([x, z]: PlanPoint) =>
+    rivers.some(({ street, along, length }) => {
+      const [dx, dz] = [x - street.left[0], z - street.left[1]];
+      const across = dx * along[0] + dz * along[1];
+      const out = dx * street.normal[0] + dz * street.normal[1];
+      return (
+        across > -90 && across < length + 90 && out > street.width - BODY / 2
+      );
+    });
   return ([x, z]: PlanPoint) =>
+    !isWet([x, z]) &&
     x > bounds[0]!.min &&
     x < bounds[0]!.max &&
     z > bounds[1]!.min &&

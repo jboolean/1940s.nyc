@@ -71,7 +71,7 @@ const tonesBeside = async (
   return isCut ? null : { left: wallTone(left), right: wallTone(right) };
 };
 
-const isSameTone = async (house: HouseInRow, next: HouseInRow) => {
+export const isSameTone = async (house: HouseInRow, next: HouseInRow) => {
   const seen = await Promise.all([
     tonesBeside(
       house.measured,

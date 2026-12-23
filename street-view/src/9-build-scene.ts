@@ -38,11 +38,13 @@ import { agedColors, pickColors, type FrontColors } from './palette.ts';
 import { blockDir, frontImageFile, sceneFile } from './paths.ts';
 import {
   drawPhotoRegions,
+  facePixelsPerMeter,
   photoFace,
   photoFront,
   pixelsPerMeter,
   type PhotoFront,
   type Projections,
+  withRoofLine,
 } from './photoFront.ts';
 import { rowTones, type HouseInRow } from './rowTone.ts';
 import { clearCameras } from './photoCamera.ts';
@@ -64,6 +66,7 @@ import {
 } from './streetItems.ts';
 import { RAIL_METERS, stoopOf, type Stoop } from './stoop.ts';
 import { tint } from './tint.ts';
+import { dressLikeTwins } from './twinFront.ts';
 import {
   GRID_HEIGHT,
   GRID_WIDTH,
@@ -97,6 +100,11 @@ const MIN_PIXELS_PER_METER = 34;
 const MIN_PIXELS_WITH_FIRE_ESCAPE = 60;
 /** For a front taken from a neighbour's photo, which is never quite in line. */
 const MIN_PIXELS_BORROWED = 40;
+/**
+ * For a face that was not laid out. Fences, stoops and iron before it are
+ * never taken out, so a slanted view of them would stay as smears.
+ */
+const MIN_PIXELS_UNMEASURED = 50;
 /** A photo that shows less of a front than this is not worth its seams. */
 const MIN_SEEN = 0.55;
 /**
@@ -132,7 +140,7 @@ const saveFront = async (
   await sharp(tint(grey, regions), {
     raw: { width, height, channels: 3 },
   })
-    .jpeg({ quality: JPEG_QUALITY })
+    .jpeg({ quality: JPEG_QUALITY, mozjpeg: true })
     .toFile(file);
 };
 
@@ -556,6 +564,50 @@ const neighbourView = async (
   return best;
 };
 
+/** Where an outline comes this far out before its front's line, it has a bay. */
+const BAY = { min: 0.3, max: 1.5, step: 0.05 };
+
+/**
+ * A front is one flat plane between its two ends. Where the outline has a bay,
+ * the body would stand before it as a blank wall, so the front moves out just
+ * far enough to cover the bay.
+ */
+const beforeBays = (face: Face, rings: PlanPoint[][]): Face => {
+  const along = directionOf(face);
+  const [x, z]: PlanPoint = [-along[1], along[0]];
+  const out: PlanPoint = dot([x, z], face.normal) < 0 ? [-x, -z] : [x, z];
+  const points = rings.flat().flatMap((point) => {
+    const from: PlanPoint = [point[0] - face.left[0], point[1] - face.left[1]];
+    const [at, by] = [dot(from, along) / face.width, dot(from, out)];
+    return at > -0.02 && at < 1.02 && by > 0 && by < BAY.max
+      ? [{ at, by }]
+      : [];
+  });
+  const isInner = ({ at, by }: { at: number; by: number }) =>
+    by > BAY.min && at > 0.05 && at < 0.95;
+  if (!points.some(isInner)) return face;
+  let [left, right] = [Infinity, Infinity];
+  for (let a = 0; a <= BAY.max; a += BAY.step) {
+    const b = Math.max(
+      0,
+      ...points
+        .filter(({ at }) => at > 0.05)
+        .map(({ at, by }) => (by - a * (1 - at)) / at)
+    );
+    const covers = points.every(({ at, by }) => by <= a + (b - a) * at + 0.01);
+    if (covers && a + b < left + right) [left, right] = [a, b];
+  }
+  const moved = ([px, pz]: PlanPoint, by: number): PlanPoint => [
+    px + out[0] * by,
+    pz + out[1] * by,
+  ];
+  return {
+    ...face,
+    left: moved(face.left, left),
+    right: moved(face.right, right),
+  };
+};
+
 const drawBuilding = async (
   building: Building,
   neighbours: Building[],
@@ -572,7 +624,14 @@ const drawBuilding = async (
   const pixels =
     seen &&
     (await pixelsPerMeter(seen.identifier, settledPose(seen), seen.width));
-  const measured = seen && pixels! >= MIN_PIXELS_PER_METER ? seen : null;
+  const { openLots = [], roofLines = [] } = await readCorrections(block);
+  const measured =
+    seen && pixels! >= MIN_PIXELS_PER_METER
+      ? await withRoofLine(
+          seen,
+          roofLines.find((roof) => roof.lot === lot)?.drop
+        )
+      : null;
   // Iron that the record knows nothing of is a neighbour's, and only a strip.
   const hasIron = Boolean(
     measured?.layout.fireEscape && reading.fireEscape.value !== false
@@ -580,19 +639,23 @@ const drawBuilding = async (
   const isSmeared = hasIron && pixels! < MIN_PIXELS_WITH_FIRE_ESCAPE;
   const { faces, second } = facesOf(building, seen, neighbours);
   // A photo may look along one street and straight at the other.
-  const beside =
+  const besidePixels =
     seen?.second &&
     second &&
-    (await pixelsPerMeter(seen.identifier, seen.second.pose, second.width)) >=
-      MIN_PIXELS_PER_METER
-      ? { identifier: seen.identifier, face: seen.second }
+    (await facePixelsPerMeter(seen.identifier, seen.second, second.width));
+  const beside =
+    besidePixels && besidePixels >= MIN_PIXELS_UNMEASURED
+      ? { identifier: seen!.identifier, face: seen!.second! }
       : null;
+  if (besidePixels)
+    console.log(
+      `lot ${lot}: ${besidePixels.toFixed()} pixels for a metre of its second face`
+    );
   if (seen && !measured) {
     console.log(
       `lot ${lot}: drawn, its photo shows the front too sharply from the side`
     );
   }
-  const { openLots = [] } = await readCorrections(block);
   const height =
     (await sharedHeight(block, lot)) ??
     (measured ?? (beside && seen))?.height ??
@@ -727,11 +790,14 @@ const drawBuilding = async (
       );
       photo = null;
     }
+    const { left, right } = face.street
+      ? beforeBays(face, building.rings)
+      : face;
     fronts.push({
       id,
       street: face.street,
-      left: face.left,
-      right: face.right,
+      left,
+      right,
       normal: face.normal,
       layout: plain,
       photo: photo && {
@@ -770,6 +836,15 @@ const drawBuilding = async (
   return open ? drawOpenLot(building, open, drawn, block) : drawn;
 };
 
+/**
+ * What fills the holes in a photo has no bricks of its own: drawn ones look
+ * pasted on, and over a shop they are wrong. The viewer adds the grain.
+ */
+const plainWall = (reading: Reading['building']): Reading['building'] => ({
+  ...reading,
+  wallMaterial: { ...reading.wallMaterial, value: 'stucco' },
+});
+
 /** A face beside the front, from the front's own photo. */
 const drawFaceFromPhoto = async (
   identifier: string,
@@ -781,7 +856,7 @@ const drawFaceFromPhoto = async (
   quad?: Quad,
   otherWall?: number
 ) => {
-  const backing = await drawFront(layout, reading, colors, id, true);
+  const backing = await drawFront(layout, plainWall(reading), colors, id, true);
   const photo = await photoFace(
     identifier,
     face,
@@ -813,7 +888,7 @@ const drawFromPhoto = async (
   const signs = measured.layout.signs.map((sign) => ({ ...sign, text: '' }));
   const backing = await drawFront(
     { ...measured.layout, signs },
-    reading,
+    plainWall(reading),
     colors,
     id,
     true
@@ -939,9 +1014,22 @@ const housesIn = async (buildings: Building[], fromBlock: number) => {
 };
 const tones: Awaited<ReturnType<typeof rowTones>> = new Map();
 const findTones = async (buildings: Building[], fromBlock: number) => {
-  const found = await rowTones(await housesIn(buildings, fromBlock));
+  const houses = await housesIn(buildings, fromBlock);
+  const found = await rowTones(houses);
   for (const [key, tone] of found) tones.set(key, tone);
+  return houses;
 };
+/** A house without a good photo looks like its twin next door. */
+const dressRow = (houses: HouseInRow[], fromBlock: number) =>
+  dressLikeTwins(
+    houses.flatMap((house) => {
+      const built = scene.buildings.find(
+        ({ block: other, lots }) =>
+          other === fromBlock && lots[0] === house.building.lots[0]
+      );
+      return built ? [{ house, scene: built }] : [];
+    })
+  );
 
 const scene: Scene = {
   block,
@@ -985,20 +1073,22 @@ for (const { sides, buildings } of parts) {
       )
     );
   faced.push(...streets.filter((street) => !isInner(street)));
-  await findTones(buildings, block);
+  const houses = await findTones(buildings, block);
   for (const building of buildings) {
     scene.buildings.push(await buildOrKeep(building, buildings, block));
   }
+  await dressRow(houses, block);
 }
 const acrossBlocks = streetData.flatMap(({ acrossBlock }) => acrossBlock ?? []);
 for (const other of acrossBlocks) {
   const { parts: across } = await readBuildings(other, project);
   for (const { buildings } of across) {
-    await findTones(buildings, other);
+    const houses = await findTones(buildings, other);
     for (const building of buildings) {
       if (building.fronts.length === 0) continue;
       scene.buildings.push(await buildOrKeep(building, buildings, other));
     }
+    await dressRow(houses, other);
   }
 }
 

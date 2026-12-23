@@ -5,8 +5,11 @@ import { projectToPhoto, type FrontPose } from './camera.ts';
 import { cv } from './openCv.ts';
 import { photoFile } from './photoStore.ts';
 
-/** About what a tax photo resolves on a front across the street. */
-export const PIXELS_PER_METER = 80;
+/**
+ * About what a tax photo resolves on a front across the street. The near end
+ * of a front has more, the far end less.
+ */
+export const PIXELS_PER_METER = 100;
 
 export type GreyImage = { data: Uint8Array; width: number; height: number };
 
@@ -76,7 +79,8 @@ export const warp = (
       flat,
       homography,
       new cv.Size(width, height),
-      cv.INTER_AREA
+      // Keeps edges sharper than the linear one, where pixels are few.
+      cv.INTER_CUBIC
     );
     return { data: new Uint8Array(flat.data), width, height };
   } finally {

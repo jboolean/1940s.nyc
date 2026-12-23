@@ -6,11 +6,11 @@ No model reads anything for this job. It is code, plus the few facts in `data/bl
 
 ## Inputs
 
-| Input | From |
-| --- | --- |
-| Street sides of each part of the block | step 4 outlines, through `src/buildings.ts` |
+| Input                                                                                  | From                                                             |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Street sides of each part of the block                                                 | step 4 outlines, through `src/buildings.ts`                      |
 | Width between building lines, sidewalk, paving, what faces the block, elevated railway | the 1930 atlas, written by hand into `data/block-N/streets.json` |
-| Outlines and heights across the street | the city's footprints (`facing: footprints`) |
+| Outlines and heights across the street                                                 | the city's footprints (`facing: footprints`)                     |
 
 ## Outputs
 
@@ -30,16 +30,16 @@ Run in `street-view/`, with `STREET_VIEW_STORE` set.
 
 `node src/check-scene.ts [block ...]` needs no browser, takes a few seconds, and exits 1 on any of these:
 
-| It prints | What it usually means |
-| --- | --- |
-| `building … covers … of X Street` | the width of X in `streets.json` is more than the gap between the outlines. Lower it, and say so in `source` |
-| `mass at … covers … of X Street` | invented houses were not filtered; every list of masses must pass through `clearOfRoads` (`src/masses.ts`) |
-| `the place at … cannot be walked to` | something stands across a road |
-| `… is in a wall` / `in the road` | a street object was placed wrongly (`src/streetItems.ts`) |
-| `… has a photo but no front` | step 9 lost a front |
-| `the camera of … does not stand clear` / `cannot see its front` | a photo camera is in a wall, stoop or fence, or a building is in its way (`src/photoCamera.ts`) |
-| `front … stands free of its building` | a front is more than `FRONT_DEPTH` (1.4 m, `src/streetPlan.ts`) before its outline, so the body cannot close behind it; fix its place or the outline |
-| `a … m gap in the row on X Street` | sky shows between two houses: under 1 m on the block, under 8 m in the invented rows that close a view. Usual cause: two sets of invented masses overlap and one is dropped whole (`src/masses.ts`) |
+| It prints                                                       | What it usually means                                                                                                                                                                               |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `building … covers … of X Street`                               | the width of X in `streets.json` is more than the gap between the outlines. Lower it, and say so in `source`                                                                                        |
+| `mass at … covers … of X Street`                                | invented houses were not filtered; every list of masses must pass through `clearOfRoads` (`src/masses.ts`)                                                                                          |
+| `the place at … cannot be walked to`                            | something stands across a road                                                                                                                                                                      |
+| `… is in a wall` / `in the road`                                | a street object was placed wrongly (`src/streetItems.ts`)                                                                                                                                           |
+| `… has a photo but no front`                                    | step 9 lost a front                                                                                                                                                                                 |
+| `the camera of … does not stand clear` / `cannot see its front` | a photo camera is in a wall, stoop or fence, or a building is in its way (`src/photoCamera.ts`)                                                                                                     |
+| `front … stands free of its building`                           | a front is more than `FRONT_DEPTH` (1.4 m, `src/streetPlan.ts`) before its outline, so the body cannot close behind it; fix its place or the outline                                                |
+| `a … m gap in the row on X Street`                              | sky shows between two houses: under 1 m on the block, under 8 m in the invented rows that close a view. Usual cause: two sets of invented masses overlap and one is dropped whole (`src/masses.ts`) |
 
 A building may run 1 m over a building line, since neither the atlas nor the lines are more exact.
 
@@ -52,12 +52,13 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 ## How the ground is laid
 
 - A street side is drawn to where the next part of the block carries the same street on (`streetReach` in `src/streetPlan.ts`). Only an open end gets houses beyond the corner, for 105 m, and a row across the far end.
-- A street that runs down to the river stops short of the pier line, so that the sheds stand in an unbroken row. Beyond the corners of a riverside street, the far side has sheds too.
+- A street that runs down to the river stops short of the pier line. Beyond the corners of a riverside street, the far side has sheds too, each with a slip of water beside it.
 - Asphalt uses a plain concrete grain with the wear painted over it, without a shine of its own.
 - Nothing invented may stand in any street's corridor, including the stretches beyond the corners.
 - The elevated railway runs down the middle of its street. It has no columns where a street crosses.
 - Road wear is painted four ways for each width, so that stretches do not repeat side by side. From the winter tax photos (621 lots 16, 42, 67, 73; 59 lots 1 to 7): an oily strip down each lane with two wheel tracks beside it, ragged repairs, tar seams (asphalt only), square iron plates, grit, black gutters with a few brown leaves. No snow or slush: the scene is dry.
-- A road over 30 m wide has as many lanes as fit, several rows of manholes, and lamps every 26 m along both curbs.
+- A road over 30 m wide has as many lanes as fit and several rows of manholes; over 40 m, lamps every 18 m along both curbs.
+- The row that closes the far end of a street is cut into houses 7 to 24 m wide, 12 to 27 m high with a tower of 40 m now and then, some set back (`CAP` in `src/masses.ts`), so that it does not read as one block.
 - Bare side walls are always brick, whatever the front is made of. They are built in 1.6 m squares and shaded unevenly: broad damp and soot, runs from the roof, dirt at the foot. This breaks up the repeat of the brick.
 - One sun, low in the west-south-west, from a photographed sky. A warm bounce light stands in for what the street and the walls opposite throw back.
 
@@ -83,7 +84,7 @@ By eye, in the pictures: the camera is never between walls; each street ends in 
 - Street widths are one figure for a whole side.
 - The check tests places and outlines, not looks. It does not see stoops of the far side reaching into a sidewalk, or the railway's columns.
 - Pier numbers are invented; the 1930 atlas picture stops short of the piers. See [draw-fronts.md](draw-fronts.md).
-- West Street is 70 m of paving. It is broken only by lanes, repairs, covers and lamps. No rails, crates or barrels: none shows in the photos of 59 lots 1 to 7, which look east across its near 15 m, and no photo shows the middle or the pier side. Parked and moving trucks would fill it, and vehicles are not drawn yet.
+- West Street is 60 m from the block to the bulkhead line on the atlas. A road over 40 m wide gets a darker paved middle, flagged crossings at its ends and wet patches (`viewer/river.ts`), and lamps every 18 m. No rails, crates or barrels: none shows in the photos. Vehicles are not drawn yet.
 - The sun stands at 38 degrees, higher than in January, or the side streets would lie in shade all day.
 
 ## Tokens

@@ -8,6 +8,7 @@ import {
   Mesh,
   MeshStandardMaterial,
   PlaneGeometry,
+  Quaternion,
   Shape,
   SphereGeometry,
   SRGBColorSpace,
@@ -594,26 +595,54 @@ const addTree = (pieces: Pieces, seed: string) => {
   let count = 0;
   const random = () => seeded(`${seed}-${(count += 1)}`);
   const bark = '#4a423a';
+  /** A round limb that thins towards its end. */
+  const limb = (from: Vector3, to: Vector3, thick: number, end: number) => {
+    const sides = thick > 0.055 ? 6 : thick > 0.02 ? 4 : 3;
+    const shape = new CylinderGeometry(
+      end / 2,
+      thick / 2,
+      from.distanceTo(to),
+      sides,
+      1,
+      true
+    );
+    shape.userData.thickness = thick;
+    const way = to.clone().sub(from).normalize();
+    shape.applyQuaternion(
+      new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), way)
+    );
+    const middle = from.clone().add(to).multiplyScalar(0.5);
+    pieces.add('cloth', bark, shape.translate(middle.x, middle.y, middle.z));
+  };
+  const aside = (way: Vector3, lift: number) =>
+    way
+      .clone()
+      .add(
+        new Vector3(
+          random() - 0.5,
+          random() * lift,
+          random() - 0.5
+        ).multiplyScalar(1.5)
+      )
+      .normalize();
   const grow = (from: Vector3, way: Vector3, size: number, thick: number) => {
     const to = from.clone().addScaledVector(way, size);
-    pieces.add('cloth', bark, bar(from, to, thick));
-    if (thick < 0.012) return;
+    limb(from, to, thick, thick * 0.66);
+    if (thick < 0.014) {
+      // Twigs off the last shoots, finer than a finger.
+      for (const share of [0.6]) {
+        const at = from.clone().lerp(to, share);
+        const tip = at.clone().addScaledVector(aside(way, 0.6), size * 0.6);
+        limb(at, tip, 0.008, 0.003);
+      }
+      return;
+    }
     const forks = thick > 0.05 ? 3 : 2;
     for (let fork = 0; fork < forks; fork += 1) {
-      const turn = new Vector3(
-        random() - 0.5,
-        random() * 0.45,
-        random() - 0.5
-      ).multiplyScalar(1.5);
-      grow(
-        to,
-        way.clone().add(turn).normalize(),
-        size * (0.6 + random() * 0.25),
-        thick * 0.62
-      );
+      grow(to, aside(way, 0.45), size * (0.6 + random() * 0.25), thick * 0.64);
     }
   };
-  grow(new Vector3(0, 0, 0), new Vector3(0.02, 1, 0.01), 2.3, 0.1);
+  grow(new Vector3(0, 0, 0), new Vector3(0.02, 1, 0.01), 2.3, 0.13);
   for (let index = 0; index < 10; index += 1) {
     const angle = (index / 10) * Math.PI * 2;
     const [x, z] = [Math.cos(angle) * 0.3, Math.sin(angle) * 0.3];

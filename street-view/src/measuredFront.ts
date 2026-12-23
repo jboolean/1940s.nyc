@@ -5,6 +5,7 @@ import type { Building } from './buildings.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { FrontPose } from './camera.ts';
 import { blockDir } from './paths.ts';
+import type { RoofLine } from './roofLine.ts';
 import type { MeasuredSecondFace } from './secondFace.ts';
 
 /** A front measured in its own photo, by step 8. */
@@ -22,6 +23,8 @@ export type MeasuredFront = {
   layout: FrontLayout;
   /** A face beside the front that the same photo shows. */
   second: MeasuredSecondFace | null;
+  /** Found in step 9, where sky shows below the marked top. */
+  roof?: RoofLine | null;
 };
 
 /** The camera, in metres true to the front's size and from its foot. */

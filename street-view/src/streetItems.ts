@@ -11,7 +11,7 @@ import type { PlanPoint } from './planMath.ts';
 import { directionOf, dot } from './planMath.ts';
 import { seeded } from './seed.ts';
 import { FENCE, stoopOf } from './stoop.ts';
-import { streetAxes } from './streetPlan.ts';
+import { roadAt, streetAxes } from './streetPlan.ts';
 import type { SceneBuilding, SceneItem, SceneStreet } from './scene.ts';
 
 /** Things that stay where they are, so several photos can agree on one. */
@@ -168,7 +168,12 @@ const toCurb = (
       }));
     }
   );
-  return options.toSorted((a, b) => a.miss - b.miss)[0] ?? null;
+  // By a corner, a place beside one street can be in the road of the other.
+  return (
+    options
+      .filter((option) => offset > 0 || !roadAt(option.at, streets))
+      .toSorted((a, b) => a.miss - b.miss)[0] ?? null
+  );
 };
 
 /**
@@ -228,8 +233,14 @@ export const placeItems = (
 };
 
 /** A very wide street is lit more closely, along both curbs. */
-const WIDE = { width: 40, spacing: 26 };
-const LAMP = { spacing: 38, apart: 24, fromDoor: 1.6, nudge: 1.5 };
+const WIDE = { width: 40, spacing: 18 };
+const LAMP = {
+  spacing: 38,
+  apart: 24,
+  wideApart: 12,
+  fromDoor: 1.6,
+  nudge: 1.5,
+};
 /** Nothing on the sidewalk stands closer to a wall than this. */
 const CLEAR_OF_WALL = 0.3;
 /** How far a moved thing may go to get out of a wall. */
@@ -255,8 +266,15 @@ const isWithin = ([x, y]: PlanPoint, ring: PlanPoint[]) => {
   return inside;
 };
 
-/** Moves a thing that stands in a wall, or gives null if there is no room. */
-const outOfWalls = (at: PlanPoint, rings: PlanPoint[][]): PlanPoint | null => {
+/**
+ * Moves a thing that stands in a wall or a road, or gives null if there is no
+ * room.
+ */
+const outOfWalls = (
+  at: PlanPoint,
+  rings: PlanPoint[][],
+  streets: SceneStreet[]
+): PlanPoint | null => {
   const around: PlanPoint[] = [
     [1, 0],
     [-1, 0],
@@ -264,6 +282,7 @@ const outOfWalls = (at: PlanPoint, rings: PlanPoint[][]): PlanPoint | null => {
     [0, -1],
   ];
   const isClear = (spot: PlanPoint) =>
+    !roadAt(spot, streets) &&
     !rings.some((ring) =>
       [[0, 0] as PlanPoint, ...around].some(([x, y]) =>
         isWithin(
@@ -419,7 +438,8 @@ export const addLamps = (
         const isNear = all.some(
           (item) =>
             item.type === 'lamp' &&
-            Math.hypot(item.at[0] - spot[0], item.at[1] - spot[1]) < LAMP.apart
+            Math.hypot(item.at[0] - spot[0], item.at[1] - spot[1]) <
+              (width > WIDE.width ? LAMP.wideApart : LAMP.apart)
         );
         if (!isNear) {
           all.push({
@@ -440,7 +460,7 @@ export const addLamps = (
   return all.flatMap((item) => {
     // Covers and drains lie flat, so a wall does not crowd them.
     if (item.type === 'manhole' || item.type === 'grate') return [item];
-    const at = outOfWalls(item.at, rings);
+    const at = outOfWalls(item.at, rings, streets);
     return at ? [{ ...item, at }] : [];
   });
 };

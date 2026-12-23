@@ -19,6 +19,7 @@ import type { Scene, SceneStreet } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import {
   crossingWidth,
+  facesRiver,
   findSlits,
   streetAxes,
   streetReach,
@@ -34,6 +35,7 @@ import {
 } from './ground.ts';
 import { surface } from './materials.ts';
 import { buildItem, VEHICLES } from './props.ts';
+import { river, wideRoad } from './river.ts';
 
 /** Off until there are period models; the scene data keeps their places. */
 const SHOW_VEHICLES = false;
@@ -45,6 +47,8 @@ const OVERRUN = 60;
 /** The paving runs on a little past the houses that close a street. */
 const BEYOND_PAVING = 8;
 const SAMPLE = 6;
+/** Wider than this, a road needs more than lanes to look like a street. */
+const WIDE_STREET = 40;
 /** Fronts stand a little behind the street line; the paving runs up to them. */
 const TO_WALL = 1.3;
 /** The Ninth Avenue El: two tracks on columns that stand by the curbs. */
@@ -438,6 +442,8 @@ export const buildStreets = (scene: Scene) => {
       }
     }
     group.add(...manholes(street));
+    if (width > WIDE_STREET) group.add(wideRoad(street, -CURB));
+    if (facesRiver(street)) group.add(river(scene, street, -CURB));
     if (elevatedRailway) group.add(railway(street, streets));
   }
   for (const item of items) {

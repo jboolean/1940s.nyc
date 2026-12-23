@@ -4,20 +4,20 @@
       "street": "Perry Street",
       "kind": "street",
       "topLeft": [
-        583,
-        342
+        430,
+        252
       ],
       "topRight": [
-        772,
-        490
+        583,
+        361
       ],
       "bottomRight": [
-        778,
-        1088
+        583,
+        1104
       ],
       "bottomLeft": [
-        584,
-        1092
+        430,
+        1119
       ],
       "confidence": "medium"
     }
@@ -25,40 +25,27 @@
   "items": [
     {
       "type": "board",
-      "what": "black lot-number board 622-61M",
+      "what": "lot board 622-61M, stand, assistant",
       "box": [
-        365,
-        1115,
-        787,
-        1235
-      ],
-      "side": null,
-      "hides": true,
-      "confidence": "high"
-    },
-    {
-      "type": "person",
-      "what": "assistant's arm in dark coat holding board",
-      "box": [
-        575,
-        1235,
+        367,
+        1108,
         980,
-        1500
+        1490
       ],
-      "side": null,
+      "side": "road",
       "hides": false,
       "confidence": "high"
     },
     {
       "type": "car",
-      "what": "woody station wagon, spare wheel",
+      "what": "wood-sided station wagon, rear spare",
       "box": [
-        0,
-        1062,
-        380,
+        3,
+        1060,
+        382,
         1315
       ],
-      "side": "far",
+      "side": "road",
       "hides": false,
       "confidence": "high"
     },
@@ -67,48 +54,48 @@
       "what": "dark sedan, rear view",
       "box": [
         855,
-        1065,
+        1064,
         980,
-        1200
+        1225
       ],
-      "side": "far",
+      "side": "road",
       "hides": false,
-      "confidence": "medium"
+      "confidence": "high"
     },
     {
       "type": "lamp",
-      "what": "bishop's-crook lamp, globe, scrollwork",
+      "what": "bishop's-crook lamp, scrollwork, hanging globe",
       "box": [
-        880,
-        430,
+        878,
+        432,
         980,
-        640
+        1150
       ],
       "side": "near",
       "hides": false,
       "confidence": "medium"
     },
     {
-      "type": "car",
-      "what": "distant parked dark sedan",
+      "type": "railing",
+      "what": "ornate iron areaway railings, posts",
       "box": [
-        833,
-        1065,
-        900,
-        1135
+        340,
+        1080,
+        585,
+        1150
       ],
       "side": "far",
-      "hides": false,
-      "confidence": "low"
+      "hides": true,
+      "confidence": "high"
     },
     {
-      "type": "railing",
-      "what": "ornate iron stoop railings",
+      "type": "ash-can",
+      "what": "metal ash can",
       "box": [
-        365,
-        1075,
-        590,
-        1150
+        652,
+        1109,
+        675,
+        1143
       ],
       "side": "far",
       "hides": false,
@@ -116,12 +103,51 @@
     },
     {
       "type": "ash-can",
-      "what": "row of ash cans by railing",
+      "what": "cluster of dark ash cans",
       "box": [
-        650,
-        1095,
+        681,
+        1098,
         750,
-        1145
+        1133
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "railing",
+      "what": "low iron areaway fence",
+      "box": [
+        590,
+        1082,
+        680,
+        1138
+      ],
+      "side": "far",
+      "hides": false,
+      "confidence": "medium"
+    },
+    {
+      "type": "car",
+      "what": "dark sedan, parked far",
+      "box": [
+        833,
+        1068,
+        893,
+        1137
+      ],
+      "side": "road",
+      "hides": false,
+      "confidence": "high"
+    },
+    {
+      "type": "railing",
+      "what": "distant iron area railings",
+      "box": [
+        760,
+        1083,
+        838,
+        1115
       ],
       "side": "far",
       "hides": false,
@@ -129,28 +155,18 @@
     }
   ],
   "facade": {
-    "windowSurround": "Segmental and flat hoods on bracketed lintels, projecting sills, rounded bay windows",
+    "windowSurround": "projecting bracketed stone hoods, molded frames, projecting sills",
     "shades": "some",
-    "cornice": "Curved bracketed cornice following rounded bay, dentils",
-    "fireEscape": {
-      "bays": [
-        3
-      ],
-      "floors": [
-        2,
-        3,
-        4,
-        5
-      ]
-    },
+    "cornice": "projecting bracketed cornice with dentils, stepping around bay",
+    "fireEscape": null,
     "shopfront": [],
     "lettering": [],
     "awnings": false,
-    "wear": "general grime, weathered stone and brick",
+    "wear": "weathered, slightly sooty stone",
     "rooftop": null
   },
   "scene": {
-    "road": "asphalt over block",
+    "road": "asphalt",
     "sidewalk": "flagstones",
     "light": "overcast",
     "shadows": null

@@ -4,7 +4,7 @@ import type { Look } from '../src/scene.ts';
 import { tradeOf } from '../src/shopNames.ts';
 import type { Opening } from './facade.ts';
 import type { Glazing } from './glazing.ts';
-import { bar, box, run, type Pieces } from './pieces.ts';
+import { bar, box, boxSides, run, type Pieces } from './pieces.ts';
 
 const BACK = -0.12;
 const SHARE = {
@@ -18,7 +18,7 @@ const TRANSOM_METERS = 0.55;
 /** Goods in a taller pane than this would look like a giant's. */
 const MAX_PANE_METERS = 2.6;
 /** A pane of plate glass is seldom wider than this share of its height. */
-const PANE_SHAPE = 1.3;
+const PANE_SHAPE_USUAL = 1.3;
 const BAND_METERS = 0.72;
 const AWNING = {
   out: 1.35,
@@ -26,6 +26,13 @@ const AWNING = {
   stripe: 0.34,
   colors: ['#3e4a3c', '#4f4438', '#4e3630', '#645d4b', '#3a4045'],
   pale: '#8b836e',
+};
+/** How narrow a shop's panes are cut: wide plate, the usual, small old panes. */
+const PANE_SHAPES = [1.9, PANE_SHAPE_USUAL, 0.62];
+/** Some shopkeepers draw the blinds part of the way, each his own height. */
+const BLIND = {
+  share: 0.3,
+  colors: ['#8d8268', '#6f7464', '#9a9484', '#5f4a3c'],
 };
 const SHUTTER = { rib: 0.11, colors: ['#5a5d58', '#4c4a45', '#5f5344'] };
 
@@ -188,6 +195,9 @@ export const addShopfronts = (
     const shutter = pick(SHUTTER.colors, random());
     const hasTransom = random() < SHARE.transom;
     let turn = Math.floor(random() * 100);
+    const shape = pick(PANE_SHAPES, random());
+    const blind = random() < BLIND.share ? pick(BLIND.colors, random()) : '';
+    const drawn = 0.14 + random() * 0.3;
     const windows = shop.openings.filter(({ kind }) => kind === 'show-window');
 
     for (const window of windows) {
@@ -201,10 +211,7 @@ export const addShopfronts = (
         tall > MAX_PANE_METERS || (hasTransom && tall > 1.7)
           ? top - Math.max(TRANSOM_METERS, tall - MAX_PANE_METERS)
           : top;
-      const panes = Math.max(
-        1,
-        Math.round((b - a) / ((bar - bottom) * PANE_SHAPE))
-      );
+      const panes = Math.max(1, Math.round((b - a) / ((bar - bottom) * shape)));
       for (let pane = 0; pane < panes; pane += 1) {
         const at = (share: number) => a + ((b - a) * share) / panes;
         glazing.add(
@@ -223,6 +230,18 @@ export const addShopfronts = (
             )
           );
         }
+      }
+      if (blind) {
+        const low = bar - (bar - bottom) * drawn;
+        pieces.add(
+          'cloth',
+          blind,
+          box([a + 0.08, low, BACK + 0.012], [b - 0.08, bar, BACK + 0.022]),
+          box(
+            [a + 0.08, low - 0.03, BACK + 0.012],
+            [b - 0.08, low, BACK + 0.04]
+          )
+        );
       }
       if (bar < top) {
         const lights = Math.max(2, Math.round((b - a) / 0.55));
@@ -259,6 +278,17 @@ export const addShopfronts = (
         box([left, low - 0.05, 0], [right, low + 0.22, 0.07])
       );
       continue;
+    }
+    // The sides of a doorway are woodwork too, not the brick of the house.
+    for (const { left: a, right: b, bottom, top } of shop.openings.filter(
+      ({ kind }) => kind === 'door'
+    )) {
+      pieces.add(
+        'paint',
+        wood,
+        boxSides([a - 0.01, bottom, -0.35], [a + 0.012, top, 0.06], 'right'),
+        boxSides([b - 0.012, bottom, -0.35], [b + 0.01, top, 0.06], 'left')
+      );
     }
     // Woodwork covers the wall between one opening and the next.
     let from = left + 0.02;

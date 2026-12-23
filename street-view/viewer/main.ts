@@ -23,6 +23,7 @@ import { lightWorld } from './light.ts';
 import { makeMovement } from './movement.ts';
 import { showPanel } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
+import { roofThings } from './roofs.ts';
 import { loadLettering } from './signs.ts';
 import {
   buildingAt,
@@ -179,7 +180,10 @@ const showBlock = async (block: number) => {
     ),
     ...scene.masses,
   ];
-  const parts: Part[] = [{ object: buildStreets(scene) }];
+  const parts: Part[] = [
+    { object: buildStreets(scene) },
+    { object: roofThings(scene.masses) },
+  ];
   for (const building of scene.buildings) {
     const { rings, height, fronts, look } = building;
     for (const ring of rings) {
@@ -205,13 +209,10 @@ const showBlock = async (block: number) => {
     }
   }
   for (const { ring, height, look, fronts } of scene.masses) {
-    for (const object of buildBody(
-      ring,
-      height,
-      fronts,
-      look.colors.wall,
-      solids
-    )) {
+    // A pier shed builds its own sides and roof, out over the water.
+    for (const object of look.isPier
+      ? []
+      : buildBody(ring, height, fronts, look.colors.wall, solids)) {
       parts.push({ object });
     }
     for (const front of fronts) {

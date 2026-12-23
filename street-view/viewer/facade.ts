@@ -19,7 +19,7 @@ import { stoopOf } from '../src/stoop.ts';
 import { patchedWall, weatherWall } from './drawnWall.ts';
 import { Glazing } from './glazing.ts';
 import type { KitMaterial } from './materials.ts';
-import { addPierFront } from './pierFront.ts';
+import { pierFacade } from './pierFront.ts';
 import { bar, box, boxSides, Pieces, run } from './pieces.ts';
 import { addShopfronts } from './shopfront.ts';
 import { addSign } from './signs.ts';
@@ -247,7 +247,7 @@ export const slab = (shape: Shape, out: number) => {
     )
       .rotateX(Math.PI / 2)
       .rotateZ(Math.atan2(next.y - point.y, next.x - point.x))
-      .translate(point.x, point.y, out);
+      .translate(point.x, point.y, 0);
   });
   return joined([face, ...edges]);
 };
@@ -482,6 +482,7 @@ export const facade = (
   /** A side wall has no cornice, door or shopfront of its own. */
   isSideWall: boolean
 ) => {
+  if (look.isPier) return pierFacade(layout, look, seed);
   const [, , width, height] = layout.wall;
   const pieces = new Pieces();
   let turn = seed;
@@ -517,9 +518,7 @@ export const facade = (
     }
   }
 
-  if (look.isPier) {
-    addPierFront(pieces, layout, openings, look, random);
-  } else if (look.shopfront) {
+  if (look.shopfront) {
     addShopfronts(pieces, glazing, layout, openings, look, random);
   } else if (!isSideWall) {
     const sill = Math.min(...openings.map(({ bottom }) => bottom), 1);

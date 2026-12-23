@@ -1,22 +1,22 @@
 {
   "target": {
-    "leftPercent": 50,
-    "rightPercent": 77,
-    "why": "Rounded-bay five-storey front right of flat five-storey front",
-    "confidence": "medium"
+    "leftPercent": 40,
+    "rightPercent": 58,
+    "why": "Right half of stone pair: right door, bay, up to rounded front",
+    "confidence": "high"
   },
   "building": {
     "floors": {
       "value": 5,
-      "confidence": "medium"
+      "confidence": "high"
     },
     "raisedBasement": {
-      "value": false,
-      "confidence": "low"
+      "value": true,
+      "confidence": "high"
     },
     "bays": {
       "value": 3,
-      "confidence": "medium"
+      "confidence": "high"
     },
     "sideBays": {
       "value": null,
@@ -24,40 +24,40 @@
     },
     "windowType": {
       "value": "double-hung",
-      "confidence": "medium"
+      "confidence": "high"
     },
     "windowPanes": {
       "value": "2-over-2",
-      "confidence": "low"
+      "confidence": "medium"
     },
     "windowHead": {
-      "value": "flat",
-      "confidence": "low"
+      "value": "hooded",
+      "confidence": "high"
     },
     "roofline": {
       "value": "flat",
-      "confidence": "low"
+      "confidence": "high"
     },
     "cornice": {
       "value": "bracketed",
-      "confidence": "medium"
+      "confidence": "high"
     },
     "stoop": {
-      "value": false,
-      "confidence": "low"
+      "value": true,
+      "confidence": "high"
     },
     "fireEscape": {
-      "value": true,
+      "value": false,
       "confidence": "high"
     },
     "groundFloor": {
       "value": "residential",
-      "confidence": "medium"
+      "confidence": "high"
     },
     "signs": [],
     "wallMaterial": {
-      "value": "brick",
-      "confidence": "low"
+      "value": "brownstone",
+      "confidence": "medium"
     },
     "wallPainted": {
       "value": false,
@@ -65,23 +65,23 @@
     },
     "wallLightness": {
       "value": "mid",
-      "confidence": "medium"
+      "confidence": "high"
     },
     "trimLightness": {
-      "value": "light",
-      "confidence": "low"
+      "value": "mid",
+      "confidence": "medium"
     },
     "storefrontLightness": {
       "value": null,
       "confidence": "not-visible"
     },
-    "other": "Front is gently curved with a curved cornice line; ground floor has a light stone base and iron railings at the area."
+    "other": "Three-sided projecting bay holds the two right window columns; columned door hood, iron stoop railings."
   },
   "photo": {
-    "snow": "none",
+    "snow": "some",
     "trees": "none-in-view",
     "awnings": "none",
     "elevatedRailway": "none-in-view",
-    "otherSeasonClues": "Wet street with some slush patches; overcast sky."
+    "otherSeasonClues": "overcast sky, wet street with patches of slush"
   }
 }
