@@ -43,7 +43,28 @@
     "by": "owner"
   },
   "results": {
-    "champion": {},
+    "champion": {
+      "27": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "28": {
+        "quality": 0,
+        "scratch": true,
+        "faults": []
+      },
+      "30": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "60": {
+        "quality": 0,
+        "scratch": true,
+        "faults": []
+      }
+    },
     "challenger": {}
   }
 }

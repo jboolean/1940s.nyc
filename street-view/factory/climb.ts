@@ -168,7 +168,10 @@ const paid = async (batch: string) =>
 
 const jobFile = (job: string) => path.join(FACTORY, 'jobs', `${job}.json`);
 
-/** Starts one agent and gives its answer. An answer once paid for is reused. */
+/**
+ * Starts one agent and gives its answer. An answer once paid for is reused, as
+ * long as the job is still the same.
+ */
 const hire = async (
   role: string,
   job: string,
@@ -188,7 +191,10 @@ const hire = async (
 ) => {
   const file = path.join(FACTORY, 'done', `${role}-${job}.txt`);
   const answer = () => readFile(file, 'utf8').catch(() => '');
-  if (await answer()) return answer();
+  const asked = file.replace(/txt$/, 'job.json');
+  const text = await readFile(jobFile(job), 'utf8');
+  const before = await readFile(asked, 'utf8').catch(() => text);
+  if (before === text && (await answer())) return answer();
   const left = budget - (await paid(batch));
   if (left < 0.05) throw new Stop(`${batch} has used its ${budget} dollars`);
   const { code, out } = await run(
@@ -211,6 +217,7 @@ const hire = async (
   if (/usage limit/i.test(out)) throw new Stop(out.match(/usage limit.*/)![0]);
   if (code !== 0) throw new Error(out.trim().slice(-300));
   console.log(out.split('\n')[0]);
+  await writeFile(asked, text);
   return answer();
 };
 
@@ -854,12 +861,13 @@ const climbOnce = async () => {
     for (const end of ends) if (end.status === 'rejected') throw end.reason;
     for (const version of VERSIONS) {
       const all = Object.values(round.results[version]);
-      if (
-        all.every(({ quality, faults }) => quality === 0 && faults.length > 0)
-      )
-        throw new Error(
-          `${version} built nothing at all: look for a fault in the programs`
-        );
+      if (all.some(({ quality, faults }) => quality !== 0 || !faults.length))
+        continue;
+      round.results[version] = {};
+      await save();
+      throw new Error(
+        `${version} built nothing at all: look for a fault in the programs`
+      );
     }
     await inspect(round);
     // Rounds just before this one in which the same two versions met.

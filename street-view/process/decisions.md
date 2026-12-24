@@ -10,6 +10,7 @@ The blocks are test pieces. They get thrown out and built again as often as need
 - The way of working improves by climbing one score, quality less money, with a contest each round between the present version and one with a single change. The lead agent's own ideas must win a contest too.
 - The unit is a street face, not a building: neighbours resemble each other, and an agent that sees them together works better and cheaper. (The first contest tests this.)
 - **The owner trains the inspector; the inspector grades the climb; the climb runs by itself.** The owner's grades (`factory/owner-grades.json`) are the measure. The inspector's instructions change only to come closer to them (`factory/calibrate.ts`), never to lift a score. After some rounds the owner grades new buildings, which show whether the inspector still sees as the owner does.
+- There is no fixed budget for the climb: keep going, and report what it costs. Each round keeps its own cap. Work on the viewer is apart from it.
 - Two versions within 2 points meet again on other street faces, at most three times, before one is dropped.
 - Levels of a photo should be set on the front itself, not on the whole picture (in the queue as a challenger).
 - People in the photos are part of their charm. Painting them out leaves smears; distorted people are worse. See `factory/ideas.md`.

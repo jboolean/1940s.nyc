@@ -70,6 +70,16 @@ export const photos: Photo[] = [
         seen(113, 392),
         seen(60, 380),
       ],
+      // The roof of the next house, before the side of the tower.
+      [
+        [415, 255],
+        [459, 302],
+        [496, 316],
+        [618, 414],
+        [640, 442],
+        [642, 545],
+        [415, 545],
+      ],
       // The car.
       [
         seen(428, 1330),
@@ -171,6 +181,12 @@ for (const [i, [x0, x1]] of WAYS.entries()) {
   const front: Spot = [-deep, -deep + 0.07];
   const wood = { hidden: true, tint: 125 };
   box([x0, x1], [3.2, 3.36], front, wood);
+  sash([x0, x1], [3.36, 4.7], -deep + 0.03, {
+    glass: 45,
+    wood: 80,
+    blind: 60,
+    shade: 0,
+  });
   const wide = (x1 - x0) / 2;
   for (const a of [x0, x0 + wide]) {
     const b = a + wide;
@@ -178,6 +194,12 @@ for (const [i, [x0, x1]] of WAYS.entries()) {
     box([a, a + 0.16], [0, 3.2], front, wood);
     box([b - 0.16, b], [0, 3.2], front, wood);
     for (const y of [0.05, 1.15, 2.95]) box([a, b], [y, y + 0.2], front, wood);
+    sash([a + 0.16, b - 0.16], [1.35, 2.95], -deep + 0.03, {
+      glass: 80,
+      wood: 125,
+      blind: 100,
+      shade: 0,
+    });
     box([middle - 0.025, middle + 0.025], [1.35, 2.95], front, wood);
     box([a, b], [2.12, 2.17], front, wood);
   }
