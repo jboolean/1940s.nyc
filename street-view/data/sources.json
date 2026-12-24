@@ -3,7 +3,7 @@
     "id": "tax-photos",
     "name": "1940s tax photos of New York City",
     "status": "used",
-    "usedFor": "Building fronts, signs, paving, street objects",
+    "usedFor": "Modelled buildings, readings of them, paving, street objects",
     "page": "https://1940s.nyc",
     "fetch": "https://photos.1940s.nyc/jpg/<identifier>.jpg",
     "step": "2",
@@ -84,90 +84,6 @@
     "limits": "General surfaces, not from New York"
   },
   {
-    "id": "font-goudy-bookletter-1911",
-    "name": "Typeface Goudy Bookletter 1911",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/goudy-bookletter-1911",
-    "fetch": "npm:@fontsource/goudy-bookletter-1911",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Goudy Bookletter 1911: Barry Schwartz",
-    "limits": null
-  },
-  {
-    "id": "font-grand-hotel",
-    "name": "Typeface Grand Hotel",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/grand-hotel",
-    "fetch": "npm:@fontsource/grand-hotel",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Grand Hotel: Astigmatic",
-    "limits": null
-  },
-  {
-    "id": "font-josefin-sans",
-    "name": "Typeface Josefin Sans",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/josefin-sans",
-    "fetch": "npm:@fontsource/josefin-sans",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Josefin Sans: The Josefin Sans Project Authors",
-    "limits": null
-  },
-  {
-    "id": "font-league-gothic",
-    "name": "Typeface League Gothic",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/league-gothic",
-    "fetch": "npm:@fontsource/league-gothic",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "League Gothic: The League Gothic Project Authors",
-    "limits": null
-  },
-  {
-    "id": "font-libre-caslon-text",
-    "name": "Typeface Libre Caslon Text",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/libre-caslon-text",
-    "fetch": "npm:@fontsource/libre-caslon-text",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Libre Caslon Text: The Libre Caslon Text Project Authors",
-    "limits": null
-  },
-  {
-    "id": "font-libre-franklin",
-    "name": "Typeface Libre Franklin",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/libre-franklin",
-    "fetch": "npm:@fontsource/libre-franklin",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Libre Franklin: The Libre Franklin Project Authors",
-    "limits": null
-  },
-  {
-    "id": "font-limelight",
-    "name": "Typeface Limelight",
-    "status": "used",
-    "usedFor": "Lettering on drawn signs",
-    "page": "https://www.npmjs.com/package/@fontsource/limelight",
-    "fetch": "npm:@fontsource/limelight",
-    "step": "npm install",
-    "license": "OFL-1.1",
-    "credit": "Limelight: Sorkin Type Co",
-    "limits": null
-  },
-  {
     "id": "ninth-avenue-el",
     "name": "Wikipedia: IRT Ninth Avenue Line",
     "status": "fact",
@@ -216,22 +132,10 @@
     "limits": "The Greenwich Village report was written in 1969"
   },
   {
-    "id": "nostalgin",
-    "name": "Nostalgin: 3D blocks from 1940s tax photos, 2019",
-    "status": "method",
-    "usedFor": "How to straighten fronts, and that one photo can give two",
-    "page": "https://arxiv.org/abs/1905.01772",
-    "fetch": null,
-    "step": null,
-    "license": null,
-    "credit": null,
-    "limits": null
-  },
-  {
     "id": "kartta-labs",
     "name": "Kartta Labs, 2020",
     "status": "method",
-    "usedFor": "The follow-up, with drawn parts instead of photos",
+    "usedFor": "An idea for drawn parts, not used now",
     "page": "https://arxiv.org/abs/2010.06536",
     "fetch": null,
     "step": null,
@@ -310,17 +214,5 @@
     "license": "not checked: terms of the model for its output",
     "credit": null,
     "limits": "Made once, for $0.24. Some letters and figures are invented in the style of the rest"
-  },
-  {
-    "id": "image-model",
-    "name": "An image model, asked through OpenRouter",
-    "status": "used",
-    "usedFor": "Straight-on pictures of hopeless fronts, partly invented (step 8c)",
-    "page": "https://openrouter.ai",
-    "fetch": "https://openrouter.ai/api/v1/chat/completions",
-    "step": "8c",
-    "license": "not checked",
-    "credit": null,
-    "limits": "Invents windows, ladders and words. Every answer is checked and marked partly invented. Costs money; within a budget"
   }
 ]
