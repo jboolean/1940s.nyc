@@ -4,57 +4,99 @@
  */
 import {
   finish,
-  light,
+  framed,
+  frontPicture,
   LOTS,
   photosOf,
-  sash,
   shell,
   words,
 } from '../b289-9/row.ts';
 import type { Kit } from '../page.ts';
 import { block, maker, type Spot } from '../parts.ts';
+import { bent, type Piece } from '../wrap.ts';
 
 export const photos = photosOf(7);
+/** The front is partly made by an image model, from the photos. */
+export const isRemade = true;
+const front = await frontPicture('289-7-bowery.from-6');
 const W = LOTS[7].width;
 const TOP = 14.1;
+/** The grey of its pale brick in the photos. */
+const WALL = 178;
 const h = maker();
 const { box, face, run, openings } = h;
 
-[0.82, 2.56, 4.3, 6.02, 7.84].forEach((centre, bay) => {
-  const x: Spot = [centre - 0.53, centre + 0.53];
-  for (const [floor, [foot, top]] of [
-    [4.6, 6.4],
-    [7.3, 9],
-    [9.85, 11.35],
-    [12, 13.25],
-  ].entries()) {
-    sash(h, x, [foot!, top!, top!], {
-      wall: 195,
-      sill: floor > 0,
-      shade: [0.5, 0, 0.35, 0.2, 0.5, 0, 0.3][(bay * 3 + floor * 2) % 7],
+const CENTRES = [0.82, 2.56, 4.3, 6.02, 7.84];
+const HALF = 0.53;
+/** Of each floor: foot and top, and the same two in the front picture. */
+const FLOORS = [
+  [4.6, 6.4, 1330, 1138],
+  [7.3, 9, 1025, 832],
+  [9.85, 11.35, 720, 527],
+  [12, 13.25, 415, 224],
+] as const;
+// The picture has six windows a floor, the house five: the last is left out.
+CENTRES.forEach((centre, bay) => {
+  const x: Spot = [centre - HALF, centre + HALF];
+  const at = 128 * bay;
+  for (const [floor, [foot, top, low, high]] of FLOORS.entries()) {
+    framed(
+      h,
+      block(x, [foot, top]).reverse(),
+      { front: [52 + at, high, 116 + at, low] },
+      { wall: WALL }
+    );
+    box([x[0] - 0.16, x[1] + 0.16], [foot - 0.15, foot], [0, 0.12], {
+      hidden: true,
+      tint: 150,
+      front: [37 + at, low, 123 + at, low + 13],
     });
     if (floor === 3) continue;
-    // A hood: a moulded shelf on two small brackets.
+    // A hood: a moulded shelf.
     run(
       [
-        [0, top! + 0.04],
-        [0.05, top! + 0.05],
-        [0.06, top! + 0.17],
-        [0.12, top! + 0.22],
-        [0.14, top! + 0.33],
-        [0, top! + 0.37],
+        [0, top + 0.02],
+        [0.05, top + 0.05],
+        [0.06, top + 0.17],
+        [0.12, top + 0.22],
+        [0.14, top + 0.33],
+        [0, top + 0.37],
       ],
-      [x[0] - 0.2, x[1] + 0.2],
-      { twin: centre, tint: 150, hidden: floor === 0 }
+      [x[0] - 0.27, x[1] + 0.27],
+      {
+        hidden: true,
+        tint: 146,
+        front: [27 + at, high - 33, 133 + at, high - 3],
+      }
     );
-    for (const at of [x[0] - 0.18, x[1] + 0.06])
-      box([at, at + 0.12], [top! - 0.14, top! + 0.06], [0, 0.07], {
-        tint: 150,
-        hidden: floor === 0,
-      });
   }
 });
-face(block([0, W], [3.95, TOP - 0.1]), 0, { tint: 195 }, openings);
+const wall = bent(
+  [
+    [0, 0],
+    ...CENTRES.flatMap((centre, bay): Spot[] => [
+      [centre - HALF, 52 + 128 * bay],
+      [centre + HALF, 116 + 128 * bay],
+    ]),
+    [W, 666],
+  ],
+  [
+    [3.95, 1362],
+    ...FLOORS.flatMap(([foot, top, low, high]): Spot[] => [
+      [foot, low],
+      [top, high],
+      ...(foot < 12 ? [[top + 0.37, high - 35] as Spot] : []),
+    ]),
+    [13.42, 186],
+    [TOP, 158],
+  ]
+);
+face(
+  block([0, W], [3.95, TOP - 0.1]),
+  0,
+  { hidden: true, tint: WALL, front: wall },
+  openings
+);
 run(
   [
     [0, 13.42],
@@ -67,7 +109,7 @@ run(
     [0, TOP],
   ],
   [0, W],
-  { tint: 150, sky: 215 }
+  { hidden: true, tint: 150, front: [20, 2, 785, 40] }
 );
 
 // The long shelf over the shop, and its plain board.
@@ -83,10 +125,37 @@ run(
     [0, 4.16],
   ],
   [0, W],
-  { hidden: true, tint: 118 }
+  { hidden: true, tint: 112, front: [0, 1366, 805, 1397] }
 );
-face(block([0, W], [3.2, 3.44]), 0.02, { hidden: true, tint: 122 });
-const wood = { tint: 104 };
+/** The shop, tied to the picture at its piers and rails. */
+const shop = {
+  hidden: true,
+  front: bent(
+    [
+      [-0.03, 0],
+      [0.16, 22],
+      [1.42, 145],
+      [1.62, 162],
+      [3.14, 300],
+      [3.32, 321],
+      [4.92, 465],
+      [5.1, 485],
+      [6.68, 622],
+      [6.86, 642],
+      [8.86, 778],
+      [W + 0.03, 805],
+    ],
+    [
+      [0, 1806],
+      [0.42, 1752],
+      [2.74, 1520],
+      [2.84, 1508],
+      [3.2, 1438],
+      [3.44, 1397],
+    ]
+  ),
+};
+face(block([0, W], [3.2, 3.44]), 0.02, shop);
 /** Piers with small carved capitals between the fronts. */
 for (const [a, b] of [
   [0, 0.16],
@@ -96,105 +165,58 @@ for (const [a, b] of [
   [6.68, 6.86],
   [8.86, W],
 ] as const) {
-  const look = { hidden: a < 8, tint: 104 };
-  box([a, b], [0, 3.2], [-0.14, 0.06], look);
-  box([a - 0.02, b + 0.02], [3.08, 3.2], [0, 0.12], look);
-  box([a - 0.01, b + 0.01], [2.86, 2.92], [0, 0.09], look);
-  box([a + 0.05, b - 0.05], [2.92, 3.08], [0, 0.085], look);
-  box([a - 0.02, b + 0.02], [0, 0.28], [0, 0.09], look);
+  box([a, b], [0, 3.2], [-0.14, 0.06], shop);
+  box([a - 0.02, b + 0.02], [3.08, 3.2], [0, 0.12], shop);
+  box([a + 0.02, b - 0.02], [2.92, 3.08], [0, 0.095], shop);
+  box([a - 0.02, b + 0.02], [0, 0.28], [0, 0.09], shop);
 }
-/** A shop bay: a panel over a rail, a large panel, a plinth. */
-const bay = (x: Spot, tint: number) => {
-  face(block(x, [2.82, 3.2]), -0.06, { tint: 112 });
-  box(x, [2.74, 2.84], [-0.1, 0.05], { tint: 124 });
-  if (tint < 110)
-    for (const y of [
-      [0.42, 1.6],
-      [1.6, 2.74],
-    ] as Spot[])
-      face(block(x, y), -0.06, { tint, hidden: true });
-  else face(block(x, [0.42, 2.74]), -0.06, { tint });
-  if (tint < 110)
-    h.slab(
-      block([x[0] + 0.04, x[1] - 0.04], [0.46, 2.7]),
-      [-0.06, -0.035],
-      { hidden: true, tint: tint * 0.94 },
-      [block([x[0] + 0.16, x[1] - 0.16], [0.6, 2.56]).reverse()]
-    );
-  box(x, [0.3, 0.42], [-0.1, 0.05], wood);
-  face(block(x, [0, 0.3]), -0.02, { hidden: true, tint: 74 });
-};
-bay([1.62, 3.14], 104);
-bay([3.32, 4.92], 158);
-// The hotel's door, with glass in small panes, left.
-face(block([0.16, 1.42], [2.3, 3.2]), -0.1, { hidden: true, tint: 58 });
-light(h, [0.16, 1.42], [0.16, 2.3], -0.1, { lights: 2, wood: 74, tint: 66 });
-for (const y of [0.85, 1.3, 1.75])
-  box([0.2, 1.38], [y, y + 0.04], [-0.17, -0.1], { hidden: true, tint: 74 });
-box([0.1, 1.5], [0, 0.16], [-0.1, 0.18], { hidden: true, tint: 118 });
-// A folding gate before a dark passage, a barred light above.
-const gate: Spot = [5.1, 6.68];
-face(block(gate, [0, 3.2]), -0.5, { hidden: true, tint: 40 });
-for (const x of gate)
-  box([x - 0.02, x + 0.02], [0, 3.2], [-0.5, 0], { hidden: true, tint: 66 });
-box(gate, [2.22, 2.3], [-0.1, 0.03], wood);
-for (let y = 2.42; y < 3.1; y += 0.16)
-  box(gate, [y, y + 0.05], [-0.08, -0.05], { hidden: true, tint: 104 });
-box(gate, [0, 0.14], [-0.5, 0.1], { hidden: true, tint: 128 });
-for (let x = gate[0] + 0.05; x < gate[1]; x += 0.13)
-  box([x, x + 0.025], [0.14, 2.22], [-0.08, -0.055], {
-    hidden: true,
-    tint: 78,
-  });
-const slope = (x: number, y: number, way: number) =>
-  h.slab(
-    [
-      [x, y],
-      [x + 0.025, y],
-      [x + 0.025 + way * 0.26, y + 0.22],
-      [x + way * 0.26, y + 0.22],
-    ],
-    [-0.055, -0.045],
-    { hidden: true, tint: 86 }
-  );
-for (const y of [0.35, 0.85, 1.35, 1.85])
-  for (let x = gate[0] + 0.05; x < gate[1] - 0.28; x += 0.26) {
-    slope(x, y, 1);
-    slope(x + 0.26, y, -1);
-  }
+// Two bays of panels over a rail and a plinth.
+for (const x of [
+  [1.62, 3.14],
+  [3.32, 4.92],
+] as Spot[]) {
+  face(block(x, [2.82, 3.2]), -0.06, shop);
+  box(x, [2.74, 2.84], [-0.1, 0.05], shop);
+  face(block(x, [0.42, 2.74]), -0.06, shop);
+  box(x, [0.32, 0.42], [-0.1, 0.05], shop);
+  face(block(x, [0, 0.32]), -0.02, shop);
+}
+// The hotel's door, left, and the folding gate before a dark passage.
+face(block([0.16, 1.42], [0.12, 3.2]), -0.12, shop);
+box([0.16, 1.42], [0, 0.12], [-0.12, 0.08], { hidden: true, tint: 118 });
+face(block([5.1, 6.68], [0.12, 3.2]), -0.12, shop);
+box([5.1, 6.68], [0, 0.12], [-0.12, 0.08], { hidden: true, tint: 118 });
 // The low white door, a panel over it.
 const last: Spot = [6.86, 8.86];
-face(block(last, [2.82, 3.2]), -0.06, { tint: 112 });
-box(last, [2.74, 2.84], [-0.1, 0.05], { tint: 124 });
-face(block(last, [1.9, 2.74]), -0.06, { tint: 112 });
-box([6.9, 8.82], [1.82, 1.9], [-0.1, 0.12], { tint: 205 });
-face(block([6.9, 8.82], [0.12, 1.82]), 0, { tint: 205 });
-face(block(last, [0, 0.12]), 0, { tint: 120 });
+const low = (piece: Piece) => ({ hidden: true, front: piece });
+face(block(last, [2.82, 3.2]), -0.06, shop);
+box(last, [2.74, 2.84], [-0.1, 0.05], shop);
+face(block(last, [1.9, 2.74]), -0.06, low([648, 1512, 772, 1621]));
+box([6.9, 8.82], [1.82, 1.9], [-0.1, 0.1], low([650, 1622, 774, 1632]));
+face(block(last, [0, 1.82]), 0, low([645, 1633, 776, 1826]));
 shell(h, W, TOP - 0.1);
 
 export const build = (kit: Kit) =>
-  finish(kit, h, 7, [
-    {
-      x: [3.36, 4.88],
-      y: [1.75, 2.72],
-      z: -0.05,
-      shows: words('#a5a29a', [
-        { text: 'STORE', at: [0.5, 0.44, 0.34], wide: 0.76, tint: '#55534f' },
-        { text: 'TO LET', at: [0.5, 0.9, 0.34], wide: 0.7, tint: '#55534f' },
-      ]),
-    },
-    {
-      x: [0.22, 1.36],
-      y: [2.36, 3.16],
-      z: -0.085,
-      shows: words(
-        '#262522',
-        [
-          { text: 'HOMER', at: [0.5, 0.35, 0.22], wide: 0.78 },
-          { text: 'HOTEL', at: [0.5, 0.64, 0.22], wide: 0.78 },
-          { text: '17', at: [0.5, 0.9, 0.2], wide: 0.2 },
-        ],
-        '#8b8982'
-      ),
-    },
-  ]);
+  finish(
+    kit,
+    h,
+    7,
+    [
+      {
+        x: [0.22, 1.36],
+        y: [2.36, 3.16],
+        z: -0.1,
+        shows: words(
+          '#262522',
+          [
+            { text: 'HOMER', at: [0.5, 0.35, 0.22], wide: 0.78 },
+            { text: 'HOTEL', at: [0.5, 0.64, 0.22], wide: 0.78 },
+            { text: '17', at: [0.5, 0.9, 0.2], wide: 0.2 },
+          ],
+          '#8b8982'
+        ),
+      },
+    ],
+    [],
+    front
+  );
