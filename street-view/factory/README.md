@@ -2,10 +2,25 @@
 
 A set of agents, each with one job and a short life. Programs are their tools. Every agent that judges a building has the photo itself before it, never a description of it.
 
+## A round: the factory by itself
+
+    export STREET_VIEW_STORE=… STREET_VIEW_DB=…
+    node factory/run.ts <round> --lots 6 --budget 5
+
+`run.ts` draws lots at random from all of Manhattan, never a block it has seen, and takes them through foreman, surveyor, builder and inspector, two at a time. Then it scores the round, the teacher rewrites the roles, and the librarian adds to the library. Money for the teacher is kept back, so a round always ends with its lesson. Run it again with the same name to go on after a stop.
+
+- `rounds/<round>.json`: the lots, what came of each, the faults and the score
+- `lessons.json`: what the teacher changed and why, and under "tool" what only a change to a program can solve: that is the lead agent's work between rounds
+- `$STREET_VIEW_STORE/factory/rounds/<round>.jpg`: every house beside its photo
+
+The teacher may not change the inspector, who sets the standard. A house that fails is not repaired. Commit after each round.
+
+## The roles
+
 | Role                            | Gets                                                    | Hands over                         | Model               | Typical price      | Cap to give |
 | ------------------------------- | ------------------------------------------------------- | ---------------------------------- | ------------------- | ------------------ | ----------- |
 | [Foreman](roles/foreman.md)     | a photo per lot of a row, the library's sheet           | example or from scratch, per lot   | Sonnet              | $0.12 for 9 houses | 0.25        |
-| [Surveyor](roles/surveyor.md)   | every photo that shows the building                     | photo, four corners, via `flat.sh` | Sonnet              | $0.13 to 0.20      | 0.30        |
+| [Surveyor](roles/surveyor.md)   | every photo that shows the building                     | photo, four corners, via `flat.sh` | Sonnet              | $0.09 to 0.20      | 0.35        |
 | [Builder](roles/builder.md)     | the straightened front, an example, `parts.md`          | `trial/<house>/model.ts`           | Sonnet (adjusting)  | $0.25 to 0.34      | 0.45        |
 |                                 |                                                         |                                    | Opus (from scratch) | about $0.70        | 1.00        |
 | [Inspector](roles/inspector.md) | photo, straightened front, model; never a builder of it | pass, or at most five faults       | Sonnet              | $0.05 a house      | 0.15        |
@@ -29,7 +44,9 @@ In the store, under `factory/`: `jobs/<job>.json` (a job is `{task, images}`), `
 
 `node factory/hire.ts <role> <job> --cap <dollars> [--model opus] [--effort low]` starts one agent. It refuses if the cap does not fit in what is left of the budget.
 
-## A row, step by step
+## A whole row, step by step
+
+From before `run.ts`, for putting houses in a street.
 
 A new block first needs steps 1 to 7 and 9 of [README.md](../README.md): photos, maps, readings, streets, objects and the plain blocks. Front ids are in `data/block-N/scene.json`.
 

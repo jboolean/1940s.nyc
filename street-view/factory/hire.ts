@@ -97,11 +97,14 @@ const result = output
         type: string;
         result?: string;
         subtype?: string;
+        is_error?: boolean;
         total_cost_usd?: number;
         num_turns?: number;
       }
   )
   .findLast(({ type }) => type === 'result');
+if (result?.is_error && /limit/i.test(result.result ?? ''))
+  throw new Error(`usage limit: ${result.result}`);
 const dollars = result?.total_cost_usd ?? cap;
 await appendFile(
   LEDGER,
