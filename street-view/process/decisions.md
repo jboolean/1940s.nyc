@@ -10,6 +10,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - Two things have to come out of the pilot: working code, and a process that can later cover the whole city. The second counts as much as the first.
 - The process must be **much cheaper** than the first build, which ran all night.
 - Watch the rate as well as the sum (24 December: "You are burning usage very quickly"): at most two agents at a time, fresh ones with short tasks, and a price told before each batch.
+- Do not change the way of working while the owner is judging it (24 December: "How am I to evaluate the solution if you are changing approaches in the middle?"). Finish a stretch in one way, put it on the page, say exactly which part to judge and what it cost, then wait.
 - It must **learn** from every block: new shapes, objects, landmarks, odd things, and its own mistakes. See [learn.md](learn.md).
 
 ## Photos
