@@ -37,7 +37,9 @@ export type ItemType =
   | 'newsstand'
   | 'baby-carriage'
   | 'canopy'
-  | 'special';
+  | 'special'
+  /** Seen, and not sorted into a kind yet. */
+  | 'unsorted';
 
 const Listed = z.object({
   items: z.array(
@@ -77,9 +79,10 @@ const Things = z.object({
   attached: z.array(z.object({ type: z.string(), outline: z.array(z.any()) })),
   free: z.array(
     z.object({
-      type: z.string(),
-      /** Missing in answers from before the question gave a list of types. */
+      /** Only in older answers, in plain words. */
+      type: z.string().nullish(),
       what: z.string().nullish(),
+      sure: z.boolean().nullish(),
       outline: z.array(z.any()),
       hides: z.array(z.number()).nullish(),
     })
@@ -158,16 +161,15 @@ export const readThings = async (
       : [];
   };
   return [
-    ...free.flatMap(({ type, what, outline, hides }) => {
-      // The reader has chosen the type itself if it also says what the thing is.
-      const chosen = what ? (type.replaceAll(' ', '-') as ItemType) : null;
-      return toItem(
-        chosen ?? typeOfThing(type),
-        what ?? type,
+    ...free.flatMap(({ type, what, sure, outline, hides }) =>
+      // A survey in free words is sorted later, by what it turned up.
+      toItem(
+        type ? typeOfThing(type) : 'unsorted',
+        `${what ?? type}${sure === false ? ' (not sure)' : ''}`,
         outline,
         Boolean(hides?.length)
-      );
-    }),
+      )
+    ),
     ...attached
       .filter(({ type }) => type === 'canopy')
       .flatMap(({ type, outline }) => toItem('canopy', type, outline, true)),

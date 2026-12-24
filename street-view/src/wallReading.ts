@@ -43,8 +43,10 @@ export const Walls = z.object({
 });
 
 const Free = z.object({
-  type: z.string(),
+  /** Only in older answers. */
+  type: z.string().nullish(),
   what: z.string().nullish(),
+  sure: z.boolean().nullish(),
   outline: Outline,
   hides: z.array(z.number()).nullish(),
 });
