@@ -1519,6 +1519,2024 @@
           }
         ]
       }
+    },
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "Belmont Hotel",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                10,
+                20
+              ],
+              [
+                375,
+                20
+              ],
+              [
+                375,
+                1025
+              ],
+              [
+                215,
+                1100
+              ],
+              [
+                10,
+                1190
+              ]
+            ],
+            "level": [
+              [
+                [
+                  0,
+                  500
+                ],
+                [
+                  340,
+                  710
+                ]
+              ],
+              [
+                [
+                  165,
+                  750
+                ],
+                [
+                  365,
+                  810
+                ]
+              ],
+              [
+                [
+                  185,
+                  345
+                ],
+                [
+                  345,
+                  548
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  198,
+                  605
+                ],
+                [
+                  198,
+                  1000
+                ]
+              ],
+              [
+                [
+                  372,
+                  200
+                ],
+                [
+                  364,
+                  1020
+                ]
+              ],
+              [
+                [
+                  135,
+                  20
+                ],
+                [
+                  118,
+                  560
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top"
+            ],
+            "lettering": "BELMONT HOTEL; BELMONT HOTEL; …nery …TS …nts; …ARBERSHOP"
+          },
+          {
+            "id": 2,
+            "building": "House beside Belmont Hotel",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                375,
+                20
+              ],
+              [
+                465,
+                20
+              ],
+              [
+                472,
+                45
+              ],
+              [
+                472,
+                988
+              ],
+              [
+                375,
+                1025
+              ]
+            ],
+            "level": [
+              [
+                [
+                  375,
+                  808
+                ],
+                [
+                  445,
+                  832
+                ]
+              ],
+              [
+                [
+                  375,
+                  912
+                ],
+                [
+                  445,
+                  920
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  375,
+                  810
+                ],
+                [
+                  375,
+                  1020
+                ]
+              ],
+              [
+                [
+                  470,
+                  810
+                ],
+                [
+                  470,
+                  985
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "top"
+            ],
+            "lettering": "BELMONT HOTEL"
+          },
+          {
+            "id": 3,
+            "building": "Restaurant house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                472,
+                45
+              ],
+              [
+                500,
+                135
+              ],
+              [
+                545,
+                290
+              ],
+              [
+                547,
+                972
+              ],
+              [
+                472,
+                988
+              ]
+            ],
+            "level": [
+              [
+                [
+                  475,
+                  805
+                ],
+                [
+                  530,
+                  830
+                ]
+              ],
+              [
+                [
+                  475,
+                  755
+                ],
+                [
+                  540,
+                  795
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  476,
+                  830
+                ],
+                [
+                  476,
+                  985
+                ]
+              ],
+              [
+                [
+                  540,
+                  830
+                ],
+                [
+                  540,
+                  972
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "…RANT"
+          },
+          {
+            "id": 4,
+            "building": "Hotel Columbus row",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                547,
+                290
+              ],
+              [
+                580,
+                420
+              ],
+              [
+                603,
+                520
+              ],
+              [
+                603,
+                965
+              ],
+              [
+                547,
+                972
+              ]
+            ],
+            "level": [
+              [
+                [
+                  548,
+                  600
+                ],
+                [
+                  598,
+                  700
+                ]
+              ],
+              [
+                [
+                  548,
+                  750
+                ],
+                [
+                  598,
+                  805
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  549,
+                  450
+                ],
+                [
+                  549,
+                  850
+                ]
+              ],
+              [
+                [
+                  598,
+                  620
+                ],
+                [
+                  598,
+                  840
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right"
+            ],
+            "lettering": "HOTEL COLUMBUS; ROOMS 25¢"
+          },
+          {
+            "id": 5,
+            "building": "Distant building at street end",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                603,
+                722
+              ],
+              [
+                625,
+                725
+              ],
+              [
+                648,
+                735
+              ],
+              [
+                655,
+                750
+              ],
+              [
+                655,
+                845
+              ],
+              [
+                603,
+                845
+              ]
+            ],
+            "level": [
+              [
+                [
+                  605,
+                  765
+                ],
+                [
+                  645,
+                  773
+                ]
+              ],
+              [
+                [
+                  605,
+                  828
+                ],
+                [
+                  642,
+                  830
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  606,
+                  730
+                ],
+                [
+                  606,
+                  840
+                ]
+              ],
+              [
+                [
+                  636,
+                  750
+                ],
+                [
+                  636,
+                  840
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "bottom"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "stone block",
+        "roadSure": false,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "what": "Iron fire escape balcony with railing and a drop ladder at the upper left, very near the camera, with window frames behind it",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                195
+              ],
+              [
+                60,
+                230
+              ],
+              [
+                135,
+                330
+              ],
+              [
+                135,
+                500
+              ],
+              [
+                120,
+                590
+              ],
+              [
+                100,
+                470
+              ],
+              [
+                10,
+                450
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Slatted fire escape platform and brackets below the near-left balcony",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                385
+              ],
+              [
+                150,
+                420
+              ],
+              [
+                155,
+                445
+              ],
+              [
+                90,
+                462
+              ],
+              [
+                10,
+                450
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Fire escape balcony with railing and slatted floor on the second or third floor, with a thin rod or bar sticking out at its left",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                190,
+                450
+              ],
+              [
+                278,
+                360
+              ],
+              [
+                365,
+                465
+              ],
+              [
+                362,
+                550
+              ],
+              [
+                310,
+                585
+              ],
+              [
+                205,
+                465
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Upper fire escape balconies and steep ladder stair above the Belmont sign, running to the top of the picture",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                195,
+                25
+              ],
+              [
+                310,
+                20
+              ],
+              [
+                370,
+                160
+              ],
+              [
+                355,
+                260
+              ],
+              [
+                325,
+                370
+              ],
+              [
+                290,
+                365
+              ],
+              [
+                300,
+                200
+              ],
+              [
+                240,
+                110
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Tall zigzag of iron fire escapes, several floors of slatted platforms and stairs",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                398,
+                25
+              ],
+              [
+                450,
+                30
+              ],
+              [
+                490,
+                120
+              ],
+              [
+                455,
+                200
+              ],
+              [
+                505,
+                320
+              ],
+              [
+                500,
+                520
+              ],
+              [
+                470,
+                620
+              ],
+              [
+                500,
+                730
+              ],
+              [
+                405,
+                710
+              ],
+              [
+                430,
+                560
+              ],
+              [
+                385,
+                420
+              ],
+              [
+                440,
+                300
+              ],
+              [
+                390,
+                180
+              ]
+            ],
+            "out": 1.1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Further fire escapes stacked down the street, getting fainter in the haze",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                490,
+                240
+              ],
+              [
+                545,
+                300
+              ],
+              [
+                560,
+                480
+              ],
+              [
+                555,
+                640
+              ],
+              [
+                560,
+                790
+              ],
+              [
+                505,
+                795
+              ],
+              [
+                475,
+                765
+              ],
+              [
+                510,
+                700
+              ],
+              [
+                505,
+                500
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "More fire escapes on the far houses",
+            "sure": true,
+            "wall": 4,
+            "outline": [
+              [
+                545,
+                560
+              ],
+              [
+                590,
+                620
+              ],
+              [
+                598,
+                740
+              ],
+              [
+                575,
+                760
+              ],
+              [
+                550,
+                700
+              ]
+            ],
+            "out": 1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Rectangular hanging hotel sign, dark with pale border and pale serif letters, on an iron bracket",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                248,
+                612
+              ],
+              [
+                405,
+                602
+              ],
+              [
+                408,
+                697
+              ],
+              [
+                248,
+                703
+              ]
+            ],
+            "out": 1.2,
+            "facing": "along",
+            "text": "BELMONT HOTEL"
+          },
+          {
+            "what": "Iron bracket rod holding the hotel sign, with a curled end",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                215,
+                598
+              ],
+              [
+                430,
+                575
+              ],
+              [
+                432,
+                583
+              ],
+              [
+                216,
+                604
+              ]
+            ],
+            "out": 1.4,
+            "facing": "along",
+            "text": null
+          },
+          {
+            "what": "Gooseneck lamp with a small shade over a doorway",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                398,
+                735
+              ],
+              [
+                420,
+                740
+              ],
+              [
+                440,
+                765
+              ],
+              [
+                438,
+                778
+              ],
+              [
+                420,
+                775
+              ],
+              [
+                415,
+                752
+              ]
+            ],
+            "out": 0.6,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "White painted board beside the entrance",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                420,
+                918
+              ],
+              [
+                448,
+                920
+              ],
+              [
+                448,
+                968
+              ],
+              [
+                420,
+                970
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "BELMONT HOTEL"
+          },
+          {
+            "what": "White board sign on the railing of the basement stair",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                236,
+                930
+              ],
+              [
+                292,
+                933
+              ],
+              [
+                292,
+                1005
+              ],
+              [
+                237,
+                1010
+              ]
+            ],
+            "out": 1.5,
+            "facing": "street",
+            "text": "BELMONT HOTEL"
+          },
+          {
+            "what": "Dark painted sign board with script and large capitals and a pointing hand, partly hidden by a blurred figure",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                140,
+                915
+              ],
+              [
+                228,
+                918
+              ],
+              [
+                226,
+                1045
+              ],
+              [
+                140,
+                1042
+              ]
+            ],
+            "out": 1.5,
+            "facing": "street",
+            "text": "…nery …TS …nts"
+          },
+          {
+            "what": "Lower small board or box under the painted sign, lettered, apparently for a barber shop",
+            "sure": false,
+            "wall": 1,
+            "outline": [
+              [
+                150,
+                1045
+              ],
+              [
+                205,
+                1048
+              ],
+              [
+                203,
+                1122
+              ],
+              [
+                150,
+                1115
+              ]
+            ],
+            "out": 1.5,
+            "facing": "street",
+            "text": "…ARBERSHOP"
+          },
+          {
+            "what": "Iron pipe railing around a stairway down to the basement, with a chain and slanted handrail",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                158,
+                912
+              ],
+              [
+                258,
+                915
+              ],
+              [
+                260,
+                968
+              ],
+              [
+                330,
+                968
+              ],
+              [
+                330,
+                1103
+              ],
+              [
+                316,
+                1103
+              ],
+              [
+                316,
+                995
+              ],
+              [
+                250,
+                1040
+              ],
+              [
+                250,
+                1130
+              ],
+              [
+                220,
+                1140
+              ],
+              [
+                222,
+                925
+              ],
+              [
+                158,
+                922
+              ]
+            ],
+            "out": 1.6,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Sign band over a ground floor shopfront, faint lettering",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                474,
+                800
+              ],
+              [
+                527,
+                822
+              ],
+              [
+                527,
+                850
+              ],
+              [
+                474,
+                832
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "…RANT"
+          },
+          {
+            "what": "Hanging hotel sign farther down the street",
+            "sure": true,
+            "wall": 4,
+            "outline": [
+              [
+                548,
+                848
+              ],
+              [
+                640,
+                848
+              ],
+              [
+                640,
+                875
+              ],
+              [
+                548,
+                877
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": "HOTEL COLUMBUS"
+          },
+          {
+            "what": "Small white sign under the Columbus sign",
+            "sure": true,
+            "wall": 4,
+            "outline": [
+              [
+                582,
+                884
+              ],
+              [
+                625,
+                884
+              ],
+              [
+                625,
+                898
+              ],
+              [
+                582,
+                898
+              ]
+            ],
+            "out": 1.2,
+            "facing": "along",
+            "text": "ROOMS 25¢"
+          },
+          {
+            "what": "Thin horizontal pole or sign arm projecting over the street",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                540,
+                791
+              ],
+              [
+                615,
+                787
+              ],
+              [
+                615,
+                793
+              ],
+              [
+                540,
+                798
+              ]
+            ],
+            "out": 1.5,
+            "facing": "along",
+            "text": null
+          },
+          {
+            "what": "Drainpipe or conduit running up the front from the pavement",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                362,
+                150
+              ],
+              [
+                374,
+                150
+              ],
+              [
+                372,
+                1025
+              ],
+              [
+                360,
+                1028
+              ]
+            ],
+            "out": 0.15,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Ground floor doors and tall windows with wooden panelled frames; the hotel doorway stands open and dark",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                375,
+                808
+              ],
+              [
+                445,
+                830
+              ],
+              [
+                445,
+                985
+              ],
+              [
+                375,
+                1005
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Sash windows of upper floors with stone lintels, some panes reflecting the sky",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                185,
+                210
+              ],
+              [
+                222,
+                240
+              ],
+              [
+                222,
+                440
+              ],
+              [
+                182,
+                430
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "what": "Elevated railway structure of riveted steel girders overhead, seen from below, covering the right and top of the view",
+            "sure": true,
+            "outline": [
+              [
+                520,
+                20
+              ],
+              [
+                985,
+                20
+              ],
+              [
+                985,
+                700
+              ],
+              [
+                850,
+                700
+              ],
+              [
+                850,
+                850
+              ],
+              [
+                720,
+                850
+              ],
+              [
+                660,
+                750
+              ],
+              [
+                610,
+                450
+              ],
+              [
+                565,
+                300
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "what": "Thick riveted steel column of the elevated, with a broad base, standing at the curb",
+            "sure": true,
+            "outline": [
+              [
+                750,
+                640
+              ],
+              [
+                850,
+                640
+              ],
+              [
+                855,
+                1080
+              ],
+              [
+                895,
+                1195
+              ],
+              [
+                760,
+                1200
+              ],
+              [
+                765,
+                960
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Curved iron braces and latticework, perhaps station stairs or platform, with bright gaps of light",
+            "sure": false,
+            "outline": [
+              [
+                855,
+                520
+              ],
+              [
+                930,
+                410
+              ],
+              [
+                985,
+                400
+              ],
+              [
+                985,
+                740
+              ],
+              [
+                855,
+                740
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Survey lot board, black with white letters 289-3 M, with a small white pointed marker on top",
+            "sure": true,
+            "outline": [
+              [
+                370,
+                992
+              ],
+              [
+                516,
+                995
+              ],
+              [
+                532,
+                965
+              ],
+              [
+                548,
+                997
+              ],
+              [
+                658,
+                1001
+              ],
+              [
+                657,
+                1061
+              ],
+              [
+                368,
+                1048
+              ]
+            ],
+            "hides": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "what": "Thin tripod stand holding the lot board",
+            "sure": true,
+            "outline": [
+              [
+                508,
+                1055
+              ],
+              [
+                515,
+                1055
+              ],
+              [
+                508,
+                1318
+              ],
+              [
+                570,
+                1478
+              ],
+              [
+                560,
+                1478
+              ],
+              [
+                506,
+                1345
+              ],
+              [
+                508,
+                1450
+              ],
+              [
+                500,
+                1345
+              ],
+              [
+                440,
+                1478
+              ],
+              [
+                430,
+                1478
+              ],
+              [
+                497,
+                1318
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Thin ring or looped wire or chalk circle on the sidewalk around the tripod feet",
+            "sure": false,
+            "outline": [
+              [
+                298,
+                1400
+              ],
+              [
+                380,
+                1360
+              ],
+              [
+                500,
+                1355
+              ],
+              [
+                535,
+                1395
+              ],
+              [
+                500,
+                1440
+              ],
+              [
+                380,
+                1452
+              ],
+              [
+                310,
+                1425
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Man in a brimmed hat and dark clothes leaning by the hotel doorway",
+            "sure": true,
+            "outline": [
+              [
+                378,
+                880
+              ],
+              [
+                394,
+                882
+              ],
+              [
+                397,
+                900
+              ],
+              [
+                405,
+                935
+              ],
+              [
+                405,
+                990
+              ],
+              [
+                385,
+                990
+              ],
+              [
+                380,
+                955
+              ],
+              [
+                370,
+                945
+              ],
+              [
+                372,
+                905
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "what": "Man in a hat and long coat standing near the elevated column",
+            "sure": true,
+            "outline": [
+              [
+                708,
+                915
+              ],
+              [
+                725,
+                910
+              ],
+              [
+                737,
+                925
+              ],
+              [
+                745,
+                975
+              ],
+              [
+                738,
+                1048
+              ],
+              [
+                715,
+                1048
+              ],
+              [
+                712,
+                985
+              ],
+              [
+                703,
+                965
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Person in dark coat and hat walking on the sidewalk, blurred",
+            "sure": true,
+            "outline": [
+              [
+                603,
+                928
+              ],
+              [
+                614,
+                928
+              ],
+              [
+                628,
+                955
+              ],
+              [
+                622,
+                1000
+              ],
+              [
+                597,
+                1000
+              ],
+              [
+                592,
+                960
+              ]
+            ],
+            "hides": [
+              4
+            ]
+          },
+          {
+            "what": "Cluster of several distant pedestrians",
+            "sure": true,
+            "outline": [
+              [
+                630,
+                940
+              ],
+              [
+                660,
+                940
+              ],
+              [
+                702,
+                932
+              ],
+              [
+                705,
+                998
+              ],
+              [
+                665,
+                995
+              ],
+              [
+                630,
+                985
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "what": "Large blurred shape of a person moving close to the camera at the left edge",
+            "sure": false,
+            "outline": [
+              [
+                10,
+                760
+              ],
+              [
+                90,
+                745
+              ],
+              [
+                150,
+                775
+              ],
+              [
+                145,
+                900
+              ],
+              [
+                120,
+                1050
+              ],
+              [
+                60,
+                1200
+              ],
+              [
+                10,
+                1300
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "what": "Blurred rounded pale shape at the left, probably a vehicle roof or a moving truck",
+            "sure": false,
+            "outline": [
+              [
+                10,
+                600
+              ],
+              [
+                70,
+                615
+              ],
+              [
+                115,
+                650
+              ],
+              [
+                110,
+                760
+              ],
+              [
+                10,
+                790
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "what": "Horse-drawn or hand cart with a large spoked wheel in the roadway beyond the column",
+            "sure": false,
+            "outline": [
+              [
+                880,
+                985
+              ],
+              [
+                935,
+                975
+              ],
+              [
+                945,
+                1030
+              ],
+              [
+                925,
+                1062
+              ],
+              [
+                900,
+                1055
+              ],
+              [
+                885,
+                1020
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Person in a cap, blurred, by the cart to the right of the column",
+            "sure": true,
+            "outline": [
+              [
+                870,
+                910
+              ],
+              [
+                892,
+                908
+              ],
+              [
+                912,
+                945
+              ],
+              [
+                900,
+                1085
+              ],
+              [
+                875,
+                1080
+              ],
+              [
+                868,
+                960
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Old boxy automobile in the roadway beyond the column, blurred; make not readable",
+            "sure": false,
+            "outline": [
+              [
+                862,
+                890
+              ],
+              [
+                900,
+                882
+              ],
+              [
+                950,
+                885
+              ],
+              [
+                960,
+                930
+              ],
+              [
+                950,
+                970
+              ],
+              [
+                865,
+                965
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Round Esso filling station sign in the distance",
+            "sure": true,
+            "outline": [
+              [
+                660,
+                907
+              ],
+              [
+                677,
+                907
+              ],
+              [
+                680,
+                920
+              ],
+              [
+                670,
+                927
+              ],
+              [
+                658,
+                920
+              ]
+            ],
+            "hides": [
+              5
+            ]
+          },
+          {
+            "what": "Flattened paper, cardboard and rubbish heaped on the sidewalk near the standing man",
+            "sure": true,
+            "outline": [
+              [
+                645,
+                1062
+              ],
+              [
+                690,
+                1045
+              ],
+              [
+                760,
+                1055
+              ],
+              [
+                755,
+                1080
+              ],
+              [
+                690,
+                1075
+              ],
+              [
+                650,
+                1075
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Scattered scraps of paper litter on the sidewalk",
+            "sure": true,
+            "outline": [
+              [
+                150,
+                1110
+              ],
+              [
+                700,
+                1070
+              ],
+              [
+                720,
+                1320
+              ],
+              [
+                380,
+                1330
+              ],
+              [
+                150,
+                1200
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "Overhead wires or cable with small fittings running down the gap of sky",
+            "sure": true,
+            "outline": [
+              [
+                495,
+                20
+              ],
+              [
+                502,
+                20
+              ],
+              [
+                575,
+                380
+              ],
+              [
+                650,
+                750
+              ],
+              [
+                645,
+                752
+              ],
+              [
+                568,
+                382
+              ]
+            ],
+            "hides": [
+              3,
+              4
+            ]
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Elevated railway running directly over the sidewalk and street, very close to the building fronts",
+            "why": "It darkens the street and leaves only a narrow slit of sky; such els are now mostly gone",
+            "outline": [
+              [
+                520,
+                20
+              ],
+              [
+                985,
+                20
+              ],
+              [
+                985,
+                850
+              ],
+              [
+                720,
+                850
+              ],
+              [
+                610,
+                450
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Survey lot board on a tripod in the middle of the sidewalk",
+            "why": "Placed by the photographer to identify the tax lot",
+            "outline": [
+              [
+                368,
+                965
+              ],
+              [
+                658,
+                965
+              ],
+              [
+                658,
+                1061
+              ],
+              [
+                368,
+                1048
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Cheap lodging hotels side by side, with rooms advertised at 25 cents",
+            "why": "Signs of a lodging-house district",
+            "outline": [
+              [
+                548,
+                848
+              ],
+              [
+                640,
+                848
+              ],
+              [
+                640,
+                898
+              ],
+              [
+                548,
+                898
+              ]
+            ],
+            "landmark": null
+          }
+        ],
+        "notes": [
+          "The street is used for cheap lodging (Belmont Hotel, Hotel Columbus), small eating or other businesses, and what appears to be a barber shop in a basement.",
+          "Rooms are advertised farther down at 25 cents.",
+          "The buildings are old walk-up masonry houses with many fire escapes; they look worn and grimy but occupied.",
+          "No construction or demolition is visible.",
+          "The sidewalk is large concrete or stone slabs, stained and littered. A rough cobbled roadway seems to show at the far right beyond the column.",
+          "No snow and no rain is evident; people wear coats and hats, suggesting a cool season, though this is not certain.",
+          "The light is daylight with a bright hazy sky; the shade under the elevated is very deep, so the time of day cannot be judged.",
+          "Moving people and objects near the camera are blurred, indicating a slow exposure.",
+          "The photo has a black film border, rounded notches along the right edge, and soft dark corners, with small specks and scratches.",
+          "The lot board reads 289-3 M; the M probably stands for Manhattan."
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Belmont Hotel",
+            "lettering": "BELMONT HOTEL / B?LMONT ?OTEL / BELM?? HOTEL",
+            "full": "BELMONT HOTEL",
+            "trade": "hotel",
+            "details": "Projecting hanging sign, a white board by the basement stair rail and another white board beside a doorway",
+            "wall": 1,
+            "number": null,
+            "at": [
+              325,
+              655
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Hotel Columbus",
+            "lettering": "HOTEL COLUMBUS / ROOMS 25¢",
+            "full": "HOTEL COLUMBUS ROOMS 25¢",
+            "trade": "hotel with rooms at 25 cents",
+            "details": "Rooms 25¢; the sign hangs out over the sidewalk",
+            "wall": 4,
+            "number": null,
+            "at": [
+              598,
+              862
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "??UIS'? / …ARBER·SHOP",
+            "full": "BARBER SHOP",
+            "trade": "barber shop",
+            "details": "Painted board low beside the basement stairway, with a short line above, perhaps the owner's name, and more unreadable lettering below",
+            "wall": 1,
+            "number": null,
+            "at": [
+              175,
+              1062
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "…ery / …TS / …nts·",
+            "full": "",
+            "trade": "business not identified, sign with pointing hand",
+            "details": "Dark board with script word, large capitals, a smaller third line and a hand pointing right; the left part is hidden by a blurred figure",
+            "wall": 1,
+            "number": null,
+            "at": [
+              175,
+              985
+            ],
+            "sure": "low"
+          },
+          {
+            "name": null,
+            "lettering": "…RANT",
+            "full": "",
+            "trade": "restaurant",
+            "details": "Faint sign band over a ground floor front",
+            "wall": 3,
+            "number": null,
+            "at": [
+              500,
+              825
+            ],
+            "sure": "low"
+          }
+        ],
+        "lettering": [
+          {
+            "text": "289 - 3 M",
+            "on": "survey lot board on a tripod, identifying the tax lot",
+            "at": [
+              512,
+              1025
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "Esso",
+            "on": "round filling station sign in the distance",
+            "at": [
+              668,
+              915
+            ],
+            "sure": "medium"
+          },
+          {
+            "text": "(picture of a hand pointing right)",
+            "on": "painted board by the basement stair, directing people to a business",
+            "at": [
+              180,
+              1022
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "????????",
+            "on": "small line of lettering above ROOMS 25¢ on the white hanging sign",
+            "at": [
+              600,
+              885
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "????",
+            "on": "posters or painted signs in the lit shop windows farther down the street",
+            "at": [
+              575,
+              915
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "????",
+            "on": "small white card in a window or on a door frame near the basement stair",
+            "at": [
+              304,
+              927
+            ],
+            "sure": "low"
+          }
+        ]
+      }
     }
   ]
 }

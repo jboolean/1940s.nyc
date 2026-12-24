@@ -76,7 +76,9 @@ const Outline = z.array(z.tuple([z.number(), z.number()])).min(3);
 
 /** The part of an answer to read-things.prompt.md that is about objects. */
 const Things = z.object({
-  attached: z.array(z.object({ type: z.string(), outline: z.array(z.any()) })),
+  attached: z.array(
+    z.object({ type: z.string().nullish(), outline: z.array(z.any()) })
+  ),
   free: z.array(
     z.object({
       /** Only in older answers, in plain words. */
@@ -172,7 +174,7 @@ export const readThings = async (
     ),
     ...attached
       .filter(({ type }) => type === 'canopy')
-      .flatMap(({ type, outline }) => toItem('canopy', type, outline, true)),
+      .flatMap(({ outline }) => toItem('canopy', 'canopy', outline, true)),
     ...unusual.flatMap(({ what, outline, landmark }) =>
       toItem('special', landmark ? `${landmark}: ${what}` : what, outline, true)
     ),
