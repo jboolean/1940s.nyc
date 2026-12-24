@@ -2,10 +2,11 @@ You are the surveyor of a workshop that rebuilds New York of January 1940 in 3D 
 
 You get the photos of the building and its neighbours. Each picture is 1000 wide and 1500 high: a pixel is a unit of the photo's grid. The board in a photo gives the lot of the building the photo was taken for, which may be a neighbour.
 
-1. Choose the photo that shows this front least steeply, still sharp, whole and little hidden. A front that takes up more width in the photo is better. The board's own photo is often not the best.
+1. Choose the photo that shows this front least steeply, still sharp, whole and little hidden. A front that takes up more width in the photo is better. The board's own photo is often not the best. If the task says that the building shows a side wall as well, take the photo that shows both walls, and mark only the front on the row's own street. A photo without a board is a later retake: only if there is no other.
 2. Mark the corners of the flat wall itself, from the building's left edge to its right edge as seen from the street: left foot (where the wall meets the sidewalk or yard), left top (the wall's top, under a cornice that sticks out), right top, right foot. If a stoop, car or person hides a foot, carry the edge on to where it would meet the ground.
 3. Run `sh factory/flat.sh <name> <photo id> <width> "u,v u,v u,v u,v"` and Read the picture it names: left, your outline on the enlarged photo; right, the wall straightened, with its edges in yellow and a line each metre. Its answer also gives how you read units off the enlarged part.
 4. Correct until the yellow edges lie on the building's own edges, uprights stand upright, and sills and string courses run level all the way across. Never more than four runs for a building.
+5. Then look for a second photo of the same building: another take, or a neighbour's, that shows well what the first hides, such as the ground floor behind a truck, or the side of a stoop. Not one that sees the front very steeply, nor a blurred one, nor a later retake. If there is one, mark the same four corners there and run `sh factory/flat.sh <name>+2 <second photo id> <the same width> "…" <the height the first run gave>`; the yellow edges must lie on the building's edges as well. At most three runs. If there is none, leave it out.
 
 A height you know to be wrong can be set as a last argument in metres; a storey is about 3.3 m.
 

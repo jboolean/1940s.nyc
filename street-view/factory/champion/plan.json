@@ -16,5 +16,6 @@
   "scratch": {
     "model": "opus",
     "effort": "low"
-  }
+  },
+  "sides": true
 }

@@ -1,1 +1,0 @@
-Some houses come with a second photo, already solved. The program takes from it what the first photo does not see or what you masked there, so mask cars, people and the board in both, each in its own photo's units, and mask the sky in both.

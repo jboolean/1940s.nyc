@@ -7,9 +7,13 @@ What makes it good, in this order:
 1. `photos` comes with the task: a surveyor has solved the camera. Do not change it.
 2. The openings: every window and door read off the ruler of the straightened front, to 0.05 m. Read each one: they are seldom evenly spaced. The opening is the whole hole in the wall: bright glass and the dark or brick side beside it together, since an oblique photo shows the hole's far side next to the glass. Set the glass back 0.15 to 0.3 m. Then what sticks out: stoop, hood, sills, cornice, bays, fire escape, signs. Then yard and basement.
 3. Glass: where you model it with `sash`, read blinds, shades and glass window by window from the photo. Never one identical panel.
-4. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
+   What sticks out has a real shape, seen from both sides: a marquee, awning or sign that hangs out is never a flat picture or a plain box. The top of the wall follows the photo: steps, gables, curves.
+4. A side wall, if the task has a picture of one: the house then has two fronts. Build both with equal care, it is the first thing people see who come from there. Read its openings off its own ruler, repeat them in a loop where they are alike, and let shopfront, cornice and string courses run round the corner.
+5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Unless the view from the sidewalk shows it clean, give them `hidden: true` and the grey they have in the photo: plain and clean is better than smeared. Mask them in the photo, or they show again on the wall behind.
+6. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
    Carved stone round a door is never plain grey: give it the photo.
-   Never invent signs or names. A part the photo cannot show gets `hidden: true` and a `tint` (grey 0 to 255).
+   A second photo, if the task has one, is already solved. The program takes from it what the first does not see or what you masked there, so mask cars, people, the board and the sky in both, each in its own photo's units.
+   Never invent signs or names, nor show half a word of a sign that something covers: mask the whole word. A part the photo cannot show gets `hidden: true` and a `tint` (grey 0 to 255).
 
 Work like this:
 

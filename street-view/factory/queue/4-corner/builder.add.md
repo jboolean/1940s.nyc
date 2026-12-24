@@ -1,1 +1,0 @@
-A house with a picture of its side wall has two fronts. Build both with equal care: the side wall is the first thing people see who come from there. Read its openings off its own ruler, repeat them in a loop where they are alike, and give it the same shopfront, cornice and string courses, so that they run round the corner. Leave out the plain wall there.
