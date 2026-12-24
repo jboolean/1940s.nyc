@@ -30,7 +30,7 @@ Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of th
 | I   | opens the darkroom: colour mix for black and white, tone, levels      |
 | K   | shows or hides the markers of recorded street objects                 |
 
-The Lens slider goes from 14 to 200 mm, as on a 35 mm camera.
+The Lens slider goes from 6 to 200 mm, as on a 35 mm camera.
 
 ## Before the first run
 

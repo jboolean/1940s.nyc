@@ -1,5 +1,5 @@
 /** Lenses by their length in millimetres, on a 35 mm camera. */
-export const LENSES = [14, 17, 20, 24, 28, 35, 50, 70, 85, 105, 135, 200];
+export const LENSES = [6, 8, 10, 12, 14, 17, 20, 24, 28, 35, 50, 70, 85, 105, 135, 200];
 /** The street has always been shown so wide, about as the eye takes it in. */
 export const USUAL_LENS = 20;
 
