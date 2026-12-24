@@ -9,12 +9,11 @@ import {
   arc,
   block,
   door,
+  fence,
   house,
   maker,
   points,
-  railing,
   type Spot,
-  STEP,
   stoop,
 } from '../parts.ts';
 import type { Photo } from '../projector.ts';
@@ -24,7 +23,6 @@ const DEPTH = 10;
 /** Height of the side walls and roof. */
 const TOP = 15.2;
 const BAYS = [1.08, 3.05, 5];
-const [RISE, RUN] = STEP;
 
 export const photos: Photo[] = [
   {
@@ -74,19 +72,7 @@ export const photos: Photo[] = [
 ];
 
 const h = maker();
-const {
-  add,
-  finish,
-  openings,
-  box,
-  slab,
-  run,
-  band,
-  reveal,
-  face,
-  window,
-  sill,
-} = h;
+const { add, openings, box, slab, run, band, reveal, face, window, sill } = h;
 
 /** The two floors of three windows, each under a flat moulded lintel. */
 for (const centre of BAYS) {
@@ -130,8 +116,9 @@ run(
     [0.12, 3.22],
     [0, 3.24],
   ],
+  // The pale handrail of the stoop lies over it in the photo.
   [2.4, W],
-  { tint: 72 }
+  { tint: 72, sky: 105 }
 );
 door(h);
 
@@ -152,7 +139,7 @@ run(
     [0, 15.56],
   ],
   [0, W],
-  { tint: 62 }
+  { tint: 62, sky: 170 }
 );
 for (const x of [0.02, 2.0, 3.96, W - 0.24])
   run(
@@ -186,8 +173,8 @@ box([0, W], [TOP - 0.1, TOP], [-DEPTH, 0], { hidden: true, tint: 60 });
 box([0, W], [0, TOP], [-DEPTH, 0.01 - DEPTH], side);
 
 /**
- * Two barred windows of the basement, which the stoop hides: each takes its
- * picture from a window of the third floor in the same bay or the next.
+ * Two barred windows of the basement, which the stoop hides: the glass of
+ * each is that of a window of the third floor in the same bay or the next.
  */
 const low: Spot[][] = [];
 for (const [centre, from] of [
@@ -195,11 +182,11 @@ for (const [centre, from] of [
   [5.05, 5],
 ] as const) {
   const borrow: [number, number] = [from - centre, 6.75];
-  const look = { borrow, tint: 60 };
+  const look = { hidden: true, tint: 60 };
   const hole = block([centre - 0.56, centre + 0.56], [0.7, 2.15]).reverse();
   low.push(hole);
   reveal(hole, [-0.2, 0.05], look);
-  face(hole, -0.2, { borrow, tint: 50 });
+  face(hole, -0.2, { borrow, twin: centre, tint: 50 });
   slab(block([centre - 0.69, centre + 0.69], [0.62, 2.28]), [0, 0.06], look, [
     hole,
   ]);
@@ -230,12 +217,6 @@ face(
   openings
 );
 stoop(h);
-railing(h, W, [2.66, 3.62, 4.6, W - 0.04]);
+fence(h, { from: 2.63, to: W, posts: [2.66, 3.62, 4.6, W - 0.04] });
 
-export const build = (kit: Kit) =>
-  house(kit, finish(), {
-    rise: RISE,
-    run: RUN,
-    // The stone between the third floor's lintels and the top floor's sills.
-    swatch: [0.3, 10.3, 5.6, 0.38],
-  });
+export const build = (kit: Kit) => house(kit, h, photos);

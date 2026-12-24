@@ -44,7 +44,7 @@ export const openModel = async (name: string, cacheDir: string) => {
   });
   await page.goto(`${server.resolvedUrls!.local[0]}?model=${name}`);
   await page.waitForSelector('body[data-ready]', {
-    timeout: 90_000,
+    timeout: 240_000,
     state: 'attached',
   });
   return {

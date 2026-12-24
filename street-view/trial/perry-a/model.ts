@@ -5,12 +5,11 @@ import {
   arched,
   block,
   door,
+  fence,
   house,
   maker,
   points,
-  railing,
   type Spot,
-  STEP,
   stoop,
 } from '../parts.ts';
 import type { Photo } from '../projector.ts';
@@ -23,7 +22,6 @@ import type { Photo } from '../projector.ts';
 const W = 6.35;
 const DEPTH = 10;
 const SILLS = [0.27, 2.28, 4.29];
-const [RISE, RUN] = STEP;
 
 export const photos: Photo[] = [
   {
@@ -123,19 +121,7 @@ export const photos: Photo[] = [
 ];
 
 const h = maker();
-const {
-  add,
-  finish,
-  openings,
-  box,
-  slab,
-  run,
-  band,
-  reveal,
-  face,
-  window,
-  sill,
-} = h;
+const { add, openings, box, slab, run, band, reveal, face, window, sill } = h;
 
 const upperFloors = () => {
   for (const [i, centre] of [1.085, 3.1, 5.08].entries()) {
@@ -387,7 +373,6 @@ cornice();
 roof();
 walls();
 stoop(h);
-railing(h, W, [2.66, 3.62, 4.6, W - 0.04]);
+fence(h, { from: 2.63, to: W, posts: [2.66, 3.62, 4.6, W - 0.04] });
 
-export const build = (kit: Kit) =>
-  house(kit, finish(), { rise: RISE, run: RUN });
+export const build = (kit: Kit) => house(kit, h, photos);
