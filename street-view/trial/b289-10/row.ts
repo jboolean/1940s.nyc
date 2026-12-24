@@ -400,8 +400,10 @@ export const sash = (
 ) => {
   const hole = block(x, y).reverse();
   const wood = { tint: 120, ...look };
+  // Glass that no photo shows gives back the sky.
+  const glass = look?.hidden ? 168 : 58;
   h.reveal(hole, [-0.24, 0], { tint: 62, ...look });
-  h.face(block(x, y), -0.23, { tint: 58, ...look });
+  h.face(block(x, y), -0.23, { ...look, tint: glass });
   const frame = (
     [x0, x1]: Spot,
     [y0, y1]: Spot,
@@ -412,8 +414,18 @@ export const sash = (
       block([x0 + thick, x1 - thick], [y0 + thick, y1 - thick]),
     ]);
   frame(x, y, [-0.23, -0.12], 0.06);
-  frame([x[0] + 0.06, x[1] - 0.06], [rail - 0.03, y[1] - 0.05], [-0.22, -0.15], 0.05);
-  frame([x[0] + 0.06, x[1] - 0.06], [y[0] + 0.05, rail + 0.03], [-0.225, -0.19], 0.05);
+  frame(
+    [x[0] + 0.06, x[1] - 0.06],
+    [rail - 0.03, y[1] - 0.05],
+    [-0.22, -0.15],
+    0.05
+  );
+  frame(
+    [x[0] + 0.06, x[1] - 0.06],
+    [y[0] + 0.05, rail + 0.03],
+    [-0.225, -0.19],
+    0.05
+  );
   for (let i = 1; i <= bars; i += 1) {
     const at = x[0] + ((x[1] - x[0]) * i) / (bars + 1);
     h.box([at - 0.014, at + 0.014], [rail, y[1] - 0.08], [-0.225, -0.18], wood);
@@ -427,7 +439,7 @@ export const sash = (
   return hole;
 };
 
-const IRON: Look = { hidden: true, tint: 38 };
+const IRON: Look = { hidden: true, tint: 46 };
 /** A bar between two places, square in section. */
 export const bar = (
   h: House,
@@ -441,7 +453,13 @@ export const bar = (
   const part = new BoxGeometry(thick, thick, way.length());
   part.applyMatrix4(
     new Matrix4()
-      .lookAt(b, a, Math.abs(way.y) > way.length() * 0.99 ? new Vector3(1, 0, 0) : new Vector3(0, 1, 0))
+      .lookAt(
+        b,
+        a,
+        Math.abs(way.y) > way.length() * 0.99
+          ? new Vector3(1, 0, 0)
+          : new Vector3(0, 1, 0)
+      )
       .setPosition(a.clone().add(b).multiplyScalar(0.5))
   );
   h.add(part, look);
@@ -450,7 +468,13 @@ export const bar = (
 /** One balcony of a fire escape: slats, rails with crossed bars, brackets. */
 export const balcony = (
   h: House,
-  { x: [x0, x1], y, out = 0.95, rail = 0.85, gap }: {
+  {
+    x: [x0, x1],
+    y,
+    out = 0.95,
+    rail = 0.85,
+    gap,
+  }: {
     x: Spot;
     y: number;
     out?: number;
@@ -483,7 +507,12 @@ export const balcony = (
       h.box([x - 0.012, x + 0.012], [y + up, y + up + 0.03], [0, out], IRON);
   for (let i = 0; i <= panels; i += 1) {
     const x = x0 + ((x1 - x0) * i) / panels;
-    h.box([x - 0.014, x + 0.014], [y - 0.07, y + rail], [out - 0.014, out + 0.014], IRON);
+    h.box(
+      [x - 0.014, x + 0.014],
+      [y - 0.07, y + rail],
+      [out - 0.014, out + 0.014],
+      IRON
+    );
     h.box([x - 0.016, x + 0.016], [y - 0.075, y - 0.012], [0, out], IRON);
     bar(h, [x, y - 0.62, 0.01], [x, y - 0.06, out * 0.8], 0.024);
     if (i === panels) continue;
@@ -618,5 +647,8 @@ export const shell = (
     hidden: true,
     tint: 60,
   });
-  h.box([0, width], [0, high], [-deep, 0.01 - deep], { hidden: true, tint: 90 });
+  h.box([0, width], [0, high], [-deep, 0.01 - deep], {
+    hidden: true,
+    tint: 90,
+  });
 };
