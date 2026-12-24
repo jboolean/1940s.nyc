@@ -116,3 +116,4 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - The owner wants the way of working and every agent's instructions in the repository, and code that is no longer used removed.
 - The owner is a photographer and wants photographic controls over the black and white picture.
 - The owner wants to see where recorded street objects will go, as markers, before they are built.
+- This is still a feasibility study. A way of working that is not the way of the future is a failed experiment: throw it out, keep no legacy. The photo fronts and drawn fronts go; a building the factory has not reached is a plain block.

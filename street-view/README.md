@@ -27,6 +27,8 @@ Then open http://localhost:5940. `?block=59&lot=31` starts where the photo of th
 | M   | switches between stepping from point to point and walking freely      |
 | F   | switches between photo fronts and drawn fronts                        |
 | B   | switches between black and white and colour; the choice is remembered |
+| I   | opens the darkroom: colour mix for black and white, tone, levels      |
+| K   | shows or hides the markers of recorded street objects                 |
 
 ## Before the first run
 
