@@ -82,5 +82,29 @@
     "address": "101 Front Street",
     "grade": 27,
     "remark": "What about the side of the building? It's in the photo, but it got totally lost in the model"
+  },
+  {
+    "name": "r12b-1964-58",
+    "address": "440 West 124 Street",
+    "grade": 75,
+    "remark": ""
+  },
+  {
+    "name": "r11a-1905-103",
+    "address": "2009 Seventh Avenue",
+    "grade": 21,
+    "remark": "The projection on the stairs has nothing to do with the stairs. The top is cropped slightly weirdly. The window has some random other picture pasted on top of it"
+  },
+  {
+    "name": "r12a-1964-60",
+    "address": "446 West 124 Street",
+    "grade": 73,
+    "remark": "Decent, but the fence should be more decorative"
+  },
+  {
+    "name": "r11a-1905-2",
+    "address": "2003 Seventh Avenue",
+    "grade": 64,
+    "remark": ""
   }
 ]

@@ -30,6 +30,10 @@ The climb refuses to go on when 5 rounds have passed without this, or 2 rounds w
 
 Before the inspector grades, the checker (`checker.ts`, `roles/checker.md`) compares the front each model was built from with the photo taken for that lot: the pointer on the board, door numbers, neighbours. If it is another house, the grade is 0. The owner allowed this on 24 December, after a row built one lot off had won round 12.
 
+## Two photos of one building
+
+A second photo fills what the first does not see. Corners marked by hand differ by up to half a window, so `lineUp.ts` finds patches of the first straightened wall in the second and moves the second's corners until they agree, to about 5 cm. If they do not, `flat.sh` refuses the photo.
+
 ## Training the inspector
 
 The inspector stands in for the owner. `owner-grades.json` holds the owner's grades and remarks. `node factory/calibrate.ts <try>` lets the inspector grade the same buildings, without telling it the owner's grades, and says how far apart they are. On 24 December the first inspector was 23 points too high. The second was 8 points off on the eight buildings it was tuned on, and 12 on seven new ones, nearly all of it from one corner building whose side wall was missing. The present one knows that fault. It needs the views from the sidewalk large: on small sheets it missed what the owner saw at once.

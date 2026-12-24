@@ -44,7 +44,7 @@ const grade = async ({
         env: {
           ...process.env,
           FACTORY_BATCH: `calibrate-${attempt}`,
-          FACTORY_BUDGET: '1.2',
+          FACTORY_BUDGET: '1.6',
         },
       }
     );

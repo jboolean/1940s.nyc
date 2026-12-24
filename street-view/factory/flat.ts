@@ -4,21 +4,45 @@
  * The corners of the wall in the photo's grid (1000 by 1500): left foot, left
  * top, right top, right foot. The height comes out of the photo itself, since
  * the photographer's eye was about 1.7 m above the street.
+ * A name that ends in +2 is a second photo of that building: its corners are
+ * moved until it lines up with the first, and it is refused if it does not.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import { Vector3 } from 'three';
 import { STORE_DIR } from '../src/paths.ts';
 import { findCamera, GRID, type Pair } from '../trial/projector.ts';
+import { lineUp } from './lineUp.ts';
 
 const [name, id, wide, corners, given] = process.argv.slice(2);
 const width = Number(wide);
-const seen = corners!
+let seen = corners!
   .trim()
   .split(/\s+/)
   .map((one) => one.split(',').map(Number) as [number, number]);
 if (seen.length !== 4) throw new Error('Pass four corners');
+const flats = path.join(STORE_DIR, 'factory/flat');
+if (name!.endsWith('+2')) {
+  const first = JSON.parse(
+    await readFile(path.join(flats, `${name!.slice(0, -2)}.json`), 'utf8')
+  ) as { id: string; corners: [number, number][]; height: number };
+  const met = await lineUp(
+    first,
+    { id: id!, corners: seen },
+    width,
+    Number(given ?? first.height)
+  );
+  if (!met || met.apart > 0.07 || met.share < 0.6) {
+    await rm(path.join(flats, `${name}.json`), { force: true });
+    console.log(
+      `REFUSED: this photo does not line up with the first (${met ? `${met.apart} m apart` : 'too little in common'}). It may show the neighbour. Mark it again once, or go without it.`
+    );
+    process.exit(0);
+  }
+  console.log(`Lined up with the first photo: ${JSON.stringify(met)}`);
+  seen = met.corners;
+}
 const pairsFor = (height: number): Pair[] =>
   (
     [
@@ -117,7 +141,7 @@ const ruler = () => {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${columns}" height="${rows}">${lines.join('')}</svg>`
   );
 };
-const out = path.join(STORE_DIR, 'factory/flat');
+const out = flats;
 await mkdir(out, { recursive: true });
 const whole = await sharp(flat, {
   raw: { width: columns, height: rows, channels: 1 },

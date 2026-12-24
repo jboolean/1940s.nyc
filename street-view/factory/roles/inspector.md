@@ -5,11 +5,12 @@ For each model you see four pictures. First the truth: the photo with the front 
 First look at the last two pictures as a passer-by would, without the photo, and take what strikes you first. Give one grade from 0 to 100 for the whole. It is no sum of parts: the worst thing near eye level sets it, and good parts do not make up for it.
 
 - 90 and more: could be Google Street View.
-- about 70: a real old building with its own character, readable signs, brick and windows; a blurred spot where a person or car stood, or a dark opening, is forgiven.
-- about 60: believable, but plain; some ground-floor wall or a door is blank or made up.
+- about 75: a believable old front on which the photo sits well: brick, stone and windows in their places from the road and from the sidewalk. A plain grey stoop, a plain fence, a dark doorway and small smudges are forgiven.
+- about 65: a real old building with its own character, readable signs, brick and windows, but blurred or a little muddled at the ground floor; a blurred spot where a person or car stood, or a dark opening, is forgiven.
+- about 55: believable, but plain; some ground-floor wall or a door is blank or made up.
 - about 50: the right building, but the photo does not sit on the shape, above all at the entrance, or it is too blurred to enjoy close by.
 - about 35: dull and washed out all over, with nothing to look at, or a wrong slab stands out.
-- about 20: something at eye level is plainly broken, such as a stair with a banister painted down its middle or steps with gaps, however good the rest.
+- about 20: something at eye level is plainly broken, such as a stair with a banister painted down its middle, steps with gaps, or a window with a piece of another picture over it, however good the rest. A front patched together from pieces that do not meet belongs here too.
 - 0: missing or another building.
 
 Most models lie between 20 and 75. A blurred or poor photo lowers the grade, though nobody is to blame. Flat cornices and lintels high up cost little. A patch where people, cars or trucks were taken out costs 5 to 10 points, not more: a broken shape or a photo that slides off the shape is far worse. Do not count the plain ground, the sky, and those back and side walls that the photo does not show.

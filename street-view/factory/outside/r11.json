@@ -95,7 +95,8 @@
       "why": "It decides where every later dollar goes. It may show that the houses are already good enough from the road and that the street around them is what is missing. Or it may show that the houses do not fit together, which nothing measures today. I put it first because the gain of any other change cannot be trusted until this is right.",
       "test": "Take the four finished houses of round 10 (West 57 Street) and round 11 (7 Avenue). Build nothing new. Set each row together with plain road, sidewalk and sky. Make pictures from the three standpoints. The owner grades these and the present single-house pictures, mixed and without labels.",
       "wrongIf": "The owner's grades for the street views are within 5 points of his grades for the single houses, and he names the same faults first. Then the present way of grading is good enough.",
-      "testDollars": 1
+      "testDollars": 1,
+      "result": "Tried on 24 December, for nothing but the views. The owner graded three rows 29, 37 and 77, and single houses out of them 73 (first row), 21 and 64 (second), 75 (third). Seeing houses in a street does not raise the grade by itself, so single houses may go on being graded. But one bad house pulls down a whole row (29, with a 73 in it), and the mean of a row hides that. It also laid bare that a second photo was put on half a window off: factory/lineUp.ts now cures it."
     },
     {
       "name": "2. Build one side of a block as one piece, and give only odd houses their own agent",
