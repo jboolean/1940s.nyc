@@ -154,6 +154,8 @@ const show = (
 };
 Object.assign(window, {
   show,
+  /** For trial/bakePage.ts. */
+  stage: { renderer, scene, model, photos },
   facts: {
     triangles,
     meshes,
