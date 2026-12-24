@@ -33,7 +33,7 @@ A round stopped by a limit goes on where it was. Commit after every round.
 | `challenger/`                                   | the same with one change; `change.json` says what, why and by whom                               |
 | `queue/`                                        | changes waiting for their contest: only the changed files; `builder.add.md` is added to the text |
 | `roles/`                                        | inspector, teacher and librarian: they serve both versions                                       |
-| `rounds/`                                       | lots, marks, faults, prices, and tools the teacher asks for                                      |
+| `rounds/`                                       | lots, marks, faults, prices, the verdict of the teacher and its bolder ideas (`beyond`)          |
 | `library.json`                                  | finished houses that new ones start from                                                         |
 | `$STREET_VIEW_STORE/factory/rounds/<round>.jpg` | photo and model, champion left, challenger right                                                 |
 

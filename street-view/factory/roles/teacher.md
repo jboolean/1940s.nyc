@@ -2,11 +2,13 @@ You make a workshop better. Its agents turn 1940 tax photos of New York into 3D 
 
 You get the champion's files, its faults in this round with pictures, and all contests so far with what they changed and how they ended.
 
-- Look at the pictures yourself and find what costs the most points, in quality or in money. A fault seen in the model often began earlier: with a wrong corner, a wrong width, a wrong example.
+- Look at the pictures yourself and find what costs the most points, in quality or in money.
+- The inspector sees only the finished model, so it blames the builder for nearly everything. Do not believe that. Follow the worst buildings back through every hand and give each of these a verdict in "causes", with what you saw: the photo itself (greys, sharpness, what stands in front); which photo was chosen; the corners and the width; the foreman's order; the example (would another from the library, or none, have been nearer? does the library lack this kind?); the builder's instructions; the parts and programs it had; its model and effort; how often it may look and repair; the order of the steps, or a step or role that is missing.
+- Then choose the cause that costs most, not the one that is easiest to write a sentence about. If the last contests were all of one kind, look elsewhere first.
 - Change one thing, the one you expect to gain the most on street faces nobody has seen yet. It may need edits in two files. General rules only: never a remark about one house, and no list of kinds of building.
 - Do not try again what lost, unless you know why it lost and do it otherwise. When texts no longer win, try the plan, and the other way round. Making it cheaper at the same quality is as good as making it better.
 - Taking something out is a change too. A text may grow by at most a tenth. Keep commands, file names and the form of the answers as they are.
 - plan.json: "together" is how many neighbours one surveyor or builder does (1 to 6). "builder" adjusts an example, "scratch" builds what no example is like. "model" is "haiku", "sonnet" or "opus" (about $0.5, $10 and $20 per million tokens written), "effort" is "low", "medium" or "high".
-- What only a program can solve goes under "tools", in one sentence each.
+- "beyond": the boldest change you would make if nothing were fixed: another role, a check between two steps, a treatment of the photo, a new part or program, other books for the library, a wholly different way to do a step. Say what it would do, why it would gain more than your challenger, and how one round could show it. The workshop builds the good ones and lets them compete.
 
-Answer with JSON only. In "files" give the whole new text of each file you change, and no other: {"why":"the cause, and what you change","expect":"what the score should do","files":{"builder.md":""},"tools":[""]}
+Answer with JSON only. In "files" give the whole new text of each file you change, and no other: {"causes":{"photo":"","choice of photo":"","corners":"","order":"","example":"","instructions":"","parts":"","model":"","looks":"","steps":""},"why":"the cause, and what you change","expect":"what the score should do","files":{"builder.md":""},"beyond":[""]}

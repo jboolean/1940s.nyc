@@ -59,7 +59,7 @@ const MEETINGS = 3;
 const FACE = 4;
 const FEWEST = 3;
 /** For the inspector, the teacher and the librarian; the rest is for building. */
-const FOR_LEARNING = 1;
+const FOR_LEARNING = 2;
 /** The teacher is told a tenth. */
 const MOST_GROWTH = 1.25;
 const VERSIONS = ['champion', 'challenger'] as const;
@@ -114,7 +114,10 @@ type Round = {
   scores?: Record<Version, Score>;
   /** 'again': too close, so the same two meet on another street face. 'void': a program failed, so it says nothing. */
   outcome?: Version | 'again' | 'void';
-  tools?: string[];
+  /** The teacher's verdict on each hand the buildings went through. */
+  causes?: Record<string, string>;
+  /** What the teacher would do if nothing were fixed; the lead builds the good ones. */
+  beyond?: string[];
   isDone?: boolean;
 };
 type Order = {
@@ -738,12 +741,15 @@ const teach = async (round: Round, rounds: Round[]) => {
       `What the owner decided about photos. Where the champion's texts go against this, that comes first: ${decided}`,
       `What earlier work taught: ${learned}`,
       ideas,
+      `The foreman's orders in this round: ${await readFile(path.join(FACTORY, 'done', `foreman-${round.round}-${winner}.txt`), 'utf8').catch(() => 'lost')}`,
+      `The library: ${await readFile(LIBRARY, 'utf8')}`,
       `All contests: ${JSON.stringify(history(rounds))}`,
       `The champion's buildings in this round, worst first ("first" is what a passer-by notices): ${JSON.stringify(worstFirst)}`,
-      'The pictures are of these buildings in the same order, two each where there is a model: photo and straightened front, then the sheet.',
+      'The pictures are of these buildings in the same order, two each where there is a model: photo and straightened front, then the sheet. The last picture is the library.',
     ].join('\n\n'),
     images: worstFirst
       .flatMap(({ lot }) => picturesOf(nameOf(round, winner, lot)))
+      .concat(path.join(FACTORY, 'img/library.jpg'))
       .filter((file) => existsSync(file)),
   });
   const lesson = z
@@ -751,20 +757,23 @@ const teach = async (round: Round, rounds: Round[]) => {
       why: z.string(),
       expect: z.string(),
       files: z.record(z.string(), z.union([z.string(), z.unknown()])),
-      tools: z.array(z.string()),
+      causes: z.record(z.string(), z.string()),
+      beyond: z.array(z.string()),
     })
     .parse(
       jsonIn(
         await hire('teacher', job, {
           batch: `${round.round}-learning`,
           budget: FOR_LEARNING,
-          cap: 0.5,
-          hand: { model: 'opus', effort: 'low' },
+          cap: 1,
+          hand: { model: 'opus', effort: 'high' },
           roles: 'roles',
         })
       )
     );
-  round.tools = lesson.tools;
+  round.causes = lesson.causes;
+  round.beyond = lesson.beyond;
+  console.log('beyond:', lesson.beyond.join('\n  '));
   const draft = path.join(HERE, 'challenger.part');
   await rm(draft, { recursive: true, force: true });
   await cp(path.join(HERE, 'champion'), draft, { recursive: true });
