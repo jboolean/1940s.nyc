@@ -6,25 +6,33 @@
     {
       "lot": 14,
       "address": "99 Front Street",
-      "photos": ["nynyma_rec0040_1_00035_0014"],
+      "photos": [
+        "nynyma_rec0040_1_00035_0014"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 15,
       "address": "101 Front Street",
-      "photos": ["nynyma_rec0040_1_00035_0015"],
+      "photos": [
+        "nynyma_rec0040_1_00035_0015"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 22,
       "address": "103 Front Street",
-      "photos": ["nynyma_rec0040_1_00035_0022"],
+      "photos": [
+        "nynyma_rec0040_1_00035_0022"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 23,
       "address": "105 Front Street",
-      "photos": ["nynyma_rec0040_1_00035_0023"],
+      "photos": [
+        "nynyma_rec0040_1_00035_0023"
+      ],
       "record": "no record of the building of 1940"
     }
   ],
