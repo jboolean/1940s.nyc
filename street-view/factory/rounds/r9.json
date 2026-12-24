@@ -1,0 +1,48 @@
+{
+  "round": "r9",
+  "block": 1776,
+  "street": "East 127 Street",
+  "buildings": [
+    {
+      "lot": 123,
+      "address": "149 East 127 Street",
+      "photos": [
+        "nynyma_rec0040_1_01776_0123"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 24,
+      "address": "151 East 127 Street",
+      "photos": [
+        "nynyma_rec0040_1_01776_0024"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 25,
+      "address": "153 East 127 Street",
+      "photos": [
+        "nynyma_rec0040_1_01776_0025"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 26,
+      "address": "155 East 127 Street",
+      "photos": [
+        "nynyma_rec0040_1_01776_0026"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "What hides the ground floor in the photo is put back in front of the hole, as a street object of its own: the same truck, car or stack of goods, a simple shape at the curb that wears its own part of the photo.",
+    "expect": "Higher quality on streets with trucks and cars, where made-up ground floors now set the grade. A few cents more per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
