@@ -46,7 +46,111 @@
     "by": "owner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "8": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "no money left for this"
+          }
+        ]
+      },
+      "11": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "no money left for this"
+          }
+        ]
+      },
+      "14": {
+        "quality": 0,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "tool",
+            "fault": "The whole front renders as flat black in all model views (photographer's place, walk-past and close-up). None of the photo's content appears: the two upper storeys of windows and piers, the Butchers Supplies and Fancy Poultry signs, the Felten & Sons canopy, the ground-floor openings or the Henry Kelly Sons sign. Only the outline and canopy rods can be seen, so the building is effectively missing. The pictures or texturing look broken and should be re-rendered before the model itself is judged."
+          }
+        ],
+        "first": "A solid black block where the building should be: no windows, signs, brick or doors from any viewpoint."
+      },
+      "21": {
+        "quality": 46,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The whole ground floor under the canopy is made up: featureless black walls, a single rail and smooth grey piers, with no doors, goods, barrels or depth. The photo is very dark there, but it shows a deep open market front with hanging items, posts and faint lettering."
+          },
+          {
+            "step": "builder",
+            "fault": "The S. Schweitzer & Sons sign stands out as a huge slab hanging past the building's left end into open air, with the round emblem floating above it. Close by it is oversized, blurred and cut off, and it hides the second-floor window behind it."
+          },
+          {
+            "step": "builder",
+            "fault": "The vertical Henry Kelly blade signs at the left and right ends are nearly lost from the front, and the large KELLY pediment sign over the canopy at the right shows as a dim, smeared slab that can't be read."
+          },
+          {
+            "step": "builder",
+            "fault": "The open casement window on the second level above the canopy, at the left bay, reads as a flat black rectangular hole with a pale plank-like leaf beside it."
+          }
+        ],
+        "first": "A clean upper facade with good windows and signs sits on a ground floor of blank black panels and plain dark posts, like an empty garage, under a flat grey canopy."
+      }
+    },
+    "challenger": {
+      "8": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 329 (line 4 column 1)"
+          }
+        ]
+      },
+      "11": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 329 (line 4 column 1)"
+          }
+        ]
+      },
+      "14": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 329 (line 4 column 1)"
+          }
+        ]
+      },
+      "21": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 329 (line 4 column 1)"
+          }
+        ]
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 29.7,
+      "dollars": 0.534,
+      "score": 19
+    },
+    "challenger": {
+      "quality": 22.6,
+      "dollars": 0.209,
+      "score": 18.4
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
