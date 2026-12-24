@@ -42,7 +42,49 @@
     "by": "owner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
+    "champion": {
+      "26": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "27": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "29": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "30": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      }
+    },
+    "challenger": {
+      "26": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "27": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "29": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      },
+      "30": {
+        "quality": 0,
+        "scratch": false,
+        "faults": []
+      }
+    }
   }
 }
