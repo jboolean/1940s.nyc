@@ -1,11 +1,15 @@
-/** Serves the trial's page and opens one model in it. */
+/** Serves the trial's pages and opens one model, or another page. */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { STORE_DIR } from '../src/paths.ts';
 
-export const openModel = async (name: string, cacheDir: string) => {
+export const openModel = async (
+  name: string,
+  cacheDir: string,
+  address = `?model=${name}`
+) => {
   const server = await createServer({
     configFile: false,
     root: import.meta.dirname,
@@ -18,6 +22,13 @@ export const openModel = async (name: string, cacheDir: string) => {
       {
         name: 'photos',
         configureServer({ middlewares }) {
+          middlewares.use('/surface', (request, response) => {
+            const file = path.basename(request.url ?? '');
+            readFile(path.join(STORE_DIR, 'surfaces', file)).then(
+              (data) => response.end(data),
+              () => response.writeHead(404).end()
+            );
+          });
           middlewares.use('/photo', (request, response) => {
             const file = path.basename(request.url ?? '').split('?')[0]!;
             readFile(path.join(STORE_DIR, 'photos/full', file)).then(
@@ -42,7 +53,7 @@ export const openModel = async (name: string, cacheDir: string) => {
   page.on('console', (line) => {
     if (line.type() === 'error') console.error(line.text().slice(0, 600));
   });
-  await page.goto(`${server.resolvedUrls!.local[0]}?model=${name}`);
+  await page.goto(`${server.resolvedUrls!.local[0]}${address}`);
   await page.waitForSelector('body[data-ready]', {
     timeout: 240_000,
     state: 'attached',
