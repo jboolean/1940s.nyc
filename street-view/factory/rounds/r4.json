@@ -1,0 +1,192 @@
+{
+  "round": "r4",
+  "block": 35,
+  "street": "Front Street",
+  "buildings": [
+    {
+      "lot": 14,
+      "address": "99 Front Street",
+      "photos": [
+        "nynyma_rec0040_1_00035_0014"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 15,
+      "address": "101 Front Street",
+      "photos": [
+        "nynyma_rec0040_1_00035_0015"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 22,
+      "address": "103 Front Street",
+      "photos": [
+        "nynyma_rec0040_1_00035_0022"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 23,
+      "address": "105 Front Street",
+      "photos": [
+        "nynyma_rec0040_1_00035_0023"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "The front's own greys are stretched from black to white. Levels were set over the whole photo, where sky and film edge take the ends of the scale, so a front cut out of it looks washed out.",
+    "expect": "Higher quality at the same price, most of all for pale or murky photos.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {
+      "14": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
+          }
+        ]
+      },
+      "15": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
+          }
+        ]
+      },
+      "22": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
+          }
+        ]
+      },
+      "23": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
+          }
+        ]
+      }
+    },
+    "challenger": {
+      "14": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The door, both shop windows and the upper windows are filled with a repeated dark, brick-like grain under made-up flat frames. The photo shows a deep entry, glazing with reflections, sashes, shades and open windows, all of which are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "At the foot of the front, the basement openings, railings and areaway are painted flat on the wall and smeared. The railings and posts read as distorted shapes in the dark openings."
+          },
+          {
+            "step": "builder",
+            "fault": "Remains of the parked car and streaks are smeared over the lower left pier and beside the door step, leaving white and black blotches at knee height."
+          },
+          {
+            "step": "photo",
+            "fault": "The stonework and pilasters of the ground floor are grainy and soft close up, so the carved capitals and the plaque become dark smudges."
+          }
+        ],
+        "first": "A narrow old brick building with a stone storefront, but its door, shop windows and upper windows are flat dark panels, as if bricked or blacked out."
+      },
+      "15": {
+        "quality": 64,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance recess at right: its side reveal is filled with bright, clean white brick that the photo does not show (the photo has a dark stone pier and shadowed doorway). It stands out as a pasted-on strip beside the door at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop at the door: the steps are thin slabs carrying smeared photo, with ragged, offset edges and a jagged right end that spills past the front. They read only roughly as stone steps."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement grille and base: the grille has a protruding, mismatched block in the middle and uneven bottom edges. The base does not meet the ground cleanly."
+          },
+          {
+            "step": "builder",
+            "fault": "Fire escape at the third floor is a solid-looking box cut off at the building's right edge (in the photo it runs on to the neighbour). The drainpipe and right pier are sliced raggedly at that edge."
+          }
+        ],
+        "first": "A real-looking old brick house with a stone storefront, dark windows and a stoop, standing as a thin slab with a plain dark side wall. Close by, the ground floor reads well, but the doorway looks oddly lined and the steps are flat and ragged."
+      },
+      "22": {
+        "quality": 43,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance at the top of the stoop is broken. The photo shows a recessed wooden double door with a transom and the number above it, but the model has a flat, see-through-looking panel of brick-like texture with a blurred strip at the threshold and grey frame bars. It does not read as a door."
+          },
+          {
+            "step": "builder",
+            "fault": "A plain dark rectangle is stuck over the signboard where the lamp post's street signs were removed. It wipes out the 'RD &' of the name and stands out as a slab just above eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop and areaway are made up and poorly fitted. The steps are smeared photo strips on a plain grey solid side, seen clearly from the left. The railings are thin, and a uniform new-looking black fence replaces the old ironwork and floats in front of the basement."
+          },
+          {
+            "step": "builder",
+            "fault": "The left edge of the ground floor is smeared and ragged, with a white streak from the drainpipe and pier, and doubled or stretched photo on the end pilaster."
+          }
+        ],
+        "first": "A lone, narrow old brick building with a readable C. E. Bickford sign, whose doorway looks like a flat brick wall behind a pasted-on stoop, with a dark blank box covering part of the sign."
+      },
+      "23": {
+        "quality": 32,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance stoop is broken: the steps are smeared, streaked slabs with a ragged bottom step that juts and floats off the front, and the side rails are thin strips stuck at the edges. The photo shows solid stone steps with iron banisters."
+          },
+          {
+            "step": "builder",
+            "fault": "All shop and upper windows were replaced by made-up flat panes, a light grey upper block over dark noise, with no reflections, sashes, shutters or curtains. The photo shows these clearly, especially in the two large office windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The right half of the base below the shop windows is a flat dark slab behind a straight fence. The photo's right-hand stoop with its steps and banisters, and the basement details, are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor piers, door surround and door are blotchy, high-contrast smears, and the door is a blank dark rectangle. The photo shows carved pilasters and a recessed doorway."
+          }
+        ],
+        "first": "A thin, lone brick house whose windows are flat, identical dark panes with a pale upper half, over a ground floor that is smeared and glaring, with a stoop that looks melted and pasted on."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 0,
+      "dollars": 0.01,
+      "score": -0.2
+    },
+    "challenger": {
+      "quality": 46.8,
+      "dollars": 0.25,
+      "score": 41.8
+    }
+  },
+  "outcome": "challenger",
+  "isDone": true
+}
