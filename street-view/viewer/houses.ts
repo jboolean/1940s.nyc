@@ -2,6 +2,7 @@ import {
   BufferGeometry,
   Float32BufferAttribute,
   Mesh,
+  MeshLambertMaterial,
   SRGBColorSpace,
   TextureLoader,
   Vector3,
@@ -107,11 +108,20 @@ export const buildHouse = (house: House, shape: HouseShape, color: string) => {
     right: [left[0] + along[0] * width, left[1] + along[1] * width],
     height: facts.top * fit.up,
   });
-  const mesh = new Mesh(
-    geometry,
-    litPhoto(map, surroundings, undefined, { color, light: facts.light })
-  );
+  const photo = litPhoto(map, surroundings, undefined, {
+    color,
+    light: facts.light,
+  });
+  const bare = new MeshLambertMaterial({ color: '#c9c4ba' });
+  const mesh = new Mesh(geometry, photo);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  return { object: mesh, wall: { surroundings, normal } };
+  return {
+    object: mesh,
+    wall: { surroundings, normal },
+    /** Without its photo a model shows its bare shape. */
+    show: (version: 'photo' | 'kit') => {
+      mesh.material = version === 'photo' ? photo : bare;
+    },
+  };
 };

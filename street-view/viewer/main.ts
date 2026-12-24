@@ -149,8 +149,6 @@ let photographed: {
   show: ReturnType<typeof buildFront>['show'];
   wall: Wall;
 }[] = [];
-/** Whole buildings that were modelled from their photos. F leaves them. */
-let houseWalls: Wall[] = [];
 
 const shownSets = () =>
   [base, switched.get(version)].filter((still) => still !== undefined);
@@ -175,10 +173,11 @@ const showFronts = () => {
 const lightWalls = async () => {
   await picturesLoaded();
   drawFrame();
-  lookAround(renderer, world, [
-    ...photographed.map(({ wall }) => wall),
-    ...houseWalls,
-  ]);
+  lookAround(
+    renderer,
+    world,
+    photographed.map(({ wall }) => wall)
+  );
 };
 /** Everything that is drawn, shadows first where they are due. */
 const drawFrame = () => {
@@ -216,7 +215,6 @@ const showBlock = async (block: number) => {
   }
   switched = new Map();
   photographed = [];
-  houseWalls = [];
   const solids = [
     ...scene.buildings.flatMap(({ rings, height }) =>
       rings.map((ring) => ({ ring, height }))
@@ -233,14 +231,13 @@ const showBlock = async (block: number) => {
       ? bodyBehind(house, building.rings)
       : building;
     if (house) {
-      const { object, wall } = buildHouse(
+      const { object, wall, show } = buildHouse(
         house,
         shapes.get(house.facts.name)!,
         look.colors.wall
       );
       wall.surroundings.base.value = base;
-      houseWalls.push(wall);
-      parts.push({ object, building, base });
+      photographed.push({ part: { object, building, base }, show, wall });
     }
     // Behind a gable or steps the building ends where the lowest part does.
     const roof = Math.min(
@@ -404,7 +401,7 @@ const setVersion = (next: FrontVersion) => {
     showFronts();
   }
   byId('fronts').textContent =
-    version === 'photo' ? 'Drawn fronts (F)' : 'Photo fronts (F)';
+    version === 'photo' ? 'Without photos (F)' : 'With photos (F)';
 };
 const setLight = (isRich: boolean) => {
   richLight.value = isRich ? 1 : 0;

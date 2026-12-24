@@ -170,6 +170,15 @@ export const withHouses = (
   }),
 });
 
-/** The fronts that no model has taken the place of. */
+/**
+ * The fronts that no model has taken the place of. A drawn blank side wall
+ * goes too: its thickness would stand out through the model's front, and what
+ * is left of the body behind has plain walls of its own.
+ */
 export const frontsLeft = ({ fronts, house }: SceneBuilding) =>
-  fronts.filter(({ id }) => !house?.fronts.includes(id));
+  house
+    ? fronts.filter(
+        ({ id, street, photo }) =>
+          !house.fronts.includes(id) && (street !== null || photo)
+      )
+    : fronts;
