@@ -801,8 +801,11 @@ const stock = async (round: Round) => {
     for (const version of VERSIONS) {
       const name = nameOf(round, version, lot);
       const from = path.join(ROOT, 'trial', name);
+      const store = path.join(FACTORY, 'models', name);
+      if (kept.has(name) && !existsSync(from) && existsSync(store))
+        await cp(store, from, { recursive: true });
       if (kept.has(name) || !existsSync(from)) continue;
-      await cp(from, path.join(FACTORY, 'models', name), { recursive: true });
+      await cp(from, store, { recursive: true });
       await rm(from, { recursive: true });
     }
 };
