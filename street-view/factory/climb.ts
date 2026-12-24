@@ -29,6 +29,7 @@ import { z } from 'zod';
 import { readJson, writeJson } from '../src/block.ts';
 import { STORE_DIR } from '../src/paths.ts';
 import { downloadPhoto } from '../src/photoStore.ts';
+import { checkerJob, readCheck } from './checker.ts';
 import {
   Fault,
   inspectorPictures,
@@ -565,6 +566,19 @@ const inspect = async (round: Round) => {
           task: `${address}. ${shown.map((_, n) => `Model ${n + 1}: pictures ${4 * n + 1} to ${4 * n + 4}.`).join(' ')}`,
           images: images.flat(),
         });
+        const names = shown.map((version) => nameOf(round, version, lot));
+        const check = `${round.round}-check-${lot}`;
+        await writeJson(
+          jobFile(check),
+          await checkerJob(round.buildings[i]!, names)
+        );
+        const { models: checked } = await ask(readCheck, 'checker', check, {
+          batch,
+          budget: FOR_LEARNING,
+          cap: 0.15,
+          hand: SONNET,
+          roles: 'roles',
+        });
         const models = readGrades(
           await hire('inspector', job, {
             batch,
@@ -583,6 +597,14 @@ const inspect = async (round: Round) => {
             first,
             faults,
           });
+          // However good it looks, another house is worth nothing here.
+          const house = checked.find(({ model }) => model === n + 1);
+          if (house?.right === 'no')
+            Object.assign(round.results[version][lot]!, {
+              quality: 0,
+              first: 'The wrong house',
+              faults: [{ step: 'surveyor', fault: `Wrong house: ${house.is}` }],
+            });
         }
       })
     );
