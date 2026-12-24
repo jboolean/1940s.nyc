@@ -1,6 +1,6 @@
 {
   "together": 1,
-  "levels": false,
+  "levels": true,
   "foreman": {
     "model": "sonnet",
     "effort": "low"

@@ -6,33 +6,25 @@
     {
       "lot": 14,
       "address": "99 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0014"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0014"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 15,
       "address": "101 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0015"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0015"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 22,
       "address": "103 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0022"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0022"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 23,
       "address": "105 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0023"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0023"],
       "record": "no record of the building of 1940"
     }
   ],
@@ -44,205 +36,205 @@
   "results": {
     "champion": {
       "14": {
-        "quality": 48,
+        "quality": 44,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "The door, both shop windows and the upper windows are filled with a repeated dark, brick-like grain under made-up flat frames. The photo shows a deep entry, glazing with reflections, sashes, shades and open windows, all of which are lost."
+            "fault": "The basement openings below the shop windows hold stretched, blotchy smears, a blocky column shape on the left and a white patterned patch on the right. The photo shows a barred window and a stair entrance with rails."
           },
           {
             "step": "builder",
-            "fault": "At the foot of the front, the basement openings, railings and areaway are painted flat on the wall and smeared. The railings and posts read as distorted shapes in the dark openings."
+            "fault": "The shop windows, tall entrance and upper windows are flat dark fills with plain grey frames, losing the sashes, glazing and door that the photo shows."
           },
           {
             "step": "builder",
-            "fault": "Remains of the parked car and streaks are smeared over the lower left pier and beside the door step, leaving white and black blotches at knee height."
+            "fault": "The left pier and left edge have dark vertical smears from the drainpipe and car, and the column beside the door looks doubled and ragged."
+          },
+          {
+            "step": "builder",
+            "fault": "The 'STORE TO LET' sign sticks out off the window plane and its left edge is cut or distorted, so it reads less clearly."
+          }
+        ],
+        "first": "A plain old brick building whose storefront is mostly dark blank holes, with smeared patches in the basement openings."
+      },
+      "15": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance at right: the recess's right side wall is a bright, made-up brick strip, where the photo shows a dark stone doorway with a column. It stands out beside the door at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "Right edge of the ground floor: the column and downpipe are flattened and cut off at the building's edge, and the column beside the door loses its round shape."
           },
           {
             "step": "photo",
-            "fault": "The stonework and pilasters of the ground floor are grainy and soft close up, so the carved capitals and the plaque become dark smudges."
+            "fault": "The door, its number and the shop window interiors are very dark and soft, and the plaque on the pier cannot be read close by."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop and cellar grille: the steps have ragged, smeared edges and the grille is a flat dark picture with a seam down it."
           }
         ],
-        "first": "A narrow old brick building with a stone storefront, but its door, shop windows and upper windows are flat dark panels, as if bricked or blacked out."
-      },
-      "15": {
-        "quality": 64,
-        "scratch": false,
-        "faults": [
-          {
-            "step": "builder",
-            "fault": "Entrance recess at right: its side reveal is filled with bright, clean white brick that the photo does not show (the photo has a dark stone pier and shadowed doorway). It stands out as a pasted-on strip beside the door at eye level."
-          },
-          {
-            "step": "builder",
-            "fault": "Stoop at the door: the steps are thin slabs carrying smeared photo, with ragged, offset edges and a jagged right end that spills past the front. They read only roughly as stone steps."
-          },
-          {
-            "step": "builder",
-            "fault": "Basement grille and base: the grille has a protruding, mismatched block in the middle and uneven bottom edges. The base does not meet the ground cleanly."
-          },
-          {
-            "step": "builder",
-            "fault": "Fire escape at the third floor is a solid-looking box cut off at the building's right edge (in the photo it runs on to the neighbour). The drainpipe and right pier are sliced raggedly at that edge."
-          }
-        ],
-        "first": "A real-looking old brick house with a stone storefront, dark windows and a stoop, standing as a thin slab with a plain dark side wall. Close by, the ground floor reads well, but the doorway looks oddly lined and the steps are flat and ragged."
+        "first": "A narrow old brick building with a stone storefront, two big dark windows and a stoop. It reads as real, though dim and grey."
       },
       "22": {
-        "quality": 43,
-        "scratch": false,
-        "faults": [
-          {
-            "step": "builder",
-            "fault": "The entrance at the top of the stoop is broken. The photo shows a recessed wooden double door with a transom and the number above it, but the model has a flat, see-through-looking panel of brick-like texture with a blurred strip at the threshold and grey frame bars. It does not read as a door."
-          },
-          {
-            "step": "builder",
-            "fault": "A plain dark rectangle is stuck over the signboard where the lamp post's street signs were removed. It wipes out the 'RD &' of the name and stands out as a slab just above eye level."
-          },
-          {
-            "step": "builder",
-            "fault": "The stoop and areaway are made up and poorly fitted. The steps are smeared photo strips on a plain grey solid side, seen clearly from the left. The railings are thin, and a uniform new-looking black fence replaces the old ironwork and floats in front of the basement."
-          },
-          {
-            "step": "builder",
-            "fault": "The left edge of the ground floor is smeared and ragged, with a white streak from the drainpipe and pier, and doubled or stretched photo on the end pilaster."
-          }
-        ],
-        "first": "A lone, narrow old brick building with a readable C. E. Bickford sign, whose doorway looks like a flat brick wall behind a pasted-on stoop, with a dark blank box covering part of the sign."
-      },
-      "23": {
         "quality": 32,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "The entrance stoop is broken: the steps are smeared, streaked slabs with a ragged bottom step that juts and floats off the front, and the side rails are thin strips stuck at the edges. The photo shows solid stone steps with iron banisters."
+            "fault": "The front stoop is broken: the treads float as separate strips with see-through gaps and railing bars showing between them, where the photo has solid stone steps."
           },
           {
             "step": "builder",
-            "fault": "All shop and upper windows were replaced by made-up flat panes, a light grey upper block over dark noise, with no reflections, sashes, shutters or curtains. The photo shows these clearly, especially in the two large office windows."
+            "fault": "A plain dark rectangle covers the middle of the C. E. BICKFORD & CO. sign where the lamp post and street signs were removed, so the name cannot be read."
           },
           {
             "step": "builder",
-            "fault": "The right half of the base below the shop windows is a flat dark slab behind a straight fence. The photo's right-hand stoop with its steps and banisters, and the basement details, are lost."
+            "fault": "The doorway is a dark, smeared flat panel with brick-like texture. The recessed door in the photo is not recognisable."
           },
           {
             "step": "builder",
-            "fault": "The ground-floor piers, door surround and door are blotchy, high-contrast smears, and the door is a blank dark rectangle. The photo shows carved pilasters and a recessed doorway."
+            "fault": "The areaway fence is thin, ragged bars hanging above the ground without a base or solid posts. The ground floor behind it is dark and muddy."
           }
         ],
-        "first": "A thin, lone brick house whose windows are flat, identical dark panes with a pale upper half, over a ground floor that is smeared and glaring, with a stoop that looks melted and pasted on."
+        "first": "A dark, murky storefront with a stoop whose steps look like loose slats with gaps, and a blank box across the shop sign."
+      },
+      "23": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The shop windows and all upper windows are made-up flat panes, light grey above and plain grey below, with thin frames. The photo shows sashes, muntins, reflections, curtains and deep reveals."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop at the left door has photo streaks and banister shadows smeared across the treads, a dark slot in one step and thin stick railings. It reads as broken close by. The photo shows solid stone steps with iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround and pilasters carry blotchy, shiny smears, and the door is a dark slab with a glare spot. The photo shows a recessed doorway and panelled piers with ornament."
+          },
+          {
+            "step": "builder",
+            "fault": "At the lower right, the basement is a flat dark panel behind a row of bare rods that stand in front without a top or base that fits. The man's removal and the area railing and steps are poorly rebuilt."
+          }
+        ],
+        "first": "A narrow brick house with a readable ARNOLD, DORR & CO sign, but its windows and shopfront glass are flat two-tone blanks, and the entrance is smeared and patchy."
       }
     },
     "challenger": {
       "14": {
-        "quality": 48,
+        "quality": 49,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "The door, both shop windows and the upper windows are filled with a repeated dark, brick-like grain under made-up flat frames. The photo shows a deep entry, glazing with reflections, sashes, shades and open windows, all of which are lost."
+            "fault": "The shop windows, entrance door and upper windows are filled with a flat dark brick-like texture and plain grey frames. The photo shows glass, sashes, a door with depth and window reflections."
           },
           {
             "step": "builder",
-            "fault": "At the foot of the front, the basement openings, railings and areaway are painted flat on the wall and smeared. The railings and posts read as distorted shapes in the dark openings."
+            "fault": "The basement openings and the stoop rails below the shop windows are smeared and flattened. Railings and white patterned objects are painted onto the recesses and jambs, and the entrance step is a bare grey block."
           },
           {
             "step": "builder",
-            "fault": "Remains of the parked car and streaks are smeared over the lower left pier and beside the door step, leaving white and black blotches at knee height."
+            "fault": "The left pier and bottom left corner carry dark streaks and a white blob, left over from the drainpipe and car in front, so the edge of the storefront looks dirty and broken."
           },
           {
             "step": "photo",
-            "fault": "The stonework and pilasters of the ground floor are grainy and soft close up, so the carved capitals and the plaque become dark smudges."
+            "fault": "The stonework and brick are grainy and soft close by, with little crisp detail."
           }
         ],
-        "first": "A narrow old brick building with a stone storefront, but its door, shop windows and upper windows are flat dark panels, as if bricked or blacked out."
+        "first": "An old brick building with a stone storefront and two legible rental signs, but the door and all the windows are flat dark panels that look pasted in."
       },
       "15": {
-        "quality": 64,
+        "quality": 67,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "Entrance recess at right: its side reveal is filled with bright, clean white brick that the photo does not show (the photo has a dark stone pier and shadowed doorway). It stands out as a pasted-on strip beside the door at eye level."
+            "fault": "Entrance at right: the recess's right side wall is a glaring, made-up light brick strip, more obvious because of the strong contrast. The photo shows a dark stone doorway with a column."
           },
           {
             "step": "builder",
-            "fault": "Stoop at the door: the steps are thin slabs carrying smeared photo, with ragged, offset edges and a jagged right end that spills past the front. They read only roughly as stone steps."
+            "fault": "Stoop and cellar grille: the step ends are ragged and smeared, and the grille is a flat dark picture with a mismatched middle panel."
           },
           {
             "step": "builder",
-            "fault": "Basement grille and base: the grille has a protruding, mismatched block in the middle and uneven bottom edges. The base does not meet the ground cleanly."
+            "fault": "Right edge of the ground floor: the column is flattened and the downpipe is painted on and sliced by the building's edge."
           },
           {
-            "step": "builder",
-            "fault": "Fire escape at the third floor is a solid-looking box cut off at the building's right edge (in the photo it runs on to the neighbour). The drainpipe and right pier are sliced raggedly at that edge."
+            "step": "photo",
+            "fault": "Heavy grain, with the door and window interiors crushed to near black; the number and plaque cannot be read close by."
           }
         ],
-        "first": "A real-looking old brick house with a stone storefront, dark windows and a stoop, standing as a thin slab with a plain dark side wall. Close by, the ground floor reads well, but the doorway looks oddly lined and the steps are flat and ragged."
+        "first": "A narrow old brick building with a stone storefront and a stoop, crisp in contrast but grainy, with a bright strip inside the doorway."
       },
       "22": {
-        "quality": 43,
+        "quality": 50,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "The entrance at the top of the stoop is broken. The photo shows a recessed wooden double door with a transom and the number above it, but the model has a flat, see-through-looking panel of brick-like texture with a blurred strip at the threshold and grey frame bars. It does not read as a door."
+            "fault": "A plain dark rectangle is stuck over the shop sign where the lamp post and street signs were removed. The rest of the name (\"RD & CO.\") is lost, and the box reads as a wrong slab just above eye level."
           },
           {
             "step": "builder",
-            "fault": "A plain dark rectangle is stuck over the signboard where the lamp post's street signs were removed. It wipes out the 'RD &' of the name and stands out as a slab just above eye level."
+            "fault": "The entrance at the top of the stoop is a flat, blurry panel with what looks like brickwork in it. The recessed doorway, door leaves, rail shadows and house number in the photo do not read as a door."
           },
           {
             "step": "builder",
-            "fault": "The stoop and areaway are made up and poorly fitted. The steps are smeared photo strips on a plain grey solid side, seen clearly from the left. The railings are thin, and a uniform new-looking black fence replaces the old ironwork and floats in front of the basement."
+            "fault": "Seen from the left, the stoop is a blank flat grey block on its side, with a made-up look unlike the stone steps and iron railing of the photo."
           },
           {
             "step": "builder",
-            "fault": "The left edge of the ground floor is smeared and ragged, with a white streak from the drainpipe and pier, and doubled or stretched photo on the end pilaster."
+            "fault": "The added areaway fence is a uniform, crisp black computer railing in front of a soft photo. The basement behind it is muddy, with remnants of the old railing painted on the wall."
           }
         ],
-        "first": "A lone, narrow old brick building with a readable C. E. Bickford sign, whose doorway looks like a flat brick wall behind a pasted-on stoop, with a dark blank box covering part of the sign."
+        "first": "A handsome old brick storefront with a readable C. E. BICKF sign, but a flat blank box covers the middle of the sign, and the front door looks like a smeared, see-through panel."
       },
       "23": {
-        "quality": 32,
+        "quality": 36,
         "scratch": false,
         "faults": [
           {
             "step": "builder",
-            "fault": "The entrance stoop is broken: the steps are smeared, streaked slabs with a ragged bottom step that juts and floats off the front, and the side rails are thin strips stuck at the edges. The photo shows solid stone steps with iron banisters."
+            "fault": "The stoop is muddled: treads are streaked with painted shadows and rails, and the bottom step juts out as a skewed slab to the left of the railings. The photo shows clean stone steps with an iron banister."
           },
           {
             "step": "builder",
-            "fault": "All shop and upper windows were replaced by made-up flat panes, a light grey upper block over dark noise, with no reflections, sashes, shutters or curtains. The photo shows these clearly, especially in the two large office windows."
+            "fault": "The shop windows and upper windows are made-up flat panes, light above and grey below. The photo's sashes, reflections and deep reveals are lost."
           },
           {
             "step": "builder",
-            "fault": "The right half of the base below the shop windows is a flat dark slab behind a straight fence. The photo's right-hand stoop with its steps and banisters, and the basement details, are lost."
+            "fault": "The pilasters, door frame and sill band show high-contrast white and black blotches, so the carved piers cannot be read."
           },
           {
             "step": "builder",
-            "fault": "The ground-floor piers, door surround and door are blotchy, high-contrast smears, and the door is a blank dark rectangle. The photo shows carved pilasters and a recessed doorway."
+            "fault": "The basement at the lower right is a dark flat patch behind a floating fence of thin bars that does not match the photo's railings."
           }
         ],
-        "first": "A thin, lone brick house whose windows are flat, identical dark panes with a pale upper half, over a ground floor that is smeared and glaring, with a stoop that looks melted and pasted on."
+        "first": "A narrow old brick house with a readable sign, but the glass is blank two-tone panels and the ground floor is a harsh, blotchy smear around the stoop."
       }
     }
   },
   "scores": {
     "champion": {
-      "quality": 46.8,
+      "quality": 45.3,
       "dollars": 0.231,
-      "score": 42.1
+      "score": 40.6
     },
     "challenger": {
-      "quality": 46.8,
+      "quality": 50.5,
       "dollars": 0.25,
-      "score": 41.8
+      "score": 45.5
     }
   },
-  "outcome": "again",
+  "outcome": "challenger",
   "isDone": true
 }

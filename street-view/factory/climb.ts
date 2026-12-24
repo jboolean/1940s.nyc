@@ -193,7 +193,7 @@ const hire = async (
   const answer = () => readFile(file, 'utf8').catch(() => '');
   const asked = file.replace(/txt$/, 'job.json');
   const text = await readFile(jobFile(job), 'utf8');
-  const before = await readFile(asked, 'utf8').catch(() => text);
+  const before = await readFile(asked, 'utf8').catch(() => '');
   if (before === text && (await answer())) return answer();
   const left = budget - (await paid(batch));
   if (left < 0.05) throw new Stop(`${batch} has used its ${budget} dollars`);
