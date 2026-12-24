@@ -1,0 +1,49 @@
+{
+  "round": "r12",
+  "block": 1964,
+  "street": "West 124 Street",
+  "buildings": [
+    {
+      "lot": 57,
+      "address": "440 West 124 Street",
+      "photos": [
+        "nynyma_rec0040_1_01964_0057"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 58,
+      "address": "442 West 124 Street",
+      "photos": [
+        "nynyma_rec0040_1_01964_0058"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 59,
+      "address": "444 West 124 Street",
+      "photos": [
+        "nynyma_rec0040_1_01964_0059"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 60,
+      "address": "446 West 124 Street",
+      "photos": [
+        "nynyma_rec0040_1_01964_0060"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "One surveyor and one builder do the whole row, instead of one each per building. A new start: since round 12 the owner's decisions about photos are in both versions, so rounds 10 and 11 (two ties) do not count toward it.",
+    "expect": "Same or better quality at a lower price per building.",
+    "by": "owner",
+    "draw": "corner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
