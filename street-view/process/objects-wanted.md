@@ -8,7 +8,7 @@ Every object seen in a photo has a record of its own, and so has every object on
 | `data/block-N/placements.jsonl` | one object at one place: type, latitude, longitude, street, seen or assumed, who decided, why         |
 | `data/object-types.json`        | one type: which to make first, whether a model exists, notes                                          |
 
-A sighting is `placed`, `joined` (another photo shows the same thing), `waiting` (it should be placed and could not be; `reason` says why) or `ignored` (not wanted in the scene). Step 9 writes both files each time. It places objects without a model too, so that they are ready when the model comes. The viewer leaves those out.
+A sighting is `placed`, `joined` (another photo shows the same thing), `waiting` (it should be placed and could not be; `reason` says why) or `ignored` (not wanted in the scene). Step 9 writes both files each time. It places objects without a model too, so that they are ready when the model comes. The street leaves those out; the viewer marks their places (K), from `data/block-N/markers.json`. Step 9 and `place-objects` write that file; `node src/write-markers.ts 621` writes it again from the records.
 
 ## See what is wanted
 

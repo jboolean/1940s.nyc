@@ -8,7 +8,8 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { build, preview } from 'vite';
 import { readJson } from './block.ts';
-import { sceneFile, STORE_DIR } from './paths.ts';
+import type { Markers } from './markers.ts';
+import { markersFile, sceneFile, STORE_DIR } from './paths.ts';
 import type { Scene } from './scene.ts';
 import { BLOCKS as built } from '../viewer/blocks.ts';
 
@@ -77,8 +78,12 @@ for (const block of BLOCKS) {
 await browser.close();
 await server.close();
 
-// The panel asks for a building's photo only on a click.
+// The panel asks for a photo of a building or a marker only on a click.
 for (const block of BLOCKS) {
+  const { markers } = await readJson<Markers>(markersFile(block));
+  for (const { photo } of markers) {
+    if (photo) await provide(`photos/720/${photo}.jpg`);
+  }
   const { buildings } = await readJson<Scene>(sceneFile(block));
   for (const { photo } of buildings) {
     if (photo) await provide(`photos/720/${photo}.jpg`);

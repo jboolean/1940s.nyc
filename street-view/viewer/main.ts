@@ -16,9 +16,11 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { baseOf, heightOn } from '../src/ground.ts';
 import { bodyBehind, frontsLeft } from '../src/houses.ts';
+import type { Markers } from '../src/markers.ts';
 import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
+import { makeDarkroom } from './darkroomPanel.ts';
 import { planOfFinished } from './finished.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { footing } from './footing.ts';
@@ -26,9 +28,10 @@ import { buildHouse, loadHouses } from './houses.ts';
 import { buildFront, type FrontVersion } from './fronts.ts';
 import { lightWorld } from './light.ts';
 import { richLight } from './litPhoto.ts';
+import { makeMarkers } from './markers.ts';
 import { makeMovement } from './movement.ts';
 import { BLOCKS } from './blocks.ts';
-import { showPanel } from './panel.ts';
+import { showPanel, showSpot } from './panel.ts';
 import { findPlaces, makeGround, viewOf } from './places.ts';
 import { roofThings } from './roofs.ts';
 import { loadLettering } from './signs.ts';
@@ -42,13 +45,17 @@ import {
   type Still,
 } from './still.ts';
 import { makeShadowPass } from './stillShadow.ts';
-import { buildStreets } from './street.ts';
+import { buildStreets, isDrawn } from './street.ts';
 import { lookAround } from './surroundings.ts';
 import { setToneCurve } from './toneCurve.ts';
 
 const sceneFiles = import.meta.glob<{ default: Scene }>(
   '../data/block-*/scene.json'
 );
+const markerFiles = import.meta.glob<{ default: Markers }>(
+  '../data/block-*/markers.json'
+);
+const MARKERS_KEY = 'street-view-markers';
 /** Same as the tax photographers' lens; see FOCAL_LENGTH in src/camera.ts. */
 const PHOTO_FIELD_OF_VIEW = (2 * Math.atan(750 / 1400) * 180) / Math.PI;
 const FIELD_OF_VIEW = 62;
@@ -119,7 +126,25 @@ composer.addPass(new SMAAPass());
 composer.addPass(film);
 
 const raycaster = new Raycaster();
+const markers = makeMarkers();
+let hasMarkers = false;
+/** Whether a wall or the like stands between a point and the eye. */
+const isHidden = (point: Vector3) => {
+  const toPoint = point.clone().sub(camera.position);
+  const away = toPoint.length();
+  raycaster.set(camera.position, toPoint.normalize());
+  const [hit] = raycaster.intersectObjects(
+    shownSets().map(({ drawn }) => drawn)
+  );
+  return Boolean(hit && hit.distance < away - 0.3);
+};
 const movement = makeMovement(camera, canvas, (event) => {
+  const spot =
+    hasMarkers && markers.at([event.clientX, event.clientY], camera, isHidden);
+  if (spot) {
+    showSpot(panel, spot);
+    return;
+  }
   const pointer = new Vector2(
     (event.clientX / innerWidth) * 2 - 1,
     1 - (event.clientY / innerHeight) * 2
@@ -193,6 +218,9 @@ const drawFrame = () => {
     .toWorld!.value.copy(camera.matrixWorld)
     .multiply(camera.projectionMatrixInverse);
   composer.render();
+  if (hasMarkers) {
+    markers.draw(renderer, camera, shade.beautyRenderTarget.depthTexture!);
+  }
 };
 
 /** Heights at which a wall's top is level or rises for a while. */
@@ -306,6 +334,7 @@ const showBlock = async (block: number) => {
   Object.assign(film.uniforms.heights!, { value: heights });
   Object.assign(film.uniforms.area!, { value: area });
   movement.setBlock(findPlaces(scene), makeGround(scene), heightAt);
+  await showMarkers(scene);
   panel.hidden = true;
   document.querySelectorAll('#blocks button').forEach((button) => {
     button.setAttribute(
@@ -318,6 +347,26 @@ const showBlock = async (block: number) => {
   document.body.dataset.workSeconds = String(
     (performance.now() - started) / 1000
   );
+};
+
+const counted = (count: number, what: string) =>
+  `${count} ${what}${count === 1 ? '' : 's'}`;
+/** Every recorded object of the block, whether the street shows it or not. */
+const showMarkers = async (scene: Scene) => {
+  const file = markerFiles[`../data/block-${scene.block}/markers.json`];
+  const { waiting, markers: known } = file
+    ? (await file()).default
+    : { waiting: 0, markers: [] };
+  const drawn = new Set(scene.items.filter(isDrawn).map(({ id }) => id));
+  const spots = known.map((marker) => ({
+    ...marker,
+    isDrawn: drawn.has(marker.id),
+  }));
+  markers.setSpots(spots, heightAt);
+  const wanting = spots.filter((spot) => !spot.isDrawn).length;
+  byId('count').textContent =
+    `${counted(wanting, 'object')} waiting for a model · ` +
+    `${counted(waiting, 'sighting')} not yet placed`;
 };
 
 const TOGETHER_METERS = 40;
@@ -423,7 +472,26 @@ const setMovement = (next: 'step' | 'walk') => {
       ? 'Click the ground or press up and down to step. Drag to look. Click a building for its photo.'
       : 'W A S D or arrows to walk, Shift to hurry. Drag to look. Click a building for its photo.';
 };
+const darkroom = makeDarkroom({
+  root: byId('darkroom'),
+  opener: byId('darkroom-button'),
+  isStored: !isStill,
+  apply: film.setLook,
+  onMix: () => {
+    if (isInColor()) toggles.b!();
+  },
+});
+const setMarkers = (isOn: boolean) => {
+  hasMarkers = isOn;
+  byId('markers').textContent = isOn ? 'Hide markers (K)' : 'Show markers (K)';
+  byId('count').hidden = !isOn;
+};
 const toggles: Record<string, () => void> = {
+  k: () => {
+    setMarkers(!hasMarkers);
+    localStorage.setItem(MARKERS_KEY, hasMarkers ? 'on' : 'off');
+  },
+  i: darkroom.toggle,
   b: () => {
     setColor(!isInColor());
     localStorage.setItem(COLOR_KEY, isInColor() ? 'on' : 'off');
@@ -441,6 +509,7 @@ byId('color').addEventListener('click', () => toggles.b!());
 byId('fronts').addEventListener('click', () => toggles.f!());
 byId('light').addEventListener('click', () => toggles.l!());
 byId('dim').addEventListener('click', () => toggles.n!());
+byId('markers').addEventListener('click', () => toggles.k!());
 byId('movement').addEventListener('click', () => toggles.m!());
 window.addEventListener('keydown', ({ key, metaKey, ctrlKey, repeat }) => {
   if (!metaKey && !ctrlKey && !repeat) toggles[key.toLowerCase()]?.();
@@ -471,6 +540,12 @@ setDim(
   query.has('dim') || isStill
     ? query.get('dim') === 'on'
     : localStorage.getItem(DIM_KEY) !== 'off'
+);
+// Pictures for checks show the street alone, unless they ask for markers.
+setMarkers(
+  query.has('markers') || isStill
+    ? query.get('markers') === 'on'
+    : localStorage.getItem(MARKERS_KEY) !== 'off'
 );
 if (isStill) {
   document.body.classList.add('no-interface');
@@ -520,10 +595,13 @@ if (isStill) {
 } else {
   let last = performance.now();
   renderer.setAnimationLoop((now) => {
-    const seconds = Math.min(0.1, (now - last) / 1000);
+    // A frame's time may lie before `last`, after a long stretch of work: a
+    // step back in time would fling a gliding camera far away.
+    const seconds = Math.max(0, Math.min(0.1, (now - last) / 1000));
     last = now;
     movement.update(seconds);
     drawFrame();
+    darkroom.measure(canvas, now);
   });
   await new Promise(requestAnimationFrame);
   await new Promise(requestAnimationFrame);

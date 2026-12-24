@@ -1,0 +1,863 @@
+{
+  "waiting": 99,
+  "markers": [
+    {
+      "id": "ash-can-59--129-257",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        -12.91,
+        25.74
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59--353--527",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        -35.26,
+        -52.7
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59--36--80",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        -3.59,
+        -7.97
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59--668--85",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        -66.75,
+        -8.5
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59-146--229",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        14.56,
+        -22.87
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59-334-518",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        33.41,
+        51.78
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "ash-can-59-369--111",
+      "type": "ash-can",
+      "what": "by the areaway",
+      "at": [
+        36.86,
+        -11.12
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0001-01",
+      "type": "car",
+      "what": "parked car",
+      "at": [
+        -71.3,
+        -5.91
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0001"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0004-04",
+      "type": "car",
+      "what": "parked car",
+      "at": [
+        -68.89,
+        -18.32
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0004"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0008-02",
+      "type": "car",
+      "what": "black car, right foreground",
+      "at": [
+        -63.58,
+        -45.62
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0008"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0009-03",
+      "type": "car",
+      "what": "parked coupe",
+      "at": [
+        -31.76,
+        -54.97
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0009"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0010-05",
+      "type": "car",
+      "what": "parked car, rear view",
+      "at": [
+        1.81,
+        -18.75
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0010"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0016-02",
+      "type": "car",
+      "what": "parked sedan, front",
+      "at": [
+        1.97,
+        12.82
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0016"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0016-08",
+      "type": "car",
+      "what": "car cut off at left edge",
+      "at": [
+        -0.97,
+        23.28
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0018"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0020-05",
+      "type": "car",
+      "what": "car in foreground",
+      "at": [
+        -57.37,
+        28.64
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0020"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0021-01",
+      "type": "car",
+      "what": "parked sedan",
+      "at": [
+        -52.31,
+        10.3
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0021"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0022-06",
+      "type": "car",
+      "what": "parked car, partly cut off",
+      "at": [
+        -64.17,
+        24.96
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0022"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0025-02",
+      "type": "car",
+      "what": "parked car, partly in view",
+      "at": [
+        27.6,
+        -20.85
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0025"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0026-07",
+      "type": "car",
+      "what": "car fender, bottom left corner",
+      "at": [
+        47.28,
+        -28.39
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0026"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0028-02",
+      "type": "car",
+      "what": "parked coupe",
+      "at": [
+        44.53,
+        -11.2
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0028"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0035-03",
+      "type": "car",
+      "what": "sedan",
+      "at": [
+        35.76,
+        58.19
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0037"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0035-08",
+      "type": "car",
+      "what": "man in hat behind sedan",
+      "at": [
+        61.94,
+        53.18
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0035"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0037-02",
+      "type": "car",
+      "what": "sedan, parked at left",
+      "at": [
+        23.87,
+        51.73
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0037"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0039-05",
+      "type": "car",
+      "what": "coupe at corner",
+      "at": [
+        3.34,
+        54.74
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0039"
+    },
+    {
+      "id": "car-nynyma_rec0040_1_00059_0040-08",
+      "type": "car",
+      "what": "car behind sedan",
+      "at": [
+        -17.51,
+        29.08
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0040"
+    },
+    {
+      "id": "gas-pump-nynyma_rec0040_1_00059_0004-09",
+      "type": "gas-pump",
+      "what": "gas pump",
+      "at": [
+        -62.13,
+        -35.13
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0004"
+    },
+    {
+      "id": "gas-pump-nynyma_rec0040_1_00059_0007-09",
+      "type": "gas-pump",
+      "what": "gas pumps at center",
+      "at": [
+        -60.16,
+        -45.26
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0007"
+    },
+    {
+      "id": "goods-nynyma_rec0040_1_00059_0028-05",
+      "type": "goods",
+      "what": "goods on sidewalk stand",
+      "at": [
+        42.8,
+        -8.33
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0028"
+    },
+    {
+      "id": "horse-cart-nynyma_rec0040_1_00059_0036-02",
+      "type": "horse-cart",
+      "what": "horse-drawn or old truck at left edge",
+      "at": [
+        30.91,
+        55.23
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0037"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0001-08",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -67,
+        2.05
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0001"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0002-03",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -71.12,
+        -6.21
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0002"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0005-09",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -64.88,
+        -38.27
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0005"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0008-07",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -59.78,
+        -64.55
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0008"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0016-07",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        1.26,
+        15.97
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0016"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0018-13",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -16.81,
+        29.14
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0018"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0018-14",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -9.59,
+        22.9
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0018"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0022-07",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        -67.98,
+        23.23
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0022"
+    },
+    {
+      "id": "hydrant-nynyma_rec0040_1_00059_0025-05",
+      "type": "hydrant",
+      "what": "fire hydrant",
+      "at": [
+        18.65,
+        -25.6
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0025"
+    },
+    {
+      "id": "lamp-59--1141--571",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -114.09,
+        -57.11
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--1175--394",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -117.53,
+        -39.45
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--1210--218",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -120.96,
+        -21.78
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--203--675",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -20.33,
+        -67.52
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--476-125",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -47.58,
+        12.53
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--586--680",
+      "type": "lamp",
+      "what": "corner: West Street | Dey Street",
+      "at": [
+        -58.64,
+        -68.04
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--649--384",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -64.86,
+        -38.38
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--683--207",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        -68.3,
+        -20.71
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59--78-523",
+      "type": "lamp",
+      "what": "corner: Washington Street | Cortlandt Street",
+      "at": [
+        -7.83,
+        52.28
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59-243-664",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        24.26,
+        66.42
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59-583-684",
+      "type": "lamp",
+      "what": "corner: Greenwich Street | Cortlandt Street",
+      "at": [
+        58.26,
+        68.35
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59-635-447",
+      "type": "lamp",
+      "what": "usual spacing",
+      "at": [
+        63.52,
+        44.72
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59-720-53",
+      "type": "lamp",
+      "what": "corner: Dey Street | Greenwich Street",
+      "at": [
+        71.99,
+        5.31
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-59-926--34",
+      "type": "lamp",
+      "what": "corner: Dey Street | Greenwich Street",
+      "at": [
+        92.62,
+        -3.41
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0001-05",
+      "type": "lamp",
+      "what": "corner: Cortlandt Street | West Street",
+      "at": [
+        -70.48,
+        0.17
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0001"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0008-10",
+      "type": "lamp",
+      "what": "street lamp pole with street sign, left edge",
+      "at": [
+        -60.87,
+        -58.91
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0008"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0010-01",
+      "type": "lamp",
+      "what": "street lamp post with street signs",
+      "at": [
+        0.28,
+        -13.67
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0010"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0010-03",
+      "type": "lamp",
+      "what": "ornate bishop's-crook lamp, globe, street signs",
+      "at": [
+        8.47,
+        -50.31
+      ],
+      "basis": "photo",
+      "photo": null
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0018-02",
+      "type": "lamp",
+      "what": "corner: Washington Street | Cortlandt Street",
+      "at": [
+        -13.15,
+        31.12
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0018"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0025-04",
+      "type": "lamp",
+      "what": "corner: Washington Street | Dey Street",
+      "at": [
+        16.71,
+        -26.7
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0025"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0027-01",
+      "type": "lamp",
+      "what": "lamp post with street signs",
+      "at": [
+        56.92,
+        -23.24
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0027"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0034-08",
+      "type": "lamp",
+      "what": "subway entrance lamp post",
+      "at": [
+        49.04,
+        65.07
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0034"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0039-10",
+      "type": "lamp",
+      "what": "curved street lamp with signs",
+      "at": [
+        2.55,
+        54.63
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0039"
+    },
+    {
+      "id": "lamp-nynyma_rec0040_1_00059_0040-02",
+      "type": "lamp",
+      "what": "street lamp post",
+      "at": [
+        -3.25,
+        31.92
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0040"
+    },
+    {
+      "id": "other-59--105-244",
+      "type": "other",
+      "what": "fire alarm box",
+      "at": [
+        -10.47,
+        24.43
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "other-59--5-377",
+      "type": "other",
+      "what": "mailbox",
+      "at": [
+        -0.53,
+        37.66
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "other-59--597--623",
+      "type": "other",
+      "what": "mailbox",
+      "at": [
+        -59.74,
+        -62.34
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "other-59--672-14",
+      "type": "other",
+      "what": "fire alarm box",
+      "at": [
+        -67.18,
+        1.44
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "other-59-123--215",
+      "type": "other",
+      "what": "fire alarm box",
+      "at": [
+        12.29,
+        -21.54
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "other-59-671-25",
+      "type": "other",
+      "what": "fire alarm box",
+      "at": [
+        67.12,
+        2.54
+      ],
+      "basis": "assumed",
+      "photo": null
+    },
+    {
+      "id": "street-sign-nynyma_rec0040_1_00059_0001-07",
+      "type": "street-sign",
+      "what": "round sign on stand",
+      "at": [
+        -70.31,
+        0.26
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0001"
+    },
+    {
+      "id": "street-sign-nynyma_rec0040_1_00059_0008-09",
+      "type": "street-sign",
+      "what": "sandwich sign with radiator advertisement",
+      "at": [
+        -44.37,
+        -61.92
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0008"
+    },
+    {
+      "id": "street-sign-nynyma_rec0040_1_00059_0008-11",
+      "type": "street-sign",
+      "what": "small sign stand, left",
+      "at": [
+        -58.74,
+        -69.86
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0008"
+    },
+    {
+      "id": "street-sign-nynyma_rec0040_1_00059_0018-06",
+      "type": "street-sign",
+      "what": "sandwich board sign",
+      "at": [
+        -10.93,
+        26.35
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0018"
+    },
+    {
+      "id": "street-sign-nynyma_rec0040_1_00059_0021-09",
+      "type": "street-sign",
+      "what": "sidewalk sign post",
+      "at": [
+        -51.65,
+        10.33
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0022"
+    },
+    {
+      "id": "taxi-nynyma_rec0040_1_00059_0035-02",
+      "type": "taxi",
+      "what": "parked DeSoto taxi, rear, with rack",
+      "at": [
+        27.56,
+        67.89
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0036"
+    },
+    {
+      "id": "truck-nynyma_rec0040_1_00059_0005-01",
+      "type": "truck",
+      "what": "truck",
+      "at": [
+        -67.11,
+        -27.49
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0005"
+    },
+    {
+      "id": "truck-nynyma_rec0040_1_00059_0009-01",
+      "type": "truck",
+      "what": "truck",
+      "at": [
+        -22.26,
+        -49.47
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0009"
+    },
+    {
+      "id": "truck-nynyma_rec0040_1_00059_0015-02",
+      "type": "truck",
+      "what": "parked truck",
+      "at": [
+        -2.65,
+        -2.23
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0016"
+    },
+    {
+      "id": "truck-nynyma_rec0040_1_00059_0031-04",
+      "type": "truck",
+      "what": "truck, cut off at right",
+      "at": [
+        69.89,
+        -15.51
+      ],
+      "basis": "photo",
+      "photo": "nynyma_rec0040_1_00059_0031"
+    }
+  ]
+}

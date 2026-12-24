@@ -177,3 +177,5 @@ export const viewImageFile = (name: string) =>
     process.env.STREET_VIEW_VIEWS ?? path.join(STORE_DIR, 'views'),
     `${name}.png`
   );
+export const markersFile = (block: number) =>
+  path.join(path.dirname(sceneFile(block)), 'markers.json');
