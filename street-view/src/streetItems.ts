@@ -113,7 +113,10 @@ export const toSightings = (
     type,
     what,
     box,
-    outcome: isOneOf([...FIXED, ...VEHICLES, 'special', 'elevated'], type)
+    outcome: isOneOf(
+      [...FIXED, ...VEHICLES, 'special', 'elevated', 'unsorted'],
+      type
+    )
       ? 'waiting'
       : 'ignored',
     reason: null,
@@ -136,6 +139,7 @@ export const sightItems = (
       box: [left, , right, bottom],
     } = sighting;
     const without = (reason: string): Sighting => ({ ...sighting, reason });
+    if (type === 'unsorted') return without('not sorted into a kind yet');
     if (type === 'special' || type === 'elevated')
       return without('looked at one by one');
     const isCut =

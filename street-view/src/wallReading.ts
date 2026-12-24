@@ -43,12 +43,18 @@ export const Walls = z.object({
 });
 
 const Free = z.object({
-  type: z.string(),
+  /** Only in older answers. */
+  type: z.string().nullish(),
+  what: z.string().nullish(),
+  sure: z.boolean().nullish(),
   outline: Outline,
   hides: z.array(z.number()).nullish(),
 });
 const Attached = z.object({
-  type: z.string(),
+  /** Only in older answers. */
+  type: z.string().nullish(),
+  what: z.string().nullish(),
+  sure: z.boolean().nullish(),
   wall: z.number().nullish(),
   outline: Outline,
   out: z.number().nullish(),
@@ -74,6 +80,7 @@ export const Things = z.object({
       landmark: z.string().nullish(),
     })
   ).catch([]),
+  notes: z.array(z.string()).optional(),
 });
 
 export const Businesses = z.object({
@@ -83,12 +90,22 @@ export const Businesses = z.object({
       lettering: z.string().nullish(),
       full: z.string().nullish(),
       trade: z.string().nullish(),
+      details: z.string().nullish(),
       wall: z.number().nullish(),
       number: z.union([z.string(), z.number()]).nullish(),
       at: Point.nullish(),
       sure: z.enum(['high', 'medium', 'low']).catch('low'),
     })
   ),
+  /** All other writing in the photo: advertisements, trucks, notices. */
+  lettering: listOf(
+    z.object({
+      text: z.string(),
+      on: z.string().nullish(),
+      at: Point.nullish(),
+      sure: z.enum(['high', 'medium', 'low']).catch('low'),
+    })
+  ).optional(),
 });
 
 export type Wall = z.infer<typeof Wall>;

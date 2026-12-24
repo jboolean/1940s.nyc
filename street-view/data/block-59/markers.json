@@ -222,28 +222,6 @@
       "photo": "nynyma_rec0040_1_00059_0028"
     },
     {
-      "id": "car-nynyma_rec0040_1_00059_0035-03",
-      "type": "car",
-      "what": "sedan",
-      "at": [
-        35.76,
-        58.19
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00059_0037"
-    },
-    {
-      "id": "car-nynyma_rec0040_1_00059_0035-08",
-      "type": "car",
-      "what": "man in hat behind sedan",
-      "at": [
-        61.94,
-        53.18
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00059_0035"
-    },
-    {
       "id": "car-nynyma_rec0040_1_00059_0037-02",
       "type": "car",
       "what": "sedan, parked at left",
@@ -575,8 +553,8 @@
     },
     {
       "id": "lamp-nynyma_rec0040_1_00059_0001-05",
-      "type": "lamp",
-      "what": "corner: Cortlandt Street | West Street",
+      "type": "street-sign",
+      "what": "slim post with West St name sign",
       "at": [
         -70.48,
         0.17
@@ -761,17 +739,6 @@
       "photo": "nynyma_rec0040_1_00059_0001"
     },
     {
-      "id": "street-sign-nynyma_rec0040_1_00059_0008-09",
-      "type": "street-sign",
-      "what": "sandwich sign with radiator advertisement",
-      "at": [
-        -44.37,
-        -61.92
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00059_0008"
-    },
-    {
       "id": "street-sign-nynyma_rec0040_1_00059_0008-11",
       "type": "street-sign",
       "what": "small sign stand, left",
@@ -781,17 +748,6 @@
       ],
       "basis": "photo",
       "photo": "nynyma_rec0040_1_00059_0008"
-    },
-    {
-      "id": "street-sign-nynyma_rec0040_1_00059_0018-06",
-      "type": "street-sign",
-      "what": "sandwich board sign",
-      "at": [
-        -10.93,
-        26.35
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00059_0018"
     },
     {
       "id": "street-sign-nynyma_rec0040_1_00059_0021-09",
@@ -850,8 +806,8 @@
     },
     {
       "id": "truck-nynyma_rec0040_1_00059_0031-04",
-      "type": "truck",
-      "what": "truck, cut off at right",
+      "type": "car",
+      "what": "dark two-door coupe, side view",
       "at": [
         69.89,
         -15.51

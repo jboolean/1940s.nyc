@@ -1376,6 +1376,2325 @@
           }
         ]
       }
+    },
+    {
+      "trial": "step 6",
+      "reader": "sonnet",
+      "walls": {
+        "walls": [
+          {
+            "id": 1,
+            "building": "left tenement",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                10,
+                18
+              ],
+              [
+                236,
+                18
+              ],
+              [
+                236,
+                620
+              ],
+              [
+                234,
+                940
+              ],
+              [
+                210,
+                940
+              ],
+              [
+                210,
+                860
+              ],
+              [
+                10,
+                820
+              ]
+            ],
+            "level": [
+              [
+                [
+                  10,
+                  357
+                ],
+                [
+                  194,
+                  381
+                ]
+              ],
+              [
+                [
+                  10,
+                  607
+                ],
+                [
+                  234,
+                  627
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  190,
+                  55
+                ],
+                [
+                  188,
+                  145
+                ]
+              ],
+              [
+                [
+                  129,
+                  450
+                ],
+                [
+                  127,
+                  595
+                ]
+              ],
+              [
+                [
+                  222,
+                  640
+                ],
+                [
+                  219,
+                  850
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "left",
+              "top",
+              "bottom"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 2,
+            "building": "Schatt Bros house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                243,
+                193
+              ],
+              [
+                614,
+                282
+              ],
+              [
+                600,
+                297
+              ],
+              [
+                603,
+                650
+              ],
+              [
+                627,
+                656
+              ],
+              [
+                621,
+                698
+              ],
+              [
+                608,
+                702
+              ],
+              [
+                610,
+                935
+              ],
+              [
+                250,
+                945
+              ],
+              [
+                236,
+                930
+              ],
+              [
+                236,
+                210
+              ]
+            ],
+            "level": [
+              [
+                [
+                  250,
+                  213
+                ],
+                [
+                  606,
+                  291
+                ]
+              ],
+              [
+                [
+                  292,
+                  421
+                ],
+                [
+                  560,
+                  458
+                ]
+              ],
+              [
+                [
+                  293,
+                  615
+                ],
+                [
+                  561,
+                  631
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  292,
+                  310
+                ],
+                [
+                  293,
+                  420
+                ]
+              ],
+              [
+                [
+                  246,
+                  640
+                ],
+                [
+                  247,
+                  900
+                ]
+              ],
+              [
+                [
+                  558,
+                  532
+                ],
+                [
+                  560,
+                  630
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [],
+            "lettering": "SCHATT BROS. CLOTHING 33 AT … / REFINER GOLD SILVER & PLATINUM"
+          },
+          {
+            "id": 3,
+            "building": "tall brick house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                598,
+                134
+              ],
+              [
+                919,
+                224
+              ],
+              [
+                911,
+                246
+              ],
+              [
+                928,
+                790
+              ],
+              [
+                855,
+                808
+              ],
+              [
+                857,
+                930
+              ],
+              [
+                610,
+                930
+              ],
+              [
+                608,
+                702
+              ],
+              [
+                621,
+                698
+              ],
+              [
+                627,
+                656
+              ],
+              [
+                603,
+                650
+              ],
+              [
+                600,
+                297
+              ],
+              [
+                614,
+                282
+              ],
+              [
+                599,
+                278
+              ]
+            ],
+            "level": [
+              [
+                [
+                  600,
+                  152
+                ],
+                [
+                  910,
+                  238
+                ]
+              ],
+              [
+                [
+                  646,
+                  406
+                ],
+                [
+                  880,
+                  443
+                ]
+              ],
+              [
+                [
+                  649,
+                  591
+                ],
+                [
+                  885,
+                  607
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  649,
+                  310
+                ],
+                [
+                  648,
+                  405
+                ]
+              ],
+              [
+                [
+                  649,
+                  478
+                ],
+                [
+                  651,
+                  590
+                ]
+              ],
+              [
+                [
+                  908,
+                  250
+                ],
+                [
+                  922,
+                  700
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "bottom"
+            ],
+            "lettering": "Artists Show Cards"
+          },
+          {
+            "id": 4,
+            "building": "tall brick house",
+            "kind": "side",
+            "shape": "flat",
+            "outline": [
+              [
+                498,
+                206
+              ],
+              [
+                533,
+                190
+              ],
+              [
+                534,
+                150
+              ],
+              [
+                558,
+                154
+              ],
+              [
+                556,
+                182
+              ],
+              [
+                598,
+                134
+              ],
+              [
+                599,
+                278
+              ],
+              [
+                498,
+                246
+              ]
+            ],
+            "level": [],
+            "upright": [
+              [
+                [
+                  598,
+                  140
+                ],
+                [
+                  599,
+                  270
+                ]
+              ],
+              [
+                [
+                  534,
+                  152
+                ],
+                [
+                  533,
+                  190
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "bottom"
+            ],
+            "lettering": null
+          },
+          {
+            "id": 5,
+            "building": "far right house",
+            "kind": "front",
+            "shape": "flat",
+            "outline": [
+              [
+                919,
+                400
+              ],
+              [
+                935,
+                392
+              ],
+              [
+                988,
+                398
+              ],
+              [
+                988,
+                788
+              ],
+              [
+                928,
+                790
+              ]
+            ],
+            "level": [
+              [
+                [
+                  927,
+                  512
+                ],
+                [
+                  986,
+                  519
+                ]
+              ],
+              [
+                [
+                  929,
+                  674
+                ],
+                [
+                  986,
+                  678
+                ]
+              ]
+            ],
+            "upright": [
+              [
+                [
+                  952,
+                  575
+                ],
+                [
+                  954,
+                  675
+                ]
+              ],
+              [
+                [
+                  920,
+                  410
+                ],
+                [
+                  928,
+                  780
+                ]
+              ]
+            ],
+            "folds": [],
+            "splits": [],
+            "cut": [
+              "right",
+              "bottom"
+            ],
+            "lettering": null
+          }
+        ],
+        "road": "stone block",
+        "roadSure": true,
+        "tracks": false
+      },
+      "things": {
+        "attached": [
+          {
+            "what": "Heavy bracketed wooden or metal roof cornice with scrolled brackets and panelled frieze",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                243,
+                194
+              ],
+              [
+                614,
+                282
+              ],
+              [
+                598,
+                296
+              ],
+              [
+                596,
+                338
+              ],
+              [
+                575,
+                325
+              ],
+              [
+                250,
+                275
+              ],
+              [
+                243,
+                230
+              ]
+            ],
+            "out": 0.5,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Old brick chimney with a thin metal frame or ladder-like rail on top",
+            "sure": true,
+            "wall": 4,
+            "outline": [
+              [
+                500,
+                196
+              ],
+              [
+                506,
+                183
+              ],
+              [
+                533,
+                150
+              ],
+              [
+                540,
+                147
+              ],
+              [
+                558,
+                154
+              ],
+              [
+                553,
+                215
+              ],
+              [
+                533,
+                250
+              ],
+              [
+                498,
+                240
+              ]
+            ],
+            "out": 1.2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Drainpipe with a hopper head running down the right edge of the tall house",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                903,
+                232
+              ],
+              [
+                918,
+                232
+              ],
+              [
+                913,
+                250
+              ],
+              [
+                932,
+                790
+              ],
+              [
+                926,
+                790
+              ],
+              [
+                907,
+                250
+              ]
+            ],
+            "out": 0.15,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Third-floor window of the middle house with white curtain and a low metal guard",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                291,
+                312
+              ],
+              [
+                348,
+                316
+              ],
+              [
+                349,
+                424
+              ],
+              [
+                291,
+                418
+              ]
+            ],
+            "out": 0.1,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Ornamental iron window guard in the middle third-floor window",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                405,
+                392
+              ],
+              [
+                453,
+                394
+              ],
+              [
+                453,
+                440
+              ],
+              [
+                405,
+                436
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Right window of the tall house's fourth floor with sash raised and a torn or sagging dark shade",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                647,
+                315
+              ],
+              [
+                696,
+                321
+              ],
+              [
+                696,
+                406
+              ],
+              [
+                647,
+                402
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "White Chinese characters on a second-floor window of the tall house (left)",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                651,
+                552
+              ],
+              [
+                698,
+                556
+              ],
+              [
+                698,
+                590
+              ],
+              [
+                651,
+                587
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "衆國 (reading not certain)"
+          },
+          {
+            "what": "White Chinese characters on a second-floor window of the tall house (middle)",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                749,
+                562
+              ],
+              [
+                791,
+                566
+              ],
+              [
+                791,
+                595
+              ],
+              [
+                749,
+                591
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "告白"
+          },
+          {
+            "what": "Faded painted lettering slanting up the brick between second-floor windows",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                702,
+                570
+              ],
+              [
+                735,
+                480
+              ],
+              [
+                748,
+                485
+              ],
+              [
+                718,
+                590
+              ],
+              [
+                702,
+                590
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "…"
+          },
+          {
+            "what": "Faded painted lettering on brick left of the second-floor windows",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                605,
+                580
+              ],
+              [
+                632,
+                485
+              ],
+              [
+                645,
+                488
+              ],
+              [
+                620,
+                590
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "…"
+          },
+          {
+            "what": "Tall black vertical projecting sign with white Chinese characters and SIGNS at the foot",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                826,
+                492
+              ],
+              [
+                862,
+                477
+              ],
+              [
+                872,
+                738
+              ],
+              [
+                833,
+                743
+              ]
+            ],
+            "out": 1,
+            "facing": "along",
+            "text": "中西招牌 SIGNS (with small characters at top)"
+          },
+          {
+            "what": "Small dark signboard with lettering below the vertical sign",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                838,
+                747
+              ],
+              [
+                886,
+                748
+              ],
+              [
+                886,
+                787
+              ],
+              [
+                838,
+                788
+              ]
+            ],
+            "out": 0.5,
+            "facing": "street",
+            "text": "COLLEGE … SIGNS"
+          },
+          {
+            "what": "Round white sign with large letters in the right ground-floor window",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                872,
+                748
+              ],
+              [
+                905,
+                750
+              ],
+              [
+                916,
+                770
+              ],
+              [
+                915,
+                790
+              ],
+              [
+                872,
+                792
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "…GNS"
+          },
+          {
+            "what": "Small horizontal white sign board above the parked wagon",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                844,
+                790
+              ],
+              [
+                896,
+                788
+              ],
+              [
+                896,
+                805
+              ],
+              [
+                844,
+                807
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": "…"
+          },
+          {
+            "what": "Small round lamp or camera-like fitting on the wall right of the vertical sign",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                899,
+                601
+              ],
+              [
+                910,
+                601
+              ],
+              [
+                910,
+                610
+              ],
+              [
+                899,
+                610
+              ]
+            ],
+            "out": 0.2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Shop window with hanging white globe lamp and painted script lettering",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                652,
+                674
+              ],
+              [
+                710,
+                674
+              ],
+              [
+                714,
+                825
+              ],
+              [
+                653,
+                825
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "Artists Show Cards"
+          },
+          {
+            "what": "Panelled entrance door with glazed upper part and house number, under a lintel",
+            "sure": false,
+            "wall": 3,
+            "outline": [
+              [
+                754,
+                678
+              ],
+              [
+                800,
+                678
+              ],
+              [
+                800,
+                845
+              ],
+              [
+                756,
+                845
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "35 (number not certain)"
+          },
+          {
+            "what": "Stoop with iron railings up to the tall house's door",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                752,
+                812
+              ],
+              [
+                775,
+                815
+              ],
+              [
+                800,
+                845
+              ],
+              [
+                815,
+                815
+              ],
+              [
+                845,
+                815
+              ],
+              [
+                855,
+                860
+              ],
+              [
+                848,
+                920
+              ],
+              [
+                770,
+                920
+              ],
+              [
+                752,
+                870
+              ]
+            ],
+            "out": 1.3,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Basement grille or gate under the tall house's shop window",
+            "sure": true,
+            "wall": 3,
+            "outline": [
+              [
+                662,
+                865
+              ],
+              [
+                708,
+                865
+              ],
+              [
+                708,
+                925
+              ],
+              [
+                662,
+                925
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Stoop steps with iron railings to the middle house's open doorway",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                508,
+                826
+              ],
+              [
+                530,
+                830
+              ],
+              [
+                545,
+                865
+              ],
+              [
+                600,
+                870
+              ],
+              [
+                600,
+                825
+              ],
+              [
+                618,
+                825
+              ],
+              [
+                650,
+                880
+              ],
+              [
+                650,
+                925
+              ],
+              [
+                640,
+                932
+              ],
+              [
+                540,
+                932
+              ]
+            ],
+            "out": 1.3,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Open dark entrance doorway with panelled door leaf",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                508,
+                700
+              ],
+              [
+                590,
+                702
+              ],
+              [
+                588,
+                866
+              ],
+              [
+                508,
+                866
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Storefront cornice over the middle house's shop",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                272,
+                640
+              ],
+              [
+                627,
+                656
+              ],
+              [
+                621,
+                698
+              ],
+              [
+                272,
+                688
+              ]
+            ],
+            "out": 0.35,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Narrow projecting sign at the left end of the middle shopfront",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                259,
+                630
+              ],
+              [
+                274,
+                626
+              ],
+              [
+                275,
+                710
+              ],
+              [
+                260,
+                704
+              ]
+            ],
+            "out": 0.6,
+            "facing": "along",
+            "text": "…"
+          },
+          {
+            "what": "Small stacked hanging signs beside the doorway",
+            "sure": false,
+            "wall": 2,
+            "outline": [
+              [
+                506,
+                700
+              ],
+              [
+                520,
+                690
+              ],
+              [
+                531,
+                698
+              ],
+              [
+                531,
+                760
+              ],
+              [
+                508,
+                762
+              ]
+            ],
+            "out": 0.5,
+            "facing": "along",
+            "text": "… GOLD SILVER PLATINUM … BOUGHT"
+          },
+          {
+            "what": "Shop window lettering in white",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                412,
+                740
+              ],
+              [
+                475,
+                742
+              ],
+              [
+                475,
+                785
+              ],
+              [
+                412,
+                784
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "REFINER GOLD SILVER & PLATINUM"
+          },
+          {
+            "what": "Placard in the left shop window about buying precious metals",
+            "sure": false,
+            "wall": 2,
+            "outline": [
+              [
+                301,
+                789
+              ],
+              [
+                352,
+                790
+              ],
+              [
+                352,
+                825
+              ],
+              [
+                301,
+                824
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "WE BUY … SILVER PLATINUM DENTAL … WATCHES …"
+          },
+          {
+            "what": "Small objects displayed on the sill inside the refiner's window, like bottles or trophies",
+            "sure": false,
+            "wall": 2,
+            "outline": [
+              [
+                390,
+                815
+              ],
+              [
+                495,
+                815
+              ],
+              [
+                495,
+                838
+              ],
+              [
+                390,
+                838
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Painted signboard below the shop windows at basement level",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                272,
+                845
+              ],
+              [
+                503,
+                845
+              ],
+              [
+                503,
+                885
+              ],
+              [
+                272,
+                885
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": "…SCHATT BROS. 33 …LOTHING AT …"
+          },
+          {
+            "what": "Iron areaway fence with posts around the basement entrance",
+            "sure": true,
+            "wall": 2,
+            "outline": [
+              [
+                255,
+                872
+              ],
+              [
+                390,
+                875
+              ],
+              [
+                540,
+                866
+              ],
+              [
+                540,
+                935
+              ],
+              [
+                255,
+                940
+              ]
+            ],
+            "out": 1.3,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Ornate hooded window lintels and bracketed sills on the left tenement",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                108,
+                208
+              ],
+              [
+                150,
+                204
+              ],
+              [
+                210,
+                225
+              ],
+              [
+                200,
+                235
+              ],
+              [
+                190,
+                250
+              ],
+              [
+                125,
+                235
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Small items, perhaps a wire guard or pots, on a fifth-floor sill",
+            "sure": false,
+            "wall": 1,
+            "outline": [
+              [
+                133,
+                142
+              ],
+              [
+                192,
+                146
+              ],
+              [
+                192,
+                162
+              ],
+              [
+                133,
+                157
+              ]
+            ],
+            "out": 0.2,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Iron guard in the top left window",
+            "sure": false,
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                100
+              ],
+              [
+                47,
+                105
+              ],
+              [
+                47,
+                142
+              ],
+              [
+                10,
+                138
+              ]
+            ],
+            "out": 0.2,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "White curtain in a fourth-floor window",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                128,
+                325
+              ],
+              [
+                185,
+                330
+              ],
+              [
+                182,
+                375
+              ],
+              [
+                128,
+                370
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Storefront cornice and row of turned wooden balusters over the left shop window",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                10,
+                605
+              ],
+              [
+                235,
+                622
+              ],
+              [
+                232,
+                722
+              ],
+              [
+                68,
+                715
+              ],
+              [
+                10,
+                650
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          },
+          {
+            "what": "Coca-Cola sign and round display in the left shop window",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                110,
+                795
+              ],
+              [
+                165,
+                795
+              ],
+              [
+                170,
+                840
+              ],
+              [
+                150,
+                862
+              ],
+              [
+                115,
+                858
+              ],
+              [
+                108,
+                835
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "Coca-Cola"
+          },
+          {
+            "what": "Small poster in the left shop window",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                66,
+                801
+              ],
+              [
+                91,
+                801
+              ],
+              [
+                91,
+                837
+              ],
+              [
+                66,
+                837
+              ]
+            ],
+            "out": 0,
+            "facing": "street",
+            "text": "…"
+          },
+          {
+            "what": "Hanging lamp inside the left shop window",
+            "sure": true,
+            "wall": 1,
+            "outline": [
+              [
+                130,
+                728
+              ],
+              [
+                146,
+                730
+              ],
+              [
+                147,
+                752
+              ],
+              [
+                131,
+                752
+              ]
+            ],
+            "out": 0,
+            "facing": null,
+            "text": null
+          },
+          {
+            "what": "Cornice and awning-like fittings on the far right house's shopfront, with a worn sign",
+            "sure": false,
+            "wall": 5,
+            "outline": [
+              [
+                935,
+                698
+              ],
+              [
+                988,
+                695
+              ],
+              [
+                988,
+                775
+              ],
+              [
+                940,
+                770
+              ]
+            ],
+            "out": 0.5,
+            "facing": "street",
+            "text": "…"
+          },
+          {
+            "what": "Carved or bracketed window heads and cornice on the far right house",
+            "sure": true,
+            "wall": 5,
+            "outline": [
+              [
+                924,
+                497
+              ],
+              [
+                988,
+                500
+              ],
+              [
+                988,
+                545
+              ],
+              [
+                928,
+                540
+              ]
+            ],
+            "out": 0.3,
+            "facing": "street",
+            "text": null
+          }
+        ],
+        "free": [
+          {
+            "what": "Black late-1930s sedan, front half, with long hood, rounded fender and whitewall-rimmed wheel, parked facing right; make not certain",
+            "sure": true,
+            "outline": [
+              [
+                10,
+                815
+              ],
+              [
+                40,
+                830
+              ],
+              [
+                60,
+                860
+              ],
+              [
+                215,
+                862
+              ],
+              [
+                228,
+                895
+              ],
+              [
+                250,
+                915
+              ],
+              [
+                258,
+                945
+              ],
+              [
+                235,
+                955
+              ],
+              [
+                232,
+                985
+              ],
+              [
+                195,
+                1000
+              ],
+              [
+                160,
+                985
+              ],
+              [
+                150,
+                968
+              ],
+              [
+                10,
+                975
+              ]
+            ],
+            "hides": [
+              1
+            ]
+          },
+          {
+            "what": "City works station wagon with wooden or panelled body, rear end, late 1930s, with rear bumper and licence plate",
+            "sure": true,
+            "outline": [
+              [
+                855,
+                800
+              ],
+              [
+                880,
+                790
+              ],
+              [
+                988,
+                788
+              ],
+              [
+                988,
+                1025
+              ],
+              [
+                975,
+                1040
+              ],
+              [
+                935,
+                1040
+              ],
+              [
+                915,
+                1010
+              ],
+              [
+                830,
+                995
+              ],
+              [
+                832,
+                940
+              ],
+              [
+                848,
+                935
+              ]
+            ],
+            "hides": [
+              3,
+              5
+            ]
+          },
+          {
+            "what": "Man, perhaps elderly, in hat and long dark coat, standing or leaning by the areaway railing",
+            "sure": true,
+            "outline": [
+              [
+                288,
+                840
+              ],
+              [
+                302,
+                835
+              ],
+              [
+                308,
+                855
+              ],
+              [
+                325,
+                870
+              ],
+              [
+                318,
+                900
+              ],
+              [
+                308,
+                915
+              ],
+              [
+                308,
+                944
+              ],
+              [
+                278,
+                944
+              ],
+              [
+                283,
+                900
+              ],
+              [
+                276,
+                875
+              ],
+              [
+                290,
+                860
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "what": "Black survey lot board with white lettering 289-14 M and a white arrow-shaped point on top",
+            "sure": true,
+            "outline": [
+              [
+                310,
+                932
+              ],
+              [
+                438,
+                932
+              ],
+              [
+                440,
+                915
+              ],
+              [
+                450,
+                902
+              ],
+              [
+                462,
+                918
+              ],
+              [
+                462,
+                934
+              ],
+              [
+                555,
+                937
+              ],
+              [
+                553,
+                986
+              ],
+              [
+                310,
+                979
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "what": "Thin metal tripod stand holding the lot board",
+            "sure": true,
+            "outline": [
+              [
+                429,
+                982
+              ],
+              [
+                436,
+                982
+              ],
+              [
+                431,
+                1185
+              ],
+              [
+                505,
+                1315
+              ],
+              [
+                498,
+                1318
+              ],
+              [
+                427,
+                1200
+              ],
+              [
+                424,
+                1330
+              ],
+              [
+                419,
+                1200
+              ],
+              [
+                348,
+                1322
+              ],
+              [
+                342,
+                1318
+              ],
+              [
+                422,
+                1182
+              ]
+            ],
+            "hides": []
+          },
+          {
+            "what": "White bucket or can on the sidewalk by the stoop",
+            "sure": true,
+            "outline": [
+              [
+                742,
+                903
+              ],
+              [
+                767,
+                903
+              ],
+              [
+                768,
+                937
+              ],
+              [
+                744,
+                937
+              ]
+            ],
+            "hides": [
+              3
+            ]
+          },
+          {
+            "what": "White box or card near the areaway railing",
+            "sure": false,
+            "outline": [
+              [
+                363,
+                895
+              ],
+              [
+                390,
+                895
+              ],
+              [
+                390,
+                930
+              ],
+              [
+                363,
+                930
+              ]
+            ],
+            "hides": [
+              2
+            ]
+          },
+          {
+            "what": "Square metal cover or patch in the cobbled roadway",
+            "sure": false,
+            "outline": [
+              [
+                390,
+                1057
+              ],
+              [
+                520,
+                1052
+              ],
+              [
+                545,
+                1080
+              ],
+              [
+                400,
+                1088
+              ]
+            ],
+            "hides": []
+          }
+        ],
+        "unusual": [
+          {
+            "what": "Chinese-language vertical sign maker's board and Chinese characters in windows",
+            "why": "Bilingual Chinese and English signs mark a Chinatown-area business; few streets have them",
+            "outline": [
+              [
+                826,
+                492
+              ],
+              [
+                862,
+                477
+              ],
+              [
+                872,
+                738
+              ],
+              [
+                833,
+                743
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Refiner buying gold, silver and platinum sharing a front with a clothing business",
+            "why": "An uncommon trade to find in a small house",
+            "outline": [
+              [
+                255,
+                690
+              ],
+              [
+                500,
+                692
+              ],
+              [
+                500,
+                885
+              ],
+              [
+                255,
+                885
+              ]
+            ],
+            "landmark": null
+          },
+          {
+            "what": "Surveyor's lot board on a tripod in the foreground",
+            "why": "Placed for the photograph, not a normal street object",
+            "outline": [
+              [
+                310,
+                902
+              ],
+              [
+                555,
+                937
+              ],
+              [
+                505,
+                1318
+              ],
+              [
+                342,
+                1318
+              ]
+            ],
+            "landmark": null
+          }
+        ],
+        "notes": [
+          "The street mixes ground-floor shops with upper floors that look residential or used as workrooms.",
+          "Shops show a metal refiner, a clothing business, a show card and sign maker, and a shop with a Coca-Cola advertisement; no prices are legible.",
+          "The wagon is lettered BORO PRESIDENT MANHATTAN and DEPT. BORO WORKS.",
+          "The tall house is weathered, with patchy brick and a pale painted or worn lower storey; the middle house and left tenement look better kept.",
+          "No construction or demolition is visible.",
+          "The roadway is wet stone block, so it has recently rained or is drizzling; the sky is flat overcast and there are no strong shadows.",
+          "The season looks cool, since the man wears a long coat; the exact season is not certain.",
+          "The sidewalk in the foreground is large concrete slabs with joints, with a curb along the far side of the roadway.",
+          "The board reads 289-14 M, apparently a block and lot number in Manhattan.",
+          "The photo has a dark film border with rounded corners and a few small specks and scratches, including one in the sky at upper right."
+        ]
+      },
+      "businesses": {
+        "businesses": [
+          {
+            "name": "Schatt Bros.",
+            "lettering": "3? SCHATT BROS. 33 / CLOTHING / AT WHOLESALE",
+            "full": "SCHATT BROS. 33 CLOTHING AT WHOLESALE",
+            "trade": "wholesale clothing",
+            "details": "Basement sign below the refiner's windows. A white board at the areaway reads SUITS and TOPCOATS with a figure, apparently a price.",
+            "wall": 2,
+            "number": "33",
+            "at": [
+              383,
+              867
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "W. Markowitz",
+            "lettering": "REFINER / GOLD SILVER & PLATINUM / W. MARKOWITZ / WE BUY SILVER PLATINUM DENTAL SCRAP PAINTERS WASTE & FALSE TEETH / … 33 … SILVER & PLATINUM / OLD GOLD BOUGHT",
+            "full": "REFINER GOLD SILVER & PLATINUM W. MARKOWITZ WE BUY SILVER PLATINUM DENTAL SCRAP PAINTERS WASTE & FALSE TEETH SILVER & PLATINUM OLD GOLD BOUGHT",
+            "trade": "gold, silver and platinum refiner and buyer",
+            "details": "Buys old gold, silver, platinum, dental scrap, painters' waste and false teeth. Small objects stand on the window sill. Hanging signs are beside the doorway.",
+            "wall": 2,
+            "number": "33",
+            "at": [
+              443,
+              762
+            ],
+            "sure": "medium"
+          },
+          {
+            "name": null,
+            "lettering": "中西招牌 / SIGNS / …GNS / Artists Show Cards",
+            "full": "中西招牌 SIGNS Artists Show Cards",
+            "trade": "Chinese and English sign and show card maker",
+            "details": "Tall projecting sign in Chinese and English, a round sign in the right window, and script lettering in the left window, which has a globe lamp.",
+            "wall": 3,
+            "number": "35",
+            "at": [
+              848,
+              630
+            ],
+            "sure": "high"
+          },
+          {
+            "name": "Sam Lee",
+            "lettering": "SAM LEE / ???? / ??????",
+            "full": "SAM LEE",
+            "trade": "business with Chinese lettering, kind not shown",
+            "details": "Hanging board below the SIGNS sign, with Chinese characters; a narrow Chinese strip sign hangs under it.",
+            "wall": 3,
+            "number": "35",
+            "at": [
+              853,
+              772
+            ],
+            "sure": "high"
+          },
+          {
+            "name": null,
+            "lettering": "Drink Coca-Cola",
+            "full": "Drink Coca-Cola",
+            "trade": "shop with Coca-Cola advertising in window",
+            "details": "Window has a Coca-Cola card, a round picture display, a small poster, a hanging lamp and a curtain.",
+            "wall": 1,
+            "number": "31",
+            "at": [
+              128,
+              803
+            ],
+            "sure": "low"
+          }
+        ],
+        "lettering": [
+          {
+            "text": "31",
+            "on": "house number on the left shop window",
+            "at": [
+              130,
+              744
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "35",
+            "on": "round number plate on the tall house's door",
+            "at": [
+              762,
+              759
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "R. LEONG",
+            "on": "small name lettered on the door glass at number 35",
+            "at": [
+              771,
+              772
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "33",
+            "on": "house number on the right end of the Schatt Bros. sign",
+            "at": [
+              482,
+              853
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "Drink Coca-Cola",
+            "on": "advertising card in the left shop window",
+            "at": [
+              128,
+              803
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "??? (round emblem and a figure with small print)",
+            "on": "poster in the left shop window",
+            "at": [
+              69,
+              819
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "SUITS / TOPCO??? / 4…",
+            "on": "white price board at the basement areaway of number 33",
+            "at": [
+              376,
+              915
+            ],
+            "sure": "medium"
+          },
+          {
+            "text": "??????",
+            "on": "narrow projecting sign at the left end of number 33",
+            "at": [
+              266,
+              665
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "NOTICE ???? / ??? STOOP ??? ???",
+            "on": "small white notice on the brick between the show card window and the door",
+            "at": [
+              742,
+              783
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "????",
+            "on": "narrow strip sign with Chinese characters below the Sam Lee board",
+            "at": [
+              853,
+              796
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "??",
+            "on": "small Chinese characters at the top of the tall vertical sign",
+            "at": [
+              844,
+              495
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "衆國",
+            "on": "white characters on a second-floor window of number 35",
+            "at": [
+              673,
+              570
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "告白",
+            "on": "white characters on a second-floor window of number 35, meaning a notice",
+            "at": [
+              770,
+              576
+            ],
+            "sure": "medium"
+          },
+          {
+            "text": "????",
+            "on": "faded painted sign on the brick left of the second-floor windows",
+            "at": [
+              625,
+              535
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "????????",
+            "on": "faded slanting painted sign on the brick between the second-floor windows",
+            "at": [
+              720,
+              535
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "??????",
+            "on": "worn shop sign on the far right house",
+            "at": [
+              962,
+              760
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "BORO. PRESIDENT MANHATTAN",
+            "on": "back of the city station wagon",
+            "at": [
+              927,
+              901
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "DEPT. BORO WORKS",
+            "on": "tailgate of the city station wagon",
+            "at": [
+              924,
+              947
+            ],
+            "sure": "high"
+          },
+          {
+            "text": "????",
+            "on": "licence plate at the rear of the station wagon",
+            "at": [
+              842,
+              970
+            ],
+            "sure": "low"
+          },
+          {
+            "text": "289-14 M",
+            "on": "survey lot board on a tripod",
+            "at": [
+              430,
+              957
+            ],
+            "sure": "high"
+          }
+        ]
+      }
     }
   ]
 }

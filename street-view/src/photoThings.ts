@@ -37,7 +37,9 @@ export type ItemType =
   | 'newsstand'
   | 'baby-carriage'
   | 'canopy'
-  | 'special';
+  | 'special'
+  /** Seen, and not sorted into a kind yet. */
+  | 'unsorted';
 
 const Listed = z.object({
   items: z.array(
@@ -74,10 +76,15 @@ const Outline = z.array(z.tuple([z.number(), z.number()])).min(3);
 
 /** The part of an answer to read-things.prompt.md that is about objects. */
 const Things = z.object({
-  attached: z.array(z.object({ type: z.string(), outline: z.array(z.any()) })),
+  attached: z.array(
+    z.object({ type: z.string().nullish(), outline: z.array(z.any()) })
+  ),
   free: z.array(
     z.object({
-      type: z.string(),
+      /** Only in older answers, in plain words. */
+      type: z.string().nullish(),
+      what: z.string().nullish(),
+      sure: z.boolean().nullish(),
       outline: z.array(z.any()),
       hides: z.array(z.number()).nullish(),
     })
@@ -93,20 +100,20 @@ const Things = z.object({
     .default([]),
 });
 
-/** The reader names things in plain words. The first match gives the type. */
+/** Older answers name things in plain words. The first match gives the type. */
 const TYPES: [RegExp, ItemType][] = [
   [/lot (number )?board|board (stand|pointer)|holding the board/, 'board'],
   [/traffic light/, 'traffic-light'],
   [/\btree|\btrunk/, 'tree'],
   [/elevated/, 'elevated'],
   [/baby carriage|pram/, 'baby-carriage'],
-  [/horse|wagon/, 'horse-cart'],
+  [/horse/, 'horse-cart'],
   [/pushcart|handcart|barrow/, 'pushcart'],
   [/gas pump/, 'gas-pump'],
   [/\b(taxi|cab)\b/, 'taxi'],
   [/\bbus\b/, 'bus'],
   [/truck|\bvan\b/, 'truck'],
-  [/\b(car|cars|sedan|coupe|automobile)\b/, 'car'],
+  [/\b(car|cars|sedan|coupe|automobile|station wagon)\b/, 'car'],
   [/traffic (marker|post|cone)/, 'traffic-post'],
   [/lamp/, 'lamp'],
   [/hydrant/, 'hydrant'],
@@ -156,12 +163,18 @@ export const readThings = async (
       : [];
   };
   return [
-    ...free.flatMap(({ type, outline, hides }) =>
-      toItem(typeOfThing(type), type, outline, Boolean(hides?.length))
+    ...free.flatMap(({ type, what, sure, outline, hides }) =>
+      // A survey in free words is sorted later, by what it turned up.
+      toItem(
+        type ? typeOfThing(type) : 'unsorted',
+        `${what ?? type}${sure === false ? ' (not sure)' : ''}`,
+        outline,
+        Boolean(hides?.length)
+      )
     ),
     ...attached
       .filter(({ type }) => type === 'canopy')
-      .flatMap(({ type, outline }) => toItem('canopy', type, outline, true)),
+      .flatMap(({ outline }) => toItem('canopy', 'canopy', outline, true)),
     ...unusual.flatMap(({ what, outline, landmark }) =>
       toItem('special', landmark ? `${landmark}: ${what}` : what, outline, true)
     ),

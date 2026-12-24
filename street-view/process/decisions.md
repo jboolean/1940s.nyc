@@ -1,5 +1,14 @@
 # What the owner decided
 
+## First of all: the process is the product
+
+The blocks are test pieces. They get thrown out and built again as often as needed, until there is a process that works for the rest of Manhattan. So:
+
+- Never mend a building or a block. A fault is a question about the process: which instruction, tool or handover let it through? Change that, then prove it on a block nobody has touched.
+- Judge a change by how the next new block comes out without help, not by how an old one looks.
+- The lead agent does no job of the factory, and never patches what an agent made.
+- Do not keep, restore, convert or re-read anything only to save an old block.
+
 These hold until the owner changes them. Add each new one here on the day it is made; a chat is not a place to keep it. The owner makes only the large choices, about look, scope and money, and expects the rest to be decided by whoever does the work.
 
 ## The goal
@@ -117,3 +126,5 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - The owner is a photographer and wants photographic controls over the black and white picture.
 - The owner wants to see where recorded street objects will go, as markers, before they are built.
 - This is still a feasibility study. A way of working that is not the way of the future is a failed experiment: throw it out, keep no legacy. The photo fronts and drawn fronts go; a building the factory has not reached is a plain block.
+- **Every reading of a photo collects all it can.** Every photo of the city will be read, and it is paid for once. No question tells the reader to leave anything out, sets a limit on how much to list, or offers a list to choose from. What is not sure is recorded as not sure. What was read is never deleted, also when the method it was read for is thrown out.
+- **Survey now, categorize later.** This is all of New York City, and nobody knows what will turn up. A question about a photo never gives a list of kinds to choose from: the reader describes what is there in its own words and says when it is not sure. Kinds are made afterwards, from everything that was found, when objects are to be built. No script sorts words. No extra checks on street objects: the owner cares less about them.
