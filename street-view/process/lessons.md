@@ -6,13 +6,14 @@ Fronts made of photos, fronts drawn from parts and the matching of walls to the 
 
 ## For the factory
 
-| Fault                                       | Cause                                                                  | Cure                                                                                |
-| ------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Pieces of window beside a window (82 Perry) | on a steep photo, a small miss in the photo is a large one on the wall | straighten the front first, read openings off its ruler, measure a miss on the wall |
-| A corner house smeared (56 Perry)           | its photo was taken for its neighbour, and is steep                    | the surveyor looks at all photos that show the house                                |
-| A house taken for its neighbour             | the largest house in a photo was trusted more than the lot board       | trust the board and house numbers, not size or a sign that may hang next door       |
-| A shop of about 1950 in a street of 1940    | photos without the surveyor's board are later retakes                  | no board means later                                                                |
-| Marquees read and never built               | nothing compares what was read with what was built                     | a check from reading to model                                                       |
+| Fault                                                                   | Cause                                                                                                                    | Cure                                                                                                          |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Pieces of window beside a window (82 Perry)                             | on a steep photo, a small miss in the photo is a large one on the wall                                                   | straighten the front first, read openings off its ruler, measure a miss on the wall                           |
+| A corner house smeared (56 Perry)                                       | its photo was taken for its neighbour, and is steep                                                                      | the surveyor looks at all photos that show the house                                                          |
+| A house taken for its neighbour                                         | the largest house in a photo was trusted more than the lot board                                                         | trust the board and house numbers, not size or a sign that may hang next door                                 |
+| A shop of about 1950 in a street of 1940                                | photos without the surveyor's board are later retakes                                                                    | no board means later                                                                                          |
+| Both faces of a corner decided on 23 December, one built on 24 December | the decision stood in decisions.md; the foreman's text said the opposite, and no agent of the factory reads decisions.md | the teacher is given the owner's decisions about photos and these lessons, and puts them before its own ideas |
+| Marquees read and never built                                           | nothing compares what was read with what was built                                                                       | a check from reading to model                                                                                 |
 
 ## Scene and reading
 

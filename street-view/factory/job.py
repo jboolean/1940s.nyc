@@ -39,6 +39,22 @@ for order in orders:
     places=[(0,0),(0,H),(W,H),(W,0)]
     pairs='\n'.join(f"      at({x}, {y}, 0, {u}, {v})," for (x,y),(u,v) in zip(places,f['corners']))
     steep=f['aslant']>50
+    second,more='',None
+    if os.path.exists(f'{STORE}flat/{name}+2.json'):
+        g=json.load(open(f'{STORE}flat/{name}+2.json'));other=Image.open(f"{os.environ['STREET_VIEW_STORE']}/photos/full/{g['id']}.jpg").convert('L')
+        greys=levelsOf(other,g['corners']) if isLevelled else None
+        pairs2='\n'.join(f"      at({x}, {y}, 0, {u}, {v})," for (x,y),(u,v) in zip([(0,0),(0,g['height']),(W,g['height']),(W,0)],g['corners']))
+        second=f"""
+  {{
+    // The second photo: what the first does not see is taken from here. Its masks are in its own grid, 1000 by 1500.
+    id: '{g['id']}',
+    start: {g['stands']},
+    pairs: [
+{pairs2}
+    ],
+    masks: [],{chr(10)+'    levels: '+str(greys)+',' if greys else ''}
+  }},"""
+        more=f'{STORE}img/{name}-second.jpg';other.resize((1000,1500),Image.LANCZOS).save(more,quality=88)
     how=f'Adjust the finished house {example}' if order['example'] else f'No finished house is like it: build it from scratch, as well as you can ({example} only shows the form of the file)'
     texts.append(f"""## House {name}: {W} m wide; its wall is {H} m high to the yellow top line. Write trial/{name}/model.ts.
 
@@ -55,12 +71,13 @@ export const photos: Photo[] = [
 {pairs}
     ],
     masks: [],{chr(10)+'    levels: '+str(levels)+',' if levels else ''}
-  }},
+  }},{second}
 ];
 ```
 {'The photo is steep: give every window `sash(…)` for its glass, not a face the photo falls on.' if steep else 'The photo is not steep: the photo may give the glass.'}
 The foreman says: {what}
-{how}.{sideText(side,len(images)+4,H) if side else ''}""")
+{how}.{sideText(side,len(images)+4,H) if side else ''}{f'''
+Picture {len(images)+4+bool(side)}: the second photo, whole, 1000 wide and 1500 high: a pixel is a unit of its masks.''' if more else ''}""")
     for half in ('upper','lower'):
         images.append(f'{STORE}img/{name}-{half}.jpg')
         level(Image.open(f'{STORE}flat/{name}-{half}.jpg')).save(images[-1],quality=88)
@@ -68,6 +85,7 @@ The foreman says: {what}
     if side:
         images.append(f'{STORE}img/{name}-side.jpg')
         level(Image.open(f'{STORE}flat/{name}-side.jpg')).save(images[-1],quality=88)
+    if more: images.append(more)
     os.makedirs(f'{ROOT}/trial/{name}',exist_ok=True)
 if len(orders)>1:
     texts.insert(0,f'{len(orders)} neighbours in one row, in order of house number. Where two are alike, build one, look at it, and start the next from it. Each model.ts stands by itself and never imports from another of these houses.')

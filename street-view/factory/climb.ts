@@ -696,6 +696,14 @@ const teach = async (round: Round, rounds: Round[]) => {
   const winner = round.outcome === 'challenger' ? 'challenger' : 'champion';
   const owner = await readFile(path.join(HERE, 'owner-grades.json'), 'utf8');
   const ideas = await readFile(path.join(HERE, 'ideas.md'), 'utf8');
+  const partOf = async (file: string, title: string) => {
+    const text = await readFile(path.join(ROOT, 'process', file), 'utf8');
+    const part = text.split(/^## /m).find((one) => one.startsWith(title));
+    if (!part) throw new Error(`${file} has no part "${title}"`);
+    return part;
+  };
+  const decided = await partOf('decisions.md', 'Photos');
+  const learned = await partOf('lessons.md', 'For the factory');
   const files = [
     'plan.json',
     'foreman.md',
@@ -723,6 +731,8 @@ const teach = async (round: Round, rounds: Round[]) => {
       ...texts,
       `Points per dollar: ${goal.pointsPerDollar}. A challenger wins if it is ahead by at least ${goal.margin}.`,
       `What the owner said of earlier models: ${owner}`,
+      `What the owner decided about photos. Where the champion's texts go against this, that comes first: ${decided}`,
+      `What earlier work taught: ${learned}`,
       ideas,
       `All contests: ${JSON.stringify(history(rounds))}`,
       `The champion's buildings in this round, worst first ("first" is what a passer-by notices): ${JSON.stringify(worstFirst)}`,
