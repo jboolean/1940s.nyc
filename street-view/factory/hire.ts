@@ -70,7 +70,11 @@ const child = spawn(
     '--disable-slash-commands',
     '--no-session-persistence',
   ],
-  { stdio: ['pipe', 'pipe', 'inherit'] }
+  {
+    stdio: ['pipe', 'pipe', 'inherit'],
+    // The jobs last minutes: a cache kept for an hour costs 60% more to write.
+    env: { ...process.env, FORCE_PROMPT_CACHING_5M: '1' },
+  }
 );
 child.stdin.end(
   JSON.stringify({
