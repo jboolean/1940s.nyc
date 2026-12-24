@@ -73,7 +73,7 @@ const cornice = (top: number) => {
   }
 };
 const mansard = (top: number) =>
-  run([[0, top + 0.2], [-0.7, top + 1.9], [-0.85, top + 2], [-1.1, top + 2], [-1.1, top]], [0, W], { tint: 105 });
+  run([[0, top + 0.2], [-0.7, top + 1.9], [-0.85, top + 2], [-1.1, top + 2], [-1.1, top]], [0, W], { hidden: true, tint: 82 });
 
 /** A gabled dormer with a window, its sides running back into the roof. */
 const dormer = (x: Spot, base: number, eave: number, peak: number, shade: number, arch = true) => {
@@ -83,8 +83,8 @@ const dormer = (x: Spot, base: number, eave: number, peak: number, shade: number
   const hole = arch ? arched(a, b, base + 0.35, eave - 0.45, eave - 0.1) : block([a, b], [base + 0.35, eave - 0.15]);
   slab([[x[0], base], [x[1], base], [x[1], eave], [x[0], eave]], [-0.9, 0.12], {}, [hole]);
   sash([a, b], [base + 0.35, eave - 0.1], -0.1, { glass: 70, wood: 90, blind: 160, shade });
-  slab([[x[0] - 0.12, eave], [x[1] + 0.12, eave], [m, peak]], [-0.9, 0.25], {});
-  box([x[0] - 0.15, x[1] + 0.15], [eave - 0.08, eave + 0.08], [-0.9, 0.3]);
+  slab([[x[0] - 0.12, eave], [x[1] + 0.12, eave], [m, peak]], [-0.9, 0.25], { hidden: true, tint: 75 });
+  box([x[0] - 0.15, x[1] + 0.15], [eave - 0.08, eave + 0.08], [-0.9, 0.3], { hidden: true, tint: 62 });
 };
 
 /** A solid of the given plan (x, z), from y0 to y1. */
