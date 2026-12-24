@@ -15,7 +15,8 @@ import {
   type Spot,
 } from '../parts.ts';
 import { own } from '../b621-46/cameras.ts';
-import { body, course, dormer, mansard } from '../b621-46/helpers.ts';
+import { dormer, mansard } from '../b621-46/helpers.ts';
+import { body, course } from '../row.ts';
 
 const W = 5.89;
 const TOP = 14.4;

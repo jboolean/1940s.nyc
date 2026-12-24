@@ -2,7 +2,8 @@
  * The photos of this stretch of the row, each solved once. Points lie along
  * one line: x runs right from the left foot of 72 Perry Street (lot 49).
  */
-import type { Pair, Photo } from '../projector.ts';
+import type { Photo } from '../projector.ts';
+import { at as p, type Outline, row } from '../row.ts';
 
 /** Left foot of each lot along the line. */
 export const LOT = {
@@ -14,13 +15,9 @@ export const LOT = {
   51: -11.97,
 };
 
-const p = (x: number, y: number, z: number, u: number, v: number): Pair => ({
-  at: [x, y, z],
-  seen: [u, v],
-});
 const [a, b] = [LOT[48], LOT[47]];
 
-export const PHOTOS: Record<string, Photo> = {
+export const PHOTOS = {
   // From perry-a (72) and perry-48 (74), solved together.
   '0048': {
     id: 'nynyma_rec0040_1_00621_0048',
@@ -134,11 +131,10 @@ export const PHOTOS: Record<string, Photo> = {
       p(4.14, 17.05, 0.38, 882.5, 351.5),
     ],
   },
-};
+} satisfies Record<string, Photo>;
 
-type Outline = [number, number][];
 /** What stands before the houses, and the sky: once for each photo. */
-const MASKS: Record<string, Outline[]> = {
+const MASKS: Partial<Record<keyof typeof PHOTOS, Outline[]>> = {
   '0046': [
     // The black edge of the negative.
     [
@@ -255,27 +251,4 @@ MASKS['0051-50'] = [
   ],
 ];
 
-/** A photo solved on one house's own features: already in its frame. */
-export const own = (name: string): Photo => ({
-  ...PHOTOS[name]!,
-  masks: MASKS[name]!,
-});
-
-/** A solved photo, as one house sees it: its own left foot at 0. */
-export const shot = (
-  name: string,
-  lot: keyof typeof LOT,
-  more: Outline[] = []
-): Photo => {
-  const { id, pairs, start } = PHOTOS[name]!;
-  const left = LOT[lot];
-  return {
-    id,
-    start: [start[0] - left, start[1], start[2]],
-    pairs: pairs.map(({ at: [x, y, z], seen }) => ({
-      at: [x - left, y, z],
-      seen,
-    })),
-    masks: [...MASKS[name]!, ...more],
-  };
-};
+export const { shot, own } = row(LOT, PHOTOS, MASKS);

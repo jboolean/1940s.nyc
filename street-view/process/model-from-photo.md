@@ -1,6 +1,6 @@
 # A building modelled from its photo, in the street
 
-[trial/README.md](../trial/README.md) says how to model a building straight from its photos. This sheet is about the second half: how such a model comes to stand in the walkable street in place of the old building.
+[trial/README.md](../trial/README.md) says how to model a building straight from its photos. This sheet adds how to do a whole row, and how such a model comes to stand in the walkable street in place of the old building.
 
 ## Do this
 
@@ -10,7 +10,25 @@
 4. `node src/check-houses.ts N` says what the model was stretched by. It fails above 8%, or if a file or a front is missing.
 5. Look at it from the sidewalk on both sides, beside its neighbours. Then `check-scene` and the walk test, as for any change.
 
-The list is read by the viewer, the walk test and `check-scene`. Step 9 does not know of it: after a new step 9 the models still stand. A machine that has not baked a model shows the old front and says so in the console.
+Step 9 does not know of it: after a new step 9 the models still stand. A machine that has not baked a model shows the old front and says so in the console.
+
+## Do a row quickly
+
+With parts and cameras in place a further house takes about 6 minutes, the first about 15. Copy the shape of the work from `trial/b621-46` (cameras and four houses at 68-78 Perry Street).
+
+1. Look first. For each lot, crop its best photo at full size (2800 x 4200; a photo's grid is 1000 x 1500, so grid = pixel / 2.8). Note what differs: bays, hoods, roof, door, stoop, yard edge.
+2. One `cameras.ts` in the first folder: `PHOTOS` with pairs on one line along the row (x runs right; `LOT` gives each left foot), and `MASKS`. `row(LOT, PHOTOS, MASKS)` from `trial/row.ts` gives `shot(photo, lot, moreMasks)`. Start from a house that is already modelled: its pairs solve the camera within 2 px.
+3. `node trial/measure.ts <folder> photo u v z ...` turns points of a photo into metres on the plane z (0 is the wall; sills stick out 0.15, cornices 0.6, stoop posts stand at 4.05). Read every window, sill and door from it instead of guessing. Widths come from the map, heights from here.
+4. A model is then numbers and calls: `window`, `sill`, `run`, `band`, `door`, `stoop`, `fence` or `balustrade`, `basement` from `trial/parts.ts`; `body` and `course` from `trial/row.ts`. Commit each house.
+
+## What goes wrong
+
+- Arcs of pale and dark beside windows, or a black strip by a door: the wall wears its neighbour's glass. The row's camera has drifted (far from the pairs it can be 0.7 m out). Give that house a camera of its own, `own(photo)`, with pairs on its own sills, arch tops and door, in its own frame; two posts of a neighbour's stoop give it depth. Aim: off under 5.
+- A stoop that is small in the photo comes out blotched. Pass `stoop` a `donor`: the left foot, in this house's frame, of a stoop like 72's that the same photo shows well (it may be a house nobody models). `width`, `landing`, `steps`, `run`, `edge` and `sides: 'parapet'` give any size. `balustrade` takes a `donor` bay likewise.
+- A basement as its own face, or in a plain tint, shows a line and a dull field. Make basement and wall one face, cut the low windows from it with `basement` (their glass borrows an upper window), and mask in the photo what stands before the foot of the wall.
+- Mask the sky (above each cornice and roof), the black rim of the negative, cars, the surveyor's board, lamp posts and whatever stands before a house but is not part of its model. A neighbour's stoop painted on a wall is a missing mask.
+- A part the photo cannot show (too thin, always behind something) gets `hidden: true`; a second photo that sees a front very aslant does more harm than good.
+- A mansard needs walls at its ends and back up to its top, or the roof floats.
 
 ## What the bake does
 
