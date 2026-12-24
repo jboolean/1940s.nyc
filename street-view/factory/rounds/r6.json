@@ -1,0 +1,48 @@
+{
+  "round": "r6",
+  "block": 141,
+  "street": "Duane Street",
+  "buildings": [
+    {
+      "lot": 29,
+      "address": "170 Duane Street",
+      "photos": [
+        "nynyma_rec0040_1_00141_0029"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 28,
+      "address": "172 Duane Street",
+      "photos": [
+        "nynyma_rec0040_1_00141_0028"
+      ],
+      "record": "today's record: built 1872, front 7.6 m, lot 7.6 m, 6 floors"
+    },
+    {
+      "lot": 27,
+      "address": "174 Duane Street",
+      "photos": [
+        "nynyma_rec0040_1_00141_0027"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 26,
+      "address": "176 Duane Street",
+      "photos": [
+        "nynyma_rec0040_1_00141_0026"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "All three houses lose points for the same cause: what stands out from the wall stays painted on it. Cornice brackets, piers with corbels, string courses, lintels and sills are flat in the sidewalk views, and a loading platform stands on sticks with daylight under it. builder.md names these things only in half a sentence at the end of the rule on openings, so the builder spends its care on windows and leaves the relief to the photo. It is also never told that the ruler holds only at the wall, so projecting parts read off it land too high. I make relief a rule of its own: go from roof to sidewalk in the first writing, model each part as a solid, repeat like parts with a loop, close platforms to the ground, and allow for the shift on the ruler. Nothing else changes.",
+    "expect": "Quality up by about 2 to 4 points, mostly in the marks for parts and surface. Cost should be about the same or up by one or two cents a house, since the solids are written in the first go and like parts come from loops. Net gain about 2 to 3 points, so a narrow win is likely but not certain.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
