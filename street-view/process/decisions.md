@@ -106,3 +106,9 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - $3.71 for agents: foreman $0.12; seven adjusted by Sonnet at $0.25 to $0.34 (average $0.29); two from scratch by Opus at $0.93 and $0.65, the second stopped by its limit with a usable model. From scratch cost about $3 before.
 - The lead agent did the inspector's and librarian's work itself. That was a mistake: it cost $4.77, more than all the agents, and took the batch to about $8.50 against the owner's limit of $5. A batch's price must count the lead agent. Those roles and the teacher are untested.
 - A corner house needs a photo of its own that shows it well: 56 Perry was taken from its neighbour's steep photo and is smeared.
+
+## After the first factory batch (owner's comments)
+
+- The way buildings are modelled is mostly right. The weak point is the photo on the model, above all where the photo was taken at a steep angle: 82 Perry shows pieces of windows next to windows.
+- The lead agent keeps its hands out of the factory. If a job belongs to a role, hire the role. The lead agent changes rules and tools, sets the price and shows results.
+- Cause found at 82 Perry: the builders' limit for a miss is 6 thousandths of the photo's width. That front is so foreshortened that one thousandth is about 7 cm of wall, so a miss within the limit still moves a window by 40 cm. A miss has to be measured on the wall, not in the photo.
