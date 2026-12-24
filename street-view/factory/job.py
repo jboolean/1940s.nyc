@@ -15,6 +15,11 @@ def levelsOf(photo,corners):
         if low is None and seen>=total*.005: low=grey
         if seen>=total*.995: return [low,max(grey,low+60)]
 
+def sideText(side,n,H):
+    s,reach=side['scale'],side['reach'];left=side['which']=='left'
+    return f"""
+Picture {n}: the {side['which']} side wall of the same building straightened, with its own ruler: x = px / {s}{f' - {reach}' if left else ''}, y = {H+1:.2f} - py / {s}; x = 0 is the corner it shares with the front, {'at the right end' if left else 'at the left end'}. It ends where the next building begins, or at the picture's edge. Build it too, with `corner(h, '{side['which']}', W, (wall) => …)`."""
+
 images=[];texts=[];examples=[]
 for order in orders:
     name,what,example=order['name'],order['what'],order['example'] or FORM
@@ -27,6 +32,8 @@ for order in orders:
     level=(lambda im:im.convert('L').point([max(0,min(255,round((v-levels[0])*255/(levels[1]-levels[0])))) for v in range(256)])) if levels else (lambda im:im)
     us=[c[0] for c in f['corners']];vs=[c[1] for c in f['corners']]
     l,r=max(0,min(us)-60),min(1000,max(us)+60);t,b=max(0,min(vs)-70),min(1500,max(vs)+80)
+    side=order.get('side') and f.get('sideWall')
+    if side: l,r=(0,r) if side['which']=='left' else (l,1000)
     z=min(1100/(r-l),1500/(b-t));crop=f'{STORE}img/{name}-crop.jpg'
     level(photo).crop([int(v*k) for v in (l,t,r,b)]).resize((int((r-l)*z),int((b-t)*z)),Image.LANCZOS).save(crop,quality=88)
     places=[(0,0),(0,H),(W,H),(W,0)]
@@ -53,11 +60,14 @@ export const photos: Photo[] = [
 ```
 {'The photo is steep: give every window `sash(…)` for its glass, not a face the photo falls on.' if steep else 'The photo is not steep: the photo may give the glass.'}
 The foreman says: {what}
-{how}.""")
+{how}.{sideText(side,len(images)+4,H) if side else ''}""")
     for half in ('upper','lower'):
         images.append(f'{STORE}img/{name}-{half}.jpg')
         level(Image.open(f'{STORE}flat/{name}-{half}.jpg')).save(images[-1],quality=88)
     images.append(crop)
+    if side:
+        images.append(f'{STORE}img/{name}-side.jpg')
+        level(Image.open(f'{STORE}flat/{name}-side.jpg')).save(images[-1],quality=88)
     os.makedirs(f'{ROOT}/trial/{name}',exist_ok=True)
 if len(orders)>1:
     texts.insert(0,f'{len(orders)} neighbours in one row, in order of house number. Where two are alike, build one, look at it, and start the next from it. Each model.ts stands by itself and never imports from another of these houses.')

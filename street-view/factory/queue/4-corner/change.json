@@ -1,0 +1,6 @@
+{
+  "why": "A building on a corner, or above a lower neighbour, shows a second wall in its photo. The foreman orders one front only, so that wall came out blank: the owner gave 27 to 101 Front Street for it, whose front is good.",
+  "expect": "Corner buildings go from about 25 to above 50; the others stay as they are.",
+  "by": "owner",
+  "draw": "corner"
+}

@@ -41,5 +41,46 @@
     "grade": 68,
     "remark": "the people are what makes this photo great and charming. now they are blurred out. it would be nice to do something better with them (but without turning them into weird blobs, because distorted people sound even worse)"
   },
-  { "name": "b621-58", "address": "56 Perry Street", "grade": 66, "remark": "" }
+  {
+    "name": "r6b-141-28",
+    "address": "172 Duane Street",
+    "grade": 70,
+    "remark": ""
+  },
+  {
+    "name": "r4a-35-22",
+    "address": "103 Front Street",
+    "grade": 31,
+    "remark": "The photo is weirdly projected on the stairs and the fence"
+  },
+  {
+    "name": "r9b-1776-26",
+    "address": "155 East 127 Street",
+    "grade": 65,
+    "remark": "Photo was weirdly projected on the banister, but the stairs look better"
+  },
+  {
+    "name": "r6a-141-29",
+    "address": "170 Duane Street",
+    "grade": 62,
+    "remark": ""
+  },
+  {
+    "name": "r7a-1807-32",
+    "address": "438 East 120 Street",
+    "grade": 53,
+    "remark": "Photo is of poor quality. We could use the higher resolution ones, it just is expensive to do that too much. Plus, most of the quality problem is from the film, not the scan"
+  },
+  {
+    "name": "r9a-1776-24",
+    "address": "151 East 127 Street",
+    "grade": 26,
+    "remark": "Terrible photo projection on the banisters and the entranceway"
+  },
+  {
+    "name": "r4b-35-15",
+    "address": "101 Front Street",
+    "grade": 27,
+    "remark": "What about the side of the building? It's in the photo, but it got totally lost in the model"
+  }
 ]

@@ -63,23 +63,33 @@ const SCALE = 80;
 const [SIDE, OVER, UNDER] = [1, 1.5, 1];
 const columns = Math.round((width + 2 * SIDE) * SCALE);
 const rows = Math.round((height + OVER + UNDER) * SCALE);
-const flat = Buffer.alloc(columns * rows);
-const spot = (x: number, y: number) => {
-  const point = new Vector3(x, y, 0).project(camera);
+const spot = (x: number, y: number, z = 0) => {
+  const point = new Vector3(x, y, z).project(camera);
   return [((point.x + 1) / 2) * across, ((1 - point.y) / 2) * down] as const;
 };
-for (let row = 0; row < rows; row += 1)
-  for (let column = 0; column < columns; column += 1) {
-    const [u, v] = spot(column / SCALE - SIDE, height + OVER - row / SCALE);
-    const [i, j] = [Math.floor(u), Math.floor(v)];
-    if (i < 0 || j < 0 || i >= across - 1 || j >= down - 1) continue;
-    const grey = (a: number, b: number) =>
-      photo.data[(j + b) * across + i + a]!;
-    const [s, t] = [u - i, v - j];
-    flat[row * columns + column] =
-      (grey(0, 0) * (1 - s) + grey(1, 0) * s) * (1 - t) +
-      (grey(0, 1) * (1 - s) + grey(1, 1) * s) * t;
-  }
+const straighten = (
+  wide: number,
+  tall: number,
+  from: (column: number, row: number) => readonly [number, number]
+) => {
+  const flat = Buffer.alloc(wide * tall);
+  for (let row = 0; row < tall; row += 1)
+    for (let column = 0; column < wide; column += 1) {
+      const [u, v] = from(column, row);
+      const [i, j] = [Math.floor(u), Math.floor(v)];
+      if (i < 0 || j < 0 || i >= across - 1 || j >= down - 1) continue;
+      const grey = (a: number, b: number) =>
+        photo.data[(j + b) * across + i + a]!;
+      const [s, t] = [u - i, v - j];
+      flat[row * wide + column] =
+        (grey(0, 0) * (1 - s) + grey(1, 0) * s) * (1 - t) +
+        (grey(0, 1) * (1 - s) + grey(1, 1) * s) * t;
+    }
+  return flat;
+};
+const flat = straighten(columns, rows, (column, row) =>
+  spot(column / SCALE - SIDE, height + OVER - row / SCALE)
+);
 /** Lines every metre, bold at the wall's own edges. */
 const ruler = () => {
   const lines: string[] = [];
@@ -179,6 +189,53 @@ await sharp({
   .jpeg({ quality: 85 })
   .toFile(path.join(out, `${name}.jpg`));
 
+/** The side wall turned to the photographer, on a ruler of its own. */
+const FAR = 24;
+const GREW = 50;
+const eye = camera.position.x;
+const which = eye < -1 ? 'left' : eye > width + 1 ? 'right' : null;
+const sideWall = await (async () => {
+  if (!which) return null;
+  const at = which === 'left' ? 0 : width;
+  const inside = (back: number) => {
+    const [u] = spot(at, height / 2, -back);
+    return u > 0.02 * across && u < 0.98 * across;
+  };
+  let reach = 0;
+  while (reach < FAR && inside(reach + 1)) reach += 1;
+  if (reach < 2) return null;
+  const [wide, tall] = [reach * GREW, Math.round((height + 2) * GREW)];
+  const pixels = straighten(wide, tall, (column, row) =>
+    spot(
+      at,
+      height + 1 - row / GREW,
+      which === 'left' ? column / GREW - reach : -column / GREW
+    )
+  );
+  const lines = Array.from({ length: reach + 1 }, (_, i) => {
+    const x = which === 'left' ? i - reach : i;
+    return `<path d="M${i * GREW},0V${tall}" stroke="#0ff" opacity="0.35"/><text x="${i * GREW + 2}" y="${tall - 6}" font-size="16" fill="#ff0" stroke="#000" stroke-width="3" paint-order="stroke">${x}</text>`;
+  });
+  for (let y = 0; y <= height; y += 1) {
+    const v = (height + 1 - y) * GREW;
+    lines.push(
+      `<path d="M0,${v}H${wide}" stroke="${y ? '#0ff' : '#ff0'}" opacity="${y ? 0.35 : 0.9}"/><text x="2" y="${v - 3}" font-size="16" fill="#ff0" stroke="#000" stroke-width="3" paint-order="stroke">${y}</text>`
+    );
+  }
+  await sharp(pixels, { raw: { width: wide, height: tall, channels: 1 } })
+    .toColourspace('srgb')
+    .composite([
+      {
+        input: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${tall}">${lines.join('')}</svg>`
+        ),
+      },
+    ])
+    .jpeg({ quality: 88 })
+    .toFile(path.join(out, `${name}-side.jpg`));
+  return { which, reach, scale: GREW };
+})();
+
 const stands = camera.position.toArray().map((v) => +v.toFixed(1));
 const aslant = Math.round(
   (Math.atan2(Math.abs(stands[0]! - width / 2), stands[2]!) * 180) / Math.PI
@@ -195,6 +252,7 @@ const facts = {
   side: SIDE,
   over: OVER,
   half,
+  sideWall,
   crop: { left: box.left, top: box.top, zoom: +zoom.toFixed(4) },
 };
 await writeFile(path.join(out, `${name}.json`), JSON.stringify(facts));

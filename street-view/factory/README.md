@@ -20,9 +20,9 @@ One round:
 
 ## Training the inspector
 
-The inspector stands in for the owner. `owner-grades.json` holds the owner's grades and remarks. `node factory/calibrate.ts <try>` lets the inspector grade the same buildings, without telling it the owner's grades, and says how far apart they are. On 24 December the first inspector was 23 points too high and put the buildings in no order the owner would know; the present one is 8 points off on average, on the eight buildings it was tuned on. It needs the views from the sidewalk large: on small sheets it missed what the owner saw at once.
+The inspector stands in for the owner. `owner-grades.json` holds the owner's grades and remarks. `node factory/calibrate.ts <try>` lets the inspector grade the same buildings, without telling it the owner's grades, and says how far apart they are. On 24 December the first inspector was 23 points too high. The second was 8 points off on the eight buildings it was tuned on, and 12 on seven new ones, nearly all of it from one corner building whose side wall was missing. The present one knows that fault. It needs the views from the sidewalk large: on small sheets it missed what the owner saw at once.
 
-Every few rounds, ask the owner to grade new buildings. If the inspector is far off on those, train it again before going on.
+Every few rounds, ask the owner to grade new buildings, each beside the photo with its own lot on the board. If the inspector is far off on those, train it again before going on.
 
 A round stopped by a limit goes on where it was. Commit after every round.
 

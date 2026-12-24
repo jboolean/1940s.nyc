@@ -74,6 +74,8 @@ const Plan = z.strictObject({
   together: z.number().int().min(1).max(6),
   /** Stretch the photo's greys to what the front itself uses. */
   levels: z.boolean(),
+  /** Build a side wall too, where the photo shows one. */
+  sides: z.boolean().default(false),
   foreman: Hand,
   surveyor: Hand,
   builder: Hand,
@@ -83,6 +85,8 @@ const Change = z.object({
   why: z.string(),
   expect: z.string(),
   by: z.string(),
+  /** What the test needs: the end of a row, where its corner stands. */
+  draw: z.enum(['corner']).optional(),
 });
 type Change = z.infer<typeof Change>;
 type Result = {
@@ -120,6 +124,8 @@ type Order = {
   width: number;
   floors: number;
   what: string;
+  /** Which side wall the photo shows, for plans that build it. */
+  side?: 'left' | 'right' | null;
 };
 
 const goal = await readJson<{
@@ -272,7 +278,7 @@ const roundsSoFar = async () =>
   ).sort((a, b) => Number(a.round.slice(1)) - Number(b.round.slice(1)));
 
 /** A few neighbours on one side of a street, on a block never seen. */
-const drawFace = async (before: Round[]) => {
+const drawFace = async (before: Round[], { draw }: Change) => {
   const seen = new Set([
     ...before.map(({ block }) => block),
     ...(await readdir(path.join(ROOT, 'data'))).map((folder) =>
@@ -293,7 +299,7 @@ const drawFace = async (before: Round[]) => {
       FROM photos WHERE borough = 'Manhattan' AND collection = '1940'
       AND NOT is_outtake AND block = ? AND street_name = ?
       AND CAST(bldg_number_start AS INTEGER) % 2 = ?
-      ORDER BY number, lot, identifier`
+      ORDER BY number, lot, identifier DESC`
   );
   for (const { block, street, number } of starts) {
     if (seen.has(block)) continue;
@@ -305,12 +311,20 @@ const drawFace = async (before: Round[]) => {
     }[]) {
       const lot = lots.get(photo.lot) ?? { address: photo.address, photos: [] };
       lots.set(photo.lot, lot);
-      if (lot.photos.length < 2) lot.photos.push(photo.identifier);
+      // The photo with the lot's own number on its board goes first: the
+      // foreman sees only that one, and the database can list others too.
+      const isOwn =
+        Number(/_(\d+)[a-z]*$/.exec(photo.identifier)?.[1]) === photo.lot;
+      if (isOwn) lot.photos.unshift(photo.identifier);
+      else lot.photos.push(photo.identifier);
+      lot.photos.length = Math.min(lot.photos.length, 2);
     }
     if (lots.size < FEWEST) continue;
-    const from = Math.floor(
-      Math.random() * (Math.max(0, lots.size - FACE) + 1)
-    );
+    const last = Math.max(0, lots.size - FACE);
+    const from =
+      draw === 'corner'
+        ? last * Math.round(Math.random())
+        : Math.floor(Math.random() * (last + 1));
     const buildings = await Promise.all(
       [...lots].slice(from, from + FACE).map(async ([lot, rest]) => ({
         lot,
@@ -473,10 +487,11 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
           path.join(HERE, version, 'parts.md'),
           plan.levels ? 'levels' : 'plain',
           JSON.stringify(
-            group.map(({ order: { name, example, what } }) => ({
+            group.map(({ order: { name, example, what, side } }) => ({
               name,
               example,
               what,
+              side: plan.sides && side,
             }))
           ),
         ]);
@@ -849,12 +864,13 @@ const climbOnce = async () => {
   const isOpen = last && !last.isDone;
   if (!isOpen && !existsSync(CHANGE))
     throw new Error('challenger/ is missing: it must hold one change to try');
+  const change = isOpen ? last.change : Change.parse(await readJson(CHANGE));
   const round: Round = isOpen
     ? last
     : {
         round: `r${before.length + 1}`,
-        ...(await drawFace(before)),
-        change: Change.parse(await readJson(CHANGE)),
+        ...(await drawFace(before, change)),
+        change,
         results: { champion: {}, challenger: {} },
       };
   const save = () => writeJson(path.join(ROUNDS, `${round.round}.json`), round);

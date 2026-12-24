@@ -12,7 +12,11 @@ First look at the last two pictures as a passer-by would, without the photo, and
 - about 20: something at eye level is plainly broken, such as a stair with a banister painted down its middle or steps with gaps, however good the rest.
 - 0: missing or another building.
 
-Most models lie between 20 and 75. A blurred or poor photo lowers the grade, though nobody is to blame. Flat cornices and lintels high up cost little. A patch where people, cars or trucks were taken out costs 5 to 10 points, not more: a broken shape or a photo that slides off the shape is far worse. Do not count the plain ground, sky, back and side walls the photo does not show.
+Most models lie between 20 and 75. A blurred or poor photo lowers the grade, though nobody is to blame. Flat cornices and lintels high up cost little. A patch where people, cars or trucks were taken out costs 5 to 10 points, not more: a broken shape or a photo that slides off the shape is far worse. Do not count the plain ground, the sky, and those back and side walls that the photo does not show.
+
+Look in the photo for a second wall of the same building: at a corner, or above a lower neighbour or an empty lot. If it shows there with windows, shopfronts or signs and the model has it blank, half the building is lost: about 25, however good the front.
+
+The owner minds a photo smeared over a stair, rail or fence far more than a plain one that was modelled: clean plain steps before a good front cost 5 to 10 points.
 
 At most four faults a model, the one that cost the most first. "step" is where the fault began: "photo" if the photo itself is poor, "surveyor" if the straightened front is already wrong (another building, leaning or cut-off edges, wrong width), "foreman" if the wrong kind of building was asked for, "tool" if the pictures themselves are broken, else "builder".
 

@@ -1,0 +1,48 @@
+{
+  "round": "r11",
+  "block": 1905,
+  "street": "7 Avenue",
+  "buildings": [
+    {
+      "lot": 1,
+      "address": "2001 7 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01905_0001"
+      ],
+      "record": "today's record: built 1899, front 5.5 m, lot 5.5 m, 3 floors"
+    },
+    {
+      "lot": 2,
+      "address": "2003 7 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01905_0002"
+      ],
+      "record": "today's record: built 1910, front 10.1 m, lot 10.1 m, 4 floors"
+    },
+    {
+      "lot": 3,
+      "address": "2007 7 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01905_0003"
+      ],
+      "record": "today's record: built 1920, front 5.2 m, lot 5.1 m, 4 floors"
+    },
+    {
+      "lot": 103,
+      "address": "2009 7 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01905_0103"
+      ],
+      "record": "today's record: built 1910, front 4.9 m, lot 4.9 m, 3 floors"
+    }
+  ],
+  "change": {
+    "why": "One surveyor and one builder do the whole row of neighbours, instead of one each per building: they see the context, reuse the neighbour's shape, and the instructions are paid for once.",
+    "expect": "Same or better quality at a lower price per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}

@@ -3,7 +3,7 @@
  * several houses on one line along the row. Also the walls every house has.
  */
 import { Shape, ShapeGeometry } from 'three';
-import { block, type maker, points, type Spot } from './parts.ts';
+import { block, maker, points, type Spot } from './parts.ts';
 import type { Pair, Photo } from './projector.ts';
 
 export type Outline = [number, number][];
@@ -49,10 +49,13 @@ export const body = (
   { add, box }: House,
   width: number,
   top: number,
-  depth = 10
+  depth = 10,
+  /** The side that `corner` builds instead. */
+  open?: 'left' | 'right'
 ) => {
   const side = { hidden: true, tint: 80 };
   for (const x of [0, width]) {
+    if (open === (x ? 'right' : 'left')) continue;
     const part = new ShapeGeometry(
       new Shape(points(block([0, depth], [0, top])))
     );
@@ -62,6 +65,27 @@ export const body = (
   }
   box([0, width], [top - 0.1, top], [-depth, -0.7], { hidden: true, tint: 60 });
   box([0, width], [0, top], [-depth, 0.01 - depth], side);
+};
+
+/**
+ * A side wall that the photo shows, as at a street corner. `build` draws it
+ * like a front of its own: 0 is the corner it shares with the front, x runs
+ * right as seen from outside (so a left side has x below 0), z comes out of it.
+ */
+export const corner = (
+  { add }: House,
+  side: 'left' | 'right',
+  width: number,
+  build: (wall: House) => void
+) => {
+  const wall = maker();
+  build(wall);
+  for (const { geometry, look } of wall.parts) {
+    geometry.rotateY(side === 'left' ? -Math.PI / 2 : Math.PI / 2);
+    if (side === 'right') geometry.translate(width, 0, 0);
+    // Those two speak of places along the front.
+    add(geometry, { ...look, twin: undefined, borrow: undefined });
+  }
 };
 
 /** A string course across the front. */
