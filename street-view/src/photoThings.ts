@@ -78,6 +78,8 @@ const Things = z.object({
   free: z.array(
     z.object({
       type: z.string(),
+      /** Missing in answers from before the question gave a list of types. */
+      what: z.string().nullish(),
       outline: z.array(z.any()),
       hides: z.array(z.number()).nullish(),
     })
@@ -93,20 +95,20 @@ const Things = z.object({
     .default([]),
 });
 
-/** The reader names things in plain words. The first match gives the type. */
+/** Older answers name things in plain words. The first match gives the type. */
 const TYPES: [RegExp, ItemType][] = [
   [/lot (number )?board|board (stand|pointer)|holding the board/, 'board'],
   [/traffic light/, 'traffic-light'],
   [/\btree|\btrunk/, 'tree'],
   [/elevated/, 'elevated'],
   [/baby carriage|pram/, 'baby-carriage'],
-  [/horse|wagon/, 'horse-cart'],
+  [/horse/, 'horse-cart'],
   [/pushcart|handcart|barrow/, 'pushcart'],
   [/gas pump/, 'gas-pump'],
   [/\b(taxi|cab)\b/, 'taxi'],
   [/\bbus\b/, 'bus'],
   [/truck|\bvan\b/, 'truck'],
-  [/\b(car|cars|sedan|coupe|automobile)\b/, 'car'],
+  [/\b(car|cars|sedan|coupe|automobile|station wagon)\b/, 'car'],
   [/traffic (marker|post|cone)/, 'traffic-post'],
   [/lamp/, 'lamp'],
   [/hydrant/, 'hydrant'],
@@ -156,9 +158,16 @@ export const readThings = async (
       : [];
   };
   return [
-    ...free.flatMap(({ type, outline, hides }) =>
-      toItem(typeOfThing(type), type, outline, Boolean(hides?.length))
-    ),
+    ...free.flatMap(({ type, what, outline, hides }) => {
+      // The reader has chosen the type itself if it also says what the thing is.
+      const chosen = what ? (type.replaceAll(' ', '-') as ItemType) : null;
+      return toItem(
+        chosen ?? typeOfThing(type),
+        what ?? type,
+        outline,
+        Boolean(hides?.length)
+      );
+    }),
     ...attached
       .filter(({ type }) => type === 'canopy')
       .flatMap(({ type, outline }) => toItem('canopy', type, outline, true)),

@@ -44,6 +44,7 @@ export const Walls = z.object({
 
 const Free = z.object({
   type: z.string(),
+  what: z.string().nullish(),
   outline: Outline,
   hides: z.array(z.number()).nullish(),
 });

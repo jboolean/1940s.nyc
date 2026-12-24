@@ -311,8 +311,8 @@
     },
     {
       "id": "car-nynyma_rec0040_1_00621_0037-02",
-      "type": "car",
-      "what": "parked car",
+      "type": "truck",
+      "what": "delivery truck, boxed body with canvas sides",
       "at": [
         -23.38,
         -4.86
@@ -506,17 +506,6 @@
       ],
       "basis": "photo",
       "photo": "nynyma_rec0040_1_00621_0039"
-    },
-    {
-      "id": "goods-nynyma_rec0040_1_00621_0078-07",
-      "type": "goods",
-      "what": "street goods at left edge",
-      "at": [
-        0.44,
-        28.99
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00621_0078"
     },
     {
       "id": "goods-nynyma_rec0040_1_00622_0161-07",
@@ -948,17 +937,6 @@
       "photo": "nynyma_rec0040_1_00621_0038"
     },
     {
-      "id": "pushcart-nynyma_rec0040_1_00621_0025-05",
-      "type": "pushcart",
-      "what": "handcart and equipment on sidewalk",
-      "at": [
-        -53.39,
-        42.82
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00621_0025"
-    },
-    {
       "id": "pushcart-nynyma_rec0040_1_00621_0035-05",
       "type": "pushcart",
       "what": "handcart",
@@ -1135,17 +1113,6 @@
       "photo": "nynyma_rec0040_1_00621_0027"
     },
     {
-      "id": "street-sign-nynyma_rec0040_1_00621_0029-06",
-      "type": "street-sign",
-      "what": "sign post with round signs",
-      "at": [
-        -58.76,
-        43.89
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00621_0029"
-    },
-    {
       "id": "street-sign-nynyma_rec0040_1_00621_0031-10",
       "type": "street-sign",
       "what": "fire zone parking sign on post",
@@ -1201,17 +1168,6 @@
       "photo": "nynyma_rec0040_1_00622_0069"
     },
     {
-      "id": "tree-nynyma_rec0040_1_00621_0042-08",
-      "type": "tree",
-      "what": "iron tree guard or post",
-      "at": [
-        -17.67,
-        -40.18
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00621_0042"
-    },
-    {
       "id": "tree-nynyma_rec0040_1_00622_0066-05",
       "type": "tree",
       "what": "bare tree with guard",
@@ -1246,8 +1202,8 @@
     },
     {
       "id": "truck-nynyma_rec0040_1_00621_0006-04",
-      "type": "truck",
-      "what": "car behind truck",
+      "type": "car",
+      "what": "sedan across street, behind nearer car",
       "at": [
         -116.64,
         9.97
@@ -1268,8 +1224,8 @@
     },
     {
       "id": "truck-nynyma_rec0040_1_00621_0037-03",
-      "type": "truck",
-      "what": "car behind truck",
+      "type": "car",
+      "what": "dark car hood, mostly hidden by sign",
       "at": [
         -14.63,
         0.91

@@ -233,17 +233,6 @@
       "photo": "nynyma_rec0040_1_00289_0040"
     },
     {
-      "id": "car-nynyma_rec0040_1_00289_0047b-08",
-      "type": "car",
-      "what": "car at lower right",
-      "at": [
-        87.4,
-        42.74
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00289_0047b"
-    },
-    {
       "id": "car-nynyma_rec0040_1_00289_0051-04",
       "type": "car",
       "what": "parked car front with licence plate",
@@ -278,8 +267,8 @@
     },
     {
       "id": "horse-cart-nynyma_rec0040_1_00289_0003-09",
-      "type": "horse-cart",
-      "what": "horse cart with person",
+      "type": "pushcart",
+      "what": "handcart with a man beside it",
       "at": [
         -87.98,
         22.38
@@ -289,8 +278,8 @@
     },
     {
       "id": "horse-cart-nynyma_rec0040_1_00289_0014-02",
-      "type": "horse-cart",
-      "what": "parked city station wagon",
+      "type": "car",
+      "what": "wooden station wagon, city lettering, rear",
       "at": [
         -17.86,
         -47.78
@@ -508,17 +497,6 @@
       "photo": "nynyma_rec0040_1_00289_0025"
     },
     {
-      "id": "lamp-nynyma_rec0040_1_00289_0026-04",
-      "type": "lamp",
-      "what": "corner: Chrystie Street | Division Street",
-      "at": [
-        12.5,
-        35.59
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00289_0026"
-    },
-    {
       "id": "lamp-nynyma_rec0040_1_00289_0030-03",
       "type": "lamp",
       "what": "street lamp post",
@@ -542,8 +520,8 @@
     },
     {
       "id": "lamp-nynyma_rec0040_1_00289_0047a-05",
-      "type": "lamp",
-      "what": "street sign lamp post",
+      "type": "street-sign",
+      "what": "post with street names and arrow sign",
       "at": [
         87.71,
         42.82
@@ -695,20 +673,9 @@
       "photo": "nynyma_rec0040_1_00289_0007"
     },
     {
-      "id": "truck-nynyma_rec0040_1_00289_0015-04",
-      "type": "truck",
-      "what": "truck",
-      "at": [
-        -10.34,
-        -44.4
-      ],
-      "basis": "photo",
-      "photo": "nynyma_rec0040_1_00289_0015"
-    },
-    {
       "id": "truck-nynyma_rec0040_1_00289_0047a-03",
-      "type": "truck",
-      "what": "truck wheel and bumper",
+      "type": "car",
+      "what": "dark sedan side, behind number board",
       "at": [
         98.29,
         41.89
