@@ -26,6 +26,8 @@ import {
 } from './projector.ts';
 
 export type Kit = {
+  /** The same for a thing before the house, which the house has masked. */
+  unmasked: () => Kit;
   /** The wrapped photo, by its number in `photos`. */
   photo: (
     number?: number,
@@ -104,12 +106,14 @@ const seen = await Promise.all(
   })
 );
 const wrapped: ShaderMaterial[] = [];
-const model = build({
+/** What stands in front of a house wears what the house has masked. */
+const noMask = new CanvasTexture(document.createElement('canvas'));
+const kitWith = (isMasked: boolean): Kit => ({
   photo: (number = 0, fill = {}) => {
     const { texture, mask, target, camera } = seen[number]!;
     const material = projected(
       texture,
-      mask,
+      isMasked ? mask : noMask,
       target.depthTexture!,
       camera,
       fill
@@ -128,7 +132,9 @@ const model = build({
     texture.colorSpace = SRGBColorSpace;
     return texture;
   },
+  unmasked: () => kitWith(false),
 });
+const model = build(kitWith(true));
 scene.add(model);
 scene.updateMatrixWorld(true);
 scene.overrideMaterial = new MeshBasicMaterial({ side: 2 });

@@ -6,36 +6,25 @@
     {
       "lot": 34,
       "address": "434 East 120 Street",
-      "photos": [
-        "nynyma_rec0040_1_01807_0032b",
-        "nynyma_rec0040_1_01807_0034"
-      ],
+      "photos": ["nynyma_rec0040_1_01807_0032b", "nynyma_rec0040_1_01807_0034"],
       "record": "today's record: built 1899, front 5.1 m, lot 5.1 m, 3 floors"
     },
     {
       "lot": 133,
       "address": "436 East 120 Street",
-      "photos": [
-        "nynyma_rec0040_1_01807_0133",
-        "nynyma_rec0040_1_01807_0133a"
-      ],
+      "photos": ["nynyma_rec0040_1_01807_0133", "nynyma_rec0040_1_01807_0133a"],
       "record": "today's record: built 1899, front 5.1 m, lot 5.1 m, 3 floors"
     },
     {
       "lot": 32,
       "address": "438 East 120 Street",
-      "photos": [
-        "nynyma_rec0040_1_01807_0030",
-        "nynyma_rec0040_1_01807_0032a"
-      ],
+      "photos": ["nynyma_rec0040_1_01807_0030", "nynyma_rec0040_1_01807_0032a"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 30,
       "address": "442 East 120 Street",
-      "photos": [
-        "nynyma_rec0040_1_01807_0029"
-      ],
+      "photos": ["nynyma_rec0040_1_01807_0029"],
       "record": "today's record: built 1900, front 26.2 m, lot 26.4 m, 6 floors"
     }
   ],

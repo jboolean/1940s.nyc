@@ -1,0 +1,40 @@
+{
+  "round": "r8",
+  "block": 2009,
+  "street": "7 Avenue",
+  "buildings": [
+    {
+      "lot": 1,
+      "address": "2401 7 Avenue",
+      "photos": ["nynyma_rec0040_1_02009_0001"],
+      "record": "today's record: built 1910, front 9.6 m, lot 9.6 m, 5 floors"
+    },
+    {
+      "lot": 3,
+      "address": "2403 7 Avenue",
+      "photos": ["nynyma_rec0040_1_02009_0003"],
+      "record": "today's record: built 1910, front 8.3 m, lot 8.3 m, 5 floors"
+    },
+    {
+      "lot": 4,
+      "address": "2405 7 Avenue",
+      "photos": ["nynyma_rec0040_1_02009_0004"],
+      "record": "today's record: built 1910, front 8.3 m, lot 8.3 m, 5 floors"
+    },
+    {
+      "lot": 64,
+      "address": "2407 7 Avenue",
+      "photos": ["nynyma_rec0040_1_02009_0064", "nynyma_rec0040_1_02009_0064a"],
+      "record": "today's record: built 1910, front 8.3 m, lot 8.3 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "What hides the ground floor in the photo is put back in front of the hole: the same truck, car or stack of goods, as a simple shape at the curb that wears its own photo. The wall behind it need not be invented where nobody can see it.",
+    "expect": "Higher quality on streets with trucks and cars, where made-up ground floors now set the grade. A few cents more per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}

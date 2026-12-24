@@ -806,3 +806,7 @@ export const basement = (
 /** The house, wrapped in its photos; what they do not show is healed. */
 export const house = (kit: Kit, { parts }: House, photos: Photo[]) =>
   wrap(kit, parts, photos.length);
+
+/** A truck, a car or goods before the house, wearing its part of the photos. */
+export const thing = (kit: Kit, { parts }: House, photos: Photo[]) =>
+  wrap(kit.unmasked(), parts, photos.length);
