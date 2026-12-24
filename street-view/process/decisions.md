@@ -26,6 +26,10 @@ The blocks are test pieces. They get thrown out and built again as often as need
 
 These hold until the owner changes them. Add each new one here on the day it is made; a chat is not a place to keep it. The owner makes only the large choices, about look, scope and money, and expects the rest to be decided by whoever does the work.
 
+## Question the design
+
+The owner, 24 December: an AI builds to a constraint or raises a number, but rarely stops to ask whether the design was right in the first place, or whether the constraint should be questioned. The owner should not have to keep stepping in for that. So `factory/outside.ts` does it, and the climb stops until it is done. The lead tests its first proposal and takes its questions to the owner.
+
 ## The goal
 
 - A walkable, plausible street view of New York in **January 1940**, made from the 1940 tax photos. Sunny, dry streets. Snow may come later as a setting.

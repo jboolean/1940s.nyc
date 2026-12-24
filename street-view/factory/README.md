@@ -18,6 +18,12 @@ One round:
 
 `node factory/graph.ts <file.html>` draws the scores of all rounds as a web page.
 
+## Questioning the design
+
+The climb only takes small steps, and everybody in it is shown the design first and asked to better it. So `node factory/outside.ts` hires somebody from outside. It first gets only the owner's wish and raw photos and designs its own way. Then it sees ours, and names the assumptions nobody chose, at most three other ways, a cheap test for each, and questions for the owner. The answer is kept in `outside/`.
+
+The climb refuses to go on when 5 rounds have passed without this, or 2 rounds without a `result` written under the first proposal. The outsider may question everything, the score, the inspector and the owner's own wishes included; only the owner changes those.
+
 ## Training the inspector
 
 The inspector stands in for the owner. `owner-grades.json` holds the owner's grades and remarks. `node factory/calibrate.ts <try>` lets the inspector grade the same buildings, without telling it the owner's grades, and says how far apart they are. On 24 December the first inspector was 23 points too high. The second was 8 points off on the eight buildings it was tuned on, and 12 on seven new ones, nearly all of it from one corner building whose side wall was missing. The present one knows that fault. It needs the views from the sidewalk large: on small sheets it missed what the owner saw at once.

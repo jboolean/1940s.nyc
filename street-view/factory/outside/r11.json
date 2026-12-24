@@ -1,0 +1,124 @@
+{
+  "cold": {
+    "designs": [
+      {
+        "name": "1. The photos are the street (show the photographs themselves)",
+        "how": "The unit is one side of a block, not one building.\n1. For each photo, an AI model reads the sign board and marks which lots are visible, where their edges and rooflines are, and what stands in front (cars, board, man).\n2. The computer works out where each photographer stood, using the lot lines, the building outlines and the overlap between neighbouring photos.\n3. All photos of one block side are laid onto simple building shapes with the right outline and height. Where a car hides a shop in one photo, a neighbouring photo is used if it shows that spot. An image model fills only what no photo shows.\n4. Sidewalk, roadway, sky, lamps and period cars are added once as shared pieces.\n5. The visitor steps from one photographer's spot to the next and looks around, as in Street View. At each spot the nearest photos are used.\n6. It scores itself by hiding one photo, building the block from the rest, standing where that photographer stood and comparing. The hidden photo is the answer sheet, so the process cannot flatter itself. The score of a block is its worst view, not its average, because one broken house spoils a walk.\n\nWhat I saw: the overlap is real in these 8 photos. The row on block 1905 appears in all four of its photos. On block 1067, the empty lot with the Emigrant Bank sign is in both 27 and 29. The light is flat and grey in all 8, which helps joining. I do not know if the rest of Manhattan overlaps this well.",
+        "visitorSees": "Real 1940 photographs that surround you: the real furrier's window, Ida's Beauty Shop, the real cornices. It is black and white at first. You move in steps and do not roam freely. It is sharpest where a photographer stood and weaker in between.",
+        "dollarsForManhattan": "About $5,000. All unit prices are my guesses.\n- Reading: 70,000 x $0.01 = $700\n- Positions and matching on rented cards: 70,000 x $0.005 = $350\n- One fill-in picture per photo: 70,000 x $0.04 = $2,800\n- Redoing about 30%: about $1,150\n\nStorage: 70,000 x 0.3 MB = 21 GB, well under $1 a month at about $0.015 per GB, before visitor traffic. A view with 40 buildings loads about 12 MB.",
+        "weakPoint": "Looking down the street. The photos were taken from across the street, so walls seen at a steep angle get stretched, and stoops and shop bays can look like flat wallpaper. Lots whose 1940 building is gone also need their outline from the old maps, because today's outline is wrong there.\n\nCheap test: build the block 1905 row from photos 1, 2 and 103 and hide photo 3. Compare the view from photo 3's spot with the real photo, then turn and look down the avenue. If the row does not line up, or the avenue looks like wallpaper, the design fails."
+      },
+      {
+        "name": "2. Read and rebuild (the photo is a description, then it is put away)",
+        "how": "1. An AI model looks at each photo and writes a building description: floors, window rows, window shape, cornice, stoop, fire escape, material, shopfronts, sign texts.\n2. A kit of 1940 New York parts is made once.\n3. A program builds every house in true 3D from its description, the city outline and the height.\n4. The model compares a picture of the result with the photo and corrects the description.\n5. Parts that are often missing are added to the kit, so all buildings improve together.\n6. It scores itself by a line-up: a second model gets a picture of the rebuilt house and 10 photos of similar houses nearby, and must pick the right one.",
+        "visitorSees": "A complete, clean 3D city with free walking, any light, snow, and no smears or holes. Houses have the right number of windows and the right signs, but drawn from a kit. No original photograph is on the walls.",
+        "dollarsForManhattan": "About $14,000 with a strong model, or about $2,800 with one at a fifth of the price. Unit prices are my guesses.\n- Reading: 70,000 x $0.10 = $7,000\n- One round of comparing and correcting: 70,000 x $0.10 = $7,000\n- The parts kit is a one-time cost, small next to this\n\nStorage: 70,000 x about 3 KB = 210 MB for all of Manhattan, by far the lightest of the three.",
+        "weakPoint": "This is the design most likely to end as Mario Kart. Its score can climb while the feeling does not: a house with every window counted correctly can still look like a toy. The kit also flattens what makes a place real, such as stains, crooked blinds and hand-painted signs. The church on 1067-26 would need parts that almost no other building uses.\n\nCheap test: rebuild the plain pair on 1067-27 and the church next to it. Put each beside its photo and ask the owner one question: does this feel like the place? If the plain pair already says no, more parts will not save it."
+      },
+      {
+        "name": "3. Painted standpoints (an image model paints what you would see)",
+        "how": "No finished 3D city is made. Street View itself is a chain of round pictures, so make those.\n1. Set a standpoint about every 12 m along every street.\n2. For each one, make a rough grey block model from outlines and heights, and collect the 1940 photos of the buildings in sight.\n3. An image model paints the full round view from the grey model and those photos, including street, sky, cars and people.\n4. Each new view also gets the previous one as input, so that the houses stay the same from step to step.\n5. It scores itself in two ways: a painted view from a photographer's spot is compared with a photo that was held back, and the same house in two neighbouring views must have the same windows and signs. Failures are painted again.",
+        "visitorSees": "The closest thing to Google Street View in 1940: complete, natural pictures with depth, weather and life, also when looking down the avenue. You click from point to point.",
+        "dollarsForManhattan": "About $17,000 with a paid image service, or about $5,000 with an open model on rented cards. The street length is from memory and the unit prices are guesses.\n- About 800 km of streets / 12 m = about 67,000 standpoints\n- x 4 pictures each = about 267,000 pictures\n- x $0.04 = about $10,700, and with half painted again about $16,000\n- Reading photos and finding positions, as in design 1: about $1,050\n- At $0.01 per picture instead, painting is about $4,000\n\nStorage: 67,000 x 1.5 MB = 100 GB, about $1.50 a month before visitor traffic.",
+        "weakPoint": "It invents, and it does so convincingly. A house may gain a window or change its sign between two steps, and a believable wrong house is harder to catch than a smeared right one. This goes against the wish that each building is recognizably its own.\n\nCheap test: paint two standpoints 12 m apart in front of the block 1905 row. Count the windows of each house and read the signs (Remodelling Furrier, Real Estate, Ida's Beauty Shop) in both. If they differ from each other or from the photos after three tries, the design fails for now."
+      }
+    ],
+    "first": "Design 1, the photos themselves.\n\nWhy:\n- The owner asks for two things above all: the real place, and each building recognizable. The photographs already have both. They were taken from the street, close to where a visitor would stand. Design 2 throws that away and tries to earn it back. Design 3 repaints it and risks changing it.\n- It has the most honest score, because a hidden real photo is the judge.\n- By my guesses it costs about $5,000. Only design 2 with a cheap model comes out clearly lower.\n- Little is lost if it fails. Design 3 needs the same groundwork: which buildings are in which photo, and where the photographer stood. If the view down the avenue looks like wallpaper, keep that groundwork and let an image model paint only those views.\n\nDo first: the block 1905 test with photo 3 hidden. It needs only four photos and should cost a few dollars at most. Do not start on Manhattan before the owner has looked down that avenue. Then run the same test on a block where the photos barely overlap, because these 8 may be a lucky sample.\n\nThree questions only the owner can answer:\n1. Is stepping from point to point, as in Street View, good enough, or must walking be free? If it must be free, design 1 becomes much weaker and design 2 stronger.\n2. May it be black and white? It is true to the source and hides seams. Colour would be a guess laid over real evidence.\n3. When a wall was never photographed, should the visitor be able to tell that it is invented?"
+  },
+  "rightAsItIs": [
+    "Laying the photo on a shape from the photographer's own position is right, and better than my design 1. I wanted very simple shapes. The set-back windows and shop doors in your pictures look better than a flat photo would, and your notes say plain photo fronts were tried and thrown out. I drop that part of my design.",
+    "Straightening the front before reading the windows is right. It fixed a real fault (82 Perry).",
+    "Black and white, no invented signs, and random streets for testing are right.",
+    "Having the owner's grades train the inspector is right. What the inspector is shown is the problem (see the assumptions).",
+    "The planned 'test of limits', building the same houses again with nothing changed, is right and should come before any further contest. Four houses built twice more cost about $2."
+  ],
+  "assumptions": [
+    {
+      "assumption": "A good street is a row of good single houses, so a house can be graded alone on an empty grey ground.",
+      "kind": "habit",
+      "evidence": "None. In all 12 houses in the pictures there is no neighbour, sidewalk, sky or car. Large blank side walls show that a neighbour would hide in a real row. The warmest praise in your notes ('looks pretty darn good', 23 December) was for the Bowery, a whole street, the day before whole-house modelling was ordered. I do not know how it would grade today.",
+      "ifWrong": "The climb improves something the visitor never sees, and misses what they do see: rooflines that do not meet, jumps in grey between houses, an empty road."
+    },
+    {
+      "assumption": "The visitor stands on the near sidewalk, close to the wall, and that view counts most.",
+      "kind": "habit",
+      "evidence": "Partly the owner's: he asked that things that stick out be judged from the sidewalk, and wants free walking as an option. But he also chose stepping from point to point as the default, and said 'Google Street View', whose camera normally drives in the roadway. The photos were taken from across the street. Close by they are enlarged far beyond that, and the blur shows in the pictures.",
+      "ifWrong": "The process is graded at the distance where the photos are weakest. From the roadway the same houses may already be much better, at no cost."
+    },
+    {
+      "assumption": "A contest on four houses can tell which way of working is better, with a margin of 2 points.",
+      "kind": "habit",
+      "evidence": "The table speaks against it. The same change (relief as its own rule) scored 1.3 points better in r6 and 7.4 worse in r7, a swing of 8.7. The inspector was 8 points off on houses it was tuned on and 12 on new ones. One agent for the whole row met the champion three times (+1.0, -0.4, +0.7) and is still undecided.",
+      "ifWrong": "Winners are mostly luck, and the climb wanders instead of climbing."
+    },
+    {
+      "assumption": "Many small changes to the instructions will lead to a good result.",
+      "kind": "habit",
+      "evidence": "No sign of it yet. The champion's quality was 54, 45, 46, 45, 36, 48 and 44 over the seven scored rounds. The streets differ, so this does not prove a standstill, but it shows no rise. Building in those rounds cost about $18 and one change was adopted. Four of 11 rounds were void.",
+      "ifWrong": "The method has a ceiling near 50, and no wording will lift it to the 70 that your scale calls 'a real old building with its own character'."
+    },
+    {
+      "assumption": "Quality less 20 points per dollar is what the owner wants.",
+      "kind": "habit",
+      "evidence": "The owner wants quality at a low price, but I found no sign that he chose the number 20. It makes 1 point worth $0.05 a house, or $3,500 over Manhattan. It also has no lower limit: a free house graded 45 beats a house graded 60 that costs $0.80 (score 44).",
+      "ifWrong": "The score can rise while every house stays below what the owner would put online. $17,000 for houses graded 45 is money lost, not a bargain."
+    },
+    {
+      "assumption": "Every house needs its own agent that writes a model.",
+      "kind": "habit",
+      "evidence": "The pictures suggest otherwise. The 5 houses without a stoop look good mainly because of the photo, and on 57 Street both versions of them are nearly the same. All 7 houses with a stoop have smeared or broken steps, posts or rails in at least one version. The street with 4 stoops out of 4 got the lowest grades (36 and 30). That is only three streets. The rule for plain steps went in after round 11, so it may already cure part of this.",
+      "ifWrong": "Most of the money goes to walls the photo already does well, and too little to stoops, which are much alike and could be made well once."
+    },
+    {
+      "assumption": "Neighbouring houses will fit together, though each gets its own corners and its own camera.",
+      "kind": "habit",
+      "evidence": "None, and nobody checks it. The notes call the street face the unit, but the champion's plan says one house at a time. In the pictures 12 houses come from 9 photos, so 3 photos already served two houses each, and their positions could have been worked out once.",
+      "ifWrong": "Rooflines, floors and sidewalks step up and down between houses, and it is found only when a street is put together."
+    },
+    {
+      "assumption": "This way of working can be carried through for Manhattan.",
+      "kind": "habit",
+      "evidence": "At about $0.24 a house, the champion's price in the last two rounds, 70,000 houses cost about $16,800. At the $0.15 target it is $10,500. By your own figures one look takes 1 to 4 minutes. With two looks a house and two agents at a time, the looks alone take about 50 to 195 days.",
+      "ifWrong": "Even a good process does not finish on one machine at the present limits."
+    },
+    {
+      "assumption": "Where the photo shows a wall, it is sharp enough to be seen close by.",
+      "kind": "fact",
+      "evidence": "It varies. The cleaner's window on 7 Avenue and the fronts on 57 Street hold up well. The stationery shop is blurred close by. More modelling does not add sharpness.",
+      "ifWrong": "If most photos are as soft as the stationery shop, only a greater distance or an image model helps."
+    }
+  ],
+  "proposals": [
+    {
+      "name": "1. Judge a stretch of street from where the visitor stands",
+      "instead": "Instead of grading single houses on grey ground close to the wall, and holding contests on four houses, set the finished houses side by side with road, sidewalk, sky and simple neighbours. Grade fixed standpoints: the middle of the road, the far sidewalk, and one close view. The owner sets the lowest grade he would put online. Below that, price does not count; above it, the cheapest way wins. The contests stop until this is in place. A free second check: hold back one photo of the row, stand where its photographer stood, and compare.",
+      "why": "It decides where every later dollar goes. It may show that the houses are already good enough from the road and that the street around them is what is missing. Or it may show that the houses do not fit together, which nothing measures today. I put it first because the gain of any other change cannot be trusted until this is right.",
+      "test": "Take the four finished houses of round 10 (West 57 Street) and round 11 (7 Avenue). Build nothing new. Set each row together with plain road, sidewalk and sky. Make pictures from the three standpoints. The owner grades these and the present single-house pictures, mixed and without labels.",
+      "wrongIf": "The owner's grades for the street views are within 5 points of his grades for the single houses, and he names the same faults first. Then the present way of grading is good enough.",
+      "testDollars": 1
+    },
+    {
+      "name": "2. Build one side of a block as one piece, and give only odd houses their own agent",
+      "instead": "Instead of foreman, surveyor and builder for each house: (1) one model call per photo marks the house edges, rooflines, openings and whatever stands in front, as points on the photo and not as a description. (2) A program works out all cameras of the row together, so that shared edges agree. (3) It makes one long wall with set-back openings and real cornices, and each spot takes the photo that sees it best with nothing in front. (4) Stoops, fences and fire escapes are finished pieces from the library, set to the size in the photo and left plain grey. (5) Only houses this cannot do, such as corners, marquees and churches, go to a builder.",
+      "why": "It spends money where houses differ and makes the stoop, the most visible fault in the pictures, once and well. My guess at the price: 70,000 x $0.05 = $3,500, plus 15% odd houses (10,500 x $0.50 = $5,250), together about $8,750 against about $16,800 now. The risk: your notes say that matching walls to the map was tried and thrown out, and do not say why. This version relies on neighbouring photos agreeing with each other, not mainly on the map.",
+      "test": "First, for nothing: in the records of the scored rounds, compare the grades of houses with and without a stoop. Then build the 7 Avenue row this way from its photos and set it beside the round 11 houses, from the same standpoints, without labels.",
+      "wrongIf": "Houses without a stoop do not grade at least 5 points higher in the records; or the owner prefers the round 11 row; or edges shared by two houses are more than 0.3 m apart; or it costs more than $0.15 a house.",
+      "testDollars": 3
+    },
+    {
+      "name": "3. Let an image model paint the final view at each standpoint",
+      "instead": "Instead of perfecting every step and rail in 3D, use a rough street, as in proposal 2, only as a guide. At each standpoint an image model gets the rough view and the real photos, and paints the finished picture with street, sky, cars and people. The visitor steps from picture to picture, as in Street View.",
+      "why": "It treats smears, holes, empty roads and missing cars in one step, and could come closest to 'more Google Street View than Mario Kart'. My guess at the price: about 67,000 standpoints x 4 pictures x $0.04 = $10,700, plus about $3,500 for the rough street, before repainting failures. It goes against two of the owner's present rules: image models only for a few hopeless fronts, and no large runs without asking. It also gives up free walking at full quality. So it needs his yes.",
+      "test": "On the 7 Avenue row, paint two standpoints 12 m apart, 4 pictures each, at most three tries: 24 pictures. Compare every house with its photo and between the two standpoints: number of windows, and the signs 'Real Estate', 'Furrier', 'Stationery' and 'Ida's Beauty Shop'.",
+      "wrongIf": "After three tries any house has a different number of windows or a changed sign, against its photo or between the two standpoints. Then it invents too much and stays a tool for hopeless fronts only.",
+      "testDollars": 3
+    }
+  ],
+  "questionsForOwner": [
+    "Where should the visitor stand: in the roadway as in Google Street View, or right up against the houses? If both, may the close view be weaker?",
+    "What is the lowest grade at which you would put a neighbourhood online, and what is the most you would pay for all of Manhattan?",
+    "You said on 23 December that the Bowery looked 'pretty darn good'. Seen as a street, was it better or worse than what the factory makes now?",
+    "May neighbouring houses share the same plain stoop from the library, if its size and place are right but its carving is not?",
+    "Would you accept views finished by an image model on every street, if windows and signs are checked against the photos? Today you allow it only for hopeless fronts."
+  ]
+}

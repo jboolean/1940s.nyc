@@ -657,12 +657,12 @@ const showRound = async (round: Round) => {
 };
 
 const history = (rounds: Round[]) =>
-  rounds.map(({ round, street, change, scores, winner }) => ({
+  rounds.map(({ round, street, change, scores, outcome }) => ({
     round,
     street,
     change,
     scores,
-    winner,
+    outcome,
   }));
 
 /** The next challenger: the first change in the queue, else the teacher's. */
@@ -881,10 +881,32 @@ const writeScores = async (rounds: Round[]) => {
   ]);
 };
 
+/**
+ * Small steps alone lead up the wrong hill. So the climb stands still until
+ * somebody from outside has questioned the design, and until the first thing
+ * they proposed has been tried ("result" in factory/outside/).
+ */
+const designQuestioned = async (done: number) => {
+  const folder = path.join(HERE, 'outside');
+  const papers = existsSync(folder) ? await readdir(folder) : [];
+  const last = Math.max(0, ...papers.map((file) => parseInt(file.slice(1))));
+  if (done - last >= 5)
+    throw new Error(
+      'Nobody has questioned the design: node factory/outside.ts'
+    );
+  if (done - last < 2) return;
+  const { proposals } = await readJson<{ proposals: { result?: string }[] }>(
+    path.join(folder, `r${last}.json`)
+  );
+  if (proposals[0] && !proposals[0].result)
+    throw new Error(`Try the first proposal of factory/outside/r${last}.json`);
+};
+
 const climbOnce = async () => {
   const before = await roundsSoFar();
   const last = before.at(-1);
   const isOpen = last && !last.isDone;
+  if (!isOpen) await designQuestioned(before.length);
   if (!isOpen && !existsSync(CHANGE))
     throw new Error('challenger/ is missing: it must hold one change to try');
   const change = isOpen ? last.change : Change.parse(await readJson(CHANGE));
