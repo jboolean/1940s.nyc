@@ -139,6 +139,7 @@ stoop(h, {
 });
 balustrade(h, {
   donor: [-9.5, -8.8],
+  donorPost: -12.06,
   from: 2.3,
   to: W - 0.05,
   out: 2.8,

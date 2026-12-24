@@ -3,6 +3,7 @@ import type { Kit } from '../page.ts';
 import {
   arc,
   arched,
+  basement,
   block,
   door,
   fence,
@@ -333,37 +334,28 @@ const walls = () => {
   back.rotateY(Math.PI);
   back.translate(0, 0, -DEPTH);
   add(back, side);
-  // Two windows of the basement: the stoops hide them in every photo.
-  const low: Spot[][] = [];
-  for (const centre of [3.4, 5.14]) {
-    const hole = block([centre - 0.5, centre + 0.5], [0.75, 2.1]).reverse();
-    low.push(hole);
-    reveal(hole, [-0.22, 0], { hidden: true, tint: 60 });
-    face(hole, -0.22, { hidden: true, tint: 38 });
-    box([centre - 0.5, centre + 0.5], [1.4, 1.46], [-0.22, -0.17], {
-      hidden: true,
-      tint: 50,
-    });
+  // Basement and wall are one face: no edge between them. The low windows'
+  // glass is that of the floor above the parlour.
+  const low = basement(
+    h,
+    [3.4, 5.14].map((centre) => ({
+      x: [centre - 0.5, centre + 0.5] as Spot,
+      y: [0.75, 2.1] as Spot,
+      over: 0,
+      up: 6.75,
+    }))
+  );
+  for (const centre of [3.4, 5.14])
     box([centre - 0.6, centre + 0.6], [0.63, 0.75], [0, 0.1], {
       hidden: true,
       tint: 72,
     });
-  }
-  face(block([0, 2.06], [0, 2.26]), 0, { hidden: true });
-  face(block([2.06, W], [0, 3.05]), 0, { hidden: true, tint: 84 }, low);
-  // The wall above, cut out round the door, which stands on the stoop.
-  const wall: Spot[] = [
-    [0, 2.26],
+  const door: Spot[] = [
     [0.45, 2.26],
     ...arc(0.45, 1.93, 5.28, 6.02),
     [1.93, 2.26],
-    [2.06, 2.26],
-    [2.06, 3.05],
-    [W, 3.05],
-    [W, 14.5],
-    [0, 14.5],
   ];
-  face(wall, 0, {}, openings);
+  face(block([0, W], [0, 14.5]), 0, {}, [...openings, ...low, door]);
 };
 
 upperFloors();
