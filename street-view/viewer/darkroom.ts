@@ -20,6 +20,7 @@ type Control = {
   min: number;
   max: number;
   step: number;
+  /** Where the slider changes nothing. */
   value: number;
 };
 const control = (
@@ -70,20 +71,37 @@ export const CONTROLS: Control[] = GROUPS.flatMap(({ controls }) => controls);
 
 export type Settings = Record<string, number>;
 
-export const defaults = (): Settings =>
+/** The picture as it comes, with nothing changed. */
+export const neutral = (): Settings =>
   Object.fromEntries(CONTROLS.map(({ key, value }) => [key, value]));
+
+/** The owner's own setting of 24 December 2026, for black and white. */
+export const defaults = (): Settings => ({
+  ...neutral(),
+  reds: -6,
+  oranges: -2,
+  blues: 71,
+  exposure: 1,
+  contrast: -8,
+  shadows: -18,
+  whites: -6,
+  blacks: -13,
+  grain: 85,
+  vignette: 0,
+});
 
 /** Takes what is known and in range from anything, such as stored text. */
 export const settingsFrom = (stored: unknown): Settings => {
   const given = (stored ?? {}) as Record<string, unknown>;
+  const usual = defaults();
   return Object.fromEntries(
-    CONTROLS.map(({ key, min, max, value }) => {
+    CONTROLS.map(({ key, min, max }) => {
       const found = given[key];
       return [
         key,
         typeof found === 'number' && Number.isFinite(found)
           ? Math.min(max, Math.max(min, found))
-          : value,
+          : usual[key]!,
       ];
     })
   );
@@ -92,9 +110,10 @@ export const settingsFrom = (stored: unknown): Settings => {
 const mixed = (...values: number[]) =>
   Object.fromEntries(BANDS.map(({ key }, index) => [key, values[index]!]));
 
-/** Each starts from the default, and leaves grain and corners as they are. */
+/** Each starts from the default. */
 export const PRESETS: { name: string; set: Settings }[] = [
   { name: 'Default', set: {} },
+  { name: 'Nothing changed', set: neutral() },
   { name: 'Red filter', set: mixed(60, 45, 20, -35, -65, -80, -35, 20) },
   { name: 'Orange filter', set: mixed(35, 40, 20, -15, -40, -55, -20, 10) },
   {

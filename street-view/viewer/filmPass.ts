@@ -98,7 +98,7 @@ export const makeFilmPass = () => {
         float light = dot(color, vec3(0.2126, 0.7152, 0.0722));
         if (hasMix && grey > 0.0) light = mixed(color, light);
         color = mix(color, vec3(light), grey);
-        if (hasTone) {
+        if (hasTone && grey > 0.0) {
           color = vec3(
             lookAt(color.r).r, lookAt(color.g).r, lookAt(color.b).r);
         }

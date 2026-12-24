@@ -50,14 +50,14 @@ export const makeDarkroom = ({
   opener,
   isStored,
   apply,
-  onMix,
+  onChange,
 }: {
   root: HTMLElement;
   opener: HTMLElement;
   isStored: boolean;
   apply: (settings: Settings) => void;
-  /** The mix shows only in black and white. */
-  onMix: () => void;
+  /** All of it shows only in black and white. */
+  onChange: () => void;
 }) => {
   let settings = isStored ? load() : defaults();
   const rows = new Map<string, () => void>();
@@ -76,7 +76,7 @@ export const makeDarkroom = ({
   };
   const set = (key: string, value: number) => {
     settings = { ...settings, [key]: value };
-    if (GROUPS[0]!.controls.some((control) => control.key === key)) onMix();
+    onChange();
     changed();
   };
 
@@ -84,14 +84,8 @@ export const makeDarkroom = ({
   presets.className = 'presets';
   for (const preset of PRESETS) {
     element('button', presets, preset.name).addEventListener('click', () => {
-      const { grain, vignette } = settings;
-      settings = {
-        ...defaults(),
-        grain: grain!,
-        vignette: vignette!,
-        ...preset.set,
-      };
-      if (GROUPS[0]!.controls.some(({ key }) => key in preset.set)) onMix();
+      settings = { ...defaults(), ...preset.set };
+      onChange();
       changed();
     });
   }
@@ -100,7 +94,7 @@ export const makeDarkroom = ({
     const group = element('details', root);
     group.open = index < 2;
     element('summary', group, title);
-    for (const { key, label, min, max, step, value } of controls) {
+    for (const { key, label, min, max, step } of controls) {
       const row = element('label', group);
       element('span', row, label);
       const shown = element('output', row);
@@ -112,7 +106,7 @@ export const makeDarkroom = ({
         shown.textContent = settings[key]!.toFixed(digits);
       });
       slider.addEventListener('input', () => set(key, Number(slider.value)));
-      row.addEventListener('dblclick', () => set(key, value));
+      row.addEventListener('dblclick', () => set(key, defaults()[key]!));
     }
   }
 

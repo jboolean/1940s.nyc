@@ -394,7 +394,7 @@ const darkroom = makeDarkroom({
   opener: byId('darkroom-button'),
   isStored: !isStill,
   apply: film.setLook,
-  onMix: () => {
+  onChange: () => {
     if (isInColor()) toggles.b!();
   },
 });
