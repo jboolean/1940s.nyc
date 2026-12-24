@@ -9,6 +9,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - The ground has its real slopes: "We definitely need elevation data, or it's not New York." Use a ready data file first; an old map only where the ground has changed since.
 - Two things have to come out of the pilot: working code, and a process that can later cover the whole city. The second counts as much as the first.
 - The process must be **much cheaper** than the first build, which ran all night.
+- Watch the rate as well as the sum (24 December: "You are burning usage very quickly"): at most two agents at a time, fresh ones with short tasks, and a price told before each batch.
 - It must **learn** from every block: new shapes, objects, landmarks, odd things, and its own mistakes. See [learn.md](learn.md).
 
 ## Photos

@@ -21,6 +21,14 @@ With parts and cameras in place a further house takes about 6 minutes, the first
 3. `node trial/measure.ts <folder> photo u v z ...` turns points of a photo into metres on the plane z (0 is the wall; sills stick out 0.15, cornices 0.6, stoop posts stand at 4.05). Read every window, sill and door from it instead of guessing. Widths come from the map, heights from here.
 4. A model is then numbers and calls: `window`, `sill`, `run`, `band`, `door`, `stoop`, `fence` or `balustrade`, `basement` from `trial/parts.ts`; `body` and `course` from `trial/row.ts`. Commit each house.
 
+## What it costs, and how to keep it low
+
+On 24 December about $27 (list price) went in 25 minutes, and $17 of it on reloading the long memory of agents that had been stopped for hours. Modelling itself is cheap: under $1 a house where the photos show the fronts well.
+
+- Start a **new agent on the smaller model** for each stretch of 3 to 6 houses, with this sheet and a short task, not the memory of an old one. Never wake an agent after a pause of an hour or more; let it write down what it knows before it stops.
+- Two agents at a time at most. Say before a batch what it will cost, and measure it afterwards.
+- The larger model only for what the smaller one failed at (theatre fronts, rows seen only at a grazing angle).
+
 ## What goes wrong
 
 - Arcs of pale and dark beside windows, or a black strip by a door: the wall wears its neighbour's glass. The row's camera has drifted (far from the pairs it can be 0.7 m out). Give that house a camera of its own, `own(photo)`, with pairs on its own sills, arch tops and door, in its own frame; two posts of a neighbour's stoop give it depth. Aim: off under 5.

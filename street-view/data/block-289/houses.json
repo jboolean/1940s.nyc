@@ -1,1 +1,14 @@
-[{ "model": "division", "fronts": ["289-33-division"] }]
+[
+  { "model": "division", "fronts": ["289-33-division"] },
+  { "model": "b289-3", "fronts": ["289-3-bowery"], "height": 16 },
+  { "model": "b289-4", "fronts": ["289-4-bowery"], "height": 17.1 },
+  { "model": "b289-5", "fronts": ["289-5-bowery"], "height": 16.4 },
+  { "model": "b289-6", "fronts": ["289-6-bowery"], "height": 14.8 },
+  { "model": "b289-7", "fronts": ["289-7-bowery"], "height": 15 },
+  { "model": "b289-8", "fronts": ["289-8-bowery"], "height": 17 },
+  { "model": "b289-9", "fronts": ["289-9-bowery"], "height": 14.7 },
+  { "model": "b289-10", "fronts": ["289-10-bowery"], "height": 5.4 },
+  { "model": "b289-11", "fronts": ["289-11-bowery"], "height": 19.8 },
+  { "model": "b289-12", "fronts": ["289-12-bowery"], "height": 14.3 },
+  { "model": "b289-13", "fronts": ["289-13-bowery", "289-13-bayard"], "height": 8.7 }
+]

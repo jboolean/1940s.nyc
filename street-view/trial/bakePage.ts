@@ -537,7 +537,13 @@ const last = layOut(
         ),
     };
   }),
-  { width: WIDTH, pad: PAD, taken: WHITE }
+  {
+    width: pictured.some(({ size, density }) => size[0] * density > WIDTH * 0.9)
+      ? WIDTH * 2
+      : WIDTH,
+    pad: PAD,
+    taken: WHITE,
+  }
 );
 const flat = draw(pictured, last.places, last.size);
 
