@@ -11,13 +11,12 @@ import {
   type Material,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { directionOf, type PlanPoint } from '../src/planMath.ts';
+import type { PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneStreet } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { streetAxes } from '../src/streetPlan.ts';
-import { frontMatrix } from './fronts.ts';
 import { surface } from './materials.ts';
-import { bar, box, Pieces } from './pieces.ts';
+import { bar, box, frontMatrix, Pieces } from './pieces.ts';
 
 /** How far the river is drawn past the bulkhead, and past the ends. */
 const RIVER = { out: 500, past: 250 };
@@ -200,33 +199,30 @@ export const river = (scene: Scene, street: SceneStreet, y: number): Group => {
     );
   }
   group.add(laid(street, mergeGeometries(bollards), 'iron'));
-  for (const { look, fronts, ring } of scene.masses) {
-    if (!look.isPier) continue;
-    for (const front of fronts) {
-      const along = directionOf(front);
-      const size = Math.hypot(
-        front.right[0] - front.left[0],
-        front.right[1] - front.left[1]
-      );
-      const key = `${ring[0]!.map(Math.round).join()} slip`;
-      if (seeded(key) > 0.85) continue;
-      // In the middle of the slip to the right of this shed.
-      const spot: PlanPoint = [
-        front.left[0] + along[0] * (size + 5),
-        front.left[1] + along[1] * (size + 5),
-      ];
-      const pieces = new Pieces();
-      ship(pieces, 0, -5 - seeded(key, 'back') * 16, key);
-      group.add(
-        pieces.build(
-          frontMatrix({
-            left: spot,
-            right: [spot[0] + along[0], spot[1] + along[1]],
-            normal: front.normal,
-          })
-        )
-      );
-    }
+  // Seen from the lots, a shed's right is against the street's own direction.
+  const [dx, dz] = streetAxes(street).along;
+  const along: PlanPoint = [-dx, -dz];
+  const normal: PlanPoint = [-street.normal[0], -street.normal[1]];
+  for (const { isPier, ring } of scene.masses) {
+    if (!isPier) continue;
+    const key = `${ring[0]!.map(Math.round).join()} slip`;
+    if (seeded(key) > 0.85) continue;
+    // In the middle of the slip to the right of this shed.
+    const spot: PlanPoint = [
+      ring[0]![0] + along[0] * 5,
+      ring[0]![1] + along[1] * 5,
+    ];
+    const pieces = new Pieces();
+    ship(pieces, 0, -5 - seeded(key, 'back') * 16, key);
+    group.add(
+      pieces.build(
+        frontMatrix({
+          left: spot,
+          right: [spot[0] + along[0], spot[1] + along[1]],
+          normal,
+        })
+      )
+    );
   }
   return group;
 };

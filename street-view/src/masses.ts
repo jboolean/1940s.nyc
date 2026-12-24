@@ -16,12 +16,7 @@ import type { SceneStreet } from './scene.ts';
 import { seeded } from './seed.ts';
 
 /** The bare shape of a building across the street. */
-export type Mass = {
-  key: string;
-  ring: PlanPoint[];
-  height: number;
-  isPier?: boolean;
-};
+export type Mass = { ring: PlanPoint[]; height: number; isPier?: boolean };
 
 const SCENE_YEAR = 1940;
 const FEET_TO_METERS = 0.3048;
@@ -88,8 +83,7 @@ export const inventRow = (
     return {
       ring,
       height: kind === 'pier' ? PIER_SHED.height : floors * STOREY_METERS + 1.5,
-      key: `${name}-${index}`,
-      isPier: kind === 'pier',
+      ...(kind === 'pier' && { isPier: true }),
     };
   });
 };
@@ -137,14 +131,12 @@ export const continueStreet = (
     left[1] + direction[1] * across + normal[1] * out,
   ];
   const block = (
-    key: string,
     [from, to]: [number, number],
     [near, far]: [number, number],
     height: number,
     isPier = false
   ): Mass => ({
-    key,
-    isPier,
+    ...(isPier && { isPier }),
     ring: [
       at(from, near),
       at(to, near),
@@ -185,7 +177,6 @@ export const continueStreet = (
           Math.floor(seeded(key) * (ROW_FLOORS.max - ROW_FLOORS.min + 1));
         const slip = isPier ? PIER_SHED.gap / 2 : 0;
         return block(
-          key,
           span(from + slip, to - slip),
           side === 0
             ? [-ROW_DEPTH_METERS, 0]
@@ -216,7 +207,7 @@ export const continueStreet = (
           ? CAP.tower.height
           : low + seeded(key) * (high - low);
       caps.push(
-        block(key, span(near, near + CAP.depth), [from, from + size], height)
+        block(span(near, near + CAP.depth), [from, from + size], height)
       );
       from += size;
     }
@@ -225,7 +216,7 @@ export const continueStreet = (
   return clearOfRoads(rowsAndCaps, streets);
 };
 
-/** Real outlines and heights across the street, with invented fronts. */
+/** Real outlines and heights across the street. */
 export const readFacingFootprints = async (
   block: number,
   project: (position: Position) => PlanPoint
@@ -247,7 +238,6 @@ export const readFacingFootprints = async (
       {
         ring,
         height: Number(properties.height_roof) * FEET_TO_METERS,
-        key: properties.bin!,
       },
     ];
   });

@@ -1,7 +1,6 @@
-import { frontsLeft, stepAreas } from '../src/houses.ts';
-import { directionOf, dot, inside, type PlanPoint } from '../src/planMath.ts';
+import { stepAreas } from '../src/houses.ts';
+import { dot, inside, type PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneBuilding } from '../src/scene.ts';
-import { FENCE, stoopOf } from '../src/stoop.ts';
 import { facesRiver, streetAxes } from '../src/streetPlan.ts';
 
 const SPACING = 10;
@@ -21,34 +20,11 @@ const ringsAround = (reach: number) =>
     return [Math.cos(angle) * reach, Math.sin(angle) * reach] as const;
   });
 
-/** Everything that a person cannot stand in, stoops and fences included. */
+/** Everything that a person cannot stand in, the models' steps included. */
 export const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
   ...buildings.flatMap(({ rings }) => rings),
   ...masses.map(({ ring }) => ring),
   ...buildings.flatMap(({ house }) => (house ? stepAreas(house) : [])),
-  ...buildings
-    .flatMap((building) =>
-      frontsLeft(building).map((front) => ({ front, look: building.look }))
-    )
-    .flatMap(({ front, look }) => {
-      const stoop = stoopOf((front.photo ?? front).layout);
-      const { wall } = front.layout;
-      const along = directionOf(front);
-      const at = (across: number, out: number): PlanPoint => [
-        front.left[0] + along[0] * across + front.normal[0] * out,
-        front.left[1] + along[1] * across + front.normal[1] * out,
-      ];
-      const area = (from: number, to: number, out: number) => [
-        at(from, 0),
-        at(to, 0),
-        at(to, out),
-        at(from, out),
-      ];
-      return [
-        ...(stoop ? [area(stoop.left, stoop.right, stoop.out)] : []),
-        ...(look.fence && front.street ? [area(0, wall[2], FENCE.out)] : []),
-      ];
-    }),
 ];
 
 /** The box round each outline, so that most are passed over at once. */
@@ -87,13 +63,16 @@ export const isClear = (
   );
 };
 
+type Point3 = [number, number, number];
+
 /** Where to stand, and which way to look, to see a building's front. */
 export const viewOf = (
   scene: Scene,
   building: SceneBuilding
-): NonNullable<SceneBuilding['camera']> => {
+): { position: Point3; direction: Point3 } => {
   const front =
-    building.fronts.find(({ photo }) => photo) ?? building.fronts[0]!;
+    building.fronts.find(({ id }) => building.house?.fronts.includes(id)) ??
+    building.fronts[0]!;
   const street = scene.streets.find(
     ({ name, normal }) =>
       name === front.street && Math.abs(dot(normal, front.normal)) > 0.7
@@ -111,11 +90,9 @@ export const viewOf = (
     middle[0] + front.normal[0] * out,
     middle[1] + front.normal[1] * out,
   ];
-  const own = building.camera?.position;
-  const options: PlanPoint[] = [
-    ...(own ? [[own[0], own[2]] as PlanPoint] : []),
-    ...Array.from({ length: 5 }, (_, index) => ahead(farthest - index)),
-  ];
+  const options = Array.from({ length: 5 }, (_, index) =>
+    ahead(farthest - index)
+  );
   const [x, z] =
     options.find((point) => isClear(solids, point, CLEAR)) ?? ahead(farthest);
   const up = Math.min(building.height / 2, MAX_LOOK_UP);
@@ -125,12 +102,11 @@ export const viewOf = (
   };
 };
 
-/** Points to step between: every photographer's position, then the gaps. */
+/** Points to step between, along every street. */
 export const findPlaces = (scene: Scene) => {
-  const { buildings, streets } = scene;
+  const { streets } = scene;
   const solids = solidsOf(scene);
   const places: PlanPoint[] = [];
-  // A photographer may have stood further off than a walker can go.
   const canStand = makeGround(scene);
   const add = (point: PlanPoint) => {
     const near = places.some(
@@ -140,9 +116,6 @@ export const findPlaces = (scene: Scene) => {
       places.push(point);
     }
   };
-  for (const { camera } of buildings) {
-    if (camera) add([camera.position[0], camera.position[2]]);
-  }
   for (const street of streets) {
     const { length, at } = streetAxes(street);
     const { width, sidewalk } = street;

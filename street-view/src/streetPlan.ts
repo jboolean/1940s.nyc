@@ -4,12 +4,6 @@ import type { Scene, SceneStreet } from './scene.ts';
 const SAME_CORNER_METERS = 1.5;
 const USUAL_CROSSING_METERS = 18;
 const RIVER_SLANT_METERS = 8;
-/**
- * How far behind a front its body closes it. Fronts are straight, outlines
- * jog, so a front can stand this far before its building.
- */
-export const FRONT_DEPTH = 1.4;
-
 /** Whether the far side of a street is the river's, with its pier sheds. */
 export const facesRiver = (street: SceneStreet) =>
   (street as SceneStreet & { facing?: string }).facing === 'pier';
@@ -149,55 +143,6 @@ export const overlapArea = (ring: PlanPoint[], outline: PlanPoint[]) => {
     });
   }
   return Math.abs(signedArea(cut));
-};
-
-/** A wider space between two fronts may be a real alley or yard. */
-const SLIT = { least: 0.05, most: 1.2, step: 2.5, inside: 0.6 };
-
-export type Slit = { from: PlanPoint; to: PlanPoint; height: number };
-
-/**
- * The narrow slots between neighbouring fronts, where outlines miss each other
- * and sky shows through. Each gets a wall set a little inside it.
- */
-export const findSlits = ({ buildings, masses }: Scene): Slit[] => {
-  const fronts = [
-    ...buildings.flatMap(({ fronts: own, height }) =>
-      own.map((front) => ({ ...front, height }))
-    ),
-    ...masses.flatMap(({ fronts: own, height }) =>
-      own.map((front) => ({ ...front, height }))
-    ),
-  ].filter(({ street }) => street);
-  return fronts.flatMap((a) => {
-    const size = Math.hypot(a.right[0] - a.left[0], a.right[1] - a.left[1]);
-    const along: PlanPoint = [
-      (a.right[0] - a.left[0]) / size,
-      (a.right[1] - a.left[1]) / size,
-    ];
-    return fronts.flatMap((b): Slit[] => {
-      if (a === b || b.street !== a.street) return [];
-      if (dot(a.normal, b.normal) < SAME_WAY) return [];
-      const to: PlanPoint = [b.left[0] - a.right[0], b.left[1] - a.right[1]];
-      const [gap, out] = [dot(to, along), dot(to, a.normal)];
-      if (gap < SLIT.least || gap > SLIT.most || Math.abs(out) > SLIT.step) {
-        return [];
-      }
-      // Behind whichever of the two stands further back, and into both.
-      const deep = Math.min(0, out) - SLIT.inside;
-      const at = (across: number): PlanPoint => [
-        a.right[0] + along[0] * across + a.normal[0] * deep,
-        a.right[1] + along[1] * across + a.normal[1] * deep,
-      ];
-      return [
-        {
-          from: at(-0.3),
-          to: at(gap + 0.3),
-          height: Math.min(a.height, b.height),
-        },
-      ];
-    });
-  });
 };
 
 /**

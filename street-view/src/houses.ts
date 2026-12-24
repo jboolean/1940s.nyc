@@ -151,7 +151,7 @@ const houseAt = (
 
 /**
  * Puts the models of a block at their places. A model whose file has not been
- * baked on this machine is left out, and the old front stays.
+ * baked on this machine is left out, and the building stays a plain block.
  */
 export const withHouses = (
   scene: Scene,
@@ -169,16 +169,3 @@ export const withHouses = (
     return { ...building, height: known.roof * house.fit.up, house };
   }),
 });
-
-/**
- * The fronts that no model has taken the place of. A drawn blank side wall
- * goes too: its thickness would stand out through the model's front, and what
- * is left of the body behind has plain walls of its own.
- */
-export const frontsLeft = ({ fronts, house }: SceneBuilding) =>
-  house
-    ? fronts.filter(
-        ({ id, street, photo }) =>
-          !house.fronts.includes(id) && (street !== null || photo)
-      )
-    : fronts;
