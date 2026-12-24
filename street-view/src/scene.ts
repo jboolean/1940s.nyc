@@ -1,6 +1,7 @@
 import type { FrontPose, Point } from './camera.ts';
 import type { HangingSign } from './hangingSigns.ts';
 import type { GroundGrid } from './ground.ts';
+import type { House } from './houses.ts';
 import type { Box, FrontLayout } from './frontLayout.ts';
 import type { ColorBasis, FrontColors } from './palette.ts';
 import type { PlanPoint } from './planMath.ts';
@@ -82,6 +83,8 @@ export type SceneBuilding = {
     direction: [number, number, number];
   } | null;
   fronts: SceneFront[];
+  /** Not in scene.json: see withHouses in src/houses.ts. */
+  house?: House;
 };
 
 export type SceneStreet = {

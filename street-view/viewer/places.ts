@@ -1,3 +1,4 @@
+import { frontsLeft, stepAreas } from '../src/houses.ts';
 import { directionOf, dot, inside, type PlanPoint } from '../src/planMath.ts';
 import type { Scene, SceneBuilding } from '../src/scene.ts';
 import { FENCE, stoopOf } from '../src/stoop.ts';
@@ -24,8 +25,11 @@ const ringsAround = (reach: number) =>
 export const solidsOf = ({ buildings, masses }: Scene): PlanPoint[][] => [
   ...buildings.flatMap(({ rings }) => rings),
   ...masses.map(({ ring }) => ring),
+  ...buildings.flatMap(({ house }) => (house ? stepAreas(house) : [])),
   ...buildings
-    .flatMap(({ fronts, look }) => fronts.map((front) => ({ front, look })))
+    .flatMap((building) =>
+      frontsLeft(building).map((front) => ({ front, look: building.look }))
+    )
     .flatMap(({ front, look }) => {
       const stoop = stoopOf((front.photo ?? front).layout);
       const { wall } = front.layout;

@@ -15,11 +15,13 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { baseOf, heightOn } from '../src/ground.ts';
+import { bodyBehind, frontsLeft } from '../src/houses.ts';
 import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { footing } from './footing.ts';
+import { buildHouse, loadHouses } from './houses.ts';
 import { buildFront, type FrontVersion } from './fronts.ts';
 import { lightWorld } from './light.ts';
 import { richLight } from './litPhoto.ts';
@@ -135,11 +137,14 @@ let version: FrontVersion = query.get('fronts') === 'kit' ? 'kit' : 'photo';
 let base: Still | undefined;
 /** The photographed fronts, in each version once it has been asked for. */
 let switched = new Map<FrontVersion, Still>();
+type Wall = Parameters<typeof lookAround>[2][number];
 let photographed: {
   part: Part;
   show: ReturnType<typeof buildFront>['show'];
-  wall: Parameters<typeof lookAround>[2][number];
+  wall: Wall;
 }[] = [];
+/** Whole buildings that were modelled from their photos. F leaves them. */
+let houseWalls: Wall[] = [];
 
 const shownSets = () =>
   [base, switched.get(version)].filter((still) => still !== undefined);
@@ -164,11 +169,10 @@ const showFronts = () => {
 const lightWalls = async () => {
   await picturesLoaded();
   drawFrame();
-  lookAround(
-    renderer,
-    world,
-    photographed.map(({ wall }) => wall)
-  );
+  lookAround(renderer, world, [
+    ...photographed.map(({ wall }) => wall),
+    ...houseWalls,
+  ]);
 };
 /** Everything that is drawn, shadows first where they are due. */
 const drawFrame = () => {
@@ -191,8 +195,9 @@ const lowRoofs = (crown: [number, number][]) =>
   });
 
 const showBlock = async (block: number) => {
-  const { default: scene } =
+  const { default: plain } =
     await sceneFiles[`../data/block-${block}/scene.json`]!();
+  const { scene, shapes } = await loadHouses(block, plain);
   const started = performance.now();
   shown = scene;
   heightAt = heightOn(scene.ground);
@@ -201,6 +206,7 @@ const showBlock = async (block: number) => {
   }
   switched = new Map();
   photographed = [];
+  houseWalls = [];
   const solids = [
     ...scene.buildings.flatMap(({ rings, height }) =>
       rings.map((ring) => ({ ring, height }))
@@ -209,14 +215,33 @@ const showBlock = async (block: number) => {
   ];
   const parts: Part[] = [{ object: buildStreets(scene, heightAt) }];
   for (const building of scene.buildings) {
-    const { rings, height, fronts, look } = building;
-    const base = baseOf(heightAt, fronts, rings);
+    const { look, house } = building;
+    const base = baseOf(heightAt, building.fronts, building.rings);
+    const fronts = frontsLeft(building);
+    // Behind a model stands what is left of the building on the map.
+    const { rings, height } = house
+      ? bodyBehind(house, building.rings)
+      : building;
+    if (house) {
+      const { object, wall } = buildHouse(
+        house,
+        shapes.get(house.facts.name)!,
+        look.colors.wall
+      );
+      wall.surroundings.base.value = base;
+      houseWalls.push(wall);
+      parts.push({ object, building, base });
+    }
     // Behind a gable or steps the building ends where the lowest part does.
     const roof = Math.min(
       height,
       ...fronts.flatMap(({ photo }) => lowRoofs(photo?.crown ?? []))
     );
-    parts.push({ object: footing({ rings, fronts }), building, base });
+    parts.push({
+      object: footing({ rings: building.rings, fronts, house }),
+      building,
+      base,
+    });
     for (const ring of rings) {
       for (const object of buildBody(
         ring,
