@@ -42,7 +42,207 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "55": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Window upper sashes on the parlour floor and above are flat bright blank panels that look pasted on. The photo shows dim shades and curtains in dark windows, with a small sign in the parlour window."
+          },
+          {
+            "step": "photo",
+            "fault": "The whole front is grainy, smeared and blotchy close by, especially the door and the carved stonework. The dark, soft photo has been brightened hard."
+          },
+          {
+            "step": "builder",
+            "fault": "The top storey and gable are a pale, smeared, jagged cut-out with odd white patches. The photo shows a dark mansard with a dormer."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop and basement wall are plain grey and speckled, with no iron handrails and a made-up basement window. The photo shows rusticated stone and two long rails."
+          }
+        ],
+        "first": "A narrow old stone rowhouse with a tall plain stoop. The front is believable, but its windows have flat, stark white upper panes, and the stone looks grainy and bleached."
+      },
+      "56": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop's side walls are solid, high slabs that hide much of the ground floor and basement, and from either side read as a big blank ramp. The photo shows open iron railings on low sloping walls."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark, grainy and blurred, so door, windows and stone trim are muddy when seen close by."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement door and wall at lower right are smeared and patched where the car and sign were removed. A strip of car remnant also shows at the lower left edge in the side view."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance door is a flat smear of dark and pale vertical bands with little depth or frame."
+          }
+        ],
+        "first": "A heavy, blank grey stoop with thick solid side walls and ball-topped posts fills the view in front of a dim, blurred old stone front."
+      },
+      "154": {
+        "quality": 64,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The front is grainy, washed out and blown pale in the upper floors and dormers. It turns muddy close by, especially at the doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall at the right of the stoop is nearly blank, with a faint made-up panel where the photo shows a dark barred window and a sign."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block with solid side walls of speckled texture. The iron railings are gone, and the ball finials look stuck on or floating above the posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is dim and smudged, with a flat grey strip across its head that does not match the transom in the photo."
+          }
+        ],
+        "first": "A believable old stone front with its windows and door in place, behind a big plain grey stoop"
+      },
+      "156": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Parlor floor windows and door, at eye level, are only smeared photo with no frames or glass. The two windows read as dark bands with pale blotches, and the doorway has a glowing white smudge."
+          },
+          {
+            "step": "photo",
+            "fault": "The whole front is blurred, dark and grainy, stretched into mottled patches with white streaks, especially right of the stoop and around the basement. Close by there is little to read."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall under the parlor floor is mostly blank and made up, with a flat grey panel for a window and a bright smear beside it."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop has solid masonry cheek walls and ball-topped posts, while the photo shows open iron handrails and rough stone beside the steps."
+          }
+        ],
+        "first": "A narrow, dark, blotchy house front with a plain grey stoop, under a bright, washed-out smeared upper part. The ground floor looks like stained, muddy stone with ghostly windows."
+      }
+    },
+    "challenger": {
+      "55": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A white diagonal streak and bright smudges lie on the wall under the parlour windows, beside the stoop. They are the photo's handrail and sill items painted flat on the stone."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is grainy and blotchy close by, and the doorway is a glossy smear with white blobs. The photo there is dark and soft."
+          },
+          {
+            "step": "builder",
+            "fault": "Window panes are flat pale and dark rectangles that look pasted on. The photo shows curtains, shades and a small sign."
+          },
+          {
+            "step": "builder",
+            "fault": "The roof is a flat dark made-up dormer and chimney, and the oriel's side shows a blank pale block from the right. The photo shows a richly carved mansard and bay."
+          }
+        ],
+        "first": "A narrow old stone rowhouse with a railed stoop. It reads as a real front, but it is grainy, with a smeared doorway and a white slash on the wall under the parlour windows."
+      },
+      "56": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The whole front is dark, grainy and blurred. Close by, the stone courses, the carving and the door surround turn into smudges."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway at the top of the stoop is a muddle of smeared dark patches and pale streaks. The photo shows a tall double door with a transom."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor and arch windows are flat, pale grey panes in uniform grey frames. They look pasted on and lose the curtains and shades in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Around the basement window and along the foot of the front, left by the removed car and sign, there are pale blotches and smears, with a made-up barred window."
+          }
+        ],
+        "first": "A narrow old stone rowhouse with a big arch, two dormers and a high stoop with thin iron rails. It reads as a real old front, though dim and soft, with a very plain grey stoop."
+      },
+      "154": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground-floor and arched windows are covered by made-up flat frames and blank grey panes. The photo's shades, curtain and Furnished Rooms sign are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The front doorway has the stoop's rails and newel posts from the photo smeared across the lower half of the door, so it reads as a second picture inside the entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall under the windows is a noisy smear with white glare blotches where the sign and man were, and a flat made-up barred window."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop has thin stick railings and grainy photo noise on some risers, in place of the ornate iron rails and heavy stone balustrades."
+          }
+        ],
+        "first": "A grainy old stone house with a plain grey stoop, whose ground-floor windows are flat grey panels and whose doorway is a muddle"
+      },
+      "156": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The front is blurred and muddy. Stone detail, the lintels and the carved bay do not read, and there are blotchy patches across the walls."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway at the top of the stoop is a flat smear of photo with a white glowing spot and no door leaves or frame depth."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall and barred window are made up and plain. The parlor windows are flat, uniform pasted-on sashes that look cleaner than the wall around them."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper bay and top floor have small, undersized modelled windows that do not match the photo's wide bay windows, and a grey patch shows on the bay's side from the right."
+          }
+        ],
+        "first": "A believable old brownstone with a stoop, iron railings, framed windows and a balcony, though plain, grainy and grey."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 56.5,
+      "dollars": 0.231,
+      "score": 51.9
+    },
+    "challenger": {
+      "quality": 57.5,
+      "dollars": 0.259,
+      "score": 52.3
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

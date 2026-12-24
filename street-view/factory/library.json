@@ -88,5 +88,17 @@
     "street": "21 West 19 Street",
     "is": "Seven-floor narrow brick loft, wide window bands, two-storey shopfront, gabled parapet, sign",
     "file": "trial/r13b-821-27/model.ts"
+  },
+  {
+    "name": "r14b-1136-56",
+    "street": "162 West 65 Street",
+    "is": "Brownstone, three floors plus mansard, two dormers, great arch, high stoop, basement",
+    "file": "trial/r14b-1136-56/model.ts"
+  },
+  {
+    "name": "r14a-1136-55",
+    "street": "160 West 65 Street",
+    "is": "Brownstone, four floors, high stoop, upper oriel bay, ornate gabled roof",
+    "file": "trial/r14a-1136-55/model.ts"
   }
 ]

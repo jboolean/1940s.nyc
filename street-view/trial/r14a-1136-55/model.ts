@@ -108,7 +108,7 @@ run([[0.02, 13.2], [-0.25, 14.2], [-0.55, 15.1], [-0.6, 15.3], [-0.75, 15.3], [-
   const panes: Spot[] = [[1.0, 1.85], [2.35, 3.1], [3.6, 4.5]];
   const holes = panes.map((x) => block(x, [13.35, 14.4]));
   const outline: Spot[] = [[0.7, 13.2], [4.8, 13.2], [4.8, 14.8], [3.9, 14.9], [2.75, 16.4], [1.6, 14.9], [0.7, 14.8]];
-  face(outline, 0.1, look, holes);
+  face(outline, 0.1, { ...look, sky: 185 }, holes);
   reveal(outline, [-0.8, 0.1], look);
   panes.forEach((x, i) => {
     reveal(holes[i]!, [-0.08, 0.1], { tint: 55 });
