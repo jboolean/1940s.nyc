@@ -16,6 +16,8 @@ One round:
 5. **Next challenger.** The first change waiting in `queue/`, or, if none waits, the teacher's. The teacher sees the champion's faults and pictures, all earlier contests, the owner's remarks and `ideas.md`. It may change any text and the plan: models, effort, how many neighbours one agent does. It may not touch the inspector or the goal.
 6. **Stock.** The librarian adds good houses of a new form to the library. All other models leave the project for the store.
 
+`node factory/graph.ts <file.html>` draws the scores of all rounds as a web page.
+
 ## Training the inspector
 
 The inspector stands in for the owner. `owner-grades.json` holds the owner's grades and remarks. `node factory/calibrate.ts <try>` lets the inspector grade the same buildings, without telling it the owner's grades, and says how far apart they are. On 24 December the first inspector was 23 points too high and put the buildings in no order the owner would know; the present one is 8 points off on average, on the eight buildings it was tuned on. It needs the views from the sidewalk large: on small sheets it missed what the owner saw at once.
