@@ -13,6 +13,7 @@ The blocks are test pieces. They get thrown out and built again as often as need
 - There is no fixed budget for the climb: keep going, and report what it costs. Each round keeps its own cap. Work on the viewer is apart from it.
 - Two versions within 2 points meet again on other street faces, at most three times, before one is dropped.
 - Levels of a photo should be set on the front itself, not on the whole picture (in the queue as a challenger).
+- Record how vehicles stand (where the wheels touch, which way they point) and every kind of ground that shows, such as dirt, grass and parks (`read-things.prompt.md`). Before 24 December only the paving of the roadway was asked for.
 - The street objects go back into the street: that was always the plan. So a hole in a ground floor where a truck or a car stood is covered again by the object. An object is a thing of its own at its place in the street, never part of a house. How to build one from its photo is the challenger from round 9.
 - People in the photos are part of their charm. Painting them out leaves smears; distorted people are worse. See `factory/ideas.md`.
 - The pieces to build are drawn at random, so that nobody can fall in love with a block.

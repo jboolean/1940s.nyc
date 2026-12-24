@@ -1,0 +1,48 @@
+{
+  "round": "r10",
+  "block": 1067,
+  "street": "West 57 Street",
+  "buildings": [
+    {
+      "lot": 30,
+      "address": "405 West 57 Street",
+      "photos": [
+        "nynyma_rec0040_1_01067_0030"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 29,
+      "address": "407 West 57 Street",
+      "photos": [
+        "nynyma_rec0040_1_01067_0029"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 27,
+      "address": "413 West 57 Street",
+      "photos": [
+        "nynyma_rec0040_1_01067_0027"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 26,
+      "address": "415 West 57 Street",
+      "photos": [
+        "nynyma_rec0040_1_01067_0026"
+      ],
+      "record": "today's record: built 1900, front 13.1 m, lot 12.9 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "One surveyor and one builder do the whole row of neighbours, instead of one each per building: they see the context, reuse the neighbour's shape, and the instructions are paid for once.",
+    "expect": "Same or better quality at a lower price per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
