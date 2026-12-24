@@ -52,11 +52,5 @@
     "street": "360 West 50 Street",
     "is": "Four-floor commercial loft, storefront, wide triple windows, bracketed cornice, loading platform steps",
     "file": "trial/r1b-1040-59/model.ts"
-  },
-  {
-    "name": "r4b-35-15",
-    "street": "101 Front Street",
-    "is": "Four-floor brick commercial house, stone-piered storefront, low side stoop, flat parapet, balcony",
-    "file": "trial/r4b-35-15/model.ts"
   }
 ]

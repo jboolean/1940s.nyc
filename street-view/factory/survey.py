@@ -8,6 +8,11 @@ STORE=os.environ['STREET_VIEW_STORE']
 F=STORE+'/factory/'
 for d in ('jobs','img'): os.makedirs(F+d,exist_ok=True)
 
+def save(picture,file):
+    """In one step, since the other version may be reading the same file."""
+    part=f'{file}.{os.getpid()}.part'
+    picture.save(part,'JPEG',quality=88);os.replace(part,file)
+
 def write(job,task,images):
     json.dump({'task':task,'images':images},open(f'{F}jobs/{job}.json','w'))
     print(f'{F}jobs/{job}.json',len(images),'pictures')
@@ -16,7 +21,7 @@ def resized(ids,w,h):
     out=[]
     for i in ids:
         out.append(f'{F}img/{w}-{i}.jpg')
-        Image.open(f'{STORE}/photos/full/{i}.jpg').convert('L').resize((w,h),Image.LANCZOS).save(out[-1],quality=88)
+        save(Image.open(f'{STORE}/photos/full/{i}.jpg').convert('L').resize((w,h),Image.LANCZOS),out[-1])
     return out
 
 def library():
@@ -29,10 +34,10 @@ def library():
             # The model is the middle panel of look.sh's picture from the camera.
             seen=Image.open(f"{os.environ['STREET_VIEW_VIEWS']}/{e['name']}-photo0.jpg")
             os.makedirs(STORE+'/library',exist_ok=True)
-            seen.crop((seen.width//3,0,2*seen.width//3,seen.height)).save(file)
+            save(seen.crop((seen.width//3,0,2*seen.width//3,seen.height)),file)
         sheet.paste(Image.open(file).convert('L').resize((270,350)),(270*n,20))
         draw.text((270*n+4,4),e['name'],fill=255)
-    sheet.save(F+'img/library.jpg',quality=85)
+    save(sheet,F+'img/library.jpg')
     return F+'img/library.jpg','\n'.join(f"{e['name']}: {e['is']}" for e in kept)
 
 kind,job,about,*ids=sys.argv[1:]

@@ -55,8 +55,32 @@ const Judged = z.object({
   ),
 });
 
-export const jsonIn = (answer: string): unknown =>
-  JSON.parse(answer.slice(answer.indexOf('{'), answer.lastIndexOf('}') + 1));
+/** The last whole object in an answer: some agents correct themselves. */
+export const jsonIn = (answer: string): unknown => {
+  let found: unknown;
+  for (
+    let from = answer.indexOf('{');
+    from >= 0;
+    from = answer.indexOf('{', from)
+  ) {
+    let end = -1;
+    for (
+      let to = answer.indexOf('}', from);
+      to >= 0;
+      to = answer.indexOf('}', to + 1)
+    )
+      try {
+        found = JSON.parse(answer.slice(from, to + 1));
+        end = to;
+        break;
+      } catch {
+        // Not the end of this object yet.
+      }
+    from = (end < 0 ? from : end) + 1;
+  }
+  if (found === undefined) throw new Error('no JSON in the answer');
+  return found;
+};
 
 export const readGrades = (answer: string) =>
   Judged.parse(jsonIn(answer)).models.sort((a, b) => a.model - b.model);

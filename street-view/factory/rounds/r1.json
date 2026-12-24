@@ -6,35 +6,25 @@
     {
       "lot": 56,
       "address": "252 West 50 Street",
-      "photos": [
-        "nynyma_rec0040_1_01040_0056"
-      ],
+      "photos": ["nynyma_rec0040_1_01040_0056"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 54,
       "address": "348 West 50 Street",
-      "photos": [
-        "nynyma_rec0040_1_01040_0054"
-      ],
+      "photos": ["nynyma_rec0040_1_01040_0054"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 57,
       "address": "356 West 50 Street",
-      "photos": [
-        "nynyma_rec0040_1_01040_0057",
-        "nynyma_rec0040_1_01040_0057a"
-      ],
+      "photos": ["nynyma_rec0040_1_01040_0057", "nynyma_rec0040_1_01040_0057a"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 59,
       "address": "360 West 50 Street",
-      "photos": [
-        "nynyma_rec0040_1_01040_0059",
-        "nynyma_rec0040_1_01040_0059a"
-      ],
+      "photos": ["nynyma_rec0040_1_01040_0059", "nynyma_rec0040_1_01040_0059a"],
       "record": "no record of the building of 1940"
     }
   ],

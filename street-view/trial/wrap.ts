@@ -67,6 +67,8 @@ export type Part = { geometry: BufferGeometry; look: Look };
 /** Pixels a metre: as fine as the photo, within these. */
 const DENSITY = { least: 40, most: 135, unseen: 64, back: 16 };
 const WIDTH = 4096;
+/** Graphics cards refuse a texture taller than this, and draw it black. */
+const TALLEST = 8192;
 const PAD = 2;
 /** Faces this near square to each other are laid flat together. */
 const SAME_WAY = Math.cos((25 * Math.PI) / 180);
@@ -719,7 +721,9 @@ const toneAt = (
 };
 
 /** Finds each face its place in the picture: rows of falling height. */
-const pack = (charts: Chart[]) => {
+const pack = (
+  charts: { width: number; height: number; x: number; y: number }[]
+) => {
   let [x, y, row] = [0, 0, 0];
   for (const chart of charts.toSorted((a, b) => b.height - a.height)) {
     if (x + chart.width > WIDTH) [x, y, row] = [0, y + row, 0];
@@ -850,6 +854,19 @@ export const wrap = (
     if (patchesOf(flat)) flat.density = Math.max(flat.density, 95);
     return { group, shares, isWellSeen: steepest > STEEP };
   });
+  // A large building gets fewer pixels a metre, so that all fits one texture.
+  for (const flat of flats)
+    flat.density = Math.min(flat.density, (WIDTH - 3 * PAD) / flat.width);
+  const isTooTall = () =>
+    pack(
+      flats.map(({ width, height, density }) => ({
+        width: Math.ceil(width * density) + 2 * PAD,
+        height: Math.ceil(height * density) + 2 * PAD,
+        x: 0,
+        y: 0,
+      }))
+    ) > TALLEST;
+  while (isTooTall()) for (const flat of flats) flat.density *= 0.92;
   const charts = flats.map(drawn);
   matchTones(charts, views, ask);
 

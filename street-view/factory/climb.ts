@@ -41,7 +41,7 @@ const { values } = parseArgs({
   options: {
     rounds: { type: 'string', default: '1' },
     /** The most one round may cost, in dollars. */
-    money: { type: 'string', default: '6' },
+    money: { type: 'string', default: '8' },
   },
 });
 
@@ -59,7 +59,8 @@ const FACE = 4;
 const FEWEST = 3;
 /** For the inspector, the teacher and the librarian; the rest is for building. */
 const FOR_LEARNING = 1;
-const MOST_GROWTH = 1.15;
+/** The teacher is told a tenth. */
+const MOST_GROWTH = 1.25;
 const VERSIONS = ['champion', 'challenger'] as const;
 type Version = (typeof VERSIONS)[number];
 
@@ -106,8 +107,8 @@ type Round = {
   buildings: Building[];
   results: Record<Version, Record<string, Result>>;
   scores?: Record<Version, Score>;
-  /** 'again': too close, so the same two meet on another street face. */
-  outcome?: Version | 'again';
+  /** 'again': too close, so the same two meet on another street face. 'void': a program failed, so it says nothing. */
+  outcome?: Version | 'again' | 'void';
   tools?: string[];
   isDone?: boolean;
 };
@@ -128,6 +129,8 @@ const goal = await readJson<{
 
 /** The money, or the plan's hours, are gone: stop, and go on another time. */
 class Stop extends Error {}
+/** An agent's own fault: it costs its version points. All else stops the round. */
+class Poor extends Error {}
 
 const run = (
   command: string,
@@ -187,7 +190,7 @@ const hire = async (
   const answer = () => readFile(file, 'utf8').catch(() => '');
   if (await answer()) return answer();
   const left = budget - (await paid(batch));
-  if (left < 0.05) throw new Error('no money left for this');
+  if (left < 0.05) throw new Stop(`${batch} has used its ${budget} dollars`);
   const { code, out } = await run(
     'node',
     [
@@ -209,6 +212,28 @@ const hire = async (
   if (code !== 0) throw new Error(out.trim().slice(-300));
   console.log(out.split('\n')[0]);
   return answer();
+};
+
+/** Hires for an answer in JSON, and asks once more if it cannot be read. */
+const ask = async <T>(
+  read: (answer: string) => T,
+  role: string,
+  job: string,
+  terms: Parameters<typeof hire>[2]
+): Promise<T> => {
+  const first = await hire(role, job, terms);
+  try {
+    return read(first);
+  } catch {
+    const again = `${job}-again`;
+    await writeJson(jobFile(again), await readJson<object>(jobFile(job)));
+    const second = await hire(role, again, terms);
+    try {
+      return read(second);
+    } catch (error) {
+      throw new Poor(`${role}: ${(error as Error).message}`);
+    }
+  }
 };
 /** What the city records about a lot today. */
 const cityRecord = async (block: number, lot: number) => {
@@ -308,7 +333,7 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
   const results = round.results[version];
   const nameFor = ({ lot }: Building) => nameOf(round, version, lot);
   const fail = (lot: number, step: string, error: unknown) => {
-    if (error instanceof Stop) throw error;
+    if (error instanceof Error && !(error instanceof Poor)) throw error;
     results[lot] = {
       quality: 0,
       faults: [
@@ -329,14 +354,25 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
         `${round.street}, one row:\n${round.buildings.map((one) => `${nameFor(one)}: ${one.address}; ${one.record}`).join('\n')}`,
         ...round.buildings.map(({ photos }) => photos[0]!),
       ]);
-    const answer = await hire('foreman', batch, {
+    orders = await ask(
+      (answer) => {
+        const { houses } = jsonIn(answer) as { houses: Order[] };
+        // Some name a building by its photo.
+        return round.buildings.map((one) => {
+          const found = houses.find(
+            ({ name }) =>
+              name === nameFor(one) ||
+              one.photos.includes(name) ||
+              name.endsWith(`-${one.lot}`)
+          );
+          if (!found) throw new Error(`no order for lot ${one.lot}`);
+          return { ...found, name: nameFor(one) };
+        });
+      },
+      'foreman',
       batch,
-      budget,
-      cap: 0.3,
-      hand: plan.foreman,
-      roles,
-    });
-    orders = (jsonIn(answer) as { houses: Order[] }).houses;
+      { batch, budget, cap: 0.3, hand: plan.foreman, roles }
+    );
   } catch (error) {
     for (const { lot } of todo) fail(lot, 'foreman', error);
     return;
@@ -380,15 +416,23 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
           ),
         ]);
       }
-      const { houses } = jsonIn(
-        await hire('surveyor', job, {
+      const houses = await ask(
+        (answer) =>
+          (
+            jsonIn(answer) as {
+              houses: { name: string; usable: boolean; remark: string }[];
+            }
+          ).houses,
+        'surveyor',
+        job,
+        {
           batch,
           budget,
           cap: 0.2 + 0.15 * group.length,
           hand: plan.surveyor,
           roles,
-        })
-      ) as { houses: { name: string; usable: boolean; remark: string }[] };
+        }
+      );
       for (const one of group) {
         const found = houses.find(({ name }) => name === one.order.name);
         if (
@@ -444,9 +488,11 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
       const { name } = order;
       try {
         if (!existsSync(path.join(ROOT, 'trial', name, 'model.ts')))
-          throw trouble;
+          throw trouble instanceof Error ? trouble : new Poor(String(trouble));
         // The last edit may have come after the last look.
-        await must('sh', ['factory/look.sh', name]);
+        await must('sh', ['factory/look.sh', name]).catch((error: Error) => {
+          throw new Poor(`the model does not show: ${error.message}`);
+        });
         results[building.lot] = {
           quality: 0,
           scratch: !order.example,
@@ -761,7 +807,7 @@ const writeScores = async (rounds: Round[]) => {
       : '';
   const lines = rounds.map(
     ({ round, street, buildings, change, scores, outcome }) =>
-      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${outcome === 'challenger' ? 'yes' : outcome === 'champion' ? 'no' : outcome === 'again' ? 'too close: again' : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
+      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${outcome === 'challenger' ? 'yes' : outcome === 'champion' ? 'no' : outcome === 'again' ? 'too close: again' : outcome === 'void' ? 'void: a program failed' : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
   );
   await writeFile(
     path.join(HERE, 'SCORES.md'),
@@ -806,6 +852,15 @@ const climbOnce = async () => {
     );
     await save();
     for (const end of ends) if (end.status === 'rejected') throw end.reason;
+    for (const version of VERSIONS) {
+      const all = Object.values(round.results[version]);
+      if (
+        all.every(({ quality, faults }) => quality === 0 && faults.length > 0)
+      )
+        throw new Error(
+          `${version} built nothing at all: look for a fault in the programs`
+        );
+    }
     await inspect(round);
     // Rounds just before this one in which the same two versions met.
     const contest = [round];

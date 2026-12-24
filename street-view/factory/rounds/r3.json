@@ -6,35 +6,25 @@
     {
       "lot": 2,
       "address": "38 Union Square",
-      "photos": [
-        "nynyma_rec0040_1_00872_0002",
-        "nynyma_rec0040_1_00872_0002a"
-      ],
+      "photos": ["nynyma_rec0040_1_00872_0002", "nynyma_rec0040_1_00872_0002a"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 3,
       "address": "40 Union Square",
-      "photos": [
-        "nynyma_rec0040_1_00872_0003",
-        "nynyma_rec0040_1_00872_0003a"
-      ],
+      "photos": ["nynyma_rec0040_1_00872_0003", "nynyma_rec0040_1_00872_0003a"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 4,
       "address": "42 Union Square",
-      "photos": [
-        "nynyma_rec0040_1_00872_0004"
-      ],
+      "photos": ["nynyma_rec0040_1_00872_0004"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 78,
       "address": "44-48 Union Square",
-      "photos": [
-        "nynyma_rec0040_1_00872_0078"
-      ],
+      "photos": ["nynyma_rec0040_1_00872_0078"],
       "record": "today's record: built 1929, front 24.1 m, lot 24.1 m, 6 floors"
     }
   ],
@@ -121,18 +111,6 @@
       }
     }
   },
-  "scores": {
-    "champion": {
-      "quality": 18.9,
-      "dollars": 0.343,
-      "score": 12
-    },
-    "challenger": {
-      "quality": 14.4,
-      "dollars": 0.137,
-      "score": 11.6
-    }
-  },
-  "outcome": "champion",
+  "outcome": "void",
   "isDone": true
 }

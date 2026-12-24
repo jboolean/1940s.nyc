@@ -6,33 +6,25 @@
     {
       "lot": 14,
       "address": "99 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0014"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0014"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 15,
       "address": "101 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0015"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0015"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 22,
       "address": "103 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0022"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0022"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 23,
       "address": "105 Front Street",
-      "photos": [
-        "nynyma_rec0040_1_00035_0023"
-      ],
+      "photos": ["nynyma_rec0040_1_00035_0023"],
       "record": "no record of the building of 1940"
     }
   ],
@@ -42,44 +34,7 @@
     "by": "owner"
   },
   "results": {
-    "champion": {
-      "14": {
-        "quality": 0,
-        "faults": [
-          {
-            "step": "foreman",
-            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
-          }
-        ]
-      },
-      "15": {
-        "quality": 0,
-        "faults": [
-          {
-            "step": "foreman",
-            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
-          }
-        ]
-      },
-      "22": {
-        "quality": 0,
-        "faults": [
-          {
-            "step": "foreman",
-            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
-          }
-        ]
-      },
-      "23": {
-        "quality": 0,
-        "faults": [
-          {
-            "step": "foreman",
-            "fault": "Unexpected non-whitespace character after JSON at position 307 (line 4 column 1)"
-          }
-        ]
-      }
-    },
+    "champion": {},
     "challenger": {
       "14": {
         "quality": 48,
@@ -174,19 +129,5 @@
         "first": "A thin, lone brick house whose windows are flat, identical dark panes with a pale upper half, over a ground floor that is smeared and glaring, with a stoop that looks melted and pasted on."
       }
     }
-  },
-  "scores": {
-    "champion": {
-      "quality": 0,
-      "dollars": 0.01,
-      "score": -0.2
-    },
-    "challenger": {
-      "quality": 46.8,
-      "dollars": 0.25,
-      "score": 41.8
-    }
-  },
-  "outcome": "challenger",
-  "isDone": true
+  }
 }
