@@ -108,6 +108,9 @@ The owner, 24 December: an AI builds to a constraint or raises a number, but rar
 - Nano Banana was only an example. Other models, or cheaper batch variants, may be tried when this grows, so the model must be easy to swap.
 - Such a front is marked as partly invented, and its lettering is checked against the photo.
 
+- **Painting whole street views was studied by the owner and does not work well enough** (24 December, $6.10, https://claude.ai/artifact/HU4QC3gWzL41hpKitfzpoP, only the owner can open it). An image model given the tax photos, building outlines and heights paints a convincing street all round, but 4 of 15 buildings on Bleecker Street and 7 of 13 on Perry Street were wrong: lost floors, changed signs, doors made up. The mistakes look plausible, so they show only beside the photo. Manhattan at one view every 10 m would cost $13,000 to $16,000, before repaints. The cheaper models did worse.
+- What the owner still sees in it, untested: use the model once per building instead, to clean up the tax photo before it goes on the 3D model. Each result can be checked against one photo. A guess at the price is 2 to 4 cents a building.
+
 ## By-products
 
 - **A log with pictures of how this was built**, for a blog post at the end: [build-log](../build-log/README.md). Add to it whenever a step gives something worth showing.

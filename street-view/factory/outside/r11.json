@@ -112,7 +112,8 @@
       "why": "It treats smears, holes, empty roads and missing cars in one step, and could come closest to 'more Google Street View than Mario Kart'. My guess at the price: about 67,000 standpoints x 4 pictures x $0.04 = $10,700, plus about $3,500 for the rough street, before repainting failures. It goes against two of the owner's present rules: image models only for a few hopeless fronts, and no large runs without asking. It also gives up free walking at full quality. So it needs his yes.",
       "test": "On the 7 Avenue row, paint two standpoints 12 m apart, 4 pictures each, at most three tries: 24 pictures. Compare every house with its photo and between the two standpoints: number of windows, and the signs 'Real Estate', 'Furrier', 'Stationery' and 'Ida's Beauty Shop'.",
       "wrongIf": "After three tries any house has a different number of windows or a changed sign, against its photo or between the two standpoints. Then it invents too much and stays a tool for hopeless fronts only.",
-      "testDollars": 3
+      "testDollars": 3,
+      "result": "The owner had already studied this (24 December, $6.10). Convincing, but 4 of 15 buildings on Bleecker Street were wrong and 7 of 13 on Perry Street: floors lost, signs changed, doors made up. That is more than its own test allows. Manhattan would cost $13,000 to $16,000 at one view every 10 m, before repaints. Not taken up."
     }
   ],
   "questionsForOwner": [
