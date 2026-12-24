@@ -35,7 +35,33 @@ export type Look = {
   borrow?: [number, number, number?];
   /** What is brighter than this grey is the sky, not the part. */
   sky?: number;
+  /**
+   * Where the front picture shows it: one piece for the whole part, or the
+   * pieces that its places in x and y have there. `tint` sets its tone.
+   */
+  front?: Piece | Patch[];
 };
+/** Left, top, right and bottom in the front picture, in its pixels. */
+export type Piece = [number, number, number, number];
+export type Patch = {
+  x: [number, number];
+  y: [number, number];
+  shows: Piece;
+  /** The tone of this piece alone. */
+  tint?: number;
+};
+/**
+ * Ties a wall to a front picture that is a little off: pairs of a place on the
+ * model and a pixel, in x and in y. Between two pairs it is stretched evenly.
+ */
+export const bent = (x: [number, number][], y: [number, number][]): Patch[] =>
+  y.slice(1).flatMap(([top, high], j) =>
+    x.slice(1).map(([right, end], i) => ({
+      x: [x[i]![0], right],
+      y: [y[j]![0], top],
+      shows: [x[i]![1], high, end, y[j]![1]],
+    }))
+  );
 export type Part = { geometry: BufferGeometry; look: Look };
 
 /** Pixels a metre: as fine as the photo, within these. */
@@ -90,6 +116,80 @@ const pixelsOf = (image: CanvasImageSource, width: number, height: number) => {
   const greys = new Uint8Array(width * height);
   for (let i = 0; i < greys.length; i += 1) greys[i] = data[i * 4 + 1]!;
   return greys;
+};
+
+/** Seen flatter than this, a photo yields to a front picture. */
+const STEEP = 0.5;
+/** Lays the front picture on a face that looks to the street. */
+const fillFromFront = (
+  { cover, known, grey, spots, normals, density }: Chart,
+  picture: ReturnType<typeof frontOf>,
+  patches: Patch[],
+  tint?: number
+) => {
+  const { greys, wide, high } = picture;
+  /** Pieces that share a tone keep their differences. */
+  const tones = new Map<
+    Patch | undefined,
+    { all: number[]; places: number[] }
+  >();
+  // Where a pixel of the face is larger than one of the picture: their mean.
+  const mean = (px: number, py: number, w: number, h: number) => {
+    const many = [w, h].map((size) =>
+      Math.max(1, Math.min(6, Math.round(size)))
+    );
+    let sum = 0;
+    for (let j = 0; j < many[1]!; j += 1)
+      for (let i = 0; i < many[0]!; i += 1) {
+        const u = px + ((i + 0.5) / many[0]! - 0.5) * w - 0.5;
+        const v = py + ((j + 0.5) / many[1]! - 0.5) * h - 0.5;
+        const [ix, iy] = [
+          Math.max(0, Math.min(wide - 2, Math.floor(u))),
+          Math.max(0, Math.min(high - 2, Math.floor(v))),
+        ];
+        const [s, t] = [u - ix, v - iy].map((k) => Math.max(0, Math.min(1, k)));
+        const at = iy * wide + ix;
+        sum +=
+          (greys[at]! * (1 - s!) + greys[at + 1]! * s!) * (1 - t!) +
+          (greys[at + wide]! * (1 - s!) + greys[at + wide + 1]! * s!) * t!;
+      }
+    return sum / many[0]! / many[1]!;
+  };
+  const isIn = ({ x: [a, b], y: [c, d] }: Patch, x: number, y: number) =>
+    x >= a - 0.012 && x <= b + 0.012 && y >= c - 0.012 && y <= d + 0.012;
+  for (let i = 0; i < cover.length; i += 1) {
+    if (!cover[i] || known[i] || normals[i * 3 + 2]! < 0.35) continue;
+    const [x, y] = [spots[i * 3]!, spots[i * 3 + 1]!];
+    // The first that has the place: a correction goes before what it covers.
+    const last = patches.find((patch) => isIn(patch, x, y));
+    if (!last) continue;
+    const [left, top, right, bottom] = last.shows;
+    const [w, h] = [last.x[1] - last.x[0], last.y[1] - last.y[0]];
+    grey[i] = mean(
+      left + ((x - last.x[0]) / w) * (right - left),
+      bottom + ((y - last.y[0]) / h) * (top - bottom),
+      Math.abs(right - left) / w / density,
+      Math.abs(bottom - top) / h / density
+    );
+    known[i] = 1;
+    const own = last.tint === undefined ? undefined : last;
+    const tone = tones.get(own) ?? { all: [], places: [] };
+    tones.set(own, tone);
+    tone.places.push(i);
+    if (tone.places.length % 7 === 1) tone.all.push(grey[i]!);
+  }
+  // To the tone of the photo, and its contrast hardly more than it was.
+  for (const [own, { all, places }] of tones) {
+    const aim = own?.tint ?? tint;
+    if (aim === undefined) continue;
+    const middle = all.sort((a, b) => a - b)[all.length >> 1]!;
+    const more = Math.max(0.7, Math.min(1.25, aim / Math.max(1, middle)));
+    for (const i of places) grey[i] = aim + (grey[i]! - middle) * more;
+  }
+};
+const frontOf = (image: HTMLImageElement) => {
+  const [wide, high] = [image.naturalWidth, image.naturalHeight];
+  return { greys: pixelsOf(image, wide, high), wide, high };
 };
 
 type Triangles = Float32Array;
@@ -672,7 +772,16 @@ const matchTones = (
     }
 };
 
-export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
+/**
+ * `front` is a picture taken squarely of the front, as an image model makes it
+ * from the photos. It only shows the parts whose look says where.
+ */
+export const wrap = (
+  kit: Kit,
+  parts: Part[],
+  photos: number,
+  front?: HTMLImageElement
+): Group => {
   seed = 7;
   const triangles = new Float32Array(
     parts.flatMap(({ geometry }) => [...geometry.attributes.position!.array])
@@ -682,6 +791,18 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
   );
   const ask = asker(rays(triangles));
   const lookOf = ({ part }: { part: number }) => parts[part]!.look;
+  const remade = front && frontOf(front);
+  const patchesOf = ({ part, way }: { part: number; way: Vector3 }) => {
+    const { front: shown } = lookOf({ part });
+    if (!remade || !shown || way.z < 0.35) return undefined;
+    if (typeof shown[0] !== 'number') return shown as Patch[];
+    const { geometry } = parts[part]!;
+    geometry.computeBoundingBox();
+    const { min, max } = geometry.boundingBox!;
+    return [
+      { x: [min.x, max.x], y: [min.y, max.y], shows: shown as Piece },
+    ] as Patch[];
+  };
 
   // How well each photo sees each face, from a few places on it.
   const flats = parts.flatMap(chartsOf);
@@ -693,6 +814,7 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
     groups.set(group, sums);
     const sky = lookOf(flat).sky ?? 255;
     let finest = 0;
+    let steepest = 0;
     const shares = views.map((view, k) => {
       if (lookOf(flat).hidden) return 0;
       let hits = 0;
@@ -712,6 +834,7 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
         const far = away.length();
         const fine = view.focal / far;
         finest = Math.max(finest, fine);
+        steepest = Math.max(steepest, away.dot(n) / far);
         hits += (fine ** 2 * away.dot(n)) / far;
       }
       sums[k]! += (hits / tries) * flat.area;
@@ -724,7 +847,8 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
         : flat.area > 1
           ? DENSITY.unseen
           : 90;
-    return { group, shares };
+    if (patchesOf(flat)) flat.density = Math.max(flat.density, 95);
+    return { group, shares, isWellSeen: steepest > STEEP };
   });
   const charts = flats.map(drawn);
   matchTones(charts, views, ask);
@@ -734,8 +858,15 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
   charts.forEach((chart, index) => {
     const look = lookOf(chart);
     const { hidden, borrow, twin } = look;
-    if (hidden) return;
-    const { group, shares } = sights[index]!;
+    const { group, shares, isWellSeen } = sights[index]!;
+    const patches = patchesOf(chart);
+    if (patches && !isWellSeen)
+      fillFromFront(chart, remade!, patches, look.tint);
+    if (hidden) {
+      if (patches && isWellSeen)
+        fillFromFront(chart, remade!, patches, look.tint);
+      return;
+    }
     const sums = groups.get(group)!;
     const best = Math.max(...shares);
     const order = views
@@ -756,7 +887,7 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
         }))
       );
     const whole = count(chart.cover);
-    let isDone = false;
+    let isDone = count(chart.known) > whole * 0.985;
     const askAll = (move: Move) => {
       for (const k of order) {
         if (isDone) return;
@@ -768,6 +899,8 @@ export const wrap = (kit: Kit, parts: Part[], photos: number): Group => {
     // A small gap is healed better from the part's own than from a like one.
     if (!borrow && !isDone && count(chart.known) < whole * 0.65)
       for (const { move } of likeOf(chart.part)) askAll(move);
+    if (patches && isWellSeen)
+      fillFromFront(chart, remade!, patches, look.tint);
   });
 
   // The rest is healed from what is known of the same face, part or wall.

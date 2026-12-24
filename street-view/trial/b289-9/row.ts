@@ -25,12 +25,12 @@ import type { Kit } from '../page.ts';
 import {
   arched,
   block,
-  house,
   type Look,
   maker,
   points,
   type Spot,
 } from '../parts.ts';
+import { wrap } from '../wrap.ts';
 import type { Pair, Photo } from '../projector.ts';
 
 export type Point = [number, number, number];
@@ -1003,6 +1003,8 @@ export type Card = {
   shows: Picture | Name;
   /** Makes it darker, to meet what is round it. */
   gain?: number;
+  /** Letters alone, on what lies behind them. */
+  isClear?: boolean;
 };
 /**
  * A wall of drawn brick, in the tone of the photos: for walls that no photo
@@ -1049,10 +1051,11 @@ export const finish = (
   h: House,
   lot: Lot,
   cards: Card[] = [],
-  walls: Brick[] = []
+  walls: Brick[] = [],
+  front?: HTMLImageElement
 ) => {
   const photos = LOTS[lot].photos;
-  const group: Group = house(kit, h, photosOf(lot));
+  const group: Group = wrap(kit, h.parts, photos.length, front);
   const put = (color: string, parts: BufferGeometry[]) => {
     if (parts.length)
       group.add(
@@ -1077,7 +1080,8 @@ export const finish = (
   const picture = (
     [w, high]: Spot,
     shows: Picture,
-    parts: BufferGeometry[]
+    parts: BufferGeometry[],
+    isClear = false
   ) => {
     const scale = 640 / Math.max(w, high);
     const [a, b] = [Math.round(w * scale), Math.round(high * scale)];
@@ -1091,7 +1095,12 @@ export const finish = (
           );
     const map = kit.drawn(a, b, (pen) => draw(pen, a, b));
     map.anisotropy = 8;
-    group.add(new Mesh(mergeGeometries(parts), new MeshBasicMaterial({ map })));
+    group.add(
+      new Mesh(
+        mergeGeometries(parts),
+        new MeshBasicMaterial({ map, transparent: isClear })
+      )
+    );
   };
   for (const { x, y, z, deep, shows } of BOARDS[lot])
     picture(
@@ -1118,7 +1127,7 @@ export const finish = (
     map.anisotropy = 8;
     group.add(new Mesh(part, new MeshBasicMaterial({ map })));
   }
-  for (const { x, y, z, shows: what, gain } of cards) {
+  for (const { x, y, z, shows: what, gain, isClear } of cards) {
     const shows: Picture =
       typeof what === 'string'
         ? {
@@ -1134,15 +1143,42 @@ export const finish = (
             ) as [Spot, Spot, Spot, Spot],
           }
         : what;
-    picture([x[1] - x[0], y[1] - y[0]], shows, [
-      new PlaneGeometry(x[1] - x[0], y[1] - y[0]).translate(
-        (x[0] + x[1]) / 2,
-        (y[0] + y[1]) / 2,
-        z
-      ),
-    ]);
+    picture(
+      [x[1] - x[0], y[1] - y[0]],
+      shows,
+      [
+        new PlaneGeometry(x[1] - x[0], y[1] - y[0]).translate(
+          (x[0] + x[1]) / 2,
+          (y[0] + y[1]) / 2,
+          z
+        ),
+      ],
+      isClear
+    );
   }
   return group;
+};
+
+/** The fronts that an image model made; `trial/look.ts` serves no store yet. */
+const FRONTS = '/@fs/root/street-view-store/1940s-street-view/restored';
+/** Nothing outside a browser: `trial/bake.ts` also reads the models in Node. */
+export const frontPicture = async (name: string) => {
+  if (typeof document === 'undefined') return undefined;
+  const image = new Image();
+  image.src = `${FRONTS}/${name}.jpg`;
+  await image.decode();
+  return image;
+};
+/** A window that is one pane set back, as the front picture shows it. */
+export const framed = (
+  h: House,
+  hole: Spot[],
+  look: Look,
+  { deep = 0.2, wall = 120 } = {}
+) => {
+  h.openings.push(hole);
+  h.reveal(hole, [-deep, 0], { hidden: true, tint: wall * 0.7 });
+  h.face(hole, -deep, { hidden: true, ...look });
 };
 
 /** A sash window: opening, two sashes of two panes, a stone sill. */
@@ -1220,9 +1256,14 @@ export const light = (
 };
 
 /** Side walls, back and roof. */
-export const shell = (h: House, wide: number, top: number, deep = 12) => {
+export const shell = (
+  h: House,
+  wide: number,
+  top: number,
+  { deep = 12, left = 96 } = {}
+) => {
   const look = { hidden: true, tint: 96 };
-  h.box([0, 0.02], [0, top], [-deep, -0.01], look);
+  h.box([0, 0.02], [0, top], [-deep, -0.01], { hidden: true, tint: left });
   h.box([wide - 0.02, wide], [0, top], [-deep, -0.01], look);
   h.box([0, wide], [0, top], [-deep, 0.02 - deep], look);
   h.box([0, wide], [top - 0.1, top], [-deep, 0], { hidden: true, tint: 58 });
