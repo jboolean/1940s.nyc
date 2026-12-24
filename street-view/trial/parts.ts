@@ -394,11 +394,44 @@ export const stoop = (
   const flight = steps - 2;
   const END = edge + steps * RUN;
   const postZ = END - 0.17;
+  /** Treads and risers, which have their look already. */
+  const clean = new Set<unknown>();
+  /**
+   * A tread or riser. With a donor it is laid in pieces that each wear the
+   * middle of one clear step of it, so that no rail runs over the steps.
+   */
+  const stair = (
+    [x0, x1]: Spot,
+    y: Spot,
+    z: Spot,
+    look: Look,
+    isRiser: boolean
+  ) => {
+    if (donor === undefined) return box([x0, x1], y, z, look);
+    const pieces = Math.ceil((x1 - x0) / 0.7);
+    // The donor's lowest step but one of the full flight.
+    const top = 2.255 - 8 * STEP[0];
+    const front = 1.25 + 8 * STEP[1];
+    for (let n = 0; n < pieces; n += 1) {
+      const a = x0 + ((x1 - x0) * n) / pieces;
+      const b = x0 + ((x1 - x0) * (n + 1)) / pieces;
+      box([a, b], y, z, {
+        ...look,
+        twin: undefined,
+        borrow: [
+          donor + 0.85 - a,
+          top - (isRiser ? y[1] + 0.05 : y[1]),
+          front - (isRiser ? z[1] + 0.034 : z[1]),
+        ],
+      });
+      clean.add(parts.at(-1));
+    }
+  };
   /** Gives the parts since `from` the look of the donor, so far away. */
   const wear = (from: number, x: number, y: number, z: number) => {
     if (donor === undefined) return;
     for (const part of parts.slice(from))
-      part.look = { ...part.look, borrow: [x, y, z] };
+      if (!clean.has(part)) part.look = { ...part.look, borrow: [x, y, z] };
   };
   const made = () => parts.length;
   /** How far the donor's step k lies from our step k. */
@@ -433,15 +466,23 @@ export const stoop = (
       : {};
   const inner: Spot = [left + 0.2, left + W - 0.2];
   from = made();
-  box([left, left + W], [LANDING - 0.05, LANDING], [0, edge], tread);
-  box(inner, [LANDING - 0.05, LANDING + 0.002], [edge - 0.04, edge + 0.004], {
-    ...tread,
-    ...like(0),
-  });
-  box(inner, [LANDING - RISE, LANDING - 0.05], [edge - 0.06, edge - 0.034], {
-    ...look,
-    ...like(0),
-  });
+  stair([left, left + W], [LANDING - 0.05, LANDING], [0, edge], tread, false);
+  const lip: Spot = [LANDING - 0.05, LANDING + 0.002];
+  stair(
+    inner,
+    lip,
+    [edge - 0.04, edge + 0.004],
+    { ...tread, ...like(0) },
+    false
+  );
+  const rise: Spot = [LANDING - RISE, LANDING - 0.05];
+  stair(
+    inner,
+    rise,
+    [edge - 0.06, edge - 0.034],
+    { ...look, ...like(0) },
+    true
+  );
   box(
     [left + 0.01, left + W - 0.01],
     [LANDING - 0.24, LANDING - 0.2],
@@ -453,15 +494,11 @@ export const stoop = (
     from = made();
     const y = LANDING - i * RISE;
     const z = edge + i * RUN;
-    box([left, left + W], [y - 0.05, y], [z - RUN - 0.05, z], tread);
-    box(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], {
-      ...tread,
-      ...like(i),
-    });
-    box(inner, [y - RISE, y - 0.05], [z - 0.06, z - 0.034], {
-      ...look,
-      ...like(i),
-    });
+    stair([left, left + W], [y - 0.05, y], [z - RUN - 0.05, z], tread, false);
+    const lip: Spot = [y - 0.05, y + 0.002];
+    stair(inner, lip, [z - 0.04, z + 0.004], { ...tread, ...like(i) }, false);
+    const rise: Spot = [y - RISE, y - 0.05];
+    stair(inner, rise, [z - 0.06, z - 0.034], { ...look, ...like(i) }, true);
     likeStep(from, i);
   }
   for (const i of [steps - 1, steps]) {
@@ -474,14 +511,10 @@ export const stoop = (
       [z - RUN - 0.05, z - 0.04],
       look
     );
-    box(
-      [left + 0.18, left + W - 0.08],
-      [y - 0.05, y],
-      [z - RUN - 0.05, z],
-      tread
-    );
-    box(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], tread);
-    box(inner, [y - RISE, y - 0.05], [z - 0.06, z - 0.034], look);
+    const wide: Spot = [left + 0.18, left + W - 0.08];
+    stair(wide, [y - 0.05, y], [z - RUN - 0.05, z], tread, false);
+    stair(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], tread, false);
+    stair(inner, [y - RISE, y - 0.05], [z - 0.06, z - 0.034], look, true);
     likeStep(from, i);
   }
   // The rails lie where the donor's do, seen from the edge of the landing.
@@ -617,11 +650,13 @@ export type Yard = {
    * front. Stone, posts and balusters wear what the photo shows there.
    */
   donor?: Spot;
+  /** A tall post that the photo shows well, by its x: the yard's wear it. */
+  donorPost?: number;
 };
 /** Stone: a plinth, turned balusters and a rail between posts. */
 export const balustrade = (
   h: House,
-  { from, to, out = 4.05, posts = [from, to], look, donor }: Yard
+  { from, to, out = 4.05, posts = [from, to], look, donor, donorPost }: Yard
 ) => {
   const { box, run, baluster, parts } = h;
   const HIGH = 0.8;
@@ -629,7 +664,16 @@ export const balustrade = (
   /** The look of what stands at x: that of the donor's place `its`. */
   const like = (x: number, its: number): Look | undefined =>
     donor ? { ...look, borrow: [its - x, 0, 4.05 - out] } : look;
-  for (const x of posts) yardPost(h, x, out, 0.98, like(x, donor?.[1] ?? x));
+  for (const x of posts)
+    yardPost(
+      h,
+      x,
+      out,
+      0.98,
+      donorPost === undefined
+        ? like(x, donor?.[1] ?? x)
+        : { ...look, borrow: [donorPost - x, 0.3, 4.05 - out] }
+    );
   const ends = [from, ...posts.filter((x) => x > from && x < to), to];
   for (const [i, end] of ends.entries()) {
     if (i === 0) continue;

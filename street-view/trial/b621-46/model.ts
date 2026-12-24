@@ -5,7 +5,8 @@
 import type { Kit } from '../page.ts';
 import { block, fence, house, maker, type Spot } from '../parts.ts';
 import { shot } from './cameras.ts';
-import { body, course, tallCornice } from './helpers.ts';
+import { tallCornice } from './helpers.ts';
+import { body, course } from '../row.ts';
 
 const W = 6;
 const TOP = 15;

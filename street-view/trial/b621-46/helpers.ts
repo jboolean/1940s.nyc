@@ -1,28 +1,8 @@
-/**
- * What the four houses at 68, 70, 76 and 78 Perry Street share beside
- * `parts.ts`: walls round a plan, the two cornices, the mansard of 68 and 70
- *.
- */
-import { Shape, ShapeGeometry } from 'three';
-import { arc, arched, block, type maker, points, type Spot } from '../parts.ts';
+/** What is only 68-78 Perry Street's: two cornices, the mansard, its dormers. */
+import { arc, arched, type maker, type Spot } from '../parts.ts';
 
 type House = ReturnType<typeof maker>;
 const DEPTH = 10;
-
-/** Side walls, back and flat roof. */
-export const body = ({ add, box }: House, width: number, top: number) => {
-  const side = { hidden: true, tint: 80 };
-  for (const x of [0, width]) {
-    const part = new ShapeGeometry(
-      new Shape(points(block([0, DEPTH], [0, top])))
-    );
-    part.rotateY(x ? Math.PI / 2 : -Math.PI / 2);
-    part.translate(x, 0, x ? 0 : -DEPTH);
-    add(part, side);
-  }
-  box([0, width], [top - 0.1, top], [-DEPTH, -0.7], { hidden: true, tint: 60 });
-  box([0, width], [0, top], [-DEPTH, 0.01 - DEPTH], side);
-};
 
 /** The tall bracketed cornice of 74, 76 and 78. */
 export const tallCornice = ({ run, box }: House, width: number) => {
@@ -168,24 +148,3 @@ export const dormer = (
   band([x0 - 0.12, x1 + 0.12], 16.2, 16.56, 0.13, [-0.95, 0.38], look);
   band([x0 - 0.04, x1 + 0.04], 16.1, 16.45, 0.16, [-0.95, 0.3], look);
 };
-
-/** A string course across the front. */
-export const course = (
-  { run }: House,
-  x: Spot,
-  y: number,
-  out = 0.12,
-  tint = 66
-) =>
-  run(
-    [
-      [0, y - 0.2],
-      [out * 0.5, y - 0.17],
-      [out * 0.65, y - 0.07],
-      [out, y - 0.05],
-      [out, y],
-      [0, y + 0.03],
-    ],
-    x,
-    { tint }
-  );

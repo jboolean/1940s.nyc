@@ -15,7 +15,8 @@ import {
   type Spot,
 } from '../parts.ts';
 import { own } from '../b621-46/cameras.ts';
-import { body, course, dormer, mansard } from '../b621-46/helpers.ts';
+import { dormer, mansard } from '../b621-46/helpers.ts';
+import { body, course } from '../row.ts';
 
 const W = 6.08;
 const TOP = 14.4;
@@ -149,6 +150,7 @@ stoop(h, {
 });
 balustrade(h, {
   donor: [-3.45, -2.76],
+  donorPost: -5.98,
   from: 2.3,
   to: W - 0.05,
   out: 2.8,

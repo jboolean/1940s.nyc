@@ -5,7 +5,8 @@
 import type { Kit } from '../page.ts';
 import { arc, door, fence, house, maker, type Spot, stoop } from '../parts.ts';
 import { shot } from '../b621-46/cameras.ts';
-import { body, tallCornice } from '../b621-46/helpers.ts';
+import { tallCornice } from '../b621-46/helpers.ts';
+import { body } from '../row.ts';
 
 const W = 5.77;
 const TOP = 15;
