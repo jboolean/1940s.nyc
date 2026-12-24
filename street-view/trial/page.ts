@@ -159,10 +159,11 @@ Object.assign(window, {
   facts: {
     triangles,
     meshes,
-    cameras: seen.map(({ camera, off, focal }) => ({
+    cameras: seen.map(({ camera, off, astray, focal }) => ({
       stands: camera.position.toArray().map((v) => +v.toFixed(2)),
       focal: Math.round(focal),
       off: off.map((v) => +v.toFixed(1)),
+      centimetres: astray.map((v) => Math.round(v * 100)),
     })),
   },
 });

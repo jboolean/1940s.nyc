@@ -186,6 +186,34 @@ export const maker = () => {
         [hole]
       );
   };
+  /**
+   * A sash window without the photo: for steep photos, where the opening's
+   * edge hides part of the glass. `shade` is how far a blind is down, 0 to 1.
+   */
+  const sash = (
+    [x0, x1]: Spot,
+    [y0, y1]: Spot,
+    z: number,
+    { glass = 42, wood = 120, blind = 165, shade = 0 } = {}
+  ) => {
+    const plain = (tint: number) => ({ hidden: true, tint });
+    const [frame, middle] = [0.06, (y0 + y1) / 2];
+    face(block([x0, x1], [y0, y1]), z, plain(glass));
+    if (shade)
+      face(
+        block([x0, x1], [y1 - (y1 - y0) * shade, y1]),
+        z + 0.005,
+        plain(blind)
+      );
+    for (const [xs, ys, out] of [
+      [[x0, x0 + frame], [y0, y1], 0.05],
+      [[x1 - frame, x1], [y0, y1], 0.05],
+      [[x0, x1], [y0, y0 + frame], 0.05],
+      [[x0, x1], [y1 - frame, y1], 0.05],
+      [[x0, x1], [middle - 0.025, middle + 0.025], 0.07],
+    ] as [Spot, Spot, number][])
+      box(xs, ys, [z, z + out], plain(wood));
+  };
   const sill = (x0: number, x1: number, y: number) => {
     const look = { twin: (x0 + x1) / 2, tint: 78 };
     run(
@@ -256,6 +284,7 @@ export const maker = () => {
     face,
     window,
     sill,
+    sash,
     baluster,
   };
 };

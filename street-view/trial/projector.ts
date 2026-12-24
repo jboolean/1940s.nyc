@@ -121,7 +121,22 @@ export const findCamera = ({ pairs, start }: Photo) => {
     const [x, y] = seenFrom(camera, at);
     return Math.hypot(x - seen[0], y - seen[1]);
   });
-  return { camera, off, focal: now[6]! };
+  /** The same misses on the building, in metres: what a steep photo hides. */
+  const astray = pairs.map(({ at, seen }) => {
+    const ray = new Vector3(
+      (seen[0] / GRID[0]) * 2 - 1,
+      1 - (seen[1] / GRID[1]) * 2,
+      0.5
+    )
+      .unproject(camera)
+      .sub(camera.position);
+    const far = (at[2] - camera.position.z) / ray.z;
+    return ray
+      .multiplyScalar(far)
+      .add(camera.position)
+      .distanceTo(new Vector3(...at));
+  });
+  return { camera, off, astray, focal: now[6]! };
 };
 
 export const depthTarget = () => {

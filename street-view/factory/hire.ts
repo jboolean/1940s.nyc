@@ -42,8 +42,13 @@ const prompt = await readFile(
   path.join(import.meta.dirname, 'roles', `${role}.md`),
   'utf8'
 );
-/** Only a builder touches files; the others look and answer. */
-const tools = role === 'builder' ? 'Read,Edit,Write,Bash' : '';
+/** Only a builder touches files, a surveyor looks again; the others answer. */
+const [tools, allowed] =
+  role === 'builder'
+    ? ['Read,Edit,Write,Bash', 'Read,Edit,Write,Bash(sh factory/look.sh *)']
+    : role === 'surveyor'
+      ? ['Read,Bash', 'Read,Bash(sh factory/flat.sh *)']
+      : ['', ''];
 const started = Date.now();
 const child = spawn(
   'claude',
@@ -56,9 +61,7 @@ const child = spawn(
     `--effort=${values.effort}`,
     `--system-prompt=${prompt}`,
     `--tools=${tools}`,
-    ...(tools
-      ? ['--allowedTools=Read,Edit,Write,Bash(sh factory/look.sh *)']
-      : []),
+    ...(allowed ? [`--allowedTools=${allowed}`] : []),
     `--max-budget-usd=${cap}`,
     '--permission-mode=acceptEdits',
     '--safe-mode',

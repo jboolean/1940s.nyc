@@ -1,7 +1,7 @@
 [
   { "model": "b621-42", "fronts": ["621-42-perry"] },
   { "model": "b621-43", "fronts": ["621-43-perry"] },
-  { "model": "b621-44", "fronts": ["621-44-perry"], "height": 18.9 },
+  { "model": "b621-44", "fronts": ["621-44-perry"] },
   { "model": "b621-46", "fronts": ["621-46-perry"] },
   { "model": "b621-47", "fronts": ["621-47-perry"] },
   { "model": "perry-48", "fronts": ["621-48-perry"] },

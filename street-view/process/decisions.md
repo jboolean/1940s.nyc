@@ -112,3 +112,7 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - The way buildings are modelled is mostly right. The weak point is the photo on the model, above all where the photo was taken at a steep angle: 82 Perry shows pieces of windows next to windows.
 - The lead agent keeps its hands out of the factory. If a job belongs to a role, hire the role. The lead agent changes rules and tools, sets the price and shows results.
 - Cause found at 82 Perry: the builders' limit for a miss is 6 thousandths of the photo's width. That front is so foreshortened that one thousandth is about 7 cm of wall, so a miss within the limit still moves a window by 40 cm. A miss has to be measured on the wall, not in the photo.
+- Test on 82 and 56 Perry, both worst cases: straighten the front first, read openings off its ruler, model the glass where the photo is steep (over 50 degrees), and let a surveyor choose the photo. Windows line up, and the heights read from the photos are within 4% of the city's. Agents: $1.82 for two houses (surveyor $0.13 and $0.20, builder $0.70 each, inspector $0.10 for both). This is the way from now on.
+- The owner wants the way of working and every agent's instructions in the repository, and code that is no longer used removed.
+- The owner is a photographer and wants photographic controls over the black and white picture.
+- The owner wants to see where recorded street objects will go, as markers, before they are built.
