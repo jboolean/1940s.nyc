@@ -1,15 +1,19 @@
 import {
   DataTexture,
+  DoubleSide,
+  FrontSide,
   LinearFilter,
   MeshLambertMaterial,
   RepeatWrapping,
   TextureLoader,
   Vector2,
+  Vector3,
   type Texture,
 } from 'three';
 import { textures } from '../data/materials.json';
 import type { Box, FrontLayout } from '../src/frontLayout.ts';
 import { sunDirection } from './light.ts';
+import { tintOf } from '../src/tint.ts';
 import type { Surroundings } from './surroundings.ts';
 
 /**
@@ -33,6 +37,8 @@ const ACROSS = '0.16, 0.15, 0.14';
 const SKY = '0.36, 0.39, 0.43';
 const SHINE = { facing: 0.05, glancing: 0.4 };
 const ANISOTROPY = 12;
+/** A white wall of a modelled building is dimmed to this, or GAIN burns it. */
+const LIGHTEST = 208;
 
 /**
  * Rich light: the photo gives brightness, and the hue comes from the material
@@ -164,12 +170,25 @@ export const IN_DEPTH = 8;
 export const litPhoto = (
   map: Texture,
   surroundings: Surroundings,
-  wall?: { material: string; layout: FrontLayout }
+  wall?: { material: string; layout: FrontLayout },
+  /**
+   * The wall's colour, for the grey picture of a whole building: its small
+   * parts have their tone at their corners, and it takes its colour here.
+   */
+  whole?: { color: string; light: number }
 ) => {
-  const material = new MeshLambertMaterial({ map });
+  const material = new MeshLambertMaterial({
+    map,
+    vertexColors: Boolean(whole),
+    side: whole ? DoubleSide : FrontSide,
+  });
+  const shares = whole && tintOf(whole.color);
   const grain = wall && grainOf(wall.material);
   const mask = wall && maskOf(wall.layout);
-  material.defines = grain ? { WALL_GRAIN: '' } : {};
+  material.defines = {
+    ...(grain ? { WALL_GRAIN: '' } : {}),
+    ...(shares ? { WHOLE_HOUSE: '' } : {}),
+  };
   material.onBeforeCompile = (shader) => {
     shader.uniforms.toSun = { value: sunDirection };
     shader.uniforms.rich = richLight;
@@ -178,6 +197,16 @@ export const litPhoto = (
     shader.uniforms.along = { value: surroundings.along };
     shader.uniforms.wallHeight = { value: surroundings.height };
     shader.uniforms.wallBase = surroundings.base;
+    if (shares) {
+      shader.uniforms.dimmed = {
+        value: Math.min(1, LIGHTEST / whole.light) ** 2.2,
+      };
+      shader.uniforms.darkShares = { value: new Vector3(...shares.dark) };
+      shader.uniforms.paleShares = { value: new Vector3(...shares.pale) };
+      shader.uniforms.paleFrom = {
+        value: new Vector2(shares.from / 255, shares.to / 255),
+      };
+    }
     if (grain) {
       shader.uniforms.grain = { value: grain.map };
       shader.uniforms.grainScale = {
@@ -201,6 +230,12 @@ export const litPhoto = (
         float lumaOf(vec3 color) {
           return dot(color, vec3(0.2126, 0.7152, 0.0722));
         }
+        #ifdef WHOLE_HOUSE
+          uniform float dimmed;
+          uniform vec3 darkShares;
+          uniform vec3 paleShares;
+          uniform vec2 paleFrom;
+        #endif
         #ifdef WALL_GRAIN
           uniform sampler2D grain;
           uniform sampler2D parts;
@@ -235,10 +270,19 @@ export const litPhoto = (
           mix(mix(${IN_SHADOW.toFixed(2)}, ${RICH.inShadow.toFixed(2)}, rich), 1.0, lit),
           towards
         );
+        #ifdef WHOLE_HOUSE
+          // The same as tint in src/tint.ts, which works on a picture's values.
+          float value = pow(diffuseColor.g * dimmed, 1.0 / 2.2);
+          vec3 shares = mix(darkShares, paleShares, smoothstep(paleFrom.x, paleFrom.y, value));
+          diffuseColor.rgb = pow(min(value * shares, 1.0), vec3(2.2));
+        #endif
         vec3 plain = diffuseColor.rgb;
         // Shade within the photo: much darker than the wall around it.
         float tone = lumaOf(plain);
         float wide = lumaOf(textureLod(map, fract(vMapUv), 5.0).rgb);
+        #ifdef WHOLE_HOUSE
+          wide *= vColor.g;
+        #endif
         float inSun = smoothstep(0.2, 0.75, tone / max(wide, 0.01));
         vec3 place = cameraPosition + (vec4(-vViewPosition, 0.0) * viewMatrix).xyz;
         vec2 spot = clamp(vec2(

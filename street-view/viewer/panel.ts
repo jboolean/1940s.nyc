@@ -13,8 +13,16 @@ const element = <K extends keyof HTMLElementTagNameMap>(
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
-const surfaceFacts = ({ fronts, status }: SceneBuilding) =>
-  fronts.map(({ street, photo }) => {
+const surfaceFacts = ({ fronts, status, house }: SceneBuilding) =>
+  fronts.map(({ id, street, photo }) => {
+    if (house?.fronts.includes(id)) {
+      const from = house.facts.photos.length;
+      return {
+        label: street ? `Front on ${street}` : 'Side wall',
+        value: `modelled from ${from === 1 ? 'a tax photo' : `${from} tax photos`}, ${percent(house.facts.drawn)} drawn where none shows it`,
+        basis: 'the photo is laid over the shape of the building',
+      };
+    }
     if (!photo) {
       return {
         label: street ? `Front on ${street}` : 'Side wall',

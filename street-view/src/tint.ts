@@ -9,6 +9,21 @@ const STRENGTH = 0.55;
 const PALE = { from: 92, to: 190 };
 const OLD_WHITE = [216, 206, 184] as const;
 
+/**
+ * The shares of the three channels in a dark and in a pale part of a wall,
+ * whose colour is already as it looks there: see agedColor.
+ */
+export const tintOf = (hex: string) => {
+  const color = channelsOf(hex);
+  const luma = lumaOf(color);
+  return {
+    dark: color.map((channel) => channel / luma),
+    pale: WHITE_SHARES,
+    from: PALE.from,
+    to: PALE.to,
+  };
+};
+
 const lumaOf = (color: ArrayLike<number>) =>
   LUMA.reduce((sum, weight, channel) => sum + weight * color[channel]!, 0) || 1;
 

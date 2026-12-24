@@ -57,7 +57,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
 const problems: string[] = [];
 page.on('pageerror', ({ message }) => problems.push(message));
-await page.route(/\/(fronts|materials|photos)\//, async (route) => {
+await page.route(/\/(fronts|houses|materials|photos)\//, async (route) => {
   await provide(
     decodeURIComponent(new URL(route.request().url()).pathname).slice(1)
   );

@@ -7,8 +7,8 @@ import { baseOf, heightOn } from './ground.ts';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { findPlaces, isClear, makeGround, solidsOf } from '../viewer/places.ts';
-import { readJson } from './block.ts';
-import { blockDir, sceneFile } from './paths.ts';
+import { readScene } from './houseStore.ts';
+import { blockDir } from './paths.ts';
 import { dot, inside, type PlanPoint } from './planMath.ts';
 import type { Scene } from './scene.ts';
 import {
@@ -348,7 +348,7 @@ const everyBlock = async () => {
 
 const asked = process.argv.slice(2).map(Number);
 for (const block of asked.length > 0 ? asked : await everyBlock()) {
-  const scene = await readJson<Scene>(sceneFile(block));
+  const scene = await readScene(block);
   const problems = [
     ...checkGround(scene),
     ...checkRoads(scene),

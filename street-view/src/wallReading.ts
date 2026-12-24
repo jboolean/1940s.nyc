@@ -124,6 +124,16 @@ export const readWalls = async (
   return null;
 };
 
+/**
+ * Whether a photo is a retake from after January 1940, up to about 1955: its id
+ * ends in a letter and the surveyor's board is not in it. Such a photo gives
+ * only upper storeys and plain walls that no photo of 1940 shows: never a
+ * ground floor, a sign, a marquee or an awning.
+ */
+export const isLater = (identifier: string, reading: WallReading | null) =>
+  /\d[a-z]$/.test(identifier) &&
+  !reading?.free.some(({ type }) => /lot board/i.test(type));
+
 /** The house numbers and business names on each wall of a photo. */
 export type Signs = Map<number, { numbers: number[]; names: string[] }>;
 

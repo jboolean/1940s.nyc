@@ -92,6 +92,7 @@ A block passes through these jobs. Each sheet is meant for an agent with no cont
 | Read every wall, thing and business in a photo    | [read-walls.md](process/read-walls.md)                 |
 | Measure the fronts                                | [measure-front.md](process/measure-front.md)           |
 | Build the photo fronts                            | [build-fronts.md](process/build-fronts.md)             |
+| Put a building modelled from its photo in place   | [model-from-photo.md](process/model-from-photo.md)     |
 | Draw fronts, shops and invented buildings         | [draw-fronts.md](process/draw-fronts.md)               |
 | Lay out the streets                               | [lay-out-streets.md](process/lay-out-streets.md)       |
 | Light and colour on photo walls (planned)         | [light-and-colour.md](process/light-and-colour.md)     |

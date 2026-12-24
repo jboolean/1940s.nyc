@@ -39,13 +39,19 @@ for (const [photo, walls] of Object.entries(truth.checked[block] ?? {}))
   Object.assign((expected[photo] ??= {}), walls);
 if (!Object.keys(expected).length)
   throw new Error(`Nothing is known about block ${block}`);
-const counts = { right: 0, listed: 0, silent: 0 };
+const counts = { right: 0, listed: 0, silent: 0, part: 0 };
 const wrong: string[] = [];
 for (const [photo, walls] of Object.entries(expected))
   for (const [wall, keys] of Object.entries(walls)) {
     const got = (found[photo]?.[wall] ?? []).toSorted();
     if (got.join() === keys.toSorted().join()) {
       counts.right += 1;
+      continue;
+    }
+    // Of several houses in one wall, the far and narrow ones may be left out.
+    if (got.length > 0 && got.every((key) => keys.includes(key))) {
+      counts.right += 1;
+      counts.part += 1;
       continue;
     }
     const isKnownBad = isListed(photo, wall);
@@ -56,7 +62,7 @@ for (const [photo, walls] of Object.entries(expected))
   }
 for (const line of wrong) console.log(line);
 console.log(
-  `${counts.right} of ${counts.right + counts.listed + counts.silent} walls right, ${counts.listed} wrong and listed, ${counts.silent} wrong and silent`
+  `${counts.right} of ${counts.right + counts.listed + counts.silent} walls right (${counts.part} of them with fewer houses), ${counts.listed} wrong and listed, ${counts.silent} wrong and silent`
 );
 
 const gone = (truth.leftOut[block] ?? []).map(

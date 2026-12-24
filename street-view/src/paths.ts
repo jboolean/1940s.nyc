@@ -141,6 +141,14 @@ export const sceneFile = (block: number) =>
 export const frontImageFile = (id: string, version: 'photo' | 'stoop') =>
   path.join(STORE_DIR, 'fronts', `${id}.${version}.jpg`);
 
+/** A building modelled from its photo, baked by trial/bake.ts: shape, picture. */
+export const houseFile = (name: string, kind: 'house' | 'webp') =>
+  path.join(STORE_DIR, 'houses', `${name}.${kind}`);
+
+/** Which fronts of a block have such a building; see src/houses.ts. */
+export const housesFile = (block: number) =>
+  path.join(blockDir(block), 'houses.json');
+
 /** Fronts that an image model made. Made from the photos, so never in Git. */
 export const restoredImageFile = (id: string, attempt?: number) =>
   path.join(
