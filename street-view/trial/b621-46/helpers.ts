@@ -3,13 +3,7 @@
  * `parts.ts`: walls round a plan, the two cornices, the mansard of 68 and 70
  *.
  */
-import {
-  LatheGeometry,
-  Shape,
-  ShapeGeometry,
-  SphereGeometry,
-  Vector2,
-} from 'three';
+import { Shape, ShapeGeometry } from 'three';
 import { arc, arched, block, type maker, points, type Spot } from '../parts.ts';
 
 type House = ReturnType<typeof maker>;

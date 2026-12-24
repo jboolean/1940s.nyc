@@ -25,7 +25,7 @@ const PAIR = [3.4, 4.35];
 export const photos = [own('0051-50')];
 
 const h = maker();
-const { openings, box, slab, run, reveal, face, window, sill } = h;
+const { openings, box, slab, run, reveal, face, window } = h;
 
 /** A square-headed window of the top floor. */
 const square = (centre: number, half: number) => {
