@@ -24,6 +24,8 @@ export type Photo = {
   start: [number, number, number];
   /** Outlines of cars, people and so on, which must not be projected. */
   masks?: [number, number][][];
+  /** The greys of the front that become black and white. */
+  levels?: [number, number];
 };
 
 type Unknowns = number[];

@@ -28,6 +28,14 @@ import { z } from 'zod';
 import { readJson, writeJson } from '../src/block.ts';
 import { STORE_DIR } from '../src/paths.ts';
 import { downloadPhoto } from '../src/photoStore.ts';
+import {
+  Fault,
+  inspectorPictures,
+  jsonIn,
+  picturesOf,
+  readGrades,
+  VIEWS,
+} from './inspector.ts';
 
 const { values } = parseArgs({
   options: {
@@ -40,10 +48,13 @@ const { values } = parseArgs({
 const HERE = import.meta.dirname;
 const ROOT = path.dirname(HERE);
 const FACTORY = path.join(STORE_DIR, 'factory');
-const VIEWS = path.join(FACTORY, 'views');
 const ROUNDS = path.join(HERE, 'rounds');
 const LIBRARY = path.join(HERE, 'library.json');
 const CHANGE = path.join(HERE, 'challenger', 'change.json');
+/** Changes waiting for their contest, by name: only the files they change. */
+const QUEUE = path.join(HERE, 'queue');
+/** So often two versions that score alike meet, before the higher one wins. */
+const MEETINGS = 3;
 const FACE = 4;
 const FEWEST = 3;
 /** For the inspector, the teacher and the librarian; the rest is for building. */
@@ -59,6 +70,8 @@ const Hand = z.object({
 type Hand = z.infer<typeof Hand>;
 const Plan = z.strictObject({
   together: z.number().int().min(1).max(6),
+  /** Stretch the photo's greys to what the front itself uses. */
+  levels: z.boolean(),
   foreman: Hand,
   surveyor: Hand,
   builder: Hand,
@@ -70,23 +83,11 @@ const Change = z.object({
   by: z.string(),
 });
 type Change = z.infer<typeof Change>;
-const Fault = z.object({ step: z.string(), fault: z.string() });
-const Judged = z.object({
-  models: z.array(
-    z.object({
-      model: z.number(),
-      form: z.number().min(0).max(25),
-      parts: z.number().min(0).max(25),
-      photo: z.number().min(0).max(25),
-      surface: z.number().min(0).max(25),
-      faults: z.array(Fault),
-    })
-  ),
-});
 type Result = {
-  /** 0 to 100; null if there was nothing to build. */
+  /** The inspector's 0 to 100; null if there was nothing to build. */
   quality: number | null;
-  marks?: number[];
+  /** What a passer-by notices first; missing until it is inspected. */
+  first?: string;
   scratch?: boolean;
   faults: z.infer<typeof Fault>[];
 };
@@ -105,8 +106,10 @@ type Round = {
   buildings: Building[];
   results: Record<Version, Record<string, Result>>;
   scores?: Record<Version, Score>;
-  winner?: Version;
+  /** 'again': too close, so the same two meet on another street face. */
+  outcome?: Version | 'again';
   tools?: string[];
+  isDone?: boolean;
 };
 type Order = {
   name: string;
@@ -207,9 +210,6 @@ const hire = async (
   console.log(out.split('\n')[0]);
   return answer();
 };
-const jsonIn = (answer: string): unknown =>
-  JSON.parse(answer.slice(answer.indexOf('{'), answer.lastIndexOf('}') + 1));
-
 /** What the city records about a lot today. */
 const cityRecord = async (block: number, lot: number) => {
   const query = new URLSearchParams({
@@ -419,6 +419,7 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
           'factory/job.py',
           job,
           path.join(HERE, version, 'parts.md'),
+          plan.levels ? 'levels' : 'plain',
           JSON.stringify(
             group.map(({ order: { name, example, what } }) => ({
               name,
@@ -458,10 +459,6 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
   }
 };
 
-const pictures = (name: string) => [
-  path.join(FACTORY, 'flat', `${name}.jpg`),
-  path.join(VIEWS, `${name}.jpg`),
-];
 const SONNET: Hand = { model: 'sonnet', effort: 'low' };
 
 /** Scores both versions' models of each building side by side, unnamed. */
@@ -476,54 +473,60 @@ const inspect = async (round: Round) => {
             ? VERSIONS
             : VERSIONS.toReversed();
         const shown = order.filter((version) => {
-          const result = round.results[version][lot]!;
-          return (
-            !result.marks && result.quality === 0 && result.faults.length === 0
-          );
+          const { quality, first, faults } = round.results[version][lot]!;
+          return quality === 0 && first === undefined && faults.length === 0;
         });
         if (shown.length === 0) return;
-        const job = `${round.round}-check-${lot}`;
-        await writeJson(jobFile(job), {
-          task: `${address}. ${shown.map((_, n) => `Model ${n + 1}: pictures ${2 * n + 1} and ${2 * n + 2}.`).join(' ')}`,
-          images: shown.flatMap((version) =>
-            pictures(nameOf(round, version, lot))
-          ),
-        });
-        const { models } = Judged.parse(
-          jsonIn(
-            await hire('inspector', job, {
-              batch,
-              budget: FOR_LEARNING,
-              cap: 0.15,
-              hand: SONNET,
-              roles: 'roles',
-            })
+        const job = `${round.round}-grade-${lot}`;
+        const images = await Promise.all(
+          shown.map(async (version) =>
+            inspectorPictures(nameOf(round, version, lot))
           )
         );
+        await writeJson(jobFile(job), {
+          task: `${address}. ${shown.map((_, n) => `Model ${n + 1}: pictures ${4 * n + 1} to ${4 * n + 4}.`).join(' ')}`,
+          images: images.flat(),
+        });
+        const models = readGrades(
+          await hire('inspector', job, {
+            batch,
+            budget: FOR_LEARNING,
+            cap: 0.15,
+            hand: SONNET,
+            roles: 'roles',
+          })
+        );
         for (const [n, version] of shown.entries()) {
-          const { form, parts, photo, surface, faults } = models.find(
+          const { grade, first, faults } = models.find(
             ({ model }) => model === n + 1
           )!;
-          const result = round.results[version][lot]!;
-          result.marks = [form, parts, photo, surface];
-          result.quality = form + parts + photo + surface;
-          result.faults = faults;
+          Object.assign(round.results[version][lot]!, {
+            quality: grade,
+            first,
+            faults,
+          });
         }
       })
     );
 };
 
-const scoreOf = async (round: Round, version: Version): Promise<Score> => {
+/** One version's score over all rounds of a contest. */
+const scoreOf = async (rounds: Round[], version: Version): Promise<Score> => {
   const other = version === 'champion' ? 'challenger' : 'champion';
-  const marks = round.buildings.flatMap(({ lot }) => {
-    const { quality } = round.results[version][lot]!;
-    if (quality !== null) return [quality];
-    // Nothing to build counts only if the other version agrees.
-    return round.results[other][lot]!.quality === null ? [] : [0];
-  });
-  const count = Math.max(1, marks.length);
-  const quality = marks.reduce((sum, mark) => sum + mark, 0) / count;
-  const dollars = (await paid(`${round.round}-${version}`)) / count;
+  const grades = rounds.flatMap(({ buildings, results }) =>
+    buildings.flatMap(({ lot }) => {
+      const { quality } = results[version][lot]!;
+      if (quality !== null) return [quality];
+      // Nothing to build counts only if the other version agrees.
+      return results[other][lot]!.quality === null ? [] : [0];
+    })
+  );
+  const count = Math.max(1, grades.length);
+  const quality = grades.reduce((sum, grade) => sum + grade, 0) / count;
+  const costs = await Promise.all(
+    rounds.map(({ round }) => paid(`${round}-${version}`))
+  );
+  const dollars = costs.reduce((sum, cost) => sum + cost, 0) / count;
   const tidy = (value: number, digits: number) => Number(value.toFixed(digits));
   return {
     quality: tidy(quality, 1),
@@ -532,23 +535,33 @@ const scoreOf = async (round: Round, version: Version): Promise<Score> => {
   };
 };
 
-/** Each building in a line: the photo, the champion's model, the challenger's. */
+/** Each building in a line: the photo, both models from there, both close by. */
 const showRound = async (round: Round) => {
   const [WIDE, TALL] = [427, 640];
   const parts = await Promise.all(
     round.buildings.flatMap(({ lot }, line) =>
       VERSIONS.map(async (version, n) => {
-        const file = pictures(nameOf(round, version, lot))[1]!;
-        if (!existsSync(file)) return [];
-        const sheet = sharp(await readFile(file));
+        const name = nameOf(round, version, lot);
+        if (round.results[version][lot]!.first === undefined) return [];
+        const [, front, , close] = await inspectorPictures(name);
+        const strip = sharp(
+          await sharp(front)
+            .resize({ width: 3 * WIDE, height: TALL, fit: 'fill' })
+            .toBuffer()
+        );
         const cut = (left: number) =>
-          sheet
+          strip
             .clone()
-            .extract({ left, top: 0, width: 426, height: TALL })
+            .extract({ left, top: 0, width: WIDE - 1, height: TALL })
             .toBuffer();
+        const near = await sharp(close)
+          .resize({ width: 2 * WIDE - 4, height: TALL, fit: 'inside' })
+          .toBuffer();
+        const top = line * TALL;
         return [
-          { input: await cut(0), left: n * 2 * WIDE, top: line * TALL },
-          { input: await cut(427), left: (n * 2 + 1) * WIDE, top: line * TALL },
+          { input: await cut(0), left: 0, top },
+          { input: await cut(WIDE), left: (1 + n) * WIDE, top },
+          { input: near, left: (3 + 2 * n) * WIDE, top },
         ];
       })
     )
@@ -556,14 +569,14 @@ const showRound = async (round: Round) => {
   await mkdir(path.join(FACTORY, 'rounds'), { recursive: true });
   await sharp({
     create: {
-      width: 4 * WIDE,
+      width: 7 * WIDE,
       height: TALL * round.buildings.length,
       channels: 3,
       background: '#000',
     },
   })
     .composite(parts.flat())
-    .jpeg({ quality: 85 })
+    .jpeg({ quality: 82 })
     .toFile(path.join(FACTORY, 'rounds', `${round.round}.jpg`));
 };
 
@@ -576,10 +589,34 @@ const history = (rounds: Round[]) =>
     winner,
   }));
 
+/** The next challenger: the first change in the queue, else the teacher's. */
+const nextChallenger = async (round: Round, rounds: Round[]) => {
+  if (existsSync(CHANGE)) return;
+  const waiting = existsSync(QUEUE) ? (await readdir(QUEUE)).sort() : [];
+  if (waiting.length === 0) return teach(round, rounds);
+  const from = path.join(QUEUE, waiting[0]!);
+  const draft = path.join(HERE, 'challenger.part');
+  await rm(draft, { recursive: true, force: true });
+  await cp(path.join(HERE, 'champion'), draft, { recursive: true });
+  await cp(from, draft, { recursive: true });
+  // A plan in the queue holds only the settings it changes.
+  if (existsSync(path.join(from, 'plan.json')))
+    await writeJson(path.join(draft, 'plan.json'), {
+      ...(await readJson<object>(path.join(HERE, 'champion/plan.json'))),
+      ...(await readJson<object>(path.join(from, 'plan.json'))),
+    });
+  Plan.parse(await readJson(path.join(draft, 'plan.json')));
+  await rm(path.join(HERE, 'challenger'), { recursive: true, force: true });
+  await rename(draft, path.join(HERE, 'challenger'));
+  await rm(from, { recursive: true });
+};
+
 /** Writes challenger/: a copy of the champion with one thing changed. */
 const teach = async (round: Round, rounds: Round[]) => {
   if (existsSync(CHANGE)) return;
-  const winner = round.winner!;
+  const winner = round.outcome === 'challenger' ? 'challenger' : 'champion';
+  const owner = await readFile(path.join(HERE, 'owner-grades.json'), 'utf8');
+  const ideas = await readFile(path.join(HERE, 'ideas.md'), 'utf8');
   const files = [
     'plan.json',
     'foreman.md',
@@ -606,12 +643,14 @@ const teach = async (round: Round, rounds: Round[]) => {
     task: [
       ...texts,
       `Points per dollar: ${goal.pointsPerDollar}. A challenger wins if it is ahead by at least ${goal.margin}.`,
+      `What the owner said of earlier models: ${owner}`,
+      ideas,
       `All contests: ${JSON.stringify(history(rounds))}`,
-      `The champion's buildings in this round, worst first (marks: form, parts, photo, surface): ${JSON.stringify(worstFirst)}`,
+      `The champion's buildings in this round, worst first ("first" is what a passer-by notices): ${JSON.stringify(worstFirst)}`,
       'The pictures are of these buildings in the same order, two each where there is a model: photo and straightened front, then the sheet.',
     ].join('\n\n'),
     images: worstFirst
-      .flatMap(({ lot }) => pictures(nameOf(round, winner, lot)))
+      .flatMap(({ lot }) => picturesOf(nameOf(round, winner, lot)))
       .filter((file) => existsSync(file)),
   });
   const lesson = z
@@ -678,7 +717,7 @@ const stock = async (round: Round) => {
     await writeJson(jobFile(job), {
       task: `The first ${good.length} pictures are the houses that scored well: ${good.map(({ name }) => name).join(', ')}. The last picture is the library:\n${library.map(({ name, is }) => `${name}: ${is}`).join('\n')}`,
       images: [
-        ...good.map(({ name }) => pictures(name)[1]!),
+        ...good.map(({ name }) => picturesOf(name)[1]!),
         path.join(FACTORY, 'img/library.jpg'),
       ],
     });
@@ -721,12 +760,12 @@ const writeScores = async (rounds: Round[]) => {
       ? `**${score.score}** (${score.quality}, $${score.dollars.toFixed(2)})`
       : '';
   const lines = rounds.map(
-    ({ round, street, buildings, change, scores, winner }) =>
-      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${winner === 'challenger' ? 'yes' : winner ? 'no' : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
+    ({ round, street, buildings, change, scores, outcome }) =>
+      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${outcome === 'challenger' ? 'yes' : outcome === 'champion' ? 'no' : outcome === 'again' ? 'too close: again' : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
   );
   await writeFile(
     path.join(HERE, 'SCORES.md'),
-    `# The climb\n\nScore = quality (0 to 100) - ${goal.pointsPerDollar} x dollars per building. In brackets: quality and dollars. Written by \`climb.ts\`.\n\n| Round | Street face, buildings | Champion | Challenger | Taken over | What the challenger changed |\n| --- | --- | --- | --- | --- | --- |\n${lines.join('\n')}\n`
+    `# The climb\n\nScore = quality (0 to 100) - ${goal.pointsPerDollar} x dollars per building. In brackets: quality and dollars. Where the same two met again, the score is over all their meetings. Written by \`climb.ts\`.\n\n| Round | Street face, buildings | Champion | Challenger | Taken over | What the challenger changed |\n| --- | --- | --- | --- | --- | --- |\n${lines.join('\n')}\n`
   );
   await run('npx', [
     'prettier',
@@ -740,7 +779,7 @@ const writeScores = async (rounds: Round[]) => {
 const climbOnce = async () => {
   const before = await roundsSoFar();
   const last = before.at(-1);
-  const isOpen = last && !last.tools;
+  const isOpen = last && !last.isDone;
   if (!isOpen && !existsSync(CHANGE))
     throw new Error('challenger/ is missing: it must hold one change to try');
   const round: Round = isOpen
@@ -760,7 +799,7 @@ const climbOnce = async () => {
   for (const id of round.buildings.flatMap(({ photos }) => photos))
     await downloadPhoto(id);
 
-  if (!round.winner) {
+  if (!round.outcome) {
     const each = (Number(values.money) - FOR_LEARNING) / 2;
     const ends = await Promise.allSettled(
       VERSIONS.map((version) => buildFace(round, version, each))
@@ -768,31 +807,36 @@ const climbOnce = async () => {
     await save();
     for (const end of ends) if (end.status === 'rejected') throw end.reason;
     await inspect(round);
+    // Rounds just before this one in which the same two versions met.
+    const contest = [round];
+    for (const one of rounds.slice(0, -1).toReversed()) {
+      if (one.outcome !== 'again') break;
+      contest.push(one);
+    }
     round.scores = {
-      champion: await scoreOf(round, 'champion'),
-      challenger: await scoreOf(round, 'challenger'),
+      champion: await scoreOf(contest, 'champion'),
+      challenger: await scoreOf(contest, 'challenger'),
     };
-    const { champion, challenger } = round.scores;
     await showRound(round);
-    round.winner =
-      challenger.score >= champion.score + goal.margin
-        ? 'challenger'
-        : 'champion';
-    if (round.winner === 'challenger') {
+    const lead = round.scores.challenger.score - round.scores.champion.score;
+    const isClose = Math.abs(lead) < goal.margin && contest.length < MEETINGS;
+    round.outcome = isClose ? 'again' : lead > 0 ? 'challenger' : 'champion';
+    if (round.outcome === 'challenger') {
       await rm(path.join(HERE, 'champion'), { recursive: true });
       await cp(path.join(HERE, 'challenger'), path.join(HERE, 'champion'), {
         recursive: true,
       });
       await rm(path.join(HERE, 'champion/change.json'));
     }
-    await rm(path.join(HERE, 'challenger'), { recursive: true });
+    if (!isClose) await rm(path.join(HERE, 'challenger'), { recursive: true });
     await save();
   }
   await stock(round);
-  await teach(round, rounds);
+  await nextChallenger(round, rounds);
+  round.isDone = true;
   await save();
   await writeScores(rounds);
-  console.log(JSON.stringify(round.scores), 'winner:', round.winner);
+  console.log(JSON.stringify(round.scores), 'outcome:', round.outcome);
 };
 
 await mkdir(ROUNDS, { recursive: true });

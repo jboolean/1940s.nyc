@@ -13,6 +13,7 @@ import {
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
+  type Texture,
   TextureLoader,
   WebGLRenderer,
 } from 'three';
@@ -55,11 +56,32 @@ const sun = new DirectionalLight('#fff', 2.2);
 sun.position.set(8, 20, 14);
 scene.add(new HemisphereLight('#dfe6ee', '#777', 1.8), sun);
 
+/** Stretches the greys from low to high over the whole scale. */
+const withLevels = async (texture: Texture, [low, high]: [number, number]) => {
+  const image = texture.image as HTMLImageElement;
+  const sheet = document.createElement('canvas');
+  [sheet.width, sheet.height] = [image.width, image.height];
+  const pen = sheet.getContext('2d')!;
+  pen.drawImage(image, 0, 0);
+  const dots = pen.getImageData(0, 0, sheet.width, sheet.height);
+  // The array itself holds every value between 0 and 255.
+  for (let i = 0; i < dots.data.length; i += 1)
+    if (i % 4 !== 3)
+      dots.data[i] = ((dots.data[i]! - low) * 255) / (high - low);
+  pen.putImageData(dots, 0, 0);
+  // An image again, since wrap.ts reads it as one.
+  const blob = await new Promise<Blob | null>((done) => sheet.toBlob(done));
+  return new TextureLoader().loadAsync(URL.createObjectURL(blob!));
+};
+
 const seen = await Promise.all(
   photos.map(async (photo) => {
-    const texture = await new TextureLoader().loadAsync(
+    const loaded = await new TextureLoader().loadAsync(
       `/photo/${photo.id}.jpg`
     );
+    const texture = photo.levels
+      ? await withLevels(loaded, photo.levels)
+      : loaded;
     texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = 8;
     const canvas = document.createElement('canvas');

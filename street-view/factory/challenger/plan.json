@@ -1,7 +1,20 @@
 {
-  "together": 1,
-  "foreman": { "model": "sonnet", "effort": "low" },
-  "surveyor": { "model": "sonnet", "effort": "low" },
-  "builder": { "model": "sonnet", "effort": "low" },
-  "scratch": { "model": "opus", "effort": "low" }
+  "together": 4,
+  "levels": false,
+  "foreman": {
+    "model": "sonnet",
+    "effort": "low"
+  },
+  "surveyor": {
+    "model": "sonnet",
+    "effort": "low"
+  },
+  "builder": {
+    "model": "sonnet",
+    "effort": "low"
+  },
+  "scratch": {
+    "model": "opus",
+    "effort": "low"
+  }
 }

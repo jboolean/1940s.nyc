@@ -1,0 +1,45 @@
+[
+  {
+    "name": "m1800-33",
+    "address": "352 East 124th Street",
+    "grade": 19,
+    "remark": "the stairs are really messed up. the image of the bannister is in the middle of the stairs"
+  },
+  {
+    "name": "b621-44",
+    "address": "80-82 Perry Street",
+    "grade": 51,
+    "remark": "the photo doesn't really fit the model at all, especially around the entrance. very low res."
+  },
+  {
+    "name": "r1b-1040-56",
+    "address": "348 West 50th Street",
+    "grade": 36,
+    "remark": "the original photo quality is just poor here"
+  },
+  {
+    "name": "m240-21",
+    "address": "Pier 29, South Street",
+    "grade": 59,
+    "remark": "decent, original photo quality is poor"
+  },
+  {
+    "name": "m832-78",
+    "address": "874 Sixth Avenue",
+    "grade": 60,
+    "remark": ""
+  },
+  {
+    "name": "r1a-1040-57",
+    "address": "356 West 50th Street",
+    "grade": 71,
+    "remark": "hopefully we put this person or a person back as a street object to cover the hole, otherwise good"
+  },
+  {
+    "name": "m493-19",
+    "address": "18 Prince Street",
+    "grade": 68,
+    "remark": "the people are what makes this photo great and charming. now they are blurred out. it would be nice to do something better with them (but without turning them into weird blobs, because distorted people sound even worse)"
+  },
+  { "name": "b621-58", "address": "56 Perry Street", "grade": 66, "remark": "" }
+]

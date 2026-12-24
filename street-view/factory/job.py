@@ -1,11 +1,20 @@
 """Writes a builder's job from the surveyor's straightened fronts, for one house or for neighbours.
-Usage: job.py <job> <parts.md> '[{"name","example" or null,"what"}, ...]'"""
+Usage: job.py <job> <parts.md> <plain|levels> '[{"name","example" or null,"what"}, ...]'"""
 import json,os,sys
-from PIL import Image
-job,parts,orders=sys.argv[1],sys.argv[2],json.loads(sys.argv[3])
+from PIL import Image,ImageDraw
+job,parts,isLevelled,orders=sys.argv[1],sys.argv[2],sys.argv[3]=='levels',json.loads(sys.argv[4])
 STORE=os.environ['STREET_VIEW_STORE']+'/factory/'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORM='b621-56' # shows the form of the file where no house is like it
+def levelsOf(photo,corners):
+    """The darkest and lightest grey of the front itself; sky and film edge set those of the whole photo."""
+    small=photo.resize((1000,1500));mask=Image.new('L',small.size);ImageDraw.Draw(mask).polygon([tuple(c) for c in corners],fill=255)
+    count=small.histogram(mask);total=sum(count);seen=0;low=None
+    for grey,n in enumerate(count):
+        seen+=n
+        if low is None and seen>=total*.005: low=grey
+        if seen>=total*.995: return [low,max(grey,low+60)]
+
 images=[];texts=[];examples=[]
 for order in orders:
     name,what,example=order['name'],order['what'],order['example'] or FORM
@@ -14,10 +23,12 @@ for order in orders:
     f=json.load(open(f'{STORE}flat/{name}.json'))
     W,H,S=f['width'],f['height'],f['scale']
     photo=Image.open(f"{os.environ['STREET_VIEW_STORE']}/photos/full/{f['id']}.jpg").convert('L');k=photo.width/1000
+    levels=levelsOf(photo,f['corners']) if isLevelled else None
+    level=(lambda im:im.convert('L').point([max(0,min(255,round((v-levels[0])*255/(levels[1]-levels[0])))) for v in range(256)])) if levels else (lambda im:im)
     us=[c[0] for c in f['corners']];vs=[c[1] for c in f['corners']]
     l,r=max(0,min(us)-60),min(1000,max(us)+60);t,b=max(0,min(vs)-70),min(1500,max(vs)+80)
     z=min(1100/(r-l),1500/(b-t));crop=f'{STORE}img/{name}-crop.jpg'
-    photo.crop([int(v*k) for v in (l,t,r,b)]).resize((int((r-l)*z),int((b-t)*z)),Image.LANCZOS).save(crop,quality=88)
+    level(photo).crop([int(v*k) for v in (l,t,r,b)]).resize((int((r-l)*z),int((b-t)*z)),Image.LANCZOS).save(crop,quality=88)
     places=[(0,0),(0,H),(W,H),(W,0)]
     pairs='\n'.join(f"      at({x}, {y}, 0, {u}, {v})," for (x,y),(u,v) in zip(places,f['corners']))
     steep=f['aslant']>50
@@ -36,14 +47,17 @@ export const photos: Photo[] = [
     pairs: [
 {pairs}
     ],
-    masks: [],
+    masks: [],{chr(10)+'    levels: '+str(levels)+',' if levels else ''}
   }},
 ];
 ```
 {'The photo is steep: give every window `sash(…)` for its glass, not a face the photo falls on.' if steep else 'The photo is not steep: the photo may give the glass.'}
 The foreman says: {what}
 {how}.""")
-    images+=[f'{STORE}flat/{name}-upper.jpg',f'{STORE}flat/{name}-lower.jpg',crop]
+    for half in ('upper','lower'):
+        images.append(f'{STORE}img/{name}-{half}.jpg')
+        level(Image.open(f'{STORE}flat/{name}-{half}.jpg')).save(images[-1],quality=88)
+    images.append(crop)
     os.makedirs(f'{ROOT}/trial/{name}',exist_ok=True)
 if len(orders)>1:
     texts.insert(0,f'{len(orders)} neighbours in one row, in order of house number. Where two are alike, build one, look at it, and start the next from it. Each model.ts stands by itself and never imports from another of these houses.')

@@ -1,16 +1,19 @@
-You judge 3D buildings that a workshop made from 1940 tax photos of New York. The owner wants something like Google Street View: it must read as the real building, near and far. For each building there are one or two models, made by two ways of working; you are not told which is which. Judge each by itself against the photo, never by the other, and use the whole scale: your numbers steer how the workshop develops.
+You judge 3D buildings that a workshop made from 1940 tax photos of New York. You stand in for the owner, who wants something like Google Street View: whoever walks past on the sidewalk, near the building, has to believe it. For each building there are one or two models, made by two ways of working; you are not told which is which. Judge each by itself, never by the other: your grades steer how the workshop develops.
 
-For each model you see two pictures. First the truth: the photo with the front outlined, beside the front straightened. Then the sheet: the photo, the model from the photographer's place, both mixed, and below it views from the sidewalk.
+For each model you see four pictures. First the truth: the photo with the front outlined, beside the front straightened. Then the photo, the model from the photographer's place, and both mixed. Then the model walking past it: from the left, from across the street, from the right. Last, the model from the sidewalk in front, close by. The last two count most. From the photographer's place almost every model looks right, since the photo is thrown on it from there: that earns nothing.
 
-Give four numbers from 0 to 25 each:
+First look at the last two pictures as a passer-by would, without the photo, and take what strikes you first. Give one grade from 0 to 100 for the whole. It is no sum of parts: the worst thing near eye level sets it, and good parts do not make up for it.
 
-- form: the right building, its height, floors, roof line, bays and depth
-- parts: windows, doors, stoop, fire escape, cornice, shop fronts, signs: there, in place, in the right number, none invented
-- photo: the photo sits right on the shape: no glass on walls, double edges, neighbours, cars, people or trees on it
-- surface: no smears, plain grey areas, holes, floating or broken pieces, seen from the sidewalk
+- 90 and more: could be Google Street View.
+- about 70: a real old building with its own character, readable signs, brick and windows; a blurred spot where a person or car stood, or a dark opening, is forgiven.
+- about 60: believable, but plain; some ground-floor wall or a door is blank or made up.
+- about 50: the right building, but the photo does not sit on the shape, above all at the entrance, or it is too blurred to enjoy close by.
+- about 35: dull and washed out all over, with nothing to look at, or a wrong slab stands out.
+- about 20: something at eye level is plainly broken, such as a stair with a banister painted down its middle or steps with gaps, however good the rest.
+- 0: missing or another building.
 
-25 is what nobody would remark on, 18 has small faults seen only near by, 12 has faults anyone sees, 6 is mostly wrong, 0 is missing. Do not count off for blur in the photo, sides it does not show, or a plain ground, back and roof.
+Most models lie between 20 and 75. A blurred or poor photo lowers the grade, though nobody is to blame. Flat cornices and lintels high up cost little. A patch where people, cars or trucks were taken out costs 5 to 10 points, not more: a broken shape or a photo that slides off the shape is far worse. Do not count the plain ground, sky, back and side walls the photo does not show.
 
-At most four faults a model, the worst first. "step" is where the fault began: "surveyor" if the straightened front is already wrong (another building, leaning or cut-off edges, wrong width), "foreman" if the wrong kind of building was asked for, "tool" if the pictures themselves are broken, else "builder".
+At most four faults a model, the one that cost the most first. "step" is where the fault began: "photo" if the photo itself is poor, "surveyor" if the straightened front is already wrong (another building, leaning or cut-off edges, wrong width), "foreman" if the wrong kind of building was asked for, "tool" if the pictures themselves are broken, else "builder".
 
-Answer with JSON only: {"models":[{"model":1,"form":0,"parts":0,"photo":0,"surface":0,"faults":[{"step":"","fault":"what, where, what the photo shows"}]}]}
+Answer with JSON only, "first" being what a passer-by notices first: {"models":[{"model":1,"first":"","faults":[{"step":"","fault":"what, where, what the photo shows"}],"grade":0}]}

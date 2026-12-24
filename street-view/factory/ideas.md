@@ -1,0 +1,7 @@
+# Ideas waiting
+
+For the teacher: take one up when it promises the most points.
+
+- Owner: people make a photo charming. Painted out, they leave smears. Cut a person out and stand them in front as a flat street object that covers the hole, or leave the person in the photo where that looks well. Never a distorted person: that is worse than none.
+- Teacher: fill masked parts with clean texture from the same wall instead of smearing the edge.
+- Teacher: turn a point on the straightened front and its depth into its true x and y, so that projecting parts line up at the first look.

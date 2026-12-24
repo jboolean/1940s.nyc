@@ -6,25 +6,35 @@
     {
       "lot": 56,
       "address": "252 West 50 Street",
-      "photos": ["nynyma_rec0040_1_01040_0056"],
+      "photos": [
+        "nynyma_rec0040_1_01040_0056"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 54,
       "address": "348 West 50 Street",
-      "photos": ["nynyma_rec0040_1_01040_0054"],
+      "photos": [
+        "nynyma_rec0040_1_01040_0054"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 57,
       "address": "356 West 50 Street",
-      "photos": ["nynyma_rec0040_1_01040_0057", "nynyma_rec0040_1_01040_0057a"],
+      "photos": [
+        "nynyma_rec0040_1_01040_0057",
+        "nynyma_rec0040_1_01040_0057a"
+      ],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 59,
       "address": "360 West 50 Street",
-      "photos": ["nynyma_rec0040_1_01040_0059", "nynyma_rec0040_1_01040_0059a"],
+      "photos": [
+        "nynyma_rec0040_1_01040_0059",
+        "nynyma_rec0040_1_01040_0059a"
+      ],
       "record": "no record of the building of 1940"
     }
   ],
@@ -40,69 +50,73 @@
         "faults": []
       },
       "56": {
-        "quality": 83,
+        "quality": 55,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "Parapet and cornice are flat photo only. The photo shows projecting piers with corbelled ends and stepped brick courses along the roof line, and these have no depth in the side views. Window sills and the shopfront lintel are flat too."
+            "fault": "The bottom band across the whole front, below the shop window and about a person's height, is a streaked, smeared fill where the taxi was taken out. It has no brick courses, sill base or sidewalk line."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark, flat and soft close by. The brick barely reads, and the shop window is a murky patch with faint reversed lettering."
           },
           {
             "step": "builder",
-            "fault": "Ground floor where the taxi stood is filled with mottled, smeared brick. The bottom of the shopfront and the wall base below it are vague and end without a proper sill or base."
+            "fault": "Windows, sills, shop front and steel lintel are painted on a nearly flat wall with little or no depth, and their edges look ragged up close."
           },
           {
             "step": "builder",
-            "fault": "Dark vertical smear at the foot of the front left corner, on the side wall, seen from the left sidewalk view. The photo has a fence and car there, not a stain."
+            "fault": "The top cornice, with its brick corbels and pilaster caps, is flat paint with a straight roof edge."
           }
         ],
-        "marks": [22, 20, 22, 19]
+        "first": "A plain, dull dark brick walk-up with clear rows of windows and a wide shop window over a blank, smeared base."
       },
       "57": {
-        "quality": 87,
+        "quality": 64,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "Right truck in the garage has a blurred grey patch where the walking man was painted out. It shows from the front and the sidewalk, where the photo shows a truck grille and headlamp behind him."
+            "fault": "The garage opening is a flat dark picture set just behind the front. Close up and from the right, the trucks look like a poster with no depth, and they stretch and smear when seen at an angle."
           },
           {
             "step": "builder",
-            "fault": "The garage interior and trucks are a flat picture on a shallow recessed plane. In oblique views the trucks stretch and slide, and the floor meets them abruptly."
+            "fault": "A blurred smear sits on the right truck's grille and front where the walking man was removed. It is clearly visible from the right."
+          },
+          {
+            "step": "photo",
+            "fault": "The whole front is dark, grainy and soft close by. The door at lower left is a nearly black patch with little readable detail, and the lettering on its glass is a blur."
           },
           {
             "step": "builder",
-            "fault": "The cornice band, pier corbels, sills, iron wall anchors and the lintel over the garage are flat paint on the wall. From the side they have no projection, though the photo shows them standing out."
-          },
-          {
-            "step": "builder",
-            "fault": "The reveals at the ground-floor door, left, show stretched or plain strips in side views, where the photo shows a simple recessed doorway."
+            "fault": "The iron wall anchors, sills, the pilaster caps at the cornice and the lamps are painted flat on the wall and have no relief when seen from the side."
           }
         ],
-        "marks": [23, 22, 22, 20]
+        "first": "A real old brick stable or garage with arched fanlight windows, and a big dark garage opening with Bickford's trucks sitting flat inside it."
       },
       "59": {
-        "quality": 83,
+        "quality": 43,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "The top cornice and its brackets are nearly flat. The photo shows a deep projecting cornice with large brackets."
+            "fault": "The loading platform at the right entrance stands on stick legs with open space beneath. The photo shows a solid, closed stoop."
           },
           {
             "step": "builder",
-            "fault": "The loading platform at the right entrance is a thin slab on stick legs, with daylight under it. The photo shows a solid platform."
+            "fault": "The steps beside it are separate treads with gaps and smeared black blocks, and do not make a solid flight."
           },
           {
             "step": "builder",
-            "fault": "The right-hand entrance, where the men were removed, is a smeared, featureless dark patch with vertical streaks and no depth."
+            "fault": "The awning juts past the right edge of the building as a thin wire-like line in mid-air."
           },
           {
             "step": "builder",
-            "fault": "The awning over the shop front is a paper-thin sheet, and its edge sticks out as a stray line past the right side of the building."
+            "fault": "The right doorway, where the men were removed, is a flat, murky black patch with little depth. The ground floor as a whole is very dark and grainy."
           }
         ],
-        "marks": [22, 20, 22, 19]
+        "first": "A dark old shopfront with a readable Bickford's Commissary sign and panelled doors, with a bench-like platform on thin legs in front of the right doorway."
       }
     },
     "challenger": {
@@ -111,91 +125,88 @@
         "faults": []
       },
       "56": {
-        "quality": 73,
+        "quality": 51,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "A dark plain slab sticks out behind the left side wall and rises along its sloping top edge. It shows from the photographer's place and the left sidewalk view, against open sky in the photo, and changes the building's outline and depth."
+            "fault": "The bottom band below the shop window is a blurry, streaked fill where the taxi was removed, with no brick courses or base, right at eye level."
           },
           {
             "step": "builder",
-            "fault": "Ground floor where the taxi stood is filled with mottled, smeared brick. The lower shopfront and wall base are vague."
+            "fault": "A dark slab juts out behind and above the left side wall, seen from the left and from the photographer's place. The photo shows only the sloping side wall and sky there, apart from a thin chimney."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark, flat and soft close by, with weak brick texture and a murky shop window."
           },
           {
             "step": "builder",
-            "fault": "Parapet piers, corbels and brick courses, as well as sills and the shop lintel, are flat photo with no relief when seen at an angle."
-          },
-          {
-            "step": "builder",
-            "fault": "Dark vertical smear at the foot of the front left corner on the side wall."
+            "fault": "Windows, shop front and cornice are flat paint with no real depth, and the window heads are ragged up close."
           }
         ],
-        "marks": [17, 20, 21, 15]
+        "first": "The same plain dark brick front with a shop window and a smeared base. From the left, a stray dark slab sticks up behind the side wall."
       },
       "57": {
-        "quality": 87,
+        "quality": 65,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "Right truck in the garage has a smeared blob where the walking man was removed. The photo shows the truck front behind him."
+            "fault": "The trucks and garage interior are a flat picture just inside the opening. From the sides they read as a backdrop, with the right truck partly cut off by the jamb."
           },
           {
             "step": "builder",
-            "fault": "The garage is a shallow box with the trucks printed flat on its back. From either side they look like a poster."
+            "fault": "A blurred patch covers the lower front of the right truck where the man was taken out."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark, soft and grainy close by. The entrance door at lower left is almost black, with its glass lettering smeared."
           },
           {
             "step": "builder",
-            "fault": "The cornice, the corbels under the four parapet piers, the sills, the wall anchors and the garage lintel are flat on the wall, with no relief in oblique views."
-          },
-          {
-            "step": "builder",
-            "fault": "The door reveal at the lower left reads as a plain or stretched dark strip from the sidewalk."
+            "fault": "Wall anchors, cornice brackets and lamps are flat paint on the wall, with no relief from an angle."
           }
         ],
-        "marks": [23, 22, 22, 20]
+        "first": "A real old brick garage with three arched windows and a dark vehicle bay holding two Bickford's trucks."
       },
       "59": {
-        "quality": 83,
+        "quality": 42,
         "scratch": true,
         "faults": [
           {
             "step": "builder",
-            "fault": "The top cornice and its brackets are flat on the wall or barely project. The photo shows a deep bracketed cornice overhanging the fifth floor."
+            "fault": "The loading platform at the right entrance is a thin slab on separate stick legs with daylight and ground showing under it. The photo shows a solid, closed stoop. It reads as a table pushed against the door."
           },
           {
             "step": "builder",
-            "fault": "The loading platform and steps at the right entrance stand on thin stick legs with gaps beneath, so they look like a floating table. The photo shows a solid, boarded platform."
+            "fault": "The steps left of the platform are loose treads with black gaps and ragged smeared pieces, not a solid flight joined to the platform."
           },
           {
             "step": "builder",
-            "fault": "The open right-hand entrance, where the two men stood, is filled in with a made-up door and dim patches. The photo shows a dark open doorway."
+            "fault": "The right doorway, where the two men were removed, is filled with an invented, smeared panelled strip and ghostly shapes. The photo shows a dark open entrance."
           },
           {
             "step": "builder",
-            "fault": "The awning over the shop front reads as a thin sheet with a stray line sticking out past the right edge of the building."
+            "fault": "The awning over the shop is a thin sheet that runs out past the building's right edge as a bare line into the sky."
           }
         ],
-        "marks": [22, 20, 22, 19]
+        "first": "A dark old shopfront with a readable Bickford's Commissary sign and panelled doors, but a table-like platform on thin legs stands out in front of the right doorway."
       }
     }
   },
   "scores": {
     "champion": {
-      "quality": 84.3,
+      "quality": 54,
       "dollars": 0.588,
-      "score": 72.6
+      "score": 42.2
     },
     "challenger": {
-      "quality": 81,
+      "quality": 52.7,
       "dollars": 0.475,
-      "score": 71.5
+      "score": 43.2
     }
   },
-  "winner": "champion",
-  "tools": [
-    "Fill masked parts by repeating clean texture from the same wall or opening instead of smearing the pixels at the mask's edge, so that removed people and cars leave no blurred patches or streaks.",
-    "Convert a point read on the straightened front, together with its depth z, into its true x and y using the solved camera, so that projecting parts line up at the first look."
-  ]
+  "outcome": "again",
+  "isDone": true
 }
