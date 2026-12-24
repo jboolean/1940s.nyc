@@ -7,19 +7,21 @@ import {
   arc,
   arched,
   balustrade,
+  basement,
   block,
   house,
   maker,
+  stoop,
   type Spot,
 } from '../parts.ts';
-import { shot } from '../b621-46/cameras.ts';
-import { body, course, dormer, lowStoop, mansard } from '../b621-46/helpers.ts';
+import { own } from '../b621-46/cameras.ts';
+import { body, course, dormer, mansard } from '../b621-46/helpers.ts';
 
 const W = 6.08;
 const TOP = 14.4;
 const BAYS = [0.88, 2.9, 4.87];
 
-export const photos = [shot('0051', 51)];
+export const photos = [own('0051-51')];
 
 const h = maker();
 const { openings, box, slab, run, band, reveal, face, window, sill } = h;
@@ -125,38 +127,32 @@ dormer(h, 1.15, 1);
 dormer(h, 4.15, 1);
 body(h, W, TOP);
 
-const basement: Spot[][] = [];
-for (const centre of [3.0, 4.85]) {
-  const hole = block([centre - 0.45, centre + 0.45], [0.35, 1.3]).reverse();
-  basement.push(hole);
-  reveal(hole, [-0.2, 0], { hidden: true, tint: 50 });
-  face(hole, -0.2, { hidden: true, tint: 34 });
-}
-face(block([0, W], [0, 1.9]), 0, { hidden: true, tint: 58 }, basement);
-face(
-  [
-    [0, 1.9],
-    [C - 0.62, 1.9],
-    ...arc(C - 0.62, C + 0.62, 4.2, 4.55),
-    [C + 0.62, 1.9],
-    [W, 1.9],
-    [W, TOP],
-    [0, TOP],
-  ],
-  0,
-  {},
-  openings.filter((hole) => hole !== doorway)
+// Basement and wall are one face: no edge between them.
+const low = basement(
+  h,
+  [2.9, 4.82].map((centre) => ({
+    x: [centre - 0.45, centre + 0.45] as Spot,
+    y: [0.35, 1.3] as Spot,
+    over: 0,
+    up: 6.3,
+  }))
 );
-lowStoop(h, 0);
-// Its posts and balusters too are too small for the photo: plain stone.
-const before = h.parts.length;
+face(block([0, W], [0, TOP]), 0, {}, [...openings, ...low]);
+// Lower and shorter than 72's; it wears the stoop of 66, well seen.
+stoop(h, {
+  width: 2.1,
+  landing: 1.9,
+  steps: 8,
+  run: 0.27,
+  edge: 0.7,
+  donor: -6.08,
+});
 balustrade(h, {
-  look: { hidden: true, tint: 58 },
+  donor: [-3.45, -2.76],
   from: 2.3,
   to: W - 0.05,
   out: 2.8,
   posts: [2.35, 4.2, W - 0.05],
 });
-for (const { look } of h.parts.slice(before)) look.hidden = true;
 
 export const build = (kit: Kit) => house(kit, h, photos);

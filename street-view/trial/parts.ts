@@ -219,9 +219,10 @@ export const maker = () => {
     foot: number,
     z: number,
     height: number,
-    twin: number
+    twin: number,
+    more?: Look
   ) => {
-    const look = { twin, tint: 44 };
+    const look = { twin, tint: 44, ...more };
     const turned = [
       [0.05, 0.1],
       [0.075, 0.13],
@@ -351,50 +352,108 @@ export const door = ({ reveal, face, box, slab, band, run }: House) => {
   );
 };
 
-/** The high stoop with balusters and posts, as built along this row. */
-export const stoop = ({ add, box, run, baluster }: House) => {
-  const [RISE, RUN] = STEP;
-  const twin = 1.18;
+/** Sizes of a stoop. The defaults are the stoop of 72 Perry Street. */
+export type Stoop = {
+  /** The left foot of the stoop along the front. */
+  left?: number;
+  width?: number;
+  /** Height of the door sill. */
+  landing?: number;
+  steps?: number;
+  /** Depth of one step. */
+  run?: number;
+  /** How far the landing reaches out before the first step down. */
+  edge?: number;
+  /** At its sides: balusters under the rail, or a solid wall of stone. */
+  sides?: 'balusters' | 'parapet';
+  /**
+   * A stoop like 72's that the photo shows well, by its left foot (it may
+   * stand before a neighbour): every face wears what the photo shows there.
+   */
+  donor?: number;
+};
+
+/** The stoop of this row, in any size. */
+export const stoop = (
+  { add, box, run, baluster, parts }: House,
+  {
+    left = 0,
+    width: W = 2.36,
+    landing: LANDING = 2.255,
+    steps = 9,
+    run: RUN = STEP[1],
+    edge = 1.25,
+    sides = 'balusters',
+    donor,
+  }: Stoop = {}
+) => {
+  const RISE = LANDING / (steps + 1);
+  const twin = left + W / 2;
   const look = { twin, tint: 62 };
-  const LANDING = 2.255;
-  const edge = 1.25;
+  /** The full width flight; two narrower steps follow below it. */
+  const flight = steps - 2;
+  const END = edge + steps * RUN;
+  const postZ = END - 0.17;
+  /** Gives the parts since `from` the look of the donor, so far away. */
+  const wear = (from: number, x: number, y: number, z: number) => {
+    if (donor === undefined) return;
+    for (const part of parts.slice(from))
+      part.look = { ...part.look, borrow: [x, y, z] };
+  };
+  const made = () => parts.length;
+  /** How far the donor's step k lies from our step k. */
+  const across = donor === undefined ? 0 : donor - left;
+  const likeStep = (from: number, k: number) =>
+    wear(
+      from,
+      across,
+      2.255 - k * STEP[0] - (LANDING - k * RISE),
+      1.25 + k * STEP[1] - (edge + k * RUN)
+    );
   // One flight: the outline of its side, pulled across.
   const outline: Spot[] = [
     [0, 0],
     [0, LANDING - 0.05],
     [edge - 0.04, LANDING - 0.05],
   ];
-  for (let i = 1; i <= 7; i += 1)
+  for (let i = 1; i <= flight; i += 1)
     outline.push(
       [edge - 0.04 + (i - 1) * RUN, LANDING - 0.05 - i * RISE],
       [edge - 0.04 + i * RUN, LANDING - 0.05 - i * RISE]
     );
-  outline.push([edge - 0.04 + 7 * RUN, 0]);
-  run(outline, [0.03, 2.33], look);
+  outline.push([edge - 0.04 + flight * RUN, 0]);
+  let from = made();
+  run(outline, [left + 0.03, left + W - 0.03], look);
+  likeStep(from, 0);
   const tread = { twin, tint: 96 };
   /** Balusters hide the upper steps: they look like the lowest, seen best. */
-  const like = (step: number): Look => ({
-    borrow: [0, (step - 8) * RISE, (8 - step) * RUN],
+  const like = (step: number): Look =>
+    donor === undefined
+      ? { borrow: [0, (step - steps + 1) * RISE, (steps - 1 - step) * RUN] }
+      : {};
+  const inner: Spot = [left + 0.2, left + W - 0.2];
+  from = made();
+  box([left, left + W], [LANDING - 0.05, LANDING], [0, edge], tread);
+  box(inner, [LANDING - 0.05, LANDING + 0.002], [edge - 0.04, edge + 0.004], {
+    ...tread,
+    ...like(0),
   });
-  box([0, 2.36], [LANDING - 0.05, LANDING], [0, edge], tread);
+  box(inner, [LANDING - RISE, LANDING - 0.05], [edge - 0.06, edge - 0.034], {
+    ...look,
+    ...like(0),
+  });
   box(
-    [0.2, 2.16],
-    [LANDING - 0.05, LANDING + 0.002],
-    [edge - 0.04, edge + 0.004],
-    { ...tread, ...like(0) }
+    [left + 0.01, left + W - 0.01],
+    [LANDING - 0.24, LANDING - 0.2],
+    [0, edge - 0.02],
+    look
   );
-  box(
-    [0.2, 2.16],
-    [LANDING - RISE, LANDING - 0.05],
-    [edge - 0.06, edge - 0.034],
-    { ...look, ...like(0) }
-  );
-  box([0.01, 2.35], [LANDING - 0.24, LANDING - 0.2], [0, edge - 0.02], look);
-  for (let i = 1; i <= 7; i += 1) {
+  likeStep(from, 0);
+  for (let i = 1; i <= flight; i += 1) {
+    from = made();
     const y = LANDING - i * RISE;
     const z = edge + i * RUN;
-    box([0, 2.36], [y - 0.05, y], [z - RUN - 0.05, z], tread);
-    const inner: Spot = [0.2, 2.16];
+    box([left, left + W], [y - 0.05, y], [z - RUN - 0.05, z], tread);
     box(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], {
       ...tread,
       ...like(i),
@@ -403,59 +462,94 @@ export const stoop = ({ add, box, run, baluster }: House) => {
       ...look,
       ...like(i),
     });
+    likeStep(from, i);
   }
-  for (const i of [8, 9]) {
+  for (const i of [steps - 1, steps]) {
+    from = made();
     const y = LANDING - i * RISE;
     const z = edge + i * RUN;
-    box([0.2, 2.26], [0, y - 0.05], [z - RUN - 0.05, z - 0.04], look);
-    box([0.18, 2.28], [y - 0.05, y], [z - RUN - 0.05, z], tread);
-    box([0.2, 2.16], [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], tread);
-    box([0.2, 2.16], [y - RISE, y - 0.05], [z - 0.06, z - 0.034], look);
+    box(
+      [left + 0.2, left + W - 0.1],
+      [0, y - 0.05],
+      [z - RUN - 0.05, z - 0.04],
+      look
+    );
+    box(
+      [left + 0.18, left + W - 0.08],
+      [y - 0.05, y],
+      [z - RUN - 0.05, z],
+      tread
+    );
+    box(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], tread);
+    box(inner, [y - RISE, y - 0.05], [z - 0.06, z - 0.034], look);
+    likeStep(from, i);
   }
-  for (const x of [0.1, 2.26]) {
+  // The rails lie where the donor's do, seen from the edge of the landing.
+  for (const x of [left + 0.1, left + W - 0.1]) {
+    from = made();
     const rail = { twin, tint: 88 };
-    const slope = (3.03 - 1.17) / (3.86 - 1.05);
-    const at = (z: number) => 3.03 - (z - 1.05) * slope;
+    const top = LANDING + 0.775;
+    const bend = edge - 0.2;
+    const foot0 = END - 0.52;
+    const slope = (top - 1.17) / (END - 0.36 - bend);
+    const at = (z: number) => top - (z - bend) * slope;
     run(
       [
-        [0, 2.93],
-        [0, 3.03],
-        [1.05, 3.03],
-        [3.7, at(3.7)],
-        [3.88, 1.15],
-        [3.88, 1.05],
-        [3.66, at(3.66) - 0.13],
-        [1.02, 2.93],
+        [0, top - 0.1],
+        [0, top],
+        [bend, top],
+        [foot0, at(foot0)],
+        [END - 0.34, 1.15],
+        [END - 0.34, 1.05],
+        [END - 0.56, at(END - 0.56) - 0.13],
+        [bend - 0.03, top - 0.1],
       ],
       [x - 0.11, x + 0.11],
       rail
     );
     run(
       [
-        [0, 2.85],
-        [0, 2.93],
-        [1.02, 2.93],
-        [3.66, at(3.66) - 0.12],
-        [3.66, at(3.66) - 0.2],
-        [1, 2.85],
+        [0, top - 0.18],
+        [0, top - 0.1],
+        [bend - 0.03, top - 0.1],
+        [END - 0.56, at(END - 0.56) - 0.12],
+        [END - 0.56, at(END - 0.56) - 0.2],
+        [bend - 0.05, top - 0.18],
       ],
       [x - 0.075, x + 0.075],
       { twin, tint: 40 }
     );
     box([x - 0.1, x + 0.1], [LANDING, LANDING + 0.09], [0, edge - 0.08], look);
-    for (let i = 0; i < 4; i += 1)
-      baluster(x, LANDING + 0.09, 0.17 + i * 0.27, 0.52, twin);
-    for (let i = 1; i <= 8; i += 1) {
-      const z = edge + i * RUN - 0.13;
-      const foot = LANDING - i * RISE;
-      baluster(x, foot, z, at(z) - 0.17 - foot, twin);
-    }
+    if (sides === 'parapet') {
+      const wall: Spot[] = [
+        [0, LANDING],
+        [0, top - 0.15],
+        [bend, top - 0.15],
+        [END - 0.56, at(END - 0.56) - 0.15],
+        [END - 0.56, 0],
+        [edge, LANDING],
+      ];
+      run(wall, [x - 0.08, x + 0.08], look);
+    } else
+      for (let i = 0; i < Math.round((edge - 0.17) / 0.27); i += 1)
+        baluster(x, LANDING + 0.09, 0.17 + i * 0.27, 0.52, twin);
+    if (sides === 'balusters')
+      for (let i = 1; i < steps; i += 1) {
+        const z = edge + i * RUN - 0.13;
+        const foot = LANDING - i * RISE;
+        baluster(x, foot, z, at(z) - 0.17 - foot, twin);
+      }
+    wear(from, across, 2.255 - LANDING, 1.25 - edge);
   }
   // The posts at the foot, with their balls.
-  for (const x of [0.1, 2.44]) {
+  for (const [x, its] of [
+    [left + 0.1, 0.1],
+    [left + W + 0.08, 2.44],
+  ] as Spot[]) {
+    from = made();
     const dark = { twin: x, tint: 46 };
     const post = (half: number, y: Spot, tint = 46) =>
-      box([x - half, x + half], y, [4.05 - half, 4.05 + half], {
+      box([x - half, x + half], y, [postZ - half, postZ + half], {
         ...dark,
         tint,
       });
@@ -473,17 +567,24 @@ export const stoop = ({ add, box, run, baluster }: House) => {
       4
     );
     cap.rotateY(Math.PI / 4);
-    cap.translate(x, 0, 4.05);
+    cap.translate(x, 0, postZ);
     add(cap, { ...dark, tint: 80 });
     const ball = new SphereGeometry(0.125, 16, 10);
-    ball.translate(x, 1.52, 4.05);
+    ball.translate(x, 1.52, postZ);
     add(ball, { ...dark, tint: 34 });
+    wear(from, (donor ?? 0) + its - x, 0, 4.05 - postZ);
   }
 };
 
 /** A post of the yard: plinth, shaft, cap and ball, along the street at x. */
-const yardPost = ({ add, box }: House, x: number, z: number, high: number) => {
-  const look = { twin: x, tint: 46 };
+const yardPost = (
+  { add, box }: House,
+  x: number,
+  z: number,
+  high: number,
+  more?: Look
+) => {
+  const look = { twin: x, tint: 46, ...more };
   const post = (half: number, y: Spot) =>
     box([x - half, x + half], y, [z - half, z + half], look);
   post(0.19, [0, 0.3]);
@@ -511,43 +612,63 @@ export type Yard = {
   /** Places of the posts: of stone with a ball, or bars of the fence. */
   posts?: number[];
   look?: Look;
+  /**
+   * A bay of balustrade that the photo shows well: its two ends along the
+   * front. Stone, posts and balusters wear what the photo shows there.
+   */
+  donor?: Spot;
 };
 /** Stone: a plinth, turned balusters and a rail between posts. */
 export const balustrade = (
   h: House,
-  { from, to, out = 4.05, posts = [from, to], look }: Yard
+  { from, to, out = 4.05, posts = [from, to], look, donor }: Yard
 ) => {
-  const { box, run, baluster } = h;
+  const { box, run, baluster, parts } = h;
   const HIGH = 0.8;
   const stone = { tint: 50, ...look };
-  for (const x of posts) yardPost(h, x, out, 0.98);
+  /** The look of what stands at x: that of the donor's place `its`. */
+  const like = (x: number, its: number): Look | undefined =>
+    donor ? { ...look, borrow: [its - x, 0, 4.05 - out] } : look;
+  for (const x of posts) yardPost(h, x, out, 0.98, like(x, donor?.[1] ?? x));
   const ends = [from, ...posts.filter((x) => x > from && x < to), to];
-  for (const [i, right] of ends.entries()) {
+  for (const [i, end] of ends.entries()) {
     if (i === 0) continue;
-    const left = ends[i - 1]!;
-    box([left, right], [0, 0.1], [out - 0.15, out + 0.15], stone);
-    box([left, right], [0.1, 0.16], [out - 0.11, out + 0.11], stone);
-    run(
-      [
-        [out - 0.1, HIGH - 0.16],
-        [out + 0.1, HIGH - 0.16],
-        [out + 0.11, HIGH - 0.09],
-        [out + 0.15, HIGH - 0.07],
-        [out + 0.15, HIGH - 0.02],
-        [out + 0.1, HIGH],
-        [out - 0.1, HIGH],
-        [out - 0.15, HIGH - 0.02],
-        [out - 0.15, HIGH - 0.07],
-        [out - 0.11, HIGH - 0.09],
-      ],
-      [left, right],
-      stone
-    );
-    const room = right - left - 0.36;
+    const start = ends[i - 1]!;
+    // The stone in pieces no longer than the donor, each to wear it.
+    const long = donor ? donor[1] - donor[0] - 0.1 : end - start;
+    const pieces = Math.max(1, Math.ceil((end - start) / long));
+    for (let n = 0; n < pieces; n += 1) {
+      const left = start + ((end - start) * n) / pieces;
+      const right = start + ((end - start) * (n + 1)) / pieces;
+      const made = parts.length;
+      box([left, right], [0, 0.1], [out - 0.15, out + 0.15], stone);
+      box([left, right], [0.1, 0.16], [out - 0.11, out + 0.11], stone);
+      run(
+        [
+          [out - 0.1, HIGH - 0.16],
+          [out + 0.1, HIGH - 0.16],
+          [out + 0.11, HIGH - 0.09],
+          [out + 0.15, HIGH - 0.07],
+          [out + 0.15, HIGH - 0.02],
+          [out + 0.1, HIGH],
+          [out - 0.1, HIGH],
+          [out - 0.15, HIGH - 0.02],
+          [out - 0.15, HIGH - 0.07],
+          [out - 0.11, HIGH - 0.09],
+        ],
+        [left, right],
+        stone
+      );
+      if (donor)
+        for (const part of parts.slice(made))
+          part.look = { ...part.look, ...like(left, donor[0] + 0.05) };
+    }
+    const room = end - start - 0.36;
     const many = Math.max(1, Math.round(room / 0.235));
     for (let k = 0; k < many; k += 1) {
-      const x = left + 0.18 + ((k + 0.5) * room) / many;
-      baluster(x, 0.16, out, HIGH - 0.32, x);
+      const x = start + 0.18 + ((k + 0.5) * room) / many;
+      const its = donor ? donor[0] + 0.2 + (k % 2) * 0.235 : x;
+      baluster(x, 0.16, out, HIGH - 0.32, x, like(x, its));
     }
   }
 };
@@ -577,6 +698,37 @@ export const fence = (
   for (const x of posts)
     box([x - 0.025, x + 0.025], [0, 1.3], [out - 0.03, out + 0.03], iron);
 };
+
+/**
+ * Low windows of a basement, with bars. Their holes are returned, to be cut
+ * from the one face of the front: basement and wall above are one, so that no
+ * edge shows between them (mask in the photo what stands before the foot).
+ * Each pane wears the glass of an upper window `up` metres above it and
+ * `over` to the right, which the photo shows.
+ */
+export const basement = (
+  { box, reveal, face }: House,
+  windows: {
+    x: Spot;
+    y: Spot;
+    over: number;
+    up: number;
+    bars?: boolean;
+  }[]
+) =>
+  windows.map(({ x: [x0, x1], y: [y0, y1], over, up, bars = true }) => {
+    const hole = block([x0, x1], [y0, y1]).reverse();
+    const like: Look = { borrow: [over, up], tint: 50 };
+    reveal(hole, [-0.2, 0], like);
+    face(hole, -0.2, like);
+    if (bars)
+      for (let x = x0 + 0.07; x < x1; x += 0.14)
+        box([x - 0.01, x + 0.01], [y0, y1], [-0.05, -0.03], {
+          hidden: true,
+          tint: 30,
+        });
+    return hole;
+  });
 
 /** The house, wrapped in its photos; what they do not show is healed. */
 export const house = (kit: Kit, { parts }: House, photos: Photo[]) =>

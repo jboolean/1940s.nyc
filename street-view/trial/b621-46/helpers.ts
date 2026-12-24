@@ -1,7 +1,7 @@
 /**
  * What the four houses at 68, 70, 76 and 78 Perry Street share beside
  * `parts.ts`: walls round a plan, the two cornices, the mansard of 68 and 70
- * and their low stoop.
+ *.
  */
 import {
   LatheGeometry,
@@ -173,73 +173,6 @@ export const dormer = (
   }
   band([x0 - 0.12, x1 + 0.12], 16.2, 16.56, 0.13, [-0.95, 0.38], look);
   band([x0 - 0.04, x1 + 0.04], 16.1, 16.45, 0.16, [-0.95, 0.3], look);
-};
-
-/**
- * The lower, shorter stoop of 68 and 70: door at 1.9 m, posts 2.8 m out.
- * `left` is where the stoop begins along the front.
- */
-export const lowStoop = (h: House, left: number) => {
-  const { add, box, run } = h;
-  const [LANDING, RUN, EDGE, STEPS] = [1.9, 0.27, 0.7, 8];
-  const rise = LANDING / (STEPS + 1);
-  const x1 = left + 2.1;
-  const look = { hidden: true, tint: 58 };
-  box([left, x1], [LANDING - 0.08, LANDING], [0, EDGE], { ...look, tint: 90 });
-  box([left + 0.03, x1 - 0.03], [0, LANDING - 0.08], [0, EDGE - 0.02], look);
-  for (let i = 1; i <= STEPS; i += 1) {
-    const y = LANDING - i * rise;
-    const z = EDGE + (i - 1) * RUN;
-    box([left, x1], [y - 0.05, y], [z - 0.02, z + RUN + 0.02], {
-      ...look,
-      tint: 90,
-    });
-    box([left + 0.03, x1 - 0.03], [0, y - 0.05], [z, z + RUN], {
-      ...look,
-      tint: 46,
-    });
-  }
-  const end = EDGE + STEPS * RUN - 0.1;
-  const at = (z: number) => LANDING + 0.78 - Math.max(0, z - 0.55) * 0.69;
-  for (const x of [left + 0.1, x1 - 0.1]) {
-    const dark = { hidden: true, tint: 42 };
-    run(
-      [
-        [0, at(0) - 0.1],
-        [0, at(0)],
-        [0.55, at(0.55)],
-        [end, at(end)],
-        [end, at(end) - 0.12],
-        [0.55, at(0.55) - 0.12],
-      ],
-      [x - 0.09, x + 0.09],
-      { hidden: true, tint: 70 }
-    );
-    for (let z = 0.15; z < end - 0.1; z += 0.27) {
-      const foot =
-        z < EDGE ? LANDING : LANDING - Math.ceil((z - EDGE) / RUN) * rise;
-      box(
-        [x - 0.05, x + 0.05],
-        [foot, at(z) - 0.1],
-        [z - 0.05, z + 0.05],
-        dark
-      );
-    }
-    const z = end + 0.1;
-    box([x - 0.17, x + 0.17], [0, 0.25], [z - 0.17, z + 0.17], dark);
-    box([x - 0.12, x + 0.12], [0.25, 1.1], [z - 0.12, z + 0.12], dark);
-    box([x - 0.17, x + 0.17], [1.1, 1.2], [z - 0.17, z + 0.17], dark);
-    const cap = new LatheGeometry(
-      [new Vector2(0.22, 1.2), new Vector2(0.05, 1.28)],
-      4
-    );
-    cap.rotateY(Math.PI / 4);
-    cap.translate(x, 0, z);
-    add(cap, dark);
-    const ball = new SphereGeometry(0.11, 12, 8);
-    ball.translate(x, 1.38, z);
-    add(ball, dark);
-  }
 };
 
 /** A string course across the front. */

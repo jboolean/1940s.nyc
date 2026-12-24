@@ -5,23 +5,24 @@
 import { BoxGeometry } from 'three';
 import type { Kit } from '../page.ts';
 import {
-  arc,
   arched,
   balustrade,
+  basement,
   block,
   house,
   maker,
+  stoop,
   type Spot,
 } from '../parts.ts';
-import { shot } from '../b621-46/cameras.ts';
-import { body, course, dormer, lowStoop, mansard } from '../b621-46/helpers.ts';
+import { own } from '../b621-46/cameras.ts';
+import { body, course, dormer, mansard } from '../b621-46/helpers.ts';
 
 const W = 5.89;
 const TOP = 14.4;
 const SINGLE = 1.05;
 const PAIR = [3.4, 4.35];
 
-export const photos = [shot('0051', 50)];
+export const photos = [own('0051-50')];
 
 const h = maker();
 const { openings, box, slab, run, reveal, face, window, sill } = h;
@@ -51,7 +52,7 @@ for (const [centre, half] of [
   [PAIR[0]!, 0.38],
   [PAIR[1]!, 0.38],
 ] as Spot[])
-  window(centre, half, 0.1, [6.05, 8.9, 9.2], -0.18, 80);
+  window(centre, half, 0.1, [6.35, 8.9, 9.2], -0.18, 80);
 for (const x of [
   [0.35, 1.75],
   [2.8, 4.98],
@@ -72,7 +73,7 @@ course(h, [0, W], 6.0, 0.16);
 course(h, [0, W], 5.55, 0.1, 70);
 
 // The door: a round arch with a moulding, no hood.
-const doorway = arched(SINGLE - 0.55, SINGLE + 0.55, 1.9, 4.3, 4.85);
+const doorway = arched(SINGLE - 0.55, SINGLE + 0.55, 1.9, 4.25, 4.78);
 openings.push(doorway);
 reveal(doorway, [-0.55, 0.02], { twin: SINGLE, tint: 40 });
 face(doorway, -0.55, { twin: SINGLE, tint: 28 });
@@ -81,19 +82,19 @@ box([SINGLE - 0.025, SINGLE + 0.025], [1.9, 4.3], [-0.55, -0.5], {
   tint: 36,
 });
 slab(
-  arched(SINGLE - 0.72, SINGLE + 0.72, 1.9, 4.3, 5.05),
+  arched(SINGLE - 0.72, SINGLE + 0.72, 1.9, 4.25, 4.98),
   [0, 0.09],
   { twin: SINGLE, tint: 68 },
   [doorway]
 );
 
-for (const centre of [3.35, 4.42]) {
-  const hole = arched(centre - 0.36, centre + 0.36, 2.1, 4.4, 4.78);
+for (const centre of [3.45, 4.5]) {
+  const hole = arched(centre - 0.36, centre + 0.36, 2.1, 4.2, 4.6);
   openings.push(hole);
   reveal(hole, [-0.18, 0.05], { twin: centre, tint: 55 });
   face(hole, -0.18, { twin: centre, tint: 60 });
   slab(
-    arched(centre - 0.48, centre + 0.48, 2.1, 4.4, 4.93),
+    arched(centre - 0.48, centre + 0.48, 2.1, 4.2, 4.75),
     [0, 0.07],
     { twin: centre, tint: 76 },
     [hole]
@@ -115,38 +116,32 @@ dormer(h, 1.05, 1);
 dormer(h, 3.85, 2);
 body(h, W, TOP);
 
-const basement: Spot[][] = [];
-for (const centre of [3.0, 4.65]) {
-  const hole = block([centre - 0.45, centre + 0.45], [0.35, 1.3]).reverse();
-  basement.push(hole);
-  reveal(hole, [-0.2, 0], { hidden: true, tint: 50 });
-  face(hole, -0.2, { hidden: true, tint: 34 });
-}
-face(block([0, W], [0, 1.9]), 0, { hidden: true, tint: 58 }, basement);
-face(
-  [
-    [0, 1.9],
-    [SINGLE - 0.55, 1.9],
-    ...arc(SINGLE - 0.55, SINGLE + 0.55, 4.3, 4.85),
-    [SINGLE + 0.55, 1.9],
-    [W, 1.9],
-    [W, TOP],
-    [0, TOP],
-  ],
-  0,
-  {},
-  openings.filter((hole) => hole !== doorway)
+// Basement and wall are one face: no edge between them.
+const low = basement(
+  h,
+  [3.45, 4.5].map((centre) => ({
+    x: [centre - 0.45, centre + 0.45] as Spot,
+    y: [0.35, 1.3] as Spot,
+    over: 0,
+    up: 6.3,
+  }))
 );
-lowStoop(h, 0);
-// Its posts and balusters too are too small for the photo: plain stone.
-const before = h.parts.length;
+face(block([0, W], [0, TOP]), 0, {}, [...openings, ...low]);
+// Lower and shorter than 72's; it wears the stoop of 66, well seen.
+stoop(h, {
+  width: 2.1,
+  landing: 1.9,
+  steps: 8,
+  run: 0.27,
+  edge: 0.7,
+  donor: -12.16,
+});
 balustrade(h, {
-  look: { hidden: true, tint: 58 },
+  donor: [-9.5, -8.8],
   from: 2.3,
   to: W - 0.05,
   out: 2.8,
   posts: [2.35, 4.1, W - 0.05],
 });
-for (const { look } of h.parts.slice(before)) look.hidden = true;
 
 export const build = (kit: Kit) => house(kit, h, photos);
