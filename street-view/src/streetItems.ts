@@ -336,9 +336,6 @@ const MOVES = [0.5, 1, 1.5, 2, 2.5];
 /** The share of house fronts with ash cans out. */
 const CAN_SHARE = 0.2;
 
-const apartFrom = (a: PlanPoint, b: PlanPoint) =>
-  Math.hypot(a[0] - b[0], a[1] - b[1]);
-
 const isWithin = ([x, y]: PlanPoint, ring: PlanPoint[]) => {
   let inside = false;
   ring.forEach(([ax, ay], index) => {

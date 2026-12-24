@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { readJson } from './block.ts';
 import { photoReadingFile } from './paths.ts';
-import { inside } from './planMath.ts';
 
 const Point = z.tuple([z.number(), z.number()]);
 const Pair = z.tuple([Point, Point]);
