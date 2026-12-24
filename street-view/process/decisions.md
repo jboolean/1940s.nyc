@@ -13,6 +13,7 @@ The blocks are test pieces. They get thrown out and built again as often as need
 - There is no fixed budget for the climb: keep going, and report what it costs. Each round keeps its own cap. Work on the viewer is apart from it.
 - Two versions within 2 points meet again on other street faces, at most three times, before one is dropped.
 - Levels of a photo should be set on the front itself, not on the whole picture (in the queue as a challenger).
+- What hides a ground floor in the photo (truck, car, goods) may be put back in front of the hole, in place of inventing what is behind (in the queue as a challenger).
 - People in the photos are part of their charm. Painting them out leaves smears; distorted people are worse. See `factory/ideas.md`.
 - The pieces to build are drawn at random, so that nobody can fall in love with a block.
 - Do not keep, restore, convert or re-read anything only to save an old block.

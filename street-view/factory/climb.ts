@@ -12,6 +12,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import {
+  appendFile,
   cp,
   mkdir,
   readdir,
@@ -658,6 +659,16 @@ const nextChallenger = async (round: Round, rounds: Round[]) => {
       ...(await readJson<object>(path.join(HERE, 'champion/plan.json'))),
       ...(await readJson<object>(path.join(from, 'plan.json'))),
     });
+  // A text named so is added to the champion's, whatever that says by then.
+  for (const file of await readdir(draft)) {
+    if (!file.endsWith('.add.md')) continue;
+    const extra = path.join(draft, file);
+    await appendFile(
+      extra.replace(/add\.md$/, 'md'),
+      `\n${await readFile(extra, 'utf8')}`
+    );
+    await rm(extra);
+  }
   Plan.parse(await readJson(path.join(draft, 'plan.json')));
   await rm(path.join(HERE, 'challenger'), { recursive: true, force: true });
   await rename(draft, path.join(HERE, 'challenger'));

@@ -26,16 +26,16 @@ Every few rounds, ask the owner to grade new buildings. If the inspector is far 
 
 A round stopped by a limit goes on where it was. Commit after every round.
 
-| File                                            | Is                                                                    |
-| ----------------------------------------------- | --------------------------------------------------------------------- |
-| `SCORES.md`                                     | every round in a line: read this first                                |
-| `champion/`                                     | the present way of working: texts of the roles, parts and `plan.json` |
-| `challenger/`                                   | the same with one change; `change.json` says what, why and by whom    |
-| `queue/`                                        | changes waiting for their contest: only the changed files             |
-| `roles/`                                        | inspector, teacher and librarian: they serve both versions            |
-| `rounds/`                                       | lots, marks, faults, prices, and tools the teacher asks for           |
-| `library.json`                                  | finished houses that new ones start from                              |
-| `$STREET_VIEW_STORE/factory/rounds/<round>.jpg` | photo and model, champion left, challenger right                      |
+| File                                            | Is                                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `SCORES.md`                                     | every round in a line: read this first                                                           |
+| `champion/`                                     | the present way of working: texts of the roles, parts and `plan.json`                            |
+| `challenger/`                                   | the same with one change; `change.json` says what, why and by whom                               |
+| `queue/`                                        | changes waiting for their contest: only the changed files; `builder.add.md` is added to the text |
+| `roles/`                                        | inspector, teacher and librarian: they serve both versions                                       |
+| `rounds/`                                       | lots, marks, faults, prices, and tools the teacher asks for                                      |
+| `library.json`                                  | finished houses that new ones start from                                                         |
+| `$STREET_VIEW_STORE/factory/rounds/<round>.jpg` | photo and model, champion left, challenger right                                                 |
 
 One round is a small sample, so a lucky win is possible. A bad champion loses to a later challenger.
 
