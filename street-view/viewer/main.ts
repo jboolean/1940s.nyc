@@ -19,6 +19,7 @@ import { bodyBehind, frontsLeft } from '../src/houses.ts';
 import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
+import { planOfFinished } from './finished.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { footing } from './footing.ts';
 import { buildHouse, loadHouses } from './houses.ts';
@@ -55,6 +56,11 @@ const FIELD_OF_VIEW = 62;
 const MAX_PIXEL_RATIO = 1.5;
 const AMBIENT_SHADE = { aoRadius: 1.6, distanceFalloff: 1, intensity: 2.6 };
 const COLOR_KEY = 'color-chosen';
+/** Radio Row has no building modelled from its photos yet. */
+const FIRST_BLOCK = 621;
+const DIM_KEY = 'street-view-dim';
+/** How much of the light an unfinished building loses. */
+const DIM = 0.75;
 
 let isLoading = false;
 DefaultLoadingManager.onStart = () => {
@@ -183,6 +189,10 @@ const drawFrame = () => {
     }
   });
   for (const still of shownSets()) showFine(still, camera.position);
+  film.uniforms.depth!.value = shade.beautyRenderTarget.depthTexture;
+  film.uniforms
+    .toWorld!.value.copy(camera.matrixWorld)
+    .multiply(camera.projectionMatrixInverse);
   composer.render();
 };
 
@@ -292,6 +302,12 @@ const showBlock = async (block: number) => {
   base = makeStill(parts, heightAt, shadow.isFar);
   world.add(base.drawn, base.casters);
   showFronts();
+  film.uniforms.plan!.value?.dispose();
+  film.uniforms.heights!.value?.dispose();
+  const { plan, heights, area } = planOfFinished(scene, heightAt);
+  Object.assign(film.uniforms.plan!, { value: plan });
+  Object.assign(film.uniforms.heights!, { value: heights });
+  Object.assign(film.uniforms.area!, { value: area });
   movement.setBlock(findPlaces(scene), makeGround(scene), heightAt);
   panel.hidden = true;
   document.querySelectorAll('#blocks button').forEach((button) => {
@@ -307,9 +323,24 @@ const showBlock = async (block: number) => {
   );
 };
 
+const TOGETHER_METERS = 40;
+/** The finished building with the most other finished ones around it. */
+const amongFinished = (buildings: Scene['buildings']) => {
+  const finished = buildings.flatMap((building) =>
+    building.house ? [{ building, spot: building.house.left }] : []
+  );
+  const around = ([x, z]: readonly number[]) =>
+    finished.filter(
+      ({ spot }) => Math.hypot(spot[0] - x!, spot[1] - z!) < TOGETHER_METERS
+    ).length;
+  return finished.toSorted((a, b) => around(b.spot) - around(a.spot))[0]
+    ?.building;
+};
+
 /**
- * Stands where a lot's photo was taken from; without one, before the first
- * photographed building. A fixed view gives `eye` and `toward` instead.
+ * Stands where a lot's photo was taken from; without one, where most
+ * buildings modelled from their photos stand together, or else before the first
+ * photographed one. A fixed view gives `eye` and `toward` instead.
  * A lot of a neighbouring block is written with its block, as in 622-61.
  */
 const standAt = (scene: Scene, lotName: string | null) => {
@@ -331,6 +362,7 @@ const standAt = (scene: Scene, lotName: string | null) => {
     known.find(({ block, lots }) =>
       [String(lots[0]), `${block}-${lots[0]}`].includes(lotName ?? '')
     ) ??
+    amongFinished(known) ??
     known.find(({ fronts }) =>
       fronts.some(({ photo, street }) => photo && street)
     ) ??
@@ -379,6 +411,12 @@ const setLight = (isRich: boolean) => {
   setRich(isRich);
   byId('light').textContent = isRich ? 'Plain light (L)' : 'Rich light (L)';
 };
+const setDim = (isDim: boolean) => {
+  film.uniforms.dim!.value = isDim ? DIM : 0;
+  byId('dim').textContent = isDim
+    ? 'Show all buildings (N)'
+    : 'Dim unfinished buildings (N)';
+};
 const setMovement = (next: 'step' | 'walk') => {
   movement.setMode(next);
   byId('movement').textContent =
@@ -395,11 +433,17 @@ const toggles: Record<string, () => void> = {
   },
   f: () => setVersion(version === 'photo' ? 'kit' : 'photo'),
   l: () => setLight(richLight.value === 0),
+  n: () => {
+    const isDim = film.uniforms.dim!.value === 0;
+    setDim(isDim);
+    localStorage.setItem(DIM_KEY, isDim ? 'on' : 'off');
+  },
   m: () => setMovement(movement.mode === 'step' ? 'walk' : 'step'),
 };
 byId('color').addEventListener('click', () => toggles.b!());
 byId('fronts').addEventListener('click', () => toggles.f!());
 byId('light').addEventListener('click', () => toggles.l!());
+byId('dim').addEventListener('click', () => toggles.n!());
 byId('movement').addEventListener('click', () => toggles.m!());
 window.addEventListener('keydown', ({ key, metaKey, ctrlKey, repeat }) => {
   if (!metaKey && !ctrlKey && !repeat) toggles[key.toLowerCase()]?.();
@@ -418,7 +462,7 @@ const resize = () => {
 window.addEventListener('resize', resize);
 resize();
 
-await showBlock(Number(query.get('block')) || BLOCKS[0]!.block);
+await showBlock(Number(query.get('block')) || FIRST_BLOCK);
 setColor(
   query.has('color')
     ? query.get('color') === 'on'
@@ -426,6 +470,11 @@ setColor(
 );
 setVersion(version);
 setLight(query.get('light') !== 'plain');
+setDim(
+  query.has('dim') || isStill
+    ? query.get('dim') === 'on'
+    : localStorage.getItem(DIM_KEY) !== 'off'
+);
 if (isStill) {
   document.body.classList.add('no-interface');
   movement.markers.visible = false;
