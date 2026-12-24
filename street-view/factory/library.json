@@ -64,5 +64,11 @@
     "street": "172 Duane Street",
     "is": "Two-floor cast-iron commercial front, three arched bays per floor, sign bands, flat roof",
     "file": "trial/r6b-141-28/model.ts"
+  },
+  {
+    "name": "r10b-1067-27",
+    "street": "413 West 57 Street",
+    "is": "Five-floor brownstone rowhouse, no stoop, rusticated ground entry, arched pedimented parlor opening, cornice",
+    "file": "trial/r10b-1067-27/model.ts"
   }
 ]

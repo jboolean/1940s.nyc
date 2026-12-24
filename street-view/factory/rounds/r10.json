@@ -44,47 +44,205 @@
   "results": {
     "champion": {
       "26": {
-        "quality": 0,
+        "quality": 63,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right ground-floor door: the lower part is made up where the car was removed, with a pale triangular shape like a lampshade in the dark opening. The photo shows a panelled door behind the car."
+          },
+          {
+            "step": "photo",
+            "fault": "The whole front is grainy and soft close by, especially the dark left entrance door and the lower wall, where the carving and door panels turn to mush."
+          },
+          {
+            "step": "builder",
+            "fault": "Base of the front: it ends flat on the pavement with smeared patches at the left corner (a cut-off bin and railing) and a white smudge at the right. There is no step or sill at the doors."
+          },
+          {
+            "step": "builder",
+            "fault": "Parlor-floor cornices, the arched pediment and the band course have little or stretched relief, so from an angle they look mostly painted on, with streaks under the lintels."
+          }
+        ],
+        "first": "A real old stone rowhouse with a carved arched parlor window, lintels and a person at the window, but grainy, flat at street level and standing on bare ground."
       },
       "27": {
-        "quality": 0,
+        "quality": 52,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Where the car was removed, the lower ground floor is badly filled. White smeared bands and repeated stripes run between the two arched windows, the window bottoms are washed out, and flat grey blocks sit under both sills. The photo shows plain coursed stone and curtained windows there."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The front is cut too tight on the left. The carved door surround and pediment are sliced off at the building edge, though the photo shows them complete with wall beside them."
+          },
+          {
+            "step": "photo",
+            "fault": "Close by, the surface is grainy, soft and grey, so the door glazing and carving are muddy."
+          },
+          {
+            "step": "builder",
+            "fault": "The pediment, hoods, carved brackets and sill band are flat paint on the wall and show no depth from an angle."
+          }
+        ],
+        "first": "An old stone walk-up with an arched doorway, but the ground floor to the right of the door looks smeared and patched, with ghostly streaks across the windows and wall."
       },
       "29": {
-        "quality": 0,
+        "quality": 28,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop side walls, seen from left and right: a blank grey triangle with a pale smeared streak dragged down from the door. The photo shows a solid brownstone stoop with a sloped rail, and nothing like this glare."
+          },
+          {
+            "step": "builder",
+            "fault": "Banisters, cheek walls and newel posts carry stretched black-and-white bands and read as polished metal. The ball and post tops look like chrome, not the stone and iron in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The steps are flat, uniform grey slabs with no stone texture or wear, plainly made up beside the photographic front."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement under the shop sign: a flat grey patch and a black box sit over the lower wall and door where the parked car was removed. They have hard edges and no detail."
+          }
+        ],
+        "first": "A big front stoop that looks like a computer model: flat grey steps between striped, chrome-like banisters, and from either side a smeared pale wedge for a side wall. The brownstone and cleaners' sign behind it are convincing."
       },
       "30": {
-        "quality": 0,
+        "quality": 49,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop, balustrades and newel posts are uniform untextured dark grey, like a computer model beside the grainy photographic front. The side of the stoop is a large blank wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop front is broken up. The Putlock sign is largely hidden or cut off behind the stoop, the start of RADIOS is lost, and the photo shows the whole sign clear of the steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The Exide sign appears twice, one above the other, and the bottom of the shop front is patched and muddled where the car was removed. The photo shows a single Exide sign."
+          },
+          {
+            "step": "builder",
+            "fault": "A made-up tall iron fence stands across the basement shop front and screens it from the sidewalk."
+          }
+        ],
+        "first": "A clean but plain, flat grey made-up stoop and iron fence standing in front of a believable brownstone with a readable radio shop sign."
       }
     },
     "challenger": {
       "26": {
-        "quality": 0,
+        "quality": 59,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Left entrance and ground floor: bright white blobs sit at the foot of the door and at the left corner, and a white smear lies under the middle window. These are leftovers of the car and bin that the photo does not show as part of the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Right ground-floor door: its lower part is a blank, flat dark slab filled in where the car stood, with no panels or step."
+          },
+          {
+            "step": "photo",
+            "fault": "Grainy, soft texture close by. The dark doorway and lower stonework lose their detail."
+          },
+          {
+            "step": "builder",
+            "fault": "Window heads and the band course above the ground floor have ragged, broken edges, with doubled slivers on the arch of the middle ground window and dark strips along the ledge."
+          }
+        ],
+        "first": "A believable old rowhouse front with a carved arched window, but grainy and dirty at street level, with white blotches by the left door."
       },
       "27": {
-        "quality": 0,
+        "quality": 66,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "Close up, the whole ground floor and parlor floor are grainy, soft and flat grey. The door glazing and window frames lose their crispness."
+          },
+          {
+            "step": "builder",
+            "fault": "Where the car was removed, the bottom of the ground floor, mainly below and between the two arched windows and at the right, is smooth, filled-in wall with little of the stone coursing."
+          },
+          {
+            "step": "builder",
+            "fault": "The carved door surround, pediment, window hoods and sill band are painted flat on the wall. Seen obliquely from the sidewalk they have no projection."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor door and windows are cut in as plain rectangles. The arched window heads sit inside square-edged recesses, and the sharp dark slot at the door looks pasted in."
+          }
+        ],
+        "first": "A narrow old stone walk-up with a carved arched doorway, hooded windows and a grooved ground floor. It reads as a real building, though grey and grainy."
       },
       "29": {
-        "quality": 0,
+        "quality": 31,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop side walls, seen from left and right: a flat grey triangle with a white smear running down from the entrance, which is not in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Banisters and newel posts are painted with stretched bright and dark bands and look like shiny metal or plastic. The ball finials are blotchy."
+          },
+          {
+            "step": "builder",
+            "fault": "The steps are featureless grey blocks with no stone texture, and the bottom ones show a broken checkered pattern when seen from across the street."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement front: the lower wall and the lettered side boards are blurred and dim where the car was removed, and the door is largely a plain dark fill."
+          }
+        ],
+        "first": "A tall flight of plain grey steps with glossy striped banisters and ball posts, and smeared pale stoop sides from left and right, in front of a believable old brownstone with a readable sign."
       },
       "30": {
-        "quality": 0,
+        "quality": 27,
         "scratch": false,
-        "faults": []
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop railings, balusters and newel posts have the photo smeared across them in white and black streaks. Part of the RADIOS sign lettering runs down the right handrail. The photo shows dark stone balustrades."
+          },
+          {
+            "step": "builder",
+            "fault": "Steps are near-black bands with blotches and flat grey treads, reading as a striped ramp rather than the grey stone stoop in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop front below the sign is smeared and partly blank, with flat grey patches where the car was removed. The Putlock and Exide signs are muddy and hard to read."
+          },
+          {
+            "step": "builder",
+            "fault": "The side of the stoop is a flat, featureless dark slab that stands out when approaching from either side."
+          }
+        ],
+        "first": "A big front stoop with smeared, shiny, streaked banisters and newel posts that look like warped chrome, and striped black steps, in front of an otherwise good brownstone."
       }
     }
-  }
+  },
+  "scores": {
+    "champion": {
+      "quality": 48,
+      "dollars": 0.263,
+      "score": 42.7
+    },
+    "challenger": {
+      "quality": 45.8,
+      "dollars": 0.175,
+      "score": 42.3
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
