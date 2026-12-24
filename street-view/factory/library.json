@@ -40,5 +40,17 @@
     "street": "Perry Street",
     "is": "tenement, four windows wide, five floors, rough stone ground floor, fire escape, heavy cornice, made from scratch",
     "file": "trial/b621-56/model.ts"
+  },
+  {
+    "name": "r1b-1040-57",
+    "street": "356 West 50 Street",
+    "is": "Three-floor brick garage, wide vehicle entrance, arched windows, piered flat parapet, no stoop",
+    "file": "trial/r1b-1040-57/model.ts"
+  },
+  {
+    "name": "r1b-1040-59",
+    "street": "360 West 50 Street",
+    "is": "Four-floor commercial loft, storefront, wide triple windows, bracketed cornice, loading platform steps",
+    "file": "trial/r1b-1040-59/model.ts"
   }
 ]
