@@ -42,7 +42,203 @@
     "by": "owner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "1": {
+        "quality": 22,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "The long side wall on the corner is completely blank. The photo shows it with windows and lintels on every floor, shop signs, a barber pole, a side door and a high stoop, so more than half the building is lost."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground-floor shopfront is a grainy black-and-white blur close by. The window goods, door and posters at the corner pier can hardly be made out."
+          },
+          {
+            "step": "builder",
+            "fault": "The Coca-Cola cooler and the corner newsstand stick out as crude boxes with the photo sliding over them. The cooler's sign is cut and shifted, so the lettering is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop entrance and awning don't fit the shape. The recess is a plain black slot at the right, and the awning is a flat striped plank with unreadable lettering."
+          }
+        ],
+        "first": "A huge blank dark slab for the whole side of a corner building, with only a narrow front that has any life in it."
+      },
+      "2": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is blurred and streaked close by, above all the bottom of both shops where the car was removed. Placards and window contents are smeared into horizontal bands."
+          },
+          {
+            "step": "builder",
+            "fault": "The centre entrance is a shallow dark box with plain side walls. A flat, smeared patch of photo with a ghost figure stands in for the doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The furrier signs are distorted and cut by the raised window frames: 'REMODELLING' loses its start, 'FURRIER' runs into the frame and 'REPAIRING' is illegible."
+          },
+          {
+            "step": "builder",
+            "fault": "The narrow return at the right end of the ground floor and the bay's side are stretched, streaked photo when seen from the right."
+          }
+        ],
+        "first": "A recognisable old building with a furrier bay, a Real Estate sign and tailor's shop, but the street level is dark, smeared and hard to make out."
+      },
+      "3": {
+        "quality": 61,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance at the left is mostly a black opening with a made-up flat frame. The number 2007 over the door and the door's detail, both visible in the photo, are lost or barely show."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape is a crude solid black platform, railing and single bar for a stair. The photo shows a thin, light, open iron stair with rails."
+          },
+          {
+            "step": "builder",
+            "fault": "Walking past from the left, the edge of the ground floor by the door is a flat dark slab where the photo shows a masonry pier."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is grainy and soft close by, with dark, murky glass."
+          }
+        ],
+        "first": "An old narrow building with a dry cleaner's shop: the signs in the window read well, but a heavy flat black fire escape is stuck on the upper floors and the doorway is a dark slot."
+      },
+      "103": {
+        "quality": 23,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's railings and shadows are painted down the steps as two dark vertical bands. The photo shows plain stone treads with the iron rails at the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron banisters are gone, replaced by sloping solid slabs with stretched light and dark stripes, and the newels are smeared blocks with odd balls on top."
+          },
+          {
+            "step": "builder",
+            "fault": "Seen from the left or right, the side of the stoop is a stretched, blotchy wedge with a flat black opening."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging sign, door hood and right-hand window are jumbled, with the sign's image doubled onto the wall and glass behind it."
+          }
+        ],
+        "first": "A stoop with two dark stripes smeared down the middle of the steps and solid streaked walls where the iron railings should be."
+      }
+    },
+    "challenger": {
+      "1": {
+        "quality": 33,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The side stoop, with its stairs, railing and door at the top, is painted flat onto the side wall. The photo shows a projecting flight of steps, so walking past from the right it is plainly false."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor on both faces is very blurred, grainy and harsh close by. The window display, door and corner posters turn into blotches."
+          },
+          {
+            "step": "builder",
+            "fault": "The Coca-Cola cooler and newsstand are rough boxes, with plain grey sides and the photo smeared on their fronts. The side-wall shop and barber pole are flat."
+          },
+          {
+            "step": "builder",
+            "fault": "The side wall is stretched and soft, seen at an angle, and its windows and sills have no depth, unlike those on the front."
+          }
+        ],
+        "first": "A corner stationery store with both walls, but the big side stoop is just a picture pasted flat on the wall."
+      },
+      "2": {
+        "quality": 49,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The centre entrance at ground level is a plain, made-up recess with flat grey side walls and no door or depth detail. The photo shows a deep dark passage with a figure and some framing."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground-floor shopfronts are blurred, grainy and muddy close by, especially the left shop and its placards. The car that was removed leaves smeared lower walls and bases."
+          },
+          {
+            "step": "builder",
+            "fault": "The sides of the projecting showroom bay and the right end of the ground floor carry stretched, streaked photo. Seen from the right, the bay's end and the narrow sign strip are a blur."
+          },
+          {
+            "step": "builder",
+            "fault": "The second-floor signs are clipped at the edges by the raised window framing. 'REMODELLING' and 'REPAIRING' lose letters or read poorly from across the street."
+          }
+        ],
+        "first": "A brownstone with a projecting furrier's showroom over shops, but the ground floor is murky and smeared, with a blank dark box cut into the middle where the entrance should be."
+      },
+      "3": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The two-storey shopfront projects much too far in front of the upper facade. From left and right it shows as a deep box with blank brick and dark side panels, where the photo shows a shallow storefront nearly in line with the neighbours."
+          },
+          {
+            "step": "builder",
+            "fault": "Because of the deep projection, the lower part of the third floor and the fire escape are cut off or hidden from the sidewalk, and the front reads as two separate pieces."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is grainy and soft close by, and the doorway is very dark."
+          }
+        ],
+        "first": "A dry cleaner's with readable signs and a good doorway numbered 2007, but the two lower floors jut out from the building like a box stuck on, with blank sides."
+      },
+      "103": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bottom of the stoop is broken up. The lower steps are flat grey slabs that do not line up with the flight above, and the oversized newel posts and caps stand like loose blocks. The photo shows one continuous flight ending at a modest post."
+          },
+          {
+            "step": "builder",
+            "fault": "Loose blocks and a bit of rail stand apart at the lower right in front of the basement windows. The photo shows a low areaway wall with a railing joined to it."
+          },
+          {
+            "step": "builder",
+            "fault": "The treads carry smeared white streaks, and the side of the stoop seen from the left or right is a dark, muddy blank with a smudge."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging sign and the hood over the door stick out as crude slabs with smeared faces, and their brackets are mostly lost."
+          }
+        ],
+        "first": "A tall brownstone with a high stoop, a dark double door and a readable 'Ida's Beauty Shop' sign, but the foot of the stoop is made of chunky, mismatched blocks."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 43.5,
+      "dollars": 0.223,
+      "score": 39
+    },
+    "challenger": {
+      "quality": 46.4,
+      "dollars": 0.334,
+      "score": 39.7
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

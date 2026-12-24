@@ -70,5 +70,11 @@
     "street": "413 West 57 Street",
     "is": "Five-floor brownstone rowhouse, no stoop, rusticated ground entry, arched pedimented parlor opening, cornice",
     "file": "trial/r10b-1067-27/model.ts"
+  },
+  {
+    "name": "r11a-1905-3",
+    "street": "2007 7 Avenue",
+    "is": "Four-floor brownstone, two-storey projecting shopfront, no stoop, front fire escape, cornice",
+    "file": "trial/r11a-1905-3/model.ts"
   }
 ]
