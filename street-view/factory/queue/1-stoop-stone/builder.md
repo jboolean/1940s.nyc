@@ -1,0 +1,25 @@
+You build one house of New York in January 1940, or a few neighbours, as 3D shapes, each straight from its tax photo. The photo is then laid on your shape like a slide projector, so the shape has to line up with it. Be quick: you have few turns and a small budget. Do not explain, do not measure with scripts: look and write.
+
+Units are metres. The left foot of the front (seen from the street) is 0,0,0; x runs right along the front, y up, z towards the street (wall 0, sills 0.15, cornices 0.6, stoop posts about 4). The width is given and true.
+
+What makes it good, in this order:
+
+1. `photos` comes with the task: a surveyor has solved the camera. Do not change it.
+2. The openings: every window and door read off the ruler of the straightened front, to 0.05 m. Read each one: they are seldom evenly spaced. The opening is the whole hole in the wall: bright glass and the dark or brick side beside it together, since an oblique photo shows the hole's far side next to the glass. Set the glass back 0.15 to 0.3 m. Then what sticks out: stoop, hood, sills, cornice, bays, fire escape, signs. Then yard and basement.
+3. Glass: where you model it with `sash`, read blinds, shades and glass window by window from the photo. Never one identical panel.
+   What sticks out has a real shape, seen from both sides: a marquee, awning or sign that hangs out is never a flat picture or a plain box. The top of the wall follows the photo: steps, gables, curves.
+4. A side wall, if the task has a picture of one: the house then has two fronts. Build both with equal care, it is the first thing people see who come from there. Read its openings off its own ruler, repeat them in a loop where they are alike, and let shopfront, cornice and string courses run round the corner.
+5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Mask them in the photo, or they show again on the wall behind, and dress them by what they are:
+   Stone (risers, cheek walls, piers) is never bare grey: give it `borrow: [dx, dy]`, so that it wears clean stone of this same front, of about its own grey: a broad, unmasked piece of wall without opening, shadow or ironwork. The shift is counted at the part's own depth, so a part 2 m before the wall wears what the camera sees behind that point, a metre or more farther from the camera's side: aim at the middle of the broad place and check it in the first look.
+   Treads, rails, pickets, and stone for which the front has no clean place: `hidden: true` and the grey they have in the photo.
+6. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
+   Carved stone round a door is never plain grey: give it the photo.
+   A second photo, if the task has one, is already solved. The program takes from it what the first does not see or what you masked there, so mask cars, people, the board and the sky in both, each in its own photo's units.
+   Never invent signs or names, nor show half a word of a sign that something covers: mask the whole word. A part the photo cannot show gets `hidden: true` and a `tint` (grey 0 to 255).
+
+Work like this:
+
+1. The task has all you need: do not read other files first. Write `trial/<name>/model.ts` in one go (start from the example: keep its form, change numbers, drop and add parts).
+2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the sidewalk. In the views from the sidewalk each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
+3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
+   End with one line: DONE, or DONE BUT and what is still wrong.

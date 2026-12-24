@@ -114,6 +114,8 @@ type Round = {
   scores?: Record<Version, Score>;
   /** 'again': too close, so the same two meet on another street face. 'void': a program failed, so it says nothing. */
   outcome?: Version | 'again' | 'void';
+  /** Why a round is void, if not for a program. */
+  note?: string;
   /** The teacher's verdict on each hand the buildings went through. */
   causes?: Record<string, string>;
   /** What the teacher would do if nothing were fixed; the lead builds the good ones. */
@@ -865,8 +867,8 @@ const writeScores = async (rounds: Round[]) => {
       ? `**${score.score}** (${score.quality}, $${score.dollars.toFixed(2)})`
       : '';
   const lines = rounds.map(
-    ({ round, street, buildings, change, scores, outcome }) =>
-      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${outcome === 'challenger' ? 'yes' : outcome === 'champion' ? 'no' : outcome === 'again' ? 'too close: again' : outcome === 'void' ? 'void: a program failed' : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
+    ({ round, street, buildings, change, scores, outcome, note }) =>
+      `| ${round} | ${street}, ${buildings.length} | ${cell(scores?.champion)} | ${cell(scores?.challenger)} | ${outcome === 'challenger' ? 'yes' : outcome === 'champion' ? 'no' : outcome === 'again' ? 'too close: again' : outcome === 'void' ? (note ?? 'void: a program failed') : ''} | ${change.why.replaceAll('\n', ' ').replaceAll('|', '/')} |`
   );
   await writeFile(
     path.join(HERE, 'SCORES.md'),

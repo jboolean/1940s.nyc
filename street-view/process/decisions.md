@@ -54,6 +54,8 @@ The owner, 24 December: an AI builds to a constraint or raises a number, but rar
 - One corner photo should give both its faces. Try, even when a sign or banner is hard to read.
 - Paving comes from the photos: 544 Hudson Street stands on stone block in its photo, and got asphalt.
 
+- The pointer on the board shows which building a photo is for (the owner, of 434 East 120 Street). A model of another building is worth 0. In round 12 a whole row was built one lot off, and still won until the lead looked.
+
 ## How to work
 
 - Small expert agents side by side, each with one job sheet. Not one long line of work.

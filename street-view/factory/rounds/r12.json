@@ -6,33 +6,25 @@
     {
       "lot": 57,
       "address": "440 West 124 Street",
-      "photos": [
-        "nynyma_rec0040_1_01964_0057"
-      ],
+      "photos": ["nynyma_rec0040_1_01964_0057"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 58,
       "address": "442 West 124 Street",
-      "photos": [
-        "nynyma_rec0040_1_01964_0058"
-      ],
+      "photos": ["nynyma_rec0040_1_01964_0058"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 59,
       "address": "444 West 124 Street",
-      "photos": [
-        "nynyma_rec0040_1_01964_0059"
-      ],
+      "photos": ["nynyma_rec0040_1_01964_0059"],
       "record": "no record of the building of 1940"
     },
     {
       "lot": 60,
       "address": "446 West 124 Street",
-      "photos": [
-        "nynyma_rec0040_1_01964_0060"
-      ],
+      "photos": ["nynyma_rec0040_1_01964_0060"],
       "record": "no record of the building of 1940"
     }
   ],
@@ -244,7 +236,7 @@
       "score": 50
     }
   },
-  "outcome": "challenger",
+  "outcome": "void",
   "causes": {
     "photo": "Good: sharp, evenly lit, and the ground floors are open. Only small losses. The film's black border cuts into the first bay of 444 and 440, a passer-by stands in the doorway of 444, and three people stand before 446.",
     "choice of photo": "Each house was taken from its own board's photo. That is right for sharpness and steepness. For 444 the left edge is missing there but visible in the photos of its neighbours, so a second photo could have mended it. This costs one house a little.",
@@ -263,5 +255,6 @@
     "A door repair program. For a doorway crossed by rails or a person, it fills the masked part only from the door itself: first the mirrored leaf, then the same door in a second photo, then a neighbour's like door marked as borrowed, never the wall. Muddled or empty doorways are named in all four houses and stand where a passer-by looks. One round with the same models and only the fill changed would show its worth cheaply.",
     "A levelling step after the surveyor. A program finds the long, nearly level lines in the straightened front (sills, string courses) and shifts the upper corners until they run level, without another run by the surveyor. All four fronts of this round fall to the right near the top. It should make fire escapes and cornices fit at the first look and save surveyor runs and repairs. One round shows it by the slope left over, the number of looks and the dollars per house."
   ],
-  "isDone": true
+  "isDone": true,
+  "note": "void: the row version built the wrong houses, each one lot to the left; the inspector did not see it"
 }
