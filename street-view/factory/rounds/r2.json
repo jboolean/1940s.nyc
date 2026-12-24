@@ -1,0 +1,52 @@
+{
+  "round": "r2",
+  "block": 712,
+  "street": "West 14 Street",
+  "buildings": [
+    {
+      "lot": 21,
+      "address": "413-419 West 14 Street",
+      "photos": [
+        "nynyma_rec0040_1_00712_0021",
+        "nynyma_rec0040_1_00712_0021a"
+      ],
+      "record": "today's record: built 1914, front 25.3 m, lot 25.4 m, 4 floors"
+    },
+    {
+      "lot": 14,
+      "address": "421-435 West 14 Street",
+      "photos": [
+        "nynyma_rec0040_1_00712_0014",
+        "nynyma_rec0040_1_00712_0014a"
+      ],
+      "record": "today's record: built 1914, front 50.9 m, lot 50.8 m, 3 floors"
+    },
+    {
+      "lot": 11,
+      "address": "437-445 West 14 Street",
+      "photos": [
+        "nynyma_rec0040_1_00712_0011",
+        "nynyma_rec0040_1_00712_0011a"
+      ],
+      "record": "today's record: built 1893, front 22.9 m, lot 22.9 m, 3 floors"
+    },
+    {
+      "lot": 8,
+      "address": "447-453 West 14 Street",
+      "photos": [
+        "nynyma_rec0040_1_00712_0008",
+        "nynyma_rec0040_1_00712_0008a"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "One surveyor and one builder do the whole row of neighbours, instead of one each per building: they see the context, reuse the neighbour's shape, and the instructions are paid for once.",
+    "expect": "Same or better quality at a lower price per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
