@@ -100,5 +100,11 @@
     "street": "160 West 65 Street",
     "is": "Brownstone, four floors, high stoop, upper oriel bay, ornate gabled roof",
     "file": "trial/r14a-1136-55/model.ts"
+  },
+  {
+    "name": "r15a-68-10",
+    "street": "81 Maiden Lane",
+    "is": "Five-floor white cast-iron commercial, four arched bays, dark arcaded storefront, bracketed cornices",
+    "file": "trial/r15a-68-10/model.ts"
   }
 ]

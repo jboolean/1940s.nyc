@@ -42,7 +42,225 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "7": {
+        "quality": 43,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The whole ground floor is made up: repeated dark windows over mottled grey bulkheads on every bay. The narrow front has no entrance, although the photo shows a columned doorway with a hood at its left."
+          },
+          {
+            "step": "builder",
+            "fault": "Speckled noise stands in for glass, stone and panels, so close by it reads as a computer texture rather than 1940 masonry and windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The rounded corner's carved capital, banded column and lettered sign are missing or reduced to plain pale blocks and grooves."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper floors are flat and pale with repeated ornament, losing the depth of the arches, columns and cornices in the photo."
+          }
+        ],
+        "first": "A clean but washed-out pale grey model, with big identical black windows over speckled panels at street level and no sign of a real shop or door."
+      },
+      "9": {
+        "quality": 56,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor stone and entrance surround are smeared and blotchy with heavy dark streaks, especially around the pediment, right pier and base."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop window, ground floor left: a plain grey awning-like box juts over the glass, and a hard white picket-like striped panel replaces the draped cloth in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance: the doorway is a flat grey arched frame with dark fill, and the photo's columns are only smeared onto the projecting surround, which breaks up at its sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows on the lower floors are flat uniform panes, some very pale and some dark, unlike the glazing in the photo."
+          }
+        ],
+        "first": "A narrow old stone and brick front with its sign, pedimented doorway and shop window in place, though dark, grainy and muddy at street level."
+      },
+      "10": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground-floor arches are filled with made-up flat grey panes and plain frames and columns. The photo shows reflective glass, transoms, fluted columns with capitals and a deep doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The large Exchange Buffet Restaurant sign hanging at the left of the first floor is missing altogether."
+          },
+          {
+            "step": "builder",
+            "fault": "The sign band is patched and smeared at its left end, where the hanging sign was taken out, so the lettering reads only 'PFIZER & CO. INC.' and loses the initial before it."
+          },
+          {
+            "step": "builder",
+            "fault": "The stone base and end piers beside the steps carry a blotchy, streaked smear of the photo."
+          }
+        ],
+        "first": "A handsome tall cast-iron front with arched windows and a readable Pfizer sign, over a dark ground floor whose windows are flat grey panels."
+      },
+      "11": {
+        "quality": 55,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground-floor shopfronts and the open bay are made-up flat dark frames with identical small white squares in the transoms. The photo's awnings, window contents, signs and depth are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance, under its hood right of the third bay, is a flat grey panel. The hood and surround are smeared and stretched when seen from the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The left end of the ground floor has smeared streaks and blobs where the neighbour's fire escape and a plaque were thrown onto the wall."
+          },
+          {
+            "step": "photo",
+            "fault": "Bright dappled patches of reflected light are baked into the stone base and read as stains close by."
+          }
+        ],
+        "first": "A tall brick office block on a pale stone base, believable from across the street, but its street floor is a row of flat, dark, drawn-on shopfronts with nothing in them."
+      }
+    },
+    "challenger": {
+      "7": {
+        "quality": 40,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance at the left of the narrow front is a smooth grey portico of block columns and slab lintel standing proud of the photo, with a flat dark door. The photo shows a carved stone entrance with a single column and hood."
+          },
+          {
+            "step": "photo",
+            "fault": "Ground floor and second floor up close are grainy, diagonally smeared stone and glass, from a blurred, steeply angled view with cars and people in front. The carving and the lettered sign are barely legible."
+          },
+          {
+            "step": "builder",
+            "fault": "The long wall to the right falls into near black at street level, with flat grey-brown rectangles for shopfronts and windows. The photo shows tall shop windows with lamps and stone piers."
+          },
+          {
+            "step": "builder",
+            "fault": "Window frames and mullions are plain pale bars laid over the photo and do not meet the photo's openings cleanly, notably on the second floor above the entrance and by the corner."
+          }
+        ],
+        "first": "A dim, streaky corner building with a plain grey toy-like porch of two columns stuck on the front, and dark, flat windows."
+      },
+      "9": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance, ground floor right: a plain white porch with gable and arch stands out from the wall as a separate slab. The photo shows a grey stone doorway with columns and pediment, of the same tone as the front."
+          },
+          {
+            "step": "photo",
+            "fault": "Ground and second floor stone, piers and capitals are blurred into streaks and blotches, worst at the left edge and base. Carved detail is lost close by."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop window, ground floor left: flat grey frames, uniform dark panes and a hard-striped rectangle stand in for the curtain and shopfront in the photo. It looks made up."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper windows of the lower floors are identical flat dark panes with grey frames, and lose the reflections and sash detail the photo shows."
+          }
+        ],
+        "first": "A narrow old office front with a readable 'Northern of New York' sign, but at street level a clean white toy-like porch is stuck onto a grainy, smeared wall beside a flat modelled shop window."
+      },
+      "10": {
+        "quality": 36,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is covered in a vertical streaked texture and flat dark slabs: piers, door, windows and arch heads. The photo's columns, glass and doorway are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The made-up grey columns and frames stand over the arches and do not meet them. The capitals are blank blocks and the arches are partly cut off, so the entrance looks patched together."
+          },
+          {
+            "step": "builder",
+            "fault": "The Exchange Buffet sign is a thick box floating clear of the wall. From the front and right, and close by, it shows only streaked blank faces."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice over the ground floor is a plain flat grey slab, and the left part of the sign band under it is smeared, although the photo shows a bracketed cornice."
+          }
+        ],
+        "first": "A fine pale upper front sits on a muddy, blank black ground floor smeared with streaks like bark, with a hanging box beside it."
+      },
+      "11": {
+        "quality": 49,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The straightened front is much too wide for its height. The tall double-hung windows of the photo come out nearly square and the whole building looks squashed when seen from across the street."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground-floor shopfronts and the open bay are flat dark panels in plain made-up frames. The photo's awnings, signs and window contents are gone."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a smeared grey and black patch under a blurred hood, with no readable doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The left end of the ground floor has smears from the neighbour's fire escape and a plaque, and blotches of light sit on the stone."
+          }
+        ],
+        "first": "A squat-looking brick and stone office block with a blank, dark, made-up street floor."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 55.4,
+      "dollars": 0.473,
+      "score": 45.9
+    },
+    "challenger": {
+      "quality": 50.6,
+      "dollars": 0.486,
+      "score": 40.9
+    }
+  },
+  "outcome": "champion",
+  "causes": {
+    "photo": "Good enough here. Lots 10 and 11 are sharp, and glass, blinds, awnings and reflections can be read in the straightened fronts. Lot 9 is grainy with cars at its foot. Lot 7's front is dark and seen very steeply. The dappled light on lot 11 is in the photo itself. The photos show far more of the glass than the models do.",
+    "choice of photo": "Right for lots 9, 10 and 11. For lot 7 the photo with both walls was taken, as ordered. In it the 14 m front is a narrow strip, while the long side wall is broad and clear.",
+    "corners": "Good for lots 9, 10 and 11: the mixed pictures nearly coincide. Bad for lot 7: the right edge runs up the rounded corner, and in the straightened picture the piers lean and the string courses climb and then drop. In the mixed picture the long wall lies far off the photo's. This is the main cause of the worst house, but it hit one house of four.",
+    "order": "Kinds, walls and widths are sound. Lot 11 was given 14 floors where the straightened front shows 12, as the record says. The builder followed the photo, so it did no harm.",
+    "example": "The library has no tall office block and no corner building, so three of four were built from scratch. Lot 10 had a near relative and scored best, at 63. Its flat grey panes come from the way glass is made, not from the example.",
+    "instructions": "The largest cause common to all four. Rule 3 speaks of glass only as something modelled with `sash`, which takes nothing from the photo. So lot 10's reflecting glass and transoms became flat grey panels, lot 11's shopfronts became dark frames with identical white squares, lot 9's draped cloth became a striped picket, and lot 7 got repeated black panes. The inspector names this on every house. It also goes against the owner's decision that drawing is only for what no photo shows.",
+    "parts": "Enough for the cure: `face` and `window` can wear the photo at the depth of the glass, and `borrow` can fetch a clear window for a hidden one. The fill for masked parts takes wall, not glass, so a masked shop window turns to stone or brick unless the builder borrows.",
+    "model": "Not the limit. Opus from scratch got the form of lots 9 and 11 right and drew lot 7 with care. It spent its work on inventing glass the photo already had. A dearer setting would cost points and draw the same panels.",
+    "looks": "Three looks are enough to put a pane right. The looks do not cure flat panes, because the text presents them as correct. Lot 7's camera cannot be repaired by looking, since the builder may not change it.",
+    "steps": "Nobody checks the surveyor's camera before the builder is paid, so lot 7 was built on a bad one. That needs a new step in the workshop and is proposed under beyond."
+  },
+  "beyond": [
+    "A camera check between surveyor and builder. A program lays an empty box with the solved camera over the photo, both walls if there are two, with a line at each storey. A cheap agent answers only whether the box's edges lie on the building's edges and whether it is the right house, and sends a miss back once with the edge named. It would gain more than my challenger on houses like lot 7, where a bad camera spoiled everything after it and an Opus build was paid for on top. One round on a street with a corner building shows it: compare the mixed pictures and the worst house's grade in both versions.",
+    "Solve corner buildings from both walls at once. The surveyor marks six points, the shared corner's foot and top and the outer foot and top of each wall, and one camera is fitted to all of them. For a rounded corner he marks where the two flat walls would meet. Now the camera hangs on the row's own front even when that is a narrow, steep strip and the other wall is broad and clear. One round with a corner drawn on purpose shows it: the side wall should lie on the photo in the mixed picture, and the builder should no longer fall back on drawn greys.",
+    "A program that reads the openings. It takes the straightened front, finds the repeated rectangles and arches, and hands the builder a list of outlines with a numbered overlay to correct. Reading dozens of windows off a ruler by eye is slow and is where pieces of window beside a window come from. Tall fronts built from scratch would get cheaper and more exact together. One round on a street of tall buildings shows it in dollars per house and in misplaced windows.",
+    "A fill that knows glass from wall. When a masked part lies inside an opening, the program takes the picture from the clearest opening of like shape on the same front, at the same depth, and never from the wall around it. This would do without the builder's care what my challenger asks him to do by hand with `borrow`. One round on a street with parked cars and trucks shows it at the ground floors."
+  ],
+  "isDone": true
 }
