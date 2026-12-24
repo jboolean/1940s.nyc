@@ -6,8 +6,14 @@ import { at, body, course } from '../row.ts';
 
 const W = 6.16;
 const TOP = 13.6;
-const upper = (px: number, py: number): [number, number] => [151 + px / 2.8791, 0 + py / 2.8791];
-const lower = (px: number, py: number): [number, number] => [151 + px / 2.8791, 481 + py / 2.8791];
+const upper = (px: number, py: number): [number, number] => [
+  151 + px / 2.8791,
+  0 + py / 2.8791,
+];
+const lower = (px: number, py: number): [number, number] => [
+  151 + px / 2.8791,
+  481 + py / 2.8791,
+];
 
 export const photos: Photo[] = [
   {
@@ -29,8 +35,23 @@ export const photos: Photo[] = [
     ],
     masks: [
       [upper(0, 0), upper(927, 0), upper(927, 68), upper(0, 75)],
-      [upper(775, 68), upper(927, 68), upper(927, 235), upper(835, 180), upper(785, 195), upper(820, 100)],
-      [lower(0, 1045), lower(345, 1040), lower(360, 1000), lower(378, 1040), lower(465, 1040), lower(480, 1285), lower(0, 1300)],
+      [
+        upper(775, 68),
+        upper(927, 68),
+        upper(927, 235),
+        upper(835, 180),
+        upper(785, 195),
+        upper(820, 100),
+      ],
+      [
+        lower(0, 1045),
+        lower(345, 1040),
+        lower(360, 1000),
+        lower(378, 1040),
+        lower(465, 1040),
+        lower(480, 1285),
+        lower(0, 1300),
+      ],
       [lower(625, 1375), lower(927, 1375), lower(927, 1500), lower(625, 1500)],
       [lower(0, 1330), lower(60, 1370), lower(150, 1500), lower(0, 1500)],
     ],
@@ -44,14 +65,23 @@ const { openings, box, run, band, reveal, face, window, sill } = h;
 const lintel = (c: number, y: number) => {
   box([c - 0.72, c + 0.72], [y, y + 0.22], [0, 0.05], { tint: 80 });
   run(
-    [[0, y + 0.22], [0.12, y + 0.25], [0.22, y + 0.34], [0.24, y + 0.46], [0, y + 0.5]],
+    [
+      [0, y + 0.22],
+      [0.12, y + 0.25],
+      [0.22, y + 0.34],
+      [0.24, y + 0.46],
+      [0, y + 0.5],
+    ],
     [c - 0.92, c + 0.92],
     { tint: 70 }
   );
 };
 
 for (const c of [1.96, 4.52]) {
-  for (const [foot, top] of [[10.37, 12.1], [7.0, 8.97]] as const) {
+  for (const [foot, top] of [
+    [10.37, 12.1],
+    [7.0, 8.97],
+  ] as const) {
     window(c, 0.53, 0.09, [foot, top, top], -0.18, 120);
     sill(c - 0.72, c + 0.72, foot);
     lintel(c, top + 0.08);
@@ -80,10 +110,17 @@ const door = block([0.6, 2.3], [0.1, 2.55]);
 openings.push(door);
 reveal(door, [-0.35, 0], { tint: 56 });
 face(door, -0.35, { tint: 32 });
-for (const x of [0.3, 2.3]) box([x, x + 0.3], [0, 2.9], [0, 0.12], { tint: 76 });
+for (const x of [0.3, 2.3])
+  box([x, x + 0.3], [0, 2.9], [0, 0.12], { tint: 76 });
 
 // The basement window behind the iron fence.
-const hole: Spot[] = [[5.05, 0.4], [3.95, 0.4], [3.95, 1.82], [4.5, 1.98], [5.05, 1.82]];
+const hole: Spot[] = [
+  [5.05, 0.4],
+  [3.95, 0.4],
+  [3.95, 1.82],
+  [4.5, 1.98],
+  [5.05, 1.82],
+];
 openings.push(hole);
 reveal(hole, [-0.25, 0], { tint: 50 });
 face(hole, -0.25, { tint: 70 });
@@ -92,13 +129,32 @@ fence(h, { from: 3.0, to: W - 0.04, out: 0.9, posts: [3.03, 4.5, W - 0.07] });
 
 // The cornice.
 run(
-  [[-0.5, 13.0], [0, 13.0], [0.08, 13.06], [0.08, 13.3], [0.04, 13.35], [0.04, 13.9], [0.2, 13.96], [0.24, 14.08], [0.5, 14.12], [0.55, 14.4], [-0.5, 14.45]],
+  [
+    [-0.5, 13.0],
+    [0, 13.0],
+    [0.08, 13.06],
+    [0.08, 13.3],
+    [0.04, 13.35],
+    [0.04, 13.9],
+    [0.2, 13.96],
+    [0.24, 14.08],
+    [0.5, 14.12],
+    [0.55, 14.4],
+    [-0.5, 14.45],
+  ],
   [0, W],
   { tint: 62, sky: 170 }
 );
 for (const x of [0.02, 2.0, 3.95, W - 0.24])
   run(
-    [[0.04, 13.1], [0.12, 13.14], [0.18, 13.5], [0.45, 13.9], [0.48, 14.12], [0.04, 14.12]],
+    [
+      [0.04, 13.1],
+      [0.12, 13.14],
+      [0.18, 13.5],
+      [0.45, 13.9],
+      [0.48, 14.12],
+      [0.04, 14.12],
+    ],
     [x, x + 0.22],
     { tint: 66 }
   );

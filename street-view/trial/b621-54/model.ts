@@ -1,6 +1,14 @@
 /** 62 Perry Street (block 621 lot 54): flat lintels above, arched parlour hoods, door and stoop on the left. */
 import type { Kit } from '../page.ts';
-import { arched, door, fence, house, maker, type Spot, stoop } from '../parts.ts';
+import {
+  arched,
+  door,
+  fence,
+  house,
+  maker,
+  type Spot,
+  stoop,
+} from '../parts.ts';
 import type { Photo } from '../projector.ts';
 import { at, body } from '../row.ts';
 import { tallCornice } from '../b621-46/helpers.ts';
@@ -8,8 +16,14 @@ import { tallCornice } from '../b621-46/helpers.ts';
 const W = 6.36;
 const TOP = 15;
 
-const upper = (px: number, py: number): [number, number] => [584 + px / 2.5554, 0 + py / 2.5554];
-const lower = (px: number, py: number): [number, number] => [584 + px / 2.551, 547 + py / 2.551];
+const upper = (px: number, py: number): [number, number] => [
+  584 + px / 2.5554,
+  0 + py / 2.5554,
+];
+const lower = (px: number, py: number): [number, number] => [
+  584 + px / 2.551,
+  547 + py / 2.551,
+];
 
 export const photos: Photo[] = [
   {
@@ -31,9 +45,23 @@ export const photos: Photo[] = [
     ],
     masks: [
       // sky
-      [upper(0, 0), upper(640, 0), upper(600, 80), upper(200, 385), upper(100, 400), upper(0, 475)],
+      [
+        upper(0, 0),
+        upper(640, 0),
+        upper(600, 80),
+        upper(200, 385),
+        upper(100, 400),
+        upper(0, 475),
+      ],
       // the right neighbour's stoop
-      [lower(1010, 590), lower(960, 597), lower(520, 1060), lower(470, 1000), lower(465, 1300), lower(1015, 1320)],
+      [
+        lower(1010, 590),
+        lower(960, 597),
+        lower(520, 1060),
+        lower(470, 1000),
+        lower(465, 1300),
+        lower(1015, 1320),
+      ],
       // cans
       [lower(112, 1120), lower(285, 1095), lower(300, 1262), lower(140, 1265)],
     ],

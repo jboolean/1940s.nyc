@@ -60,7 +60,7 @@ On the first 17 fronts the window columns all matched the photo. About 101 front
 
 ## Tokens
 
-About 4,500 to mark a front and 3,600 to lay it out: 8,100 per front with Sonnet 5.5 at low effort.
+About 4,500 to mark a front and 3,600 to lay it out: 8,100 per front with Sonnet at low effort.
 
 ## Known mistakes
 

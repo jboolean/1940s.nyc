@@ -86,55 +86,11 @@ export const pixelsPerMeter = async (
 };
 
 /**
- * The same for a face known only by its four corners. A side edge that looks
- * half as long stands twice as far away.
- */
-const pixelsPerMeterInQuad = (
-  photo: GreyImage,
-  [topLeft, topRight, bottomRight, bottomLeft]: Quad,
-  width: number
-) => {
-  const scale = photo.width / GRID_WIDTH;
-  const length = (a: number[], b: number[]) =>
-    Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
-  const far = [
-    1 / Math.max(1, length(topLeft, bottomLeft)),
-    1 / Math.max(1, length(topRight, bottomRight)),
-  ] as const;
-  const ends = [
-    [topLeft, bottomLeft],
-    [topRight, bottomRight],
-  ].map(([top, bottom]) =>
-    [0, 1].map((axis) => (top![axis]! + bottom![axis]!) / 2)
-  );
-  const at = (share: number) => {
-    const [a, b] = [(1 - share) * far[0], share * far[1]];
-    return [0, 1].map(
-      (axis) => (a * ends[0]![axis]! + b * ends[1]![axis]!) / (a + b)
-    );
-  };
-  const step = Math.min(1, 1 / width);
-  return Math.min(length(at(0), at(step)), length(at(1 - step), at(1))) * scale;
-};
-
-/**
  * Where the photo shows a whole street front, its four marked corners are
  * surer than a camera worked out from the other front.
  */
 const markedCorners = (face: MeasuredSecondFace) =>
   face.street && !isCutOff(face) ? face.corners : null;
-
-/** How many pixels a second face has for a metre, where it has the fewest. */
-export const facePixelsPerMeter = async (
-  identifier: string,
-  face: MeasuredSecondFace,
-  width: number
-) => {
-  const marked = markedCorners(face);
-  return marked
-    ? pixelsPerMeterInQuad(await readGreyPhoto(identifier), marked, width)
-    : pixelsPerMeter(identifier, face.pose, width);
-};
 
 const inPixels = ([a, b, c, d]: Box, width: number, height: number) => [
   Math.max(0, Math.floor(a * PIXELS_PER_METER)),

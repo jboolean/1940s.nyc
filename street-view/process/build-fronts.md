@@ -134,7 +134,7 @@ Only for a fact about a lot. A fault that could happen on another block is fixed
 
 ## Model used
 
-None in the code. The looking was done by an agent on Opus 5.6.
+None in the code. The looking was done by an agent on Opus.
 
 ## What was tried
 

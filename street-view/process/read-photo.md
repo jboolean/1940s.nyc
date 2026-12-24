@@ -29,27 +29,25 @@ A warning asks for a second look at that field. It does not make the record wron
 
 ## Reference photos
 
-`data/truth.json` has the right answers for 20 photos. They were labelled by Opus 5.6 from the full-size photos before any model ran, and no person has checked them. Compare a setting with:
-
-    node src/evaluate-readers.ts --model sonnet --size 720 --effort low
+`data/truth.json` has the right answers for 20 photos. They were labelled by Opus from the full-size photos before any model ran, and no person has checked them.
 
 ## Results on the 20 photos
 
 Percentage right. All runs used low effort.
 
-| Field | Haiku 720 | Sonnet 720 | Opus 720 | Sonnet full size | Sonnet 720, prompt 2 |
-| --- | --- | --- | --- | --- | --- |
-| right building | 60 | 90 | 90 | 90 | 95 |
-| floors | 30 | 70 | 65 | 80 | 100 |
-| window columns | 21 | 58 | 63 | 63 | 53 |
-| stoop | 60 | 95 | 100 | 90 | 95 |
-| fire escape | 50 | 95 | 95 | 100 | 90 |
-| ground floor use | 50 | 90 | 90 | 95 | 95 |
-| cornice | 50 | 90 | 95 | 90 | 95 |
-| roofline | 60 | 90 | 90 | 95 | 95 |
-| wall material | 68 | 95 | 95 | 95 | 100 |
-| raised basement | 63 | 100 | 100 | 95 | 89 |
-| sign words | 50 | 88 | 92 | 88 | 88 |
+| Field            | Haiku 720 | Sonnet 720 | Opus 720 | Sonnet full size | Sonnet 720, prompt 2 |
+| ---------------- | --------- | ---------- | -------- | ---------------- | -------------------- |
+| right building   | 60        | 90         | 90       | 90               | 95                   |
+| floors           | 30        | 70         | 65       | 80               | 100                  |
+| window columns   | 21        | 58         | 63       | 63               | 53                   |
+| stoop            | 60        | 95         | 100      | 90               | 95                   |
+| fire escape      | 50        | 95         | 95       | 100              | 90                   |
+| ground floor use | 50        | 90         | 90       | 95               | 95                   |
+| cornice          | 50        | 90         | 95       | 90               | 95                   |
+| roofline         | 60        | 90         | 90       | 95               | 95                   |
+| wall material    | 68        | 95         | 95       | 95               | 100                  |
+| raised basement  | 63        | 100        | 100      | 95               | 89                   |
+| sign words       | 50        | 88         | 92       | 88               | 88                   |
 
 Window columns on a side street were scored on only two photos: one right out of two for every setting except Haiku, which got none.
 
@@ -59,7 +57,7 @@ Haiku's score is partly the fault of a stricter format rule then in force, which
 
 ## Model
 
-Sonnet 5.5 at 720 pixels, low effort. Opus and full-size photos cost more and were no better overall.
+Sonnet at 720 pixels, low effort. Opus and full-size photos cost more and were no better overall.
 
 Tokens per building in the full run of 73 photos: 6,800 in all, made up of 2,200 new input, 3,400 cached input and 1,100 output. About 3,400 of the input is the fixed prompt and schema, which is cached when calls follow each other within a few minutes. All 73 answers were valid on the first try.
 

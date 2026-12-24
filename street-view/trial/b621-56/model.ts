@@ -7,8 +7,14 @@ import type { Photo } from '../projector.ts';
 import { block, house, maker, type Spot } from '../parts.ts';
 import { at, body } from '../row.ts';
 
-const upper = (px: number, py: number): [number, number] => [417 + px / 3.0060, 37 + py / 3.0060];
-const lower = (px: number, py: number): [number, number] => [417 + px / 3.0000, 496 + py / 3.0000];
+const upper = (px: number, py: number): [number, number] => [
+  417 + px / 3.006,
+  37 + py / 3.006,
+];
+const lower = (px: number, py: number): [number, number] => [
+  417 + px / 3.0,
+  496 + py / 3.0,
+];
 
 const W = 7.51;
 const TOP = 19.2;
@@ -207,7 +213,11 @@ for (const [floor, y] of DECKS.entries()) {
     bar([x, x + 0.05], [y - 0.09, y], [0, OUT]);
   // The slats of the deck, open where the stair comes up.
   for (let z = 0.16; z < OUT - 0.08; z += 0.1)
-    bar([z > 0.5 && floor > 0 ? 3.5 : LEFT, RIGHT], [y - 0.03, y], [z, z + 0.05]);
+    bar(
+      [z > 0.5 && floor > 0 ? 3.5 : LEFT, RIGHT],
+      [y - 0.03, y],
+      [z, z + 0.05]
+    );
   for (const up of [0.45, 0.88]) {
     bar([LEFT, RIGHT], [y + up, y + up + 0.03], [OUT - 0.03, OUT]);
     for (const x of [LEFT, RIGHT - 0.03])

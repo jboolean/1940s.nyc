@@ -2,7 +2,7 @@
 
 Keeps every view of a block light enough for an ordinary laptop. Run it once when a block is finished, or after a change that adds a lot to draw. Not after small changes: it is slow and heavy, and the owner asked for fewer runs.
 
-No model reads anything for this job. The check is code. The work was done by Claude Opus 5.6 working as an agent.
+No model reads anything for this job. The check is code. The work was done by Claude Opus working as an agent.
 
 ## Inputs
 

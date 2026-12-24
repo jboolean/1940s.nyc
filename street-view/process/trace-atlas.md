@@ -59,7 +59,7 @@ Then open the check image that step 4 names. Blue is traced and green is a city 
 
 ## Model
 
-Opus 5.6, working interactively, traced both pilot blocks: 43 lots. All passed on the first or second try. No cheaper model has been tried, and the tokens were not measured. Try Sonnet on the next block, and compare it with a pilot trace first.
+Opus, working interactively, traced both pilot blocks: 43 lots. All passed on the first or second try. No cheaper model has been tried, and the tokens were not measured. Try Sonnet on the next block, and compare it with a pilot trace first.
 
 ## Cost
 

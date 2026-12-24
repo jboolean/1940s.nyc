@@ -2,7 +2,7 @@
 
 Turns the street lines of a block into ground that a person can walk: building lines, roads, sidewalks, the elevated railway, the houses that close each view, and the light over it all.
 
-No model reads anything for this job. It is code, plus the few facts in `data/block-N/streets.json`. It was built by Claude Sonnet 5.6 working as an agent.
+No model reads anything for this job. It is code, plus the few facts in `data/block-N/streets.json`. It was built by Claude Sonnet working as an agent.
 
 ## Inputs
 

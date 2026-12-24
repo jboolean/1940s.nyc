@@ -9,8 +9,14 @@ const W = 6.08;
 const TOP = 15;
 const BAYS = [1.0, 3.03, 5.06];
 
-const upper = (px: number, py: number): [number, number] => [178 + px / 2.7829, 132 + py / 2.7829];
-const lower = (px: number, py: number): [number, number] => [178 + px / 2.7778, 631 + py / 2.7778];
+const upper = (px: number, py: number): [number, number] => [
+  178 + px / 2.7829,
+  132 + py / 2.7829,
+];
+const lower = (px: number, py: number): [number, number] => [
+  178 + px / 2.7778,
+  631 + py / 2.7778,
+];
 
 export const photos: Photo[] = [
   {
@@ -32,15 +38,33 @@ export const photos: Photo[] = [
       at(2.41, 1.52, 4.11, ...lower(1045, 940)),
     ],
     masks: [
-      [upper(0, 0), upper(1282, 0), upper(1282, 560), upper(945, 500), upper(930, 480), upper(295, 145), upper(232, 178), upper(225, 130), upper(0, 0)],
-      [lower(110, 1295), lower(765, 1320), lower(835, 1200), lower(900, 1325), lower(1280, 1350), lower(1280, 1500), lower(110, 1500)],
+      [
+        upper(0, 0),
+        upper(1282, 0),
+        upper(1282, 560),
+        upper(945, 500),
+        upper(930, 480),
+        upper(295, 145),
+        upper(232, 178),
+        upper(225, 130),
+        upper(0, 0),
+      ],
+      [
+        lower(110, 1295),
+        lower(765, 1320),
+        lower(835, 1200),
+        lower(900, 1325),
+        lower(1280, 1350),
+        lower(1280, 1500),
+        lower(110, 1500),
+      ],
       [lower(0, 995), lower(125, 1135), lower(100, 1500), lower(0, 1500)],
     ],
   },
 ];
 
 const h = maker();
-const { openings, box, run, band, reveal, face, slab, window, sill } = h;
+const { openings, box, run, band, reveal, face, window, sill } = h;
 
 for (const centre of BAYS) {
   const x: Spot = [centre - 0.76, centre + 0.76];
@@ -49,7 +73,10 @@ for (const centre of BAYS) {
   sill(...x, 11.02);
   sill(...x, 7.34);
   for (const y of [13.22, 9.68])
-    band([centre - 0.7, centre + 0.7], y - 0.25, y + 0.08, 0.11, [0, 0.13], { twin: centre, tint: 70 });
+    band([centre - 0.7, centre + 0.7], y - 0.25, y + 0.08, 0.11, [0, 0.13], {
+      twin: centre,
+      tint: 70,
+    });
 }
 for (const [centre, x0, x1] of [
   [3.19, 2.45, 3.93],

@@ -96,14 +96,6 @@ export const readPromptFile = path.join(PROCESS_DIR, 'read-photo.prompt.md');
 /** One line per model call: what it was for and the tokens it used. */
 export const usageLogFile = path.join(PROJECT_DIR, 'data', 'usage.jsonl');
 
-export const truthFile = path.join(PROJECT_DIR, 'data', 'truth.json');
-
-export const streetTruthFile = path.join(
-  PROJECT_DIR,
-  'data',
-  'street-truth.json'
-);
-
 export const readingFile = (reader: string, identifier: string) =>
   path.join(PROJECT_DIR, 'data', 'readings', reader, `${identifier}.json`);
 

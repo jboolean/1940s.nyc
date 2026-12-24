@@ -13,7 +13,7 @@ One agent looks at the photo and writes the shape of the building in code. The p
 
 | House                       | Made by                             | Minutes | List price  | Notes                                                                               |
 | --------------------------- | ----------------------------------- | ------- | ----------- | ----------------------------------------------------------------------------------- |
-| 72 Perry (`perry-b`)        | Sonnet, from nothing                | 7       | $1.25       | shapes good; stoop and door plain grey, a seam                                      |
+| 72 Perry (first try)        | Sonnet, from nothing                | 7       | $1.25       | shapes good; stoop and door plain grey, a seam                                      |
 | 72 Perry (`perry-a`)        | Opus, from nothing                  | 9       | $2.52       | best; borrows seen pieces of the photo for unseen ones                              |
 | 367 Bleecker (`bleecker`)   | Opus, from nothing                  | 16      | $3.12       | corner, three photos blended                                                        |
 | 22-24 Division (`division`) | Opus, from nothing                  | 10      | $3.57       | marquee; price includes earlier study of the photos                                 |

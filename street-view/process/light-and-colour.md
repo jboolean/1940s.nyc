@@ -54,4 +54,4 @@ Test views: 90 Cortlandt Street (block 59, lot 1), white, with a sunlit and a sh
 
 ## What was tried
 
-`trials/coloured-light.patch` does point 2 alone, in 14 lines, with fixed colours. White walls came alive, and shade and glass turned cool. Its first version was too yellow: the old white of `tint.ts` is warm already, so the sun warmed it twice. That is the reason for point 1. A thin blue line showed under bright cornices, where dark and light pixels meet. The black-and-white check was not run.
+A trial patch did point 2 alone, in 14 lines, with fixed colours (in git history as `trials/coloured-light.patch`). White walls came alive, and shade and glass turned cool. Its first version was too yellow: the old white of `tint.ts` is warm already, so the sun warmed it twice. That is the reason for point 1. A thin blue line showed under bright cornices, where dark and light pixels meet. The black-and-white check was not run.

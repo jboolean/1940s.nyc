@@ -2,7 +2,7 @@
 
 Dresses every wall that no tax photo shows: the invented rows across the streets, the pier sheds on the river, and the lots whose photo is too poor. A lot with a photo should wear it, see [read-walls.md](read-walls.md); drawing it is only what the code does today. They have to look like the photographed neighbours, and no two in a row alike.
 
-It is code. The one job that needs eyes is choosing real windows from the photos (step 1). It was built by an agent on Opus 5.6.
+It is code. The one job that needs eyes is choosing real windows from the photos (step 1). It was built by an agent on Opus.
 
 ## Inputs
 
@@ -76,7 +76,7 @@ Block 59, one still view of Dey Street with its shadows, all passes together:
 
 ## Model used
 
-None at run time. An agent on Opus 5.6 chose the windows.
+None at run time. An agent on Opus chose the windows.
 
 ## What was tried
 

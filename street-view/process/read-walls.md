@@ -106,7 +106,7 @@ What it goes by, and what to do when it is wrong:
 - A photo filed under the wrong lot, or taken after the lot changed, goes into `leaveOut`.
 - Storeys that no photo shows get photographed windows from the stock (`src/unseenStoreys.ts`). How many storeys comes from the atlas; `floors` in `corrections.json` overrules it.
 
-`node src/8b-find-walls.ts <block> out.json` tries the matching without any pins and writes only that file and the contact sheets. `node src/score-walls.ts <block> out.json` scores it against `data/matched-walls.json`. A wall that got only some of its houses counts as right and is counted apart.
+`node src/8b-find-walls.ts <block> out.json` tries the matching without any pins and writes only that file and the contact sheets. `data/matched-walls.json` holds the walls that are known.
 
 | Block, without pins | Rules before | Now        | Now wrong and not listed | Time  |
 | ------------------- | ------------ | ---------- | ------------------------ | ----- |

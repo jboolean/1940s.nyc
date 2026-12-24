@@ -6,8 +6,14 @@ import { at, body } from '../row.ts';
 
 const W = 6.07;
 const TOP = 15.3;
-const upper = (px: number, py: number): [number, number] => [242 + px / 2.5692, 124 + py / 2.5692];
-const lower = (px: number, py: number): [number, number] => [242 + px / 2.5692, 613 + py / 2.5692];
+const upper = (px: number, py: number): [number, number] => [
+  242 + px / 2.5692,
+  124 + py / 2.5692,
+];
+const lower = (px: number, py: number): [number, number] => [
+  242 + px / 2.5692,
+  613 + py / 2.5692,
+];
 
 export const photos: Photo[] = [
   {
@@ -30,9 +36,34 @@ export const photos: Photo[] = [
       at(0.27, 1.25, 4.4, ...lower(765, 1005)),
     ],
     masks: [
-      [upper(0, 0), upper(1300, 0), upper(1300, 560), upper(1100, 550), upper(912, 462), upper(850, 485), upper(862, 447), upper(840, 410), upper(225, 115), upper(0, 20)],
-      [lower(40, 1130), lower(715, 1150), lower(790, 1030), lower(850, 1160), lower(1300, 1175), lower(1300, 1359), lower(40, 1359)],
-      [lower(1075, 1050), lower(1180, 990), lower(1300, 970), lower(1300, 1180), lower(1075, 1180)],
+      [
+        upper(0, 0),
+        upper(1300, 0),
+        upper(1300, 560),
+        upper(1100, 550),
+        upper(912, 462),
+        upper(850, 485),
+        upper(862, 447),
+        upper(840, 410),
+        upper(225, 115),
+        upper(0, 20),
+      ],
+      [
+        lower(40, 1130),
+        lower(715, 1150),
+        lower(790, 1030),
+        lower(850, 1160),
+        lower(1300, 1175),
+        lower(1300, 1359),
+        lower(40, 1359),
+      ],
+      [
+        lower(1075, 1050),
+        lower(1180, 990),
+        lower(1300, 970),
+        lower(1300, 1180),
+        lower(1075, 1180),
+      ],
       [lower(0, 900), lower(190, 1105), lower(190, 1359), lower(0, 1359)],
     ],
   },
@@ -65,9 +96,21 @@ box([1.59, 1.74], [2.3, 5.25], [0, 0.08], { tint: 80 });
 box([0.93, 1.11], [5.95, 6.25], [0, 0.15], { tint: 80 });
 
 // Flat parapet with its cornice, string line and sunk panels.
-run([[0, 14.7], [0.12, 14.75], [0.14, 14.92], [0.34, 15], [0.4, 15.3], [0, 15.3]], [0, W], { tint: 70 });
+run(
+  [
+    [0, 14.7],
+    [0.12, 14.75],
+    [0.14, 14.92],
+    [0.34, 15],
+    [0.4, 15.3],
+    [0, 15.3],
+  ],
+  [0, W],
+  { tint: 70 }
+);
 box([0, W], [13.9, 14.02], [0, 0.08], { tint: 70 });
-for (const c of [1.07, 2.98, 4.89]) box([c - 0.55, c + 0.55], [14.15, 14.55], [0, 0.025], { tint: 82 });
+for (const c of [1.07, 2.98, 4.89])
+  box([c - 0.55, c + 0.55], [14.15, 14.55], [0, 0.025], { tint: 82 });
 body(h, W, TOP);
 
 // Water table, basement window.
@@ -86,11 +129,24 @@ const STEPS = 12;
 const RISE = 2.3 / STEPS;
 box([0.25, 1.9], [0, 2.3], [0, 1.1], { tint: 70 });
 for (let i = 1; i < STEPS; i += 1)
-  box([0.25, 1.9], [0, 2.3 - i * RISE], [1.1 + (i - 1) * 0.3, 1.1 + i * 0.3], { tint: 75 });
+  box([0.25, 1.9], [0, 2.3 - i * RISE], [1.1 + (i - 1) * 0.3, 1.1 + i * 0.3], {
+    tint: 75,
+  });
 const END = 1.1 + (STEPS - 1) * 0.3;
 for (const x of [0.27, 1.88]) {
   const X: Spot = [x - 0.03, x + 0.03];
-  run([[0.05, 3.25], [1.1, 3.25], [END, 1.15], [END, 1.21], [1.1, 3.31], [0.05, 3.31]], X, { tint: 35 });
+  run(
+    [
+      [0.05, 3.25],
+      [1.1, 3.25],
+      [END, 1.15],
+      [END, 1.21],
+      [1.1, 3.31],
+      [0.05, 3.31],
+    ],
+    X,
+    { tint: 35 }
+  );
   for (let z = 0.15; z < END; z += 0.15) {
     const y = z < 1.1 ? 2.3 : 2.3 - ((z - 1.1) / (END - 1.1)) * 2.1;
     box([x - 0.01, x + 0.01], [y, y + 0.97], [z, z + 0.02], { tint: 35 });
@@ -99,6 +155,7 @@ for (const x of [0.27, 1.88]) {
 }
 // Area fence.
 box([1.95, W], [0.95, 1.0], [4.0, 4.04], { tint: 30 });
-for (let x = 2.0; x < W; x += 0.15) box([x, x + 0.02], [0, 1.1], [4.0, 4.02], { tint: 30 });
+for (let x = 2.0; x < W; x += 0.15)
+  box([x, x + 0.02], [0, 1.1], [4.0, 4.02], { tint: 30 });
 
 export const build = (kit: Kit) => house(kit, h, photos);
