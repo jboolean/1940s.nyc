@@ -42,19 +42,15 @@ In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `EN
 
 **The photo database.** A cloud session cannot reach the real one yet. Ask the owner for the SQLite copy, `fourtiesnyc-production-2026-12-23.sqlite` (374 MB), keep it outside the repository, and set `STREET_VIEW_DB` to it. Step 1 then reads it, and any block can be listed in full. Do not list a block through the website's API: that finds only the lots you think of asking for. The copy has two tables, `photos` and `effective_geocodes`. Its column `owner`, for the 1980s photos, holds names of people: never export or commit it.
 
-## Next
+## Next: finish the factory
 
-1. Show the owner Perry Street and ask what still looks wrong. Houses built before the surveyor may still be out of line where their photo is steep; redo those with the factory.
-2. Photographic controls for the black and white picture, and markers where recorded street objects will go (both asked for by the owner).
-3. The next row of the factory. The librarian and the teacher have not run yet.
-4. For the older steps: matching whole rows of houses to their walls at once (without `knownWalls` only 10 of 40 proven walls on 289 come out right); `check-scene` should fail for what the readings saw but the scene lacks; [process/objects-wanted.md](process/objects-wanted.md).
+The product is the factory, not a block. The three blocks are test pieces and are not mended (see [process/decisions.md](process/decisions.md)). What the factory lacks, in this order:
 
-## Known faults
+1. **It cannot run itself.** The lead agent still starts every agent, writes job files by hand and puts houses in the street. It needs one command that takes a list of lots and a budget, and a role that runs the shift.
+2. **It does not learn.** The librarian and the teacher have never run, so faults have been mended in houses instead of in the roles' instructions.
+3. **It has no score.** Needed for each run: the share of buildings that pass the inspector the first time, the share that pass at all, cost per building, and faults by the step that caused them.
+4. **It has only seen three blocks.** Test it on lots drawn at random from all of Manhattan, new ones each round. A round is: run without help, score, let the teacher change the instructions, draw new lots. The next round's score says if the change was good. Old lots are never repaired.
 
-- 56 Perry: in the street, bricks show through its left column of windows, because the kept West 4th Street front stands behind the model. A grey strip stands at that corner.
-- 117 buildings are still in the old style.
-- Inspectors found at 80-82 and 56 Perry: smeared stone round doors, plain grey strips seen from the side, iron stairs painted behind the modelled ones, windows as identical panels.
-- The `.house` files are served as downloads, which visitors on a public link do not get: give them another ending before the page is shared.
-- Plain buildings: flat or blurred patches where cars, people and signs were cut out; half words and signs hung twice. Lots 4, 8 and 10 on the Bowery have no restored picture that passed (they are modelled now).
+The factory is ready for whole blocks when the score holds on lots it has never seen, at a price the owner accepts.
 
 How the blocks came out, what was tried and what failed is in [process/lessons.md](process/lessons.md) and [build-log](build-log/README.md). Depth and segmentation models did worse than plain questions, one depth model has a licence that forbids commercial use, and a stronger model for reading gave about the same answers at twice the price.
