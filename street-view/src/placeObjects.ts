@@ -1,6 +1,7 @@
 import { readJson } from './block.ts';
 import { readBuildings, type Building, type Front } from './buildings.ts';
 import { savedFrontMarks } from './frontMarks.ts';
+import { writeMarkers } from './markers.ts';
 import {
   photographedFront,
   readMeasuredFront,
@@ -114,6 +115,7 @@ export const placeObjects = async (scene: Scene) => {
     kept: decisions.records,
     streets: scene.streets,
   });
+  await writeMarkers(block, project);
   if (unread.length)
     console.warn(
       `${unread.length} photos were not read for objects: ${unread.join(', ')}`

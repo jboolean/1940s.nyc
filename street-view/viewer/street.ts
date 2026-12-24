@@ -16,7 +16,7 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { dot, inside, type PlanPoint } from '../src/planMath.ts';
-import type { Scene, SceneStreet } from '../src/scene.ts';
+import type { Scene, SceneStreet, SceneItem } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import {
   crossingWidth,
@@ -343,6 +343,10 @@ const otherRoad = (
   mesh.receiveShadow = true;
   return mesh;
 };
+
+/** Whether the street shows this object, or only knows where it stood. */
+export const isDrawn = (item: SceneItem) =>
+  (SHOW_VEHICLES || !VEHICLES.includes(item.type)) && buildItem(item) !== null;
 
 export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
   const { parts, streets, buildings, masses, items } = scene;

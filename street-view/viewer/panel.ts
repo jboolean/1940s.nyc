@@ -1,4 +1,5 @@
 import type { SceneBuilding } from '../src/scene.ts';
+import { nameOf, type Spot } from './markers.ts';
 
 const element = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -42,11 +43,51 @@ const surfaceFacts = ({ fronts, status, house }: SceneBuilding) =>
     };
   });
 
-export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
+const closeButton = (panel: HTMLElement) => {
   const close = element('button', 'Close', 'close');
   close.addEventListener('click', () => {
     panel.hidden = true;
   });
+  return close;
+};
+
+const show = (panel: HTMLElement) => {
+  panel.hidden = false;
+  panel.scrollTop = 0;
+};
+
+export const showSpot = (panel: HTMLElement, spot: Spot) => {
+  const { type, what, basis, photo, isDrawn } = spot;
+  panel.replaceChildren(
+    closeButton(panel),
+    element(
+      'h2',
+      nameOf(type).replace(/^./, (letter) => letter.toUpperCase())
+    ),
+    element('p', what),
+    element(
+      'p',
+      basis === 'photo'
+        ? 'Seen in a photo.'
+        : 'Assumed: put here without a photo of it.'
+    ),
+    element(
+      'p',
+      isDrawn ? 'The street shows it.' : 'Not drawn yet: waiting for a model.',
+      'basis'
+    )
+  );
+  if (photo) {
+    const image = element('img');
+    image.src = `${import.meta.env.BASE_URL}photos/720/${photo}.jpg`;
+    image.alt = `Tax photo that shows the ${nameOf(type)}`;
+    panel.append(image);
+  }
+  show(panel);
+};
+
+export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
+  const close = closeButton(panel);
   const lots = building.lots.length > 1 ? 'Lots' : 'Lot';
   panel.replaceChildren(
     close,
@@ -87,6 +128,5 @@ export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
     );
   }
   panel.append(list);
-  panel.hidden = false;
-  panel.scrollTop = 0;
+  show(panel);
 };
