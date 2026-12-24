@@ -1,0 +1,236 @@
+{
+  "289-1": {
+    "height": 14.079865932128692,
+    "heightBasis": "measured in the photos",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "289-3": {
+    "height": 11.2,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#6e5e53",
+    "colorBasis": "inferred from material"
+  },
+  "289-4": {
+    "height": 17.8,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#6e5e55",
+    "colorBasis": "inferred from material"
+  },
+  "289-5": {
+    "height": 24.19108058973026,
+    "heightBasis": "measured in the photos",
+    "color": "#705d54",
+    "colorBasis": "inferred from material"
+  },
+  "289-6": {
+    "height": 18.3,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  },
+  "289-7": {
+    "height": 18.3,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  },
+  "289-8": {
+    "height": 21.1,
+    "heightBasis": "measured in the photos",
+    "color": "#705d54",
+    "colorBasis": "inferred from material"
+  },
+  "289-9": {
+    "height": 21.1,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "289-10": {
+    "height": 17.8,
+    "heightBasis": "measured in the photos",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "289-11": {
+    "height": 4.6,
+    "heightBasis": "measured in the photos",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "289-12": {
+    "height": 11.7,
+    "heightBasis": "measured in the photos",
+    "color": "#715d55",
+    "colorBasis": "inferred from material"
+  },
+  "289-13": {
+    "height": 12.775368809716149,
+    "heightBasis": "measured in the photos",
+    "color": "#705d52",
+    "colorBasis": "inferred from material"
+  },
+  "289-14": {
+    "height": 10.617031105386117,
+    "heightBasis": "measured in the photos",
+    "color": "#6f5d57",
+    "colorBasis": "inferred from material"
+  },
+  "289-15": {
+    "height": 17.073207424159712,
+    "heightBasis": "measured in the photos",
+    "color": "#55453d",
+    "colorBasis": "inferred from material"
+  },
+  "289-16": {
+    "height": 12.058705581575632,
+    "heightBasis": "measured in the photos",
+    "color": "#676057",
+    "colorBasis": "invented"
+  },
+  "289-17": {
+    "height": 11.820759402374629,
+    "heightBasis": "measured in the photos",
+    "color": "#51463e",
+    "colorBasis": "inferred from material"
+  },
+  "289-20": {
+    "height": 7.319012976891563,
+    "heightBasis": "measured in the photos",
+    "color": "#6e5e55",
+    "colorBasis": "inferred from material"
+  },
+  "289-22": {
+    "height": 4.35,
+    "heightBasis": "measured in the photos",
+    "color": "#705d54",
+    "colorBasis": "inferred from material"
+  },
+  "289-24": {
+    "height": 17.967727971274684,
+    "heightBasis": "measured in the photos",
+    "color": "#52453f",
+    "colorBasis": "inferred from material"
+  },
+  "289-25": {
+    "height": 17.12241419880442,
+    "heightBasis": "measured in the photos",
+    "color": "#958d7e",
+    "colorBasis": "inferred from material"
+  },
+  "289-26": {
+    "height": 17.8,
+    "heightBasis": "measured in the photos",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "289-27": {
+    "height": 17.57417427627684,
+    "heightBasis": "measured in the photos",
+    "color": "#6e5e55",
+    "colorBasis": "inferred from material"
+  },
+  "289-28": {
+    "height": 17.8,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#928d83",
+    "colorBasis": "invented"
+  },
+  "289-29": {
+    "height": 17.8,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "289-30": {
+    "height": 17.8,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#958d7e",
+    "colorBasis": "inferred from material"
+  },
+  "289-31": {
+    "height": 21.1,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#948d7f",
+    "colorBasis": "inferred from material"
+  },
+  "289-32": {
+    "height": 15.332971604299242,
+    "heightBasis": "measured in the photos",
+    "color": "#958d7e",
+    "colorBasis": "inferred from material"
+  },
+  "289-33": {
+    "height": 15.060164647579706,
+    "heightBasis": "measured in the photos",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  },
+  "289-35": {
+    "height": 14.499999999999998,
+    "heightBasis": "inferred from the number of floors",
+    "color": "#938d80",
+    "colorBasis": "invented"
+  },
+  "289-36": {
+    "height": 13.257714186932592,
+    "heightBasis": "measured in the photos",
+    "color": "#938d80",
+    "colorBasis": "invented"
+  },
+  "289-37": {
+    "height": 17.503754454845488,
+    "heightBasis": "measured in the photos",
+    "color": "#958d7e",
+    "colorBasis": "inferred from material"
+  },
+  "289-40": {
+    "height": 9.429220547945205,
+    "heightBasis": "measured in the photos",
+    "color": "#52453f",
+    "colorBasis": "inferred from material"
+  },
+  "289-41": {
+    "height": 24.15,
+    "heightBasis": "measured in the photos",
+    "color": "#524540",
+    "colorBasis": "inferred from material"
+  },
+  "289-46": {
+    "height": 18.550717314693962,
+    "heightBasis": "measured in the photos",
+    "color": "#958d7f",
+    "colorBasis": "inferred from material"
+  },
+  "289-47": {
+    "height": 20.29145090132736,
+    "heightBasis": "measured in the photos",
+    "color": "#745c4f",
+    "colorBasis": "inferred from material"
+  },
+  "289-49": {
+    "height": 21.559287593208673,
+    "heightBasis": "measured in the photos",
+    "color": "#938d81",
+    "colorBasis": "inferred from material"
+  },
+  "289-50": {
+    "height": 16.08736020011278,
+    "heightBasis": "measured in the photos",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "289-51": {
+    "height": 15.562499930941062,
+    "heightBasis": "measured in the photos",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "289-52": {
+    "height": 20.542331687880466,
+    "heightBasis": "measured in the photos",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  }
+}

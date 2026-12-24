@@ -8,7 +8,7 @@ import {
   type PlacementRecord,
   type SightingRecord,
 } from './objectRecords.ts';
-import type { ItemType } from './frontMarks.ts';
+import type { ItemType } from './photoThings.ts';
 import { dot, type PlanPoint } from './planMath.ts';
 import type { SceneItem, SceneStreet } from './scene.ts';
 import { placementId, type Sighting } from './streetItems.ts';

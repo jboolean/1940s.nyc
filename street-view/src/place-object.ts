@@ -3,7 +3,7 @@ import {
   readPlacements,
   writePlacements,
 } from './objectRecords.ts';
-import type { ItemType } from './frontMarks.ts';
+import type { ItemType } from './photoThings.ts';
 import { blockFromArgs } from './block.ts';
 
 /**

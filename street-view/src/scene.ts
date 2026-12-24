@@ -1,68 +1,18 @@
-import type { FrontPose, Point } from './camera.ts';
-import type { HangingSign } from './hangingSigns.ts';
 import type { GroundGrid } from './ground.ts';
 import type { House } from './houses.ts';
-import type { Box, FrontLayout } from './frontLayout.ts';
-import type { ColorBasis, FrontColors } from './palette.ts';
+import type { ColorBasis } from './palette.ts';
 import type { PlanPoint } from './planMath.ts';
-import type { ItemType, Lettering } from './frontMarks.ts';
+import type { ItemType } from './photoThings.ts';
 import type { BuildingRecord } from './schema.ts';
-
-/** What the kit needs, beside the layout, to build a front in 3D. */
-export type Look = {
-  colors: FrontColors;
-  material: string;
-  painted: boolean;
-  windowHead: 'flat' | 'arched' | 'hooded';
-  panes: number;
-  cornice: 'none' | 'simple' | 'bracketed';
-  shopfront: boolean;
-  /** Whether an iron fence stands before the front. */
-  fence: boolean;
-  /** How the signs in the photo are lettered. */
-  lettering: Lettering[];
-  /** Set for the sheds along the river. */
-  isPier?: boolean;
-};
-
-export type SceneSign = Omit<HangingSign, 'corners' | 'isWallLeft'> & {
-  id: string;
-};
 
 /** What the browser loads for one block. Metres, x east and z south. */
 export type SceneFront = {
-  /** Names the front's pictures, for example `59-31-dey`. */
+  /** For example `621-44-perry`; houses.json names it. */
   id: string;
-  /** Null for a bare side wall. */
-  street: string | null;
+  street: string;
   left: PlanPoint;
   right: PlanPoint;
   normal: PlanPoint;
-  layout: FrontLayout;
-  /** Set where no source shows the signs in the layout. */
-  signBasis?: 'invented';
-  /** Set where the front was measured in its photo. */
-  photo: {
-    layout: FrontLayout;
-    /** The photo of the outside steps, seen from its own camera. */
-    stoop: { pose: FrontPose; crop: Box } | null;
-    /** Shares of the front's surface, from 0 to 1. */
-    own: number;
-    drawn: number;
-    /** The wall's true top, from left to right, where it is not level. */
-    crown?: Point[] | null;
-    /** Photos that it was put together from, the main one first. */
-    from?: string[];
-  } | null;
-  /** Signs that hang out over the sidewalk, each with its own picture. */
-  hanging?: SceneSign[];
-  /**
-   * The share of the wall that some photo shows well, from 0 to 1. Under
-   * HOPELESS in src/sight.ts, a front with a photo cannot be rescued by code.
-   */
-  shownWell?: number;
-  /** The photo of it is an image model's picture, partly invented. */
-  restored?: boolean;
 };
 
 export type SceneBuilding = {
@@ -73,15 +23,12 @@ export type SceneBuilding = {
   photo: string | null;
   height: number;
   rings: PlanPoint[][];
-  look: Look;
+  /** Of the wall, which a model's grey picture is toned with. */
+  color: string;
   colorBasis: ColorBasis;
   /** Details for the panel, each with how it is known. */
   facts: { label: string; value: string; basis: string }[];
-  /** Where the photographer's lens was, and which way it pointed. */
-  camera: {
-    position: [number, number, number];
-    direction: [number, number, number];
-  } | null;
+  /** The lines where it meets its streets. */
   fronts: SceneFront[];
   /** Not in scene.json: see withHouses in src/houses.ts. */
   house?: House;
@@ -101,9 +48,8 @@ export type SceneStreet = {
 export type SceneMass = {
   ring: PlanPoint[];
   height: number;
-  look: Look;
-  /** Invented fronts, where it faces the block. */
-  fronts: SceneFront[];
+  /** A shed over the water, with a slip beside it. */
+  isPier?: boolean;
 };
 
 /** Something on the street that photos show, on the map. */
@@ -139,7 +85,7 @@ export type Scene = {
   parts: PlanPoint[][];
   streets: SceneStreet[];
   buildings: SceneBuilding[];
-  /** Buildings across the street: invented, apart from outline and height. */
+  /** Buildings across the street, only as outline and height. */
   masses: SceneMass[];
   items: SceneItem[];
 };

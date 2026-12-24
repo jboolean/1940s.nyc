@@ -6,12 +6,11 @@ import {
   type FrontPose,
 } from './camera.ts';
 import type { Front } from './buildings.ts';
-import type { ItemType, StreetItem } from './frontMarks.ts';
+import type { ItemType, StreetItem } from './photoThings.ts';
 import type { SightingRecord } from './objectRecords.ts';
 import type { PlanPoint } from './planMath.ts';
 import { directionOf, dot } from './planMath.ts';
 import { seeded } from './seed.ts';
-import { FENCE, stoopOf } from './stoop.ts';
 import { roadAt, streetAxes } from './streetPlan.ts';
 import {
   addStreetSigns,
@@ -325,8 +324,6 @@ const LAMP = {
   spacing: 38,
   apart: 24,
   wideApart: 12,
-  fromDoor: 1.6,
-  nudge: 1.5,
 };
 /** Nothing on the sidewalk stands closer to a wall than this. */
 const CLEAR_OF_WALL = 0.3;
@@ -404,38 +401,29 @@ const addCornerBoxes = (items: SceneItem[], streets: SceneStreet[]) => {
   }
 };
 
-/** Ash cans before some of the houses, by the areaway rail. */
-const addAshCans = (items: SceneItem[], buildings: SceneBuilding[]) => {
-  for (const { fronts, look } of buildings) {
+/** How far before the wall an ash can stands, and from the front's end. */
+const CAN = { out: 0.4, in: 0.6 };
+
+/** Ash cans before some of the houses that are lived in. */
+const addAshCans = (
+  items: SceneItem[],
+  buildings: SceneBuilding[],
+  /** Such as 621-44. */
+  homes: Set<string>
+) => {
+  for (const { block, lots, fronts } of buildings) {
+    if (!homes.has(`${block}-${lots[0]!}`)) continue;
     for (const front of fronts) {
-      const { layout } = front.photo ?? front;
-      const isShop = layout.groundFloor.some(
-        ({ kind }) => kind === 'show-window' || kind === 'garage-door'
-      );
-      const seed = `cans-${front.id}`;
-      if (!front.street || isShop || seeded(seed) > CAN_SHARE) continue;
-      const stoop = stoopOf(layout);
-      const taken = [
-        ...layout.groundFloor
-          .filter(({ kind }) => kind.endsWith('door'))
-          .map(({ box: [left, , right] }) => [left, right] as const),
-        ...(stoop ? [[stoop.left, stoop.right] as const] : []),
-      ];
-      const width = apartFrom(front.left, front.right);
-      const across = [0.6, width - 1, width / 2].find((x) =>
-        taken.every(([left, right]) => x + 0.9 < left || x - 0.5 > right)
-      );
-      if (across === undefined) continue;
+      if (seeded(`cans-${front.id}`) > CAN_SHARE) continue;
       const along = directionOf(front);
-      const out = look.fence || stoop ? FENCE.out + 0.35 : 0.4;
       items.push({
         type: 'ash-can',
         what: 'by the areaway',
         at: [0, 1].map(
           (axis) =>
             front.left[axis]! +
-            along[axis]! * across +
-            front.normal[axis]! * out
+            along[axis]! * CAN.in +
+            front.normal[axis]! * CAN.out
         ) as PlanPoint,
         along,
         side: 'near',
@@ -446,30 +434,16 @@ const addAshCans = (items: SceneItem[], buildings: SceneBuilding[]) => {
 };
 
 /**
- * Fills in street lamps where no photo shows the curb, clear of doors, then
- * the other things that every block had.
+ * Fills in street lamps where no photo shows the curb, then the other things that every block had.
  */
 export const addLamps = (
   items: SceneItem[],
   streets: SceneStreet[],
   buildings: SceneBuilding[],
-  signs: SignRecord
+  signs: SignRecord,
+  homes: Set<string>
 ) => {
   const all = [...items];
-  const doors = buildings
-    .flatMap(({ fronts }) => fronts)
-    .flatMap((front) => {
-      const { layout } = front.photo ?? front;
-      const along = directionOf(front);
-      return layout.groundFloor
-        .filter(({ kind }) => kind.endsWith('door'))
-        .map(({ box: [left, , right] }) => ({
-          half: (right - left) / 2,
-          at: [0, 1].map(
-            (axis) => front.left[axis]! + (along[axis]! * (left + right)) / 2
-          ) as PlanPoint,
-        }));
-    });
   for (const street of streets) {
     const { length, along, at } = streetAxes(street);
     const { width, sidewalk, name } = street;
@@ -488,28 +462,7 @@ export const addLamps = (
       const spacing = width > WIDE.width ? WIDE.spacing : LAMP.spacing;
       const first = isFar ? spacing : spacing / 2;
       for (let x = first; x < length - 4; x += spacing) {
-        const isClear = (across: number) =>
-          doors.every(
-            ({ at: door, half }) =>
-              Math.abs(
-                dot(
-                  [door[0] - at(across, 0)[0], door[1] - at(across, 0)[1]],
-                  along
-                )
-              ) >
-                half + LAMP.fromDoor ||
-              Math.hypot(
-                door[0] - at(across, out)[0],
-                door[1] - at(across, out)[1]
-              ) >
-                sidewalk + 2
-          );
-        const across = Array.from(
-          { length: 8 },
-          (_, step) => x + step * LAMP.nudge
-        ).find(isClear);
-        if (across === undefined) continue;
-        const spot = at(across, out);
+        const spot = at(x, out);
         const isNear = all.some(
           (item) =>
             item.type === 'lamp' &&
@@ -531,7 +484,7 @@ export const addLamps = (
   }
   addStreetSigns(all, streets, signs);
   addCornerBoxes(all, streets);
-  addAshCans(all, buildings);
+  addAshCans(all, buildings, homes);
   const rings = buildings.flatMap((building) => building.rings);
   return all.flatMap((item) => {
     // Covers and drains lie flat, so a wall does not crowd them.

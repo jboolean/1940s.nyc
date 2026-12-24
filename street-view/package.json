@@ -14,16 +14,7 @@
     "start": "vite"
   },
   "dependencies": {
-    "@fontsource/goudy-bookletter-1911": "^5.3.1",
-    "@fontsource/grand-hotel": "^5.3.1",
-    "@fontsource/josefin-sans": "^5.3.1",
-    "@fontsource/league-gothic": "^5.3.1",
-    "@fontsource/libre-caslon-text": "^5.3.1",
-    "@fontsource/libre-franklin": "^5.3.1",
-    "@fontsource/limelight": "^5.3.1",
-    "@techstark/opencv-js": "^5.0.0-release.1",
     "@turf/turf": "^7.5.1",
-    "ml-levenberg-marquardt": "^5.1.0",
     "n8ao": "^2.1.2",
     "postprocessing": "^6.39.6",
     "sharp": "^0.35.6",

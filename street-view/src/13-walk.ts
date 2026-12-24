@@ -363,7 +363,7 @@ for (const block of blocks) {
   await testSteps();
   await testGroundClick(scene);
   await testToggle('m', 'movement');
-  await testToggle('f', 'fronts');
+  await testToggle('f', 'photos');
   await testToggle('b', 'color');
   await setDrawing(true);
   const atFirst = await colorSpread();

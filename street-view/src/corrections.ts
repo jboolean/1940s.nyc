@@ -1,8 +1,6 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { readJson } from './block.ts';
-import type { Box } from './frontLayout.ts';
-import type { Quad } from './frontPose.ts';
 import { blockDir } from './paths.ts';
 
 export type HouseCorrection = {
@@ -18,13 +16,6 @@ export type OpenLot = {
   why: string;
   /** Of the low building along the two party lines, in metres. */
   depth: number;
-  /**
-   * The building's two faces in the lot's photo, from left to right, each as
-   * four grid points from the top left clockwise.
-   */
-  faces: [Quad, Quad];
-  /** What stands before them, in grid units. */
-  obstacles: Box[];
 };
 
 /** Facts about single lots that the sources get wrong, each with a reason. */
@@ -38,8 +29,6 @@ export type Corrections = {
   houses: HouseCorrection[];
   /** Lots that one building covers, with the lot that was photographed. */
   sameBuilding: { lots: number[]; photoLot: number; why: string }[];
-  /** Lots under one roof that keep a front each; the first gives the height. */
-  sameHeight?: { lots: number[]; why: string }[];
   openLots?: OpenLot[];
   /**
    * The street along a side of the block that no photo's address names, with
@@ -53,16 +42,6 @@ export type Corrections = {
   /** Photos filed under the wrong lot, or taken when the lot had changed. */
   leaveOut?: { photo: string; why: string }[];
   /**
-   * Which houses a wall in a photo is of, where the match went wrong. Taken
-   * from what can be read in the photo, such as house numbers. The faces are
-   * keys of walls.json without the block; an empty list leaves the wall out.
-   */
-  knownWalls?: {
-    photo: string;
-    walls: Record<string, string[]>;
-    why: string;
-  }[];
-  /**
    * Ramps that the city's heights count as ground, and that rise too gently to
    * be found by themselves: plan metres, and the city's metres above which a
    * height in the box is the ramp.
@@ -73,8 +52,6 @@ export type Corrections = {
     above: number;
     why: string;
   }[];
-  /** Fronts marked too high, with the metres from there down to the roof. */
-  roofLines?: { lot: number; drop: number; why: string }[];
 };
 
 /** A new block has no corrections yet. */

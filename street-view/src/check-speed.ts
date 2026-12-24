@@ -33,9 +33,9 @@ for (const block of wanted.length > 0 ? wanted : BLOCKS) {
   const counted: { name: string; draws: number; triangles: number }[] = [];
   let workSeconds = 0;
   for (const [index, { name, query }] of views.entries()) {
-    for (const fronts of ['photo', 'kit']) {
-      const full = `${query}&fronts=${fronts}`;
-      if (index === 0 && fronts === 'photo') {
+    for (const photos of ['on', 'off']) {
+      const full = `${query}&photos=${photos}`;
+      if (index === 0 && photos === 'on') {
         await viewer.open(full);
         workSeconds = await page.evaluate(() =>
           Number(document.body.dataset.workSeconds)
@@ -46,7 +46,7 @@ for (const block of wanted.length > 0 ? wanted : BLOCKS) {
         Number(document.body.dataset.triangles),
       ]);
       counted.push({
-        name: fronts === 'kit' ? `${name} (drawn fronts)` : name,
+        name: photos === 'off' ? `${name} (without photos)` : name,
         draws: draws!,
         triangles: triangles!,
       });

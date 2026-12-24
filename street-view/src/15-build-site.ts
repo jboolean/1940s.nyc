@@ -58,22 +58,19 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
 const problems: string[] = [];
 page.on('pageerror', ({ message }) => problems.push(message));
-await page.route(/\/(fronts|houses|materials|photos)\//, async (route) => {
+await page.route(/\/(houses|materials|photos)\//, async (route) => {
   await provide(
     decodeURIComponent(new URL(route.request().url()).pathname).slice(1)
   );
   await route.continue();
 });
 for (const block of BLOCKS) {
-  // Both versions of the fronts: the F key switches between them.
-  for (const fronts of ['photo', 'kit']) {
-    await page.goto(`${address}?block=${block}&fronts=${fronts}`);
-    await page.waitForFunction(
-      () => document.body.dataset.ready === 'yes',
-      undefined,
-      { timeout: PATIENCE }
-    );
-  }
+  await page.goto(`${address}?block=${block}`);
+  await page.waitForFunction(
+    () => document.body.dataset.ready === 'yes',
+    undefined,
+    { timeout: PATIENCE }
+  );
 }
 await browser.close();
 await server.close();

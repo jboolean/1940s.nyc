@@ -14,34 +14,19 @@ const element = <K extends keyof HTMLElementTagNameMap>(
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
-const surfaceFacts = ({ fronts, status, house }: SceneBuilding) =>
-  fronts.map(({ id, street, photo }) => {
-    if (house?.fronts.includes(id)) {
-      const from = house.facts.photos.length;
+const surfaceFacts = ({ fronts, house }: SceneBuilding) =>
+  fronts
+    .filter(({ id }) => house?.fronts.includes(id))
+    .map(({ street }) => {
+      const { photos, drawn } = house!.facts;
+      const from =
+        photos.length === 1 ? 'a tax photo' : `${photos.length} tax photos`;
       return {
-        label: street ? `Front on ${street}` : 'Side wall',
-        value: `modelled from ${from === 1 ? 'a tax photo' : `${from} tax photos`}, ${percent(house.facts.drawn)} drawn where none shows it`,
+        label: `Front on ${street}`,
+        value: `modelled from ${from}, ${percent(drawn)} drawn where none shows it`,
         basis: 'the photo is laid over the shape of the building',
       };
-    }
-    if (!photo) {
-      return {
-        label: street ? `Front on ${street}` : 'Side wall',
-        value: 'drawn from the record',
-        basis:
-          status === 'invented' ? 'invented' : 'no photo used on this front',
-      };
-    }
-    const parts = [
-      `${percent(photo.own)} its own photo`,
-      `${percent(photo.drawn)} drawn where something hid the wall`,
-    ];
-    return {
-      label: street ? `Front on ${street}` : 'Side wall',
-      value: parts.join(', '),
-      basis: 'flattened from the tax photo',
-    };
-  });
+    });
 
 const closeButton = (panel: HTMLElement) => {
   const close = element('button', 'Close', 'close');
@@ -101,14 +86,6 @@ export const showPanel = (panel: HTMLElement, building: SceneBuilding) => {
     panel.append(image);
   } else {
     panel.append(element('p', 'No photo survives. This building is invented.'));
-  }
-  if (building.fronts.some(({ restored }) => restored)) {
-    panel.append(
-      element(
-        'p',
-        'This front is partly invented: photos show too little of it.'
-      )
-    );
   }
   const list = element('dl');
   const color = {

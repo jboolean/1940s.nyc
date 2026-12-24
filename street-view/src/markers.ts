@@ -5,7 +5,7 @@
 import type { Position } from 'geojson';
 import { readJson, writeJson } from './block.ts';
 import { readBuildings } from './buildings.ts';
-import type { ItemType } from './frontMarks.ts';
+import type { ItemType } from './photoThings.ts';
 import { readPlacements, readSightings } from './objectRecords.ts';
 import { markersFile, streetsFile } from './paths.ts';
 import type { PlanPoint } from './planMath.ts';

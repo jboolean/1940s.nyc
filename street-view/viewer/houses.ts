@@ -108,10 +108,7 @@ export const buildHouse = (house: House, shape: HouseShape, color: string) => {
     right: [left[0] + along[0] * width, left[1] + along[1] * width],
     height: facts.top * fit.up,
   });
-  const photo = litPhoto(map, surroundings, undefined, {
-    color,
-    light: facts.light,
-  });
+  const photo = litPhoto(map, surroundings, { color, light: facts.light });
   const bare = new MeshLambertMaterial({ color: '#c9c4ba' });
   const mesh = new Mesh(geometry, photo);
   mesh.castShadow = true;
@@ -120,8 +117,8 @@ export const buildHouse = (house: House, shape: HouseShape, color: string) => {
     object: mesh,
     wall: { surroundings, normal },
     /** Without its photo a model shows its bare shape. */
-    show: (version: 'photo' | 'kit') => {
-      mesh.material = version === 'photo' ? photo : bare;
+    show: (hasPhoto: boolean) => {
+      mesh.material = hasPhoto ? photo : bare;
     },
   };
 };

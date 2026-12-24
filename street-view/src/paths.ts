@@ -27,10 +27,6 @@ export const blockDir = (block: number) =>
 export const heightsFile = (block: number) =>
   path.join(blockDir(block), 'heights.json');
 
-/** An image model's picture of a front that photos show too little of. */
-export const restoredFile = (id: string) =>
-  path.join(STORE_DIR, 'restored', `${id}.jpg`);
-
 /** What the photos show of the block's street signs. */
 export const streetSignsFile = (block: number) =>
   path.join(blockDir(block), 'street-signs.json');
@@ -44,10 +40,6 @@ export const placementsFile = (block: number) =>
   path.join(blockDir(block), 'placements.jsonl');
 
 /** Made from the two files above, for searching. Safe to delete. */
-/** The houses that one of the helpers of step 9 has drawn. */
-export const drawnFile = (block: number, share: number) =>
-  path.join(STORE_DIR, 'cache', `${block}-drawn-${share}.json`);
-
 export const objectsDbFile = path.join(STORE_DIR, 'objects.db');
 
 /** Every answer a model ever gave about a photo, word for word. */
@@ -99,39 +91,15 @@ export const usageLogFile = path.join(PROJECT_DIR, 'data', 'usage.jsonl');
 export const readingFile = (reader: string, identifier: string) =>
   path.join(PROJECT_DIR, 'data', 'readings', reader, `${identifier}.json`);
 
-export const markFrontPromptFile = path.join(
-  PROCESS_DIR,
-  'mark-front.prompt.md'
-);
-
+/** What the first reading of a photo listed on the street. */
 export const frontMarksFile = (reader: string, identifier: string) =>
   path.join(PROJECT_DIR, 'data', 'front-marks', reader, `${identifier}.json`);
-
-export const layOutFrontPromptFile = path.join(
-  PROCESS_DIR,
-  'lay-out-front.prompt.md'
-);
-
-export const frontLayoutFile = (reader: string, identifier: string) =>
-  path.join(PROJECT_DIR, 'data', 'front-layouts', reader, `${identifier}.json`);
 
 export const streetsFile = (block: number) =>
   path.join(blockDir(block), 'streets.json');
 
-/** Which walls on the map each photo shows, from step 8b. */
-export const wallsFile = (block: number) =>
-  path.join(blockDir(block), 'walls.json');
-
-/** Photos with the walls that were found in them drawn in. */
-export const wallCheckFile = (block: number, sheet: number) =>
-  path.join(STORE_DIR, 'checks', `${block}-walls-${sheet}.jpg`);
-
 export const sceneFile = (block: number) =>
   path.join(blockDir(block), 'scene.json');
-
-/** Made from the photos, so it stays with them, out of the repository. */
-export const frontImageFile = (id: string, version: 'photo' | 'stoop') =>
-  path.join(STORE_DIR, 'fronts', `${id}.${version}.jpg`);
 
 /** A building modelled from its photo, baked by trial/bake.ts: shape, picture. */
 export const houseFile = (name: string, kind: 'house' | 'webp') =>
@@ -141,32 +109,19 @@ export const houseFile = (name: string, kind: 'house' | 'webp') =>
 export const housesFile = (block: number) =>
   path.join(blockDir(block), 'houses.json');
 
-/** Fronts that an image model made. Made from the photos, so never in Git. */
-export const restoredImageFile = (id: string, attempt?: number) =>
-  path.join(
-    STORE_DIR,
-    'restored',
-    attempt ? `${id}.${attempt}.jpg` : `${id}.jpg`
-  );
-
-/** One line for each picture asked of an image model, with cost and checks. */
-export const restoredLogFile = path.join(PROJECT_DIR, 'data', 'restored.jsonl');
-
 /** Downloaded surfaces and skies, with their sources and licenses. */
 export const materialsFile = path.join(PROJECT_DIR, 'data', 'materials.json');
 
 export const materialFile = (name: string) =>
   path.join(STORE_DIR, 'materials', name);
 
-/** Windows and doors chosen from the photos, for drawn fronts. */
-export const windowStockFile = path.join(
-  PROJECT_DIR,
-  'data',
-  'window-stock.json'
-);
+/** Heights and wall colours once read off the photos; step 9 keeps them. */
+export const lotsFile = (block: number) =>
+  path.join(blockDir(block), 'lots.json');
 
-export const compareImageFile = (block: number, lot: number) =>
-  path.join(STORE_DIR, 'compare', `${block}-${lot}.jpg`);
+/** Where the camera of each photo stood, to put its objects on the map. */
+export const camerasFile = (block: number) =>
+  path.join(blockDir(block), 'cameras.json');
 
 /** Views that a person chose. The others follow from the streets. */
 export const viewsFile = path.join(PROJECT_DIR, 'data', 'views.json');

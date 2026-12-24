@@ -8,7 +8,6 @@ import {
   type Texture,
 } from 'three';
 import { textures } from '../data/materials.json';
-import { STOCK_FILE } from '../src/windowStock.ts';
 import { richLight } from './litPhoto.ts';
 
 const ANISOTROPY = 12;
@@ -75,10 +74,8 @@ const rich = (material: MeshStandardMaterial) => {
 };
 
 const vertexColors = true;
-/** The materials that every drawn front shares. */
+/** The materials that the small things built from pieces share. */
 export const kitMaterials = {
-  brick: rich(surface('brick', { vertexColors, relief: 0.8 })),
-  pressed: rich(surface('pressed-brick', { vertexColors, relief: 0.6 })),
   stone: rich(surface('stone', { vertexColors, relief: 0.7 })),
   stucco: rich(surface('stucco', { vertexColors, relief: 0.2 })),
   paint: new MeshStandardMaterial({ vertexColors, roughness: 0.55 }),
@@ -88,51 +85,14 @@ export const kitMaterials = {
     metalness: 0.25,
   }),
   cloth: new MeshStandardMaterial({ vertexColors, roughness: 0.95 }),
-  glass: new MeshStandardMaterial({
-    vertexColors,
-    roughness: 0.08,
-    metalness: 0,
-    envMapIntensity: 1.6,
-    transparent: true,
-    opacity: 0.55,
-  }),
   enamel: new MeshStandardMaterial({ vertexColors, roughness: 0.22 }),
   chrome: new MeshStandardMaterial({
     vertexColors,
     roughness: 0.2,
     metalness: 0.9,
   }),
-  /** Small panes with nothing worth seeing behind them, as over a shop. */
-  transom: new MeshStandardMaterial({
-    vertexColors,
-    roughness: 0.18,
-    envMapIntensity: 2,
-  }),
   /** Car windows, with nothing worth seeing behind them. */
   pane: new MeshStandardMaterial({ vertexColors, roughness: 0.06 }),
   dark: new MeshStandardMaterial({ vertexColors, roughness: 1 }),
 };
 export type KitMaterial = keyof typeof kitMaterials;
-
-const stockPicture = loader.load(
-  `${import.meta.env.BASE_URL}materials/${STOCK_FILE}`
-);
-stockPicture.colorSpace = SRGBColorSpace;
-stockPicture.anisotropy = ANISOTROPY;
-/**
- * Photographed windows and doors, as drawn fronts wear them. The glass has a
- * soft shine, stronger than real glass, for old panes show the sky.
- */
-export const stockMaterials = {
-  glass: new MeshStandardMaterial({
-    map: stockPicture,
-    vertexColors,
-    roughness: 0.16,
-    envMapIntensity: 2.5,
-  }),
-  wood: new MeshStandardMaterial({
-    map: stockPicture,
-    vertexColors,
-    roughness: 0.75,
-  }),
-};

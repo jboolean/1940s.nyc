@@ -1,8 +1,74 @@
 import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { readJson } from './block.ts';
-import type { ItemType, StreetItem } from './frontMarks.ts';
-import { photoReadingFile } from './paths.ts';
+import { answerName } from './corrections.ts';
+import { frontMarksFile, photoReadingFile } from './paths.ts';
+
+/** Types that the first reading of a photo gave. */
+const ITEM_TYPES = [
+  'tree',
+  'car',
+  'truck',
+  'bus',
+  'taxi',
+  'horse-cart',
+  'pushcart',
+  'person',
+  'lamp',
+  'hydrant',
+  'street-sign',
+  'police-post',
+  'ash-can',
+  'railing',
+  'goods',
+  'gas-pump',
+  'manhole',
+  'grate',
+  'elevated',
+  'board',
+  'other',
+] as const;
+
+/** Types that only the questions of process/read-walls.md give. */
+export type ItemType =
+  | (typeof ITEM_TYPES)[number]
+  | 'traffic-light'
+  | 'traffic-post'
+  | 'newsstand'
+  | 'baby-carriage'
+  | 'canopy'
+  | 'special';
+
+const Listed = z.object({
+  items: z.array(
+    z.strictObject({
+      type: z.enum(ITEM_TYPES).catch('other'),
+      what: z.string(),
+      box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+      side: z.enum(['near', 'road', 'far']).nullable().catch(null),
+      hides: z.boolean(),
+      confidence: z.enum(['high', 'medium', 'low']),
+    })
+  ),
+});
+
+export type StreetItem = Omit<
+  z.infer<typeof Listed>['items'][number],
+  'type'
+> & { type: ItemType };
+
+/** The saved answers of the first reading, corrected ones first. */
+const READER = 'v3-sonnet-low';
+
+/** What the first reading of a photo listed on the street, if it was asked. */
+export const listedItems = async (
+  identifier: string
+): Promise<StreetItem[] | null> => {
+  const file = [answerName(identifier, true), identifier]
+    .map((name) => frontMarksFile(READER, name))
+    .find(existsSync);
+  return file ? Listed.parse(await readJson(file)).items : null;
+};
 
 const Outline = z.array(z.tuple([z.number(), z.number()])).min(3);
 

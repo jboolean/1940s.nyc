@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { ItemType, StreetItem } from './frontMarks.ts';
+import type { ItemType, StreetItem } from './photoThings.ts';
 import { objectTypesFile, placementsFile, sightingsFile } from './paths.ts';
 
 /**

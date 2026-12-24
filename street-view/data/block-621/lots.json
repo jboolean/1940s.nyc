@@ -1,0 +1,470 @@
+{
+  "621-1": {
+    "height": 4.778576932940121,
+    "heightBasis": "measured in the photos",
+    "color": "#928d83",
+    "colorBasis": "invented"
+  },
+  "621-4": {
+    "height": 8.266135290930762,
+    "heightBasis": "measured in the photos",
+    "color": "#524540",
+    "colorBasis": "inferred from material"
+  },
+  "621-5": {
+    "height": 15.24,
+    "heightBasis": "city building footprints",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  },
+  "621-6": {
+    "height": 15.399223834119988,
+    "heightBasis": "measured in the photos",
+    "color": "#745c4f",
+    "colorBasis": "inferred from material"
+  },
+  "621-7": {
+    "height": 17.230344000000002,
+    "heightBasis": "city building footprints",
+    "color": "#6e5e53",
+    "colorBasis": "inferred from material"
+  },
+  "621-8": {
+    "height": 17.486376,
+    "heightBasis": "city building footprints",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "621-9": {
+    "height": 13.335,
+    "heightBasis": "city building footprints",
+    "color": "#938d80",
+    "colorBasis": "invented"
+  },
+  "621-10": {
+    "height": 19.391376,
+    "heightBasis": "city building footprints",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "621-13": {
+    "height": 21.93036,
+    "heightBasis": "city building footprints",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "621-16": {
+    "height": 20.339304000000002,
+    "heightBasis": "city building footprints",
+    "color": "#958d7f",
+    "colorBasis": "inferred from material"
+  },
+  "621-18": {
+    "height": 13.335,
+    "heightBasis": "city building footprints",
+    "color": "#6e5e53",
+    "colorBasis": "inferred from material"
+  },
+  "621-19": {
+    "height": 13.77696,
+    "heightBasis": "city building footprints",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "621-20": {
+    "height": 14.087856,
+    "heightBasis": "city building footprints",
+    "color": "#675f5b",
+    "colorBasis": "invented"
+  },
+  "621-21": {
+    "height": 14.453616000000002,
+    "heightBasis": "city building footprints",
+    "color": "#56443b",
+    "colorBasis": "inferred from material"
+  },
+  "621-22": {
+    "height": 14.124432000000002,
+    "heightBasis": "city building footprints",
+    "color": "#56443b",
+    "colorBasis": "inferred from material"
+  },
+  "621-23": {
+    "height": 14.173200000000001,
+    "heightBasis": "city building footprints",
+    "color": "#56443b",
+    "colorBasis": "inferred from material"
+  },
+  "621-24": {
+    "height": 17.273016000000002,
+    "heightBasis": "city building footprints",
+    "color": "#928d83",
+    "colorBasis": "invented"
+  },
+  "621-25": {
+    "height": 5.870717302554012,
+    "heightBasis": "measured in the photos",
+    "color": "#63605a",
+    "colorBasis": "inferred from material"
+  },
+  "621-27": {
+    "height": 13.844016000000002,
+    "heightBasis": "city building footprints",
+    "color": "#745c4f",
+    "colorBasis": "inferred from material"
+  },
+  "621-29": {
+    "height": 18.443448,
+    "heightBasis": "city building footprints",
+    "color": "#52453d",
+    "colorBasis": "inferred from material"
+  },
+  "621-30": {
+    "height": 18.839688000000002,
+    "heightBasis": "city building footprints",
+    "color": "#50463f",
+    "colorBasis": "inferred from material"
+  },
+  "621-31": {
+    "height": 18.739104,
+    "heightBasis": "city building footprints",
+    "color": "#6e5e53",
+    "colorBasis": "inferred from material"
+  },
+  "621-33": {
+    "height": 17.0688,
+    "heightBasis": "city building footprints",
+    "color": "#4b4745",
+    "colorBasis": "invented"
+  },
+  "621-34": {
+    "height": 17.3736,
+    "heightBasis": "city building footprints",
+    "color": "#4b4745",
+    "colorBasis": "invented"
+  },
+  "621-35": {
+    "height": 17.3736,
+    "heightBasis": "city building footprints",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "621-37": {
+    "height": 16.120853821728,
+    "heightBasis": "city building footprints",
+    "color": "#51463e",
+    "colorBasis": "inferred from material"
+  },
+  "621-38": {
+    "height": 16.764,
+    "heightBasis": "city building footprints",
+    "color": "#938d80",
+    "colorBasis": "invented"
+  },
+  "621-40": {
+    "height": 17.852136,
+    "heightBasis": "city building footprints",
+    "color": "#53453f",
+    "colorBasis": "inferred from material"
+  },
+  "621-41": {
+    "height": 17.2212,
+    "heightBasis": "city building footprints",
+    "color": "#53453c",
+    "colorBasis": "inferred from material"
+  },
+  "621-42": {
+    "height": 16.160496000000002,
+    "heightBasis": "city building footprints",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "621-43": {
+    "height": 14.468856,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e55",
+    "colorBasis": "inferred from material"
+  },
+  "621-44": {
+    "height": 18.617184,
+    "heightBasis": "city building footprints",
+    "color": "#705d54",
+    "colorBasis": "inferred from material"
+  },
+  "621-46": {
+    "height": 14.895576,
+    "heightBasis": "city building footprints",
+    "color": "#50463f",
+    "colorBasis": "inferred from material"
+  },
+  "621-47": {
+    "height": 14.023848000000001,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-48": {
+    "height": 14.27988,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-49": {
+    "height": 16.617696000000002,
+    "heightBasis": "city building footprints",
+    "color": "#50463f",
+    "colorBasis": "inferred from material"
+  },
+  "621-50": {
+    "height": 15.97803156140028,
+    "heightBasis": "measured in the photos",
+    "color": "#50463f",
+    "colorBasis": "inferred from material"
+  },
+  "621-51": {
+    "height": 17.166336,
+    "heightBasis": "city building footprints",
+    "color": "#50463f",
+    "colorBasis": "inferred from material"
+  },
+  "621-52": {
+    "height": 13.885812294359999,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e55",
+    "colorBasis": "inferred from material"
+  },
+  "621-53": {
+    "height": 13.499400820296001,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e53",
+    "colorBasis": "inferred from material"
+  },
+  "621-54": {
+    "height": 13.499400820296001,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-55": {
+    "height": 13.499400820296001,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-56": {
+    "height": 18.184368,
+    "heightBasis": "city building footprints",
+    "color": "#55453c",
+    "colorBasis": "inferred from material"
+  },
+  "621-58": {
+    "height": 17.95272,
+    "heightBasis": "city building footprints",
+    "color": "#705d54",
+    "colorBasis": "inferred from material"
+  },
+  "621-59": {
+    "height": 13.210032000000002,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-60": {
+    "height": 12.633960000000002,
+    "heightBasis": "city building footprints",
+    "color": "#53453c",
+    "colorBasis": "inferred from material"
+  },
+  "621-61": {
+    "height": 13.344144000000002,
+    "heightBasis": "city building footprints",
+    "color": "#51463e",
+    "colorBasis": "inferred from material"
+  },
+  "621-62": {
+    "height": 12.560808000000002,
+    "heightBasis": "city building footprints",
+    "color": "#938d81",
+    "colorBasis": "inferred from material"
+  },
+  "621-63": {
+    "height": 13.359384,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-64": {
+    "height": 13.267944000000002,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-65": {
+    "height": 13.481304,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-66": {
+    "height": 13.651992,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-67": {
+    "height": 13.392912,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-68": {
+    "height": 13.38072,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-69": {
+    "height": 13.249656,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-70": {
+    "height": 13.554456,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-71": {
+    "height": 14.164056,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-72": {
+    "height": 13.859256,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-73": {
+    "height": 13.746480000000002,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-74": {
+    "height": 13.746480000000002,
+    "heightBasis": "city building footprints",
+    "color": "#725d51",
+    "colorBasis": "inferred from material"
+  },
+  "621-75": {
+    "height": 13.743432000000002,
+    "heightBasis": "city building footprints",
+    "color": "#928d81",
+    "colorBasis": "invented"
+  },
+  "621-76": {
+    "height": 13.743432000000002,
+    "heightBasis": "city building footprints",
+    "color": "#715d55",
+    "colorBasis": "inferred from material"
+  },
+  "621-77": {
+    "height": 16.876776,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "621-78": {
+    "height": 17.971008,
+    "heightBasis": "city building footprints",
+    "color": "#675f5b",
+    "colorBasis": "invented"
+  },
+  "622-56": {
+    "height": 21.387816,
+    "heightBasis": "city building footprints",
+    "color": "#745c4f",
+    "colorBasis": "inferred from material"
+  },
+  "622-58": {
+    "height": 12.990575999999999,
+    "heightBasis": "city building footprints",
+    "color": "#6e5e55",
+    "colorBasis": "inferred from material"
+  },
+  "622-59": {
+    "height": 21.439632000000003,
+    "heightBasis": "city building footprints",
+    "color": "#705d52",
+    "colorBasis": "inferred from material"
+  },
+  "622-61": {
+    "height": 18.174308886768,
+    "heightBasis": "city building footprints",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  },
+  "622-62": {
+    "height": 12.972840578016001,
+    "heightBasis": "city building footprints",
+    "color": "#6c5e55",
+    "colorBasis": "inferred from material"
+  },
+  "622-63": {
+    "height": 15.800148576030656,
+    "heightBasis": "measured in the photos",
+    "color": "#6c5e57",
+    "colorBasis": "inferred from material"
+  },
+  "622-64": {
+    "height": 14.315172663984,
+    "heightBasis": "city building footprints",
+    "color": "#735d52",
+    "colorBasis": "inferred from material"
+  },
+  "622-65": {
+    "height": 25.024079999999998,
+    "heightBasis": "city building footprints",
+    "color": "#715d55",
+    "colorBasis": "inferred from material"
+  },
+  "622-66": {
+    "height": 18.466116533784003,
+    "heightBasis": "city building footprints",
+    "color": "#705d52",
+    "colorBasis": "inferred from material"
+  },
+  "622-67": {
+    "height": 18.161316533784003,
+    "heightBasis": "city building footprints",
+    "color": "#745c4f",
+    "colorBasis": "inferred from material"
+  },
+  "622-68": {
+    "height": 8.5344,
+    "heightBasis": "city building footprints",
+    "color": "#705d52",
+    "colorBasis": "inferred from material"
+  },
+  "622-69": {
+    "height": 12.902184,
+    "heightBasis": "city building footprints",
+    "color": "#524540",
+    "colorBasis": "inferred from material"
+  },
+  "622-70": {
+    "height": 9.878568,
+    "heightBasis": "city building footprints",
+    "color": "#55453c",
+    "colorBasis": "inferred from material"
+  },
+  "622-161": {
+    "height": 18.176164935888,
+    "heightBasis": "city building footprints",
+    "color": "#6d5e53",
+    "colorBasis": "inferred from material"
+  }
+}

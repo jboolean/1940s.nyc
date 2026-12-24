@@ -21,12 +21,9 @@ import { seeded } from '../src/seed.ts';
 import {
   crossingWidth,
   facesRiver,
-  findSlits,
   streetAxes,
   streetReach,
 } from '../src/streetPlan.ts';
-import { buildSlitWalls } from './bodies.ts';
-import { frontMatrix } from './fronts.ts';
 import {
   manholeCover,
   ROAD_KINDS,
@@ -35,6 +32,7 @@ import {
   STRETCH,
 } from './ground.ts';
 import { surface } from './materials.ts';
+import { frontMatrix } from './pieces.ts';
 import { buildItem, VEHICLES } from './props.ts';
 import { river, wideRoad } from './river.ts';
 import { ALONG_GROUND, type HeightAt } from './still.ts';
@@ -352,7 +350,6 @@ export const buildStreets = (scene: Scene, heightAt: HeightAt) => {
   const { parts, streets, buildings, masses, items } = scene;
   const group = new Group();
   group.userData.lies = ALONG_GROUND;
-  group.add(buildSlitWalls(findSlits(scene)));
   const paving = streets.every((street) => street.paving === 'block')
     ? 'block'
     : 'asphalt';

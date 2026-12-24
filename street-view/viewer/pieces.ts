@@ -16,10 +16,29 @@ import {
   mergeGeometries,
   toCreasedNormals,
 } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { PlanPoint } from '../src/planMath.ts';
 import { kitMaterials, type KitMaterial } from './materials.ts';
 
 /** Car bodies are smooth up to this angle between faces, in radians. */
 const CREASE = 0.8;
+
+type Place = { left: PlanPoint; right: PlanPoint; normal: PlanPoint };
+
+/** Places the axes of a street or a wall (right, up, out) in the scene. */
+export const frontMatrix = ({ left, right, normal }: Place) => {
+  const width = Math.hypot(right[0] - left[0], right[1] - left[1]) || 1;
+  const [x, z] = [(right[0] - left[0]) / width, (right[1] - left[1]) / width];
+  // Square to the line itself. The street's normal is not quite, and a skewed
+  // matrix would turn what is placed off its line.
+  const side = Math.sign(x * normal[1] - z * normal[0]) || 1;
+  return new Matrix4()
+    .makeBasis(
+      new Vector3(x, 0, z),
+      new Vector3(0, 1, 0),
+      new Vector3(-z * side, 0, x * side)
+    )
+    .setPosition(left[0], 0, left[1]);
+};
 
 type Corner = [x: number, y: number, z: number];
 
@@ -259,7 +278,7 @@ export class Pieces {
       const geometry = mergeGeometries(geometries);
       measureUvs(geometry);
       const mesh = new Mesh(geometry, kitMaterials[name] as Material);
-      mesh.castShadow = name !== 'glass';
+      mesh.castShadow = true;
       mesh.receiveShadow = true;
       mesh.userData.size = size;
       group.add(mesh);
