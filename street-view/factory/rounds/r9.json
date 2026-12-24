@@ -42,7 +42,207 @@
     "by": "owner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "24": {
+        "quality": 24,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop railings and newel posts are solid slabs and blocks with smeared, streaked photo and plain balls. The photo shows open looped iron railings and shaped posts. From the side they break up into ragged, floating pieces over a blank wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The steps are almost solid black with flat grey strips for treads, unlike the sunlit stone steps in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are made-up flat pale panes with thin black frames. The curtains and deep dark frames in the photo are gone, so the front looks drawn."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround is smeared and flattened, with the carved brackets lost. The front fence is a generic picket fence in place of the ornate ironwork."
+          }
+        ],
+        "first": "A black, featureless stoop between thick smeared slab banisters, leading to a dark doorway."
+      },
+      "25": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Basement and areaway at left of the stoop: the front wall stops short above the ground, with a bare flat gap under it and behind the fence, so the basement looks as if it hangs in the air. The photo shows the rusticated basement running down to the areaway."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop railings and front fence are generic thin straight bars. The photo shows ornate cast-iron railings and a fence of looped panels with heavy newel posts."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop sides and newels carry smeared, stretched photo texture. The side under the steps is a plain dark slab, and the posts look like striped blobs."
+          },
+          {
+            "step": "builder",
+            "fault": "Front door sits flat and dark in the recess, soft and hard to read close by."
+          }
+        ],
+        "first": "A plain stoop with thin new-looking railings and a flat fence, standing in front of a house front whose basement floats over an empty pale pit."
+      },
+      "26": {
+        "quality": 37,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop's left cheek wall and both newel posts carry stretched photo smears in horizontal zebra stripes. The photo shows solid dark stone and cast-iron posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The steps are dark and muddled, with treads that are hard to read, and the top of the flight and the right railing sit awkwardly against the doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The front fence is a generic spiked picket fence instead of the arched ornamental ironwork in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall has rows of dark blotches and ghost marks where the fence and stair were projected onto it."
+          }
+        ],
+        "first": "The stoop's sides and posts are covered in black-and-white streaks, like a glitch, in front of an otherwise good brick house."
+      },
+      "123": {
+        "quality": 34,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop railings are solid slanted slabs and lumps with photo smeared over them. The photo shows open iron railings with looped balusters and a rounded handrail on both sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Steps carry a blotchy black-and-white streaked texture, with pale edge strips, and read as a carpet or a glitch rather than stone steps."
+          },
+          {
+            "step": "builder",
+            "fault": "Newel posts and the foot of the stoop are broken: the left post has a jagged, stair-stepped patch and smeared car remains, and the ball tops are crude. The photo has turned iron posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway is made up: a flat, thin picket fence and two arched barred openings, with blank wall below the parlour windows. The photo has heavy posts, ornate low railings and a basement gate."
+          }
+        ],
+        "first": "A tall stoop with dark, streaked steps and smeared white slabs for banisters, leading up to a believable brownstone front."
+      }
+    },
+    "challenger": {
+      "24": {
+        "quality": 24,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop treads and risers have photo of the railings and sunlight projected down them as two blotchy white stripes. The photo shows plain stone steps with shadows."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop railings and newel posts are thick slabs and blocks with smeared, zebra-like photo and plain balls on top. The photo shows open looped iron railings and shaped iron posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround and arched hood are flat and smeared with white and black blotches, so the carved brackets and columns are lost close by."
+          },
+          {
+            "step": "builder",
+            "fault": "The front fence is a made-up thin picket fence on the right that does not match the heavy posts and ornate iron panels. The basement arch is a simple drawn grille."
+          }
+        ],
+        "first": "A tall stoop smeared with two broken white stripes running down the black steps, between thick slab banisters covered in streaky photo."
+      },
+      "25": {
+        "quality": 24,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop: the photo's iron railing and its shadow are painted onto the treads and risers, giving jagged striped steps with a banister down the middle. The photo shows clean stone steps with a railing at each side."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark stray vertical bars hang below the upper window frames and beside the door, displaced pieces that do not sit on the facade."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement and areaway: the wall ends above an empty flat pit behind the fence, so the house seems to float. Fragments of the newel are pasted at the left corner."
+          },
+          {
+            "step": "builder",
+            "fault": "Fence and right railing are generic thin bars, and the right newel is a flat smeared card. The photo shows ornate cast iron."
+          }
+        ],
+        "first": "A broken-looking stoop: steps smeared with stripes of railing, with ghost banisters running across them and the right rail standing apart."
+      },
+      "26": {
+        "quality": 54,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is smooth flat-grey slabs with plain block newels. The photo shows weathered brownstone steps, ornate iron railings and turned cast-iron posts, so it reads as a model pasted onto a photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The front fence is a generic spiked picket fence. The photo's distinctive arched and ringed ironwork is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The top of the stoop does not meet the doorway cleanly. The right railing starts in mid-air, out from the wall, and the flight looks skewed from the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall has a row of dark dotted marks and a faint ghost of the old fence and stair printed on it."
+          }
+        ],
+        "first": "A real brick rowhouse with good windows and lintels, fronted by a flat grey, computer-made stoop and a plain picket fence."
+      },
+      "123": {
+        "quality": 18,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Pieces of the parked car were built as free-standing black shapes: a giant flat slab at left and a floating fragment with half a wheel in the street. The car should have been removed."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop railings are thick solid slabs with balusters and glare smeared on them, instead of the open iron railings in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Newel posts and the stoop foot are smeared with shiny, warped photo and car remains, and the ball finials look like chrome."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway is a made-up flat picket fence with a plain basement wall and a crude gate, where the photo shows heavy iron posts, ornate railings and an arched entrance."
+          }
+        ],
+        "first": "Black chunks of a cut-up car stand in front of the house, one a huge slab that blocks the view when walking up from the left."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 35.8,
+      "dollars": 0.263,
+      "score": 30.5
+    },
+    "challenger": {
+      "quality": 30,
+      "dollars": 0.259,
+      "score": 24.8
+    }
+  },
+  "outcome": "champion",
+  "isDone": true
 }

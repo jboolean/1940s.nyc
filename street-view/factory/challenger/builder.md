@@ -17,12 +17,3 @@ Work like this:
 2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the sidewalk. In the views from the sidewalk each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
 3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
    End with one line: DONE, or DONE BUT and what is still wrong.
-
-What stands before the house and hides more than a small part of its ground floor (a truck, a car, a cart, crates, goods) is built too, as a street object of its own. It is never part of the house:
-
-- It gets its own file, `trial/<name>/truck.ts` (or `car.ts`, `crates.ts`): `import type { Kit } from '../page.ts'; import { block, maker, thing } from '../parts.ts'; import { photos } from './photos.ts'; const h = maker(); ... export const truck = (kit: Kit) => thing(kit, h, photos);`. `thing` lets it wear its part of the photo although the house masks it. For this, move `photos` and `seen` to `photos.ts`, and export `photos` again from `model.ts`.
-- `model.ts` shows both: `export const build = (kit: Kit) => new Group().add(house(kit, h, photos), truck(kit));`, with `import { Group } from 'three';`.
-- Its true place and size: wheels on the ground at y 0, usually at the curb, its near side 3 to 6 m before the wall (z), and lengths as such things have: a car about 4.8 m, a truck 6 to 7 m. Its spot in the photo tells which place fits.
-- A few solids: body, cab, hood, fenders, wheels as short cylinders. The sides the photo shows have no `tint`: their outline must fit the photo. The sides it does not show get `hidden: true` and a `tint` like the thing itself.
-- The house keeps its mask there, so that the thing is not painted on the wall as well. The wall behind stays plain and quiet, with door and windows as the photo hints at them.
-- Leave out what shows for less than half, or lies behind bushes: a slice of a truck looks worse than none. No people, no trees.
