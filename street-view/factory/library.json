@@ -76,5 +76,17 @@
     "street": "2007 7 Avenue",
     "is": "Four-floor brownstone, two-storey projecting shopfront, no stoop, front fire escape, cornice",
     "file": "trial/r11a-1905-3/model.ts"
+  },
+  {
+    "name": "r13b-821-34",
+    "street": "7 West 19 Street",
+    "is": "Three-floor painted brick, raised shopfront, left side stoop, basement entry, flat cornice",
+    "file": "trial/r13b-821-34/model.ts"
+  },
+  {
+    "name": "r13b-821-27",
+    "street": "21 West 19 Street",
+    "is": "Seven-floor narrow brick loft, wide window bands, two-storey shopfront, gabled parapet, sign",
+    "file": "trial/r13b-821-27/model.ts"
   }
 ]

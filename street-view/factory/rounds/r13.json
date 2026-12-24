@@ -47,7 +47,199 @@
     "draw": "corner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "27": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower left and middle of the shop window, where the car was removed, is filled with made-up brickwork in a slanting patch that cuts across the grille. The photo shows a slatted shopfront there."
+          },
+          {
+            "step": "builder",
+            "fault": "The left entrance under '21' is a blank dark opening with a rough fill, and the door seen in the photo above the car is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The big vertical lettered sign on the right shows only as a thin dark slab or frame, with its lettering lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The lamp over the right door sticks out as a crude grey block, and the lettering on the right pier is smeared and cut at the edge."
+          }
+        ],
+        "first": "A real old loft front with a readable JARDUR window and shop signs, but the lower shop window turns into a patch of brick and the left entrance is a black hole."
+      },
+      "32": {
+        "quality": 50,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor at eye level is made up: identical flat dark windows with a plain apron in every bay, and no doorway or entrance. The photo shows deep arched bays, doors and shopfront detail, partly hidden by trucks."
+          },
+          {
+            "step": "builder",
+            "fault": "Stone piers and wall on the lower floors carry a smeared, streaky grey texture that reads as rough plaster rather than banded stone when seen close by."
+          },
+          {
+            "step": "builder",
+            "fault": "The carved heads and brackets on the piers above the ground floor and the heavy cornice over them are nearly lost, leaving only crude blocks and flat smudges."
+          },
+          {
+            "step": "photo",
+            "fault": "The photo is hazy, soft and steeply angled, with trucks covering the base, so the front is dull and blurred from the sidewalk."
+          }
+        ],
+        "first": "A tall old loft building with arched bays over big dark windows. The masonry is dim and streaked, and the ground floor is a plain repeated grid of black panes."
+      },
+      "33": {
+        "quality": 35,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is a black brick-textured panel with thin bars laid over it, with no door, glass or depth. The photo has a shop bay under a hood, hidden partly by a stake truck."
+          },
+          {
+            "step": "photo",
+            "fault": "The photo is dark, with white scratches and blotches that carry onto the piers, the second-floor windows and the hood, so the lower front is muddy and hard to read."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging sign and the hood are smeared with pieces of the photo: a broken white-and-black blob over the cornice band and a streaked, rounded awning."
+          }
+        ],
+        "first": "A very dark front whose whole ground floor is a black wall with a faint grid on it, like a boarded-up or unfinished building."
+      },
+      "34": {
+        "quality": 69,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Under the shop window at right, where the truck was taken out, the wall is a dark muddy patch with glossy streaks and leftover glints, plus a pale horizontal line across it. It reads as a smear more than as brick or panelling."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is flat plain grey with stark dark rails and looks added on, unlike the photo-textured front around it. The photo shows darker worn steps and an iron railing."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance recess left of the shop has bare light grey slabs at its top and side, which read as blank panels around the dark doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "A thin stray post stands on the pavement in front of the wall, right of the basement entrance, attached to nothing."
+          }
+        ],
+        "first": "A believable old brick house over a beauty-equipment shop with a readable sign and good windows. Close by, the flat grey stoop and the murky, smeared wall under the shop window show."
+      }
+    },
+    "challenger": {
+      "27": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The big vertical sign on the right is a blank pale slab hanging off the front in the walk-past views. The photo shows a large lettered sign with brackets."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the ground floor, where the car was removed, is a grainy, smeared patch under the shop grille and on the lower halves of both doors."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is soft and grainy close by, and the small lettering on the shop window and the right pier breaks up."
+          },
+          {
+            "step": "builder",
+            "fault": "The front is nearly flat: the upper-floor cornices, sill ledges and ornamented bands have little or no relief from the sidewalk."
+          }
+        ],
+        "first": "A real old narrow loft front with a readable JARDUR window, freight company signs and two doors. It looks believable, though soft and grainy close by."
+      },
+      "32": {
+        "quality": 54,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower floors are smooth uniform grey modelling with hardly any of the photo's grain, dirt or stone character, so it reads as synthetic from the road and the sidewalk."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground floor is the same blank dark shopfront in every bay, with no entrance, door or sign. The photo shows varied arched bays and doorways behind the vehicles."
+          },
+          {
+            "step": "builder",
+            "fault": "The carved heads and ornate brackets on the piers, a strong feature in the photo between the ground floor and the upper storeys, are missing or reduced to flat blocks."
+          },
+          {
+            "step": "builder",
+            "fault": "The blind side wall beside the neighbour's height is a featureless grey gradient with a soft smeared edge where it meets the photographed brick and signs."
+          }
+        ],
+        "first": "A clean, crisp stone front with banded piers, arches and tall dark windows. It looks like a computer drawing rather than a photographed old building."
+      },
+      "33": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is an invented shopfront of uniform black panes and grey bars. The photo shows a bay with transoms under its hood, a lettered window, a door and a 'Floor for Rent' sign, partly behind trucks, and none of the lettering or the sign is there."
+          },
+          {
+            "step": "builder",
+            "fault": "The 'Bar Restaurant' hanging sign is a blank grey slab seen from the sidewalk and from the left, and reads as a stray white shape from across the street."
+          },
+          {
+            "step": "builder",
+            "fault": "The side wall above the lower neighbour is mostly a bright, blank stucco-like slab. The painted 'CAFE' wall sign in the photo fades out into it."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower piers and second-floor edges change abruptly from photo to flat dark fill, leaving a patchy step in tone at the left of the front."
+          }
+        ],
+        "first": "A tidy, pale old loft front over a flat black shop window with plain grey bars, which looks made up and empty."
+      },
+      "34": {
+        "quality": 73,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is flat plain grey with simple post-and-rail banisters and looks like a new block set against the old front. The photo shows worn steps and an iron railing."
+          },
+          {
+            "step": "builder",
+            "fault": "Under the shop window at right, where the truck was taken out, the wall is a very dark, uniform, made-up brick fill with little detail."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance recess has light grey bare surfaces at its top and left side that stand out against the dark doorway."
+          }
+        ],
+        "first": "A believable old brick house with a shopfront, readable 'E. Brawerman' sign and crisp upper windows. The plain grey stoop and the dark, plain wall below the shop window are what show close by."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 53.3,
+      "dollars": 0.538,
+      "score": 42.5
+    },
+    "challenger": {
+      "quality": 61.8,
+      "dollars": 0.628,
+      "score": 49.2
+    }
+  },
+  "outcome": "challenger",
+  "isDone": true
 }
