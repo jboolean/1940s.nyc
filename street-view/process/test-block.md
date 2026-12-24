@@ -8,14 +8,13 @@ Run by an agent that can look at pictures. No model call from code.
 
 |     |                                                                           |
 | --- | ------------------------------------------------------------------------- |
-| In  | `data/block-N/scene.json`, and the photos and fronts in the store         |
+| In  | `data/block-N/scene.json`, and the photos and baked houses in the store   |
 | Out | a report: scores, the walk test, and a list of faults, each with an owner |
 
     export STREET_VIEW_STORE=/path/to/store
     export STREET_VIEW_VIEWS=/path/to/pictures
     node src/check-scene.ts 621
     node src/12-take-views.ts 621        # every fixed view
-    node src/11-compare.ts 621 33 46 622-61  # about 5 lots a block; 622-61 is across the street
     node src/13-walk.ts 621            # leave the block out for both pilots
     node src/check-speed.ts 621        # draw calls, triangles, megabytes
 
@@ -39,7 +38,7 @@ The fixed views stand in the middle of the road and hide what a visitor meets on
 
 ## 2. Judge the likeness
 
-`11-compare.ts` puts the photo on the left, the drawn front in the middle and the photo front on the right. Take lots from every street, corners and drawn fronts included. Score the right-hand picture:
+Only modelled buildings have a likeness. Put each beside its photo (`photos/full/` in the store) from about where the photographer stood, and score it:
 
 | Score | Meaning                                                                 |
 | ----- | ----------------------------------------------------------------------- |
@@ -49,8 +48,6 @@ The fixed views stand in the middle of the road and hide what a visitor meets on
 | 2     | another building of the same size                                       |
 | 1     | wrong building                                                          |
 
-The tool passes over a lot with no photo front. Judge such a lot with `block=621&lot=621-58&view=photo&color=on`, in a window of 640 by 960, beside `photos/full/` in the store. It stands where the photographer stood, whether the front is drawn or not. A lot without `camera` in `scene.json` has no such view; find a fixed view that shows it.
-
 ## 3. Test the interaction
 
 `src/13-walk.ts` checks loading, the panel, free walking against walls, dragging, stepping by key and by click, the M, F and B keys and buttons, the memory of B, the block buttons, and the console. It exits with 1 if a check fails. `skip` means that a photo is not in this store, which is no fault of the viewer.
@@ -58,7 +55,7 @@ The tool passes over a lot with no photo front. Judge such a lot with `block=621
 ## Pass line
 
 - The views score 4 or more on average, and none is under 3.
-- The compared lots score 4 or more on average.
+- The modelled lots score 4 or more on average.
 - There is no blocker.
 - The walk test passes.
 
@@ -68,22 +65,16 @@ Merge repeats into one entry with the likely common cause, at most 15 in all. Fo
 
 ## Faults to look for
 
-- A building with a photo that wears a drawn front, or an invented sign.
-- A stepped, curved or bayed building made into a plain box; a hanging sign flat on the wall.
+- A plain block where `houses.json` names a model.
+- A plain wall standing within a model, such as behind its glass.
+- A hanging sign flat on the wall; a stepped or curved top made straight.
 - Paving that differs from the photos of that street.
-- Signs with half a word, such as CATESSEN, or misspelled words.
-- A photo stretched or blurred over a front, most often on the walls nearest the camera at a street's corner.
-- Cars, people, steps and pavement still flat in a photo front; blank or smeared patches where they were taken out.
-- A stoop both flat and solid; stairs that lead to no door; a house with no door.
-- Fronts that stand free of their building: black boxes behind windows, fins above the roof, slits of light between houses and thin lines of sun on the road.
-- Brick courses over glass, doors and signs of a photo front, seen only from close by.
-- A drawn house beside its photographed twin, in another colour or with other windows.
+- Signs with half a word, or misspelled words.
+- A photo stretched or blurred over a model.
+- Slits of light between houses and thin lines of sun on the road.
 - Things of the sidewalk that stand in the road, most often where streets cross.
-- Drawn shops that repeat: the same dark glass, blinds and blank sign along a whole street.
-- One row of like houses in several colours.
-- Unlike neighbours: a photo front beside a clean drawn one.
 - Empty roads; a wide road with nothing on it; the wrong thing across the end of a street.
-- White manhole covers, round pale spots on the road, very bright window bars.
+- White manhole covers, round pale spots on the road.
 - Anything newer than January 1940.
 
 ## What was tried
@@ -94,7 +85,5 @@ Merge repeats into one entry with the likely common cause, at most 15 in all. Fo
 
 ## Known mistakes
 
-- In `11-compare.ts` the first photo front of a run may come out black, because it is pictured before it has loaded. Judge that lot again as the second of a run opened with `fronts=photo`.
-- A compare picture that is wholly black means that the camera found for that photo stands inside a building. That is a fault of the block.
 - The walk test runs into walls from one place in each block. It does not prove every wall.
 - Scores are one agent's opinion. Compare rounds judged with the same sheet, and do not read much into differences under half a point.

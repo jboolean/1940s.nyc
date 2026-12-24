@@ -4,14 +4,14 @@
 
 ## What it is
 
-A walkable New York of January 1940, one tax block at a time, made from the city's 1940 tax photos. Buildings are modelled in 3D by a factory of agents, each house straight from its photo, which is then laid on the shape. Until the factory reaches a building, it is a plain box wearing its photo, made by the older steps, which also make the streets and objects.
+A walkable New York of January 1940, one tax block at a time, made from the city's 1940 tax photos. Buildings are modelled in 3D by a factory of agents, each house straight from its photo, which is then laid on the shape. Until the factory reaches a building, it is a plain grey block. Older steps make the streets and objects.
 
 Read, in this order:
 
 1. This page
 2. [process/decisions.md](process/decisions.md): what the owner wants, and what never to do
 3. [factory/README.md](factory/README.md): how buildings are made, step by step
-4. [README.md](README.md): the older steps and the files, for a new block
+4. [README.md](README.md): the steps and the files, for a new block
 5. Only the job sheet or role for your job
 
 ## State
@@ -32,11 +32,11 @@ All work is on the branch `claude/admiring-margulis-109993-u5ur45`. It is not in
 
 1. Check out that branch, use Node 24, and run `npm install` and `npx playwright install chromium` in this folder. Python 3 needs Pillow.
 2. Choose a folder for the store, outside the repository, and set `STREET_VIEW_STORE` to it. Set `STREET_VIEW_VIEWS` to a folder for pictures of models. There is nothing to ask the owner for.
-3. Fill the store. For blocks 59, 289, 621 and 622 run step 2 (photos) and step 3 (maps). Then step 10 (surfaces) and step 14 (windows) once, then step 9 for blocks 59 and 621. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
+3. Fill the store. For blocks 59, 289, 621 and 622 run step 2 (photos) and step 3 (maps), then step 10 (surfaces) once. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
 4. Bake the models, which are not in git: `node trial/bake.ts <name>` for each name in the `houses.json` files.
 5. Check: `npm test`, `node src/check-scene.ts 621`, `node src/check-houses.ts 621`, then `npm start`.
 
-Do not run step 9 for block 289: its `scene.json` is better in its other fronts than a rebuild would be.
+A new step 9 moves some lamps and ash cans: the doors they kept clear of are no longer known. Keep the committed `scene.json` unless something else changes.
 
 In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `ENOTFOUND`. The network must allow `photos.1940s.nyc`, `maptiles.1940s.nyc`, `data.cityofnewyork.us` and `dl.polyhaven.org` for these downloads, and `api.1940s.nyc` for new blocks.
 

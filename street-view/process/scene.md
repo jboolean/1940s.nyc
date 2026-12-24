@@ -6,9 +6,9 @@ The scene is January 1940.
 
 Closer to Google Street View than to a video game. Surfaces are photographic, with real grain and wear, natural exposure and a natural lens. No clean cartoon shapes and no bright toy colours. The same goes for roads, pavements and sky.
 
-Every building with a tax photo wears it, on every face that any photo shows. A drawn front is only for a building or face that no photo shows, and it carries no invented signs. Drawn parts are blended into the photo.
+A building the factory has modelled wears its photo. One it has not reached is a plain block: its outline at its height, a flat roof, one quiet matte grey. Nothing is invented on it.
 
-Buildings keep their true shape: stepped and curved tops, curved fronts, bays, several faces, and signs that stand out from the wall.
+Models keep the true shape of the building: stepped and curved tops, bays, several faces, and signs that stand out from the wall.
 
 Colour is the default. Black and white is always one key away and shows the photos' own greys.
 

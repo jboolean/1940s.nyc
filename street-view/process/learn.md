@@ -35,7 +35,7 @@ Follow the fault back to the first step that got it wrong: photo, reading, flatt
 | The fault is                                                     | Cure                                                                                             |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | a fact about one lot                                             | an entry in `corrections.json`. No rule                                                          |
-| something new that will come again, such as an object or a shape | a type in `data/object-types.json` or in the table of shapes in [read-walls.md](read-walls.md)   |
+| something new that will come again, such as an object or a shape | a type in `data/object-types.json`, or the factory's `parts.md`                                  |
 | something the reader misses or misreads                          | the prompt                                                                                       |
 | something the reader had right and we lost                       | the code. Never the prompt                                                                       |
 | a landmark or a structure like no other                          | made by hand once, as a model of its own, from all photos of it. Ask the owner if it costs money |
@@ -63,12 +63,11 @@ One agent on the strongest model, apart from the ones that build. It gets the lo
 
 ## Is it learning?
 
-Write one line for each block at the foot of `lessons.md`. From block to block the numbers should fall, most of all on new kinds of neighborhoods:
+Write one line for each round at the foot of `lessons.md`. From round to round the numbers should move the right way, most of all on new kinds of neighborhoods:
 
-- faces without a photo though a photo shows them, as a share of all faces
-- walls rejected by code
-- `other` and `unusual` entries that no list knew
-- faults found by the tester, and by the owner
+- the share of buildings that pass the inspector the first time, and at all
+- faults by the step that caused them
+- `unusual` entries that no list knew
 - cost for each building
 
 If a number rises on a new kind of neighborhood, that is expected once. If it stays up, stop and find out why before starting more blocks.

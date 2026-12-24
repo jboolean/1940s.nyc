@@ -2,23 +2,23 @@
 
 Puts the things on the street that are not buildings: lamps, signs, hydrants, pumps, ash cans, mailboxes, fire alarm boxes, trees. Each has the shape, size, colour and place that the tax photos show, or a documented guess. Cars are a separate job, in [vehicle-models.md](vehicle-models.md).
 
-No model call of its own. It reuses the items that step 8 listed in each photo (`data/front-marks/`).
+No model call of its own. It reuses the items listed in each photo (`data/front-marks/`).
 
-|          |                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------ |
-| Inputs   | items marked in each photo, the solved camera of each front, `streets.json`, the measured fronts |
-| Outputs  | `items` in `data/block-N/scene.json`; their shapes in the viewer                                 |
-| Code     | `src/streetItems.ts` (where), `viewer/props.ts` (what it looks like)                             |
-| Commands | `node src/9-build-scene.ts BLOCK`, then `node src/12-take-views.ts BLOCK`                        |
+|          |                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Inputs   | items marked in each photo, the solved cameras (`data/block-N/cameras.json`), `streets.json` |
+| Outputs  | `items` in `data/block-N/scene.json`; their shapes in the viewer                             |
+| Code     | `src/streetItems.ts` (where), `viewer/props.ts` (what it looks like)                         |
+| Commands | `node src/9-build-scene.ts BLOCK`, then `node src/12-take-views.ts BLOCK`                    |
 
 ## How a place is chosen
 
 1. A marked item is put on the map from its box in the photo (`sightItems`).
 2. Lamps, hydrants, trees and posts move to the curb, 0.45 m in from its edge. Pumps and ash cans keep near the building: 0.75 m and 0.4 m out from the building line.
 3. Sightings of one thing are joined.
-4. Lamps are added every 38 m where no photo shows one, clear of doors; every 18 m on a street over 40 m wide.
+4. Lamps are added every 38 m where no photo shows one, every 18 m on a street over 40 m wide.
 5. Every crossing gets street name signs at two diagonal corners: [street-signs.md](street-signs.md).
-6. A mailbox at one corner in four, a fire alarm box at two, ash cans before one house front in five.
+6. A mailbox at one corner in four, a fire alarm box at two, ash cans before one house in five.
 7. Anything that lands in a wall or a road is moved up to 2.5 m, or dropped. A place beside one street can be in the road of the crossing street (`roadAt` in `src/streetPlan.ts`); `check-scene.ts` tests the same.
 
 Added things have no `lots`, so they can be told from sighted ones.

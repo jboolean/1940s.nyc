@@ -1,6 +1,6 @@
 # A building modelled from its photo, in the street
 
-[factory/README.md](../factory/README.md) says how a house is modelled. This sheet says how it comes to stand in the walkable street in place of the plain building that stood there until the factory reached it.
+[factory/README.md](../factory/README.md) says how a house is modelled. This sheet says how it comes to stand in the walkable street in place of the plain block.
 
 ## Do this
 
@@ -10,7 +10,7 @@
 4. `node src/check-houses.ts N` says what the model was stretched by. It fails above 8%, or if a file or a front is missing.
 5. Look at it from the sidewalk on both sides, beside its neighbours. Then `check-scene` and the walk test, as for any change.
 
-Step 9 does not know of it: after a new step 9 the models still stand. A machine that has not baked a model shows the old front and says so in the console.
+Step 9 does not know of it: after a new step 9 the models still stand. A machine that has not baked a model shows the plain block and says so in the console.
 
 ## What long agents cost
 
@@ -30,19 +30,19 @@ On 24 December about $27 (list price) went in 25 minutes, and $17 of it on reloa
 - It draws every material as the model made it, but laid flat (`trial/bakePage.ts`). So any shader, any number of photos and any light works. A model may not count on the direction of view.
 - Faces that hang together and look the same way become one piece of the picture: 72 pixels a metre at the front, 40 on sides, 34 on what lies level, 8 where nobody looks. The space between the pieces is filled from their edges, so nothing bleeds.
 - Small and plain parts (bulbs, bars, letters) get no picture but a tone at their corners. All of it is one mesh and one material: one draw.
-- It leaves out what lies further behind the front than its openings; the map's own body goes on there, whatever the shape of the lot. If a photo has points far down a side, the building is a corner and stays whole.
+- It leaves out what lies further behind the front than its openings; the plain wall of the map's outline goes on there, whatever the shape of the lot. If a photo has points far down a side, the building is a corner and stays whole.
 - The picture is grey. The viewer gives it the wall colour of the lot.
 
 ## How it is placed
 
 - Left foot of the front on the front's `left`, square to its wall. Width and height are stretched to the map's, because the neighbours have their heights from the same source.
 - Steps and railings that would leave less than 1 m of the sidewalk are drawn together. What is within 0.6 m of the wall, or above 4 m, keeps its depth.
-- The old fronts, signs, fence and fire escape are not built. Nobody can walk through the new steps; nobody can climb them either, like all other stoops.
-- The light is that of the photo. The scene adds only its shadows, as on photographed fronts. Very white walls are dimmed a little, or their brick would burn out.
+- Nobody can walk through the new steps; nobody can climb them either.
+- The light is that of the photo. The scene adds only its shadows. Very white walls are dimmed a little, or their brick would burn out.
 
 ## Known limits
 
-- The F key (drawn fronts) leaves the models as they are.
-- Glass does not mirror the sky, as it does on the other fronts.
+- The F key shows the models without their photos.
+- Glass does not mirror the sky.
 - In colour everything takes the tint of the wall, signs and wares too.
 - One model stands for one lot. Two lots can name the same model, but would show the same signs.

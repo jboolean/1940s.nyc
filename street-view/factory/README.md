@@ -31,9 +31,9 @@ In the store, under `factory/`: `jobs/<job>.json` (a job is `{task, images}`), `
 
 ## A row, step by step
 
-A new block first needs steps 1 to 9 of [README.md](../README.md): photos, maps, streets, objects and the plain buildings around. Front ids are in `data/block-N/scene.json`.
+A new block first needs steps 1 to 7 and 9 of [README.md](../README.md): photos, maps, readings, streets, objects and the plain blocks. Front ids are in `data/block-N/scene.json`.
 
-A house is named `b<block>-<lot>`. Photo ids are in `data/block-N/photos.json`; take all that show the building, neighbours' included.
+A house is named `b<block>-<lot>`. Photo ids are in `data/block-N/photos.json`; take the photos of the building's own lot and of the lots up to four to each side, and round the corner.
 
 1. Price the batch and tell the owner. Then:
 

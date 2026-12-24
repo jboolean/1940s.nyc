@@ -63,7 +63,7 @@ Tokens per building in the full run of 73 photos: 6,800 in all, made up of 2,200
 
 ## Known mistakes
 
-- Window columns are right only about half the time, at any setting. Do not trust `bays`. A measured front ([measure-front.md](measure-front.md)) has the right count; without one, code replaces an unlikely count with one from the width of the front.
+- Window columns are right only about half the time, at any setting. Do not trust `bays`.
 - In a row of matching houses, the model may describe the house next door. The board on its stand can be off by a house.
 - On a corner, the two street fronts get mixed up.
 - Shaped parapets are often called flat.
