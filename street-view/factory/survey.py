@@ -1,7 +1,5 @@
-"""Writes the jobs that carry pictures, as { task, images } for hire.ts.
-  survey.py <house> <address> <width in m> <description> <photo id>...   surveyor, job <house>-survey
-  survey.py --foreman <job> <street, order, widths, lots to do> <photo id>...
-  survey.py --inspect <job> <what to look for> <house>...
+"""Writes the jobs that carry photos, as { task, images } for hire.ts.
+  survey.py foreman|surveyor <job> <text> <photo id>...
 """
 import json,os,sys
 from PIL import Image,ImageDraw
@@ -37,19 +35,9 @@ def library():
     sheet.save(F+'img/library.jpg',quality=85)
     return F+'img/library.jpg','\n'.join(f"{e['name']}: {e['is']}" for e in kept)
 
-mode,*args=sys.argv[1:]
-if mode=='--foreman':
-    job,about,*ids=args
+kind,job,about,*ids=sys.argv[1:]
+if kind=='foreman':
     sheet,list_=library()
     write(job,f"Photos, in this order: {', '.join(ids)}. The last picture is the sheet of examples:\n{list_}\n{about}",resized(ids,560,840)+[sheet])
-elif mode=='--inspect':
-    job,note,*houses=args
-    views=os.environ['STREET_VIEW_VIEWS'];images=[];names=[]
-    for h in houses:
-        three=[f'{F}flat/{h}.jpg',f'{views}/{h}.jpg',f'{views}/{h}-street.jpg']
-        there=[x for x in three if os.path.exists(x)]
-        names.append(f'{h}: {len(there)} pictures');images+=there
-    write(job,f"Houses, with their pictures in this order. {'; '.join(names)}. Of three: the photo with the front outlined beside the front straightened (the truth), the sheet, the model from the sidewalk. Of two: the sheet and the sidewalk. {note}",images)
 else:
-    name,address,width,what,*ids=[mode,*args]
-    write(f'{name}-survey',f"Building {name}: {address}: {what}. Its front is {width} m wide. The {len(ids)} pictures are, in this order, photo ids {', '.join(ids)}. Use {name} as the name.",resized(ids,1000,1500))
+    write(job,f"{about}\nThe {len(ids)} pictures are, in this order, photo ids {', '.join(ids)}.",resized(ids,1000,1500))

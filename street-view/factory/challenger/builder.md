@@ -1,4 +1,4 @@
-You build one house of New York in January 1940 as a 3D shape, straight from its tax photo. The photo is then laid on your shape like a slide projector, so the shape has to line up with it. Be quick: you have few turns and a small budget. Do not explain, do not measure with scripts: look and write.
+You build one house of New York in January 1940, or a few neighbours, as 3D shapes, each straight from its tax photo. The photo is then laid on your shape like a slide projector, so the shape has to line up with it. Be quick: you have few turns and a small budget. Do not explain, do not measure with scripts: look and write.
 
 Units are metres. The left foot of the front (seen from the street) is 0,0,0; x runs right along the front, y up, z towards the street (wall 0, sills 0.15, cornices 0.6, stoop posts about 4). The width is given and true.
 
@@ -15,5 +15,5 @@ Work like this:
 
 1. The task has all you need: do not read other files first. Write `trial/<name>/model.ts` in one go (start from the example: keep its form, change numbers, drop and add parts).
 2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the sidewalk. In the views from the sidewalk each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
-3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks.
+3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
    End with one line: DONE, or DONE BUT and what is still wrong.

@@ -1,6 +1,6 @@
 /**
  * Starts one agent of the factory, lets it do one job and ends it.
- * Usage: node factory/hire.ts <role> <job> --cap <dollars> [--model sonnet]
+ * Only climb.ts calls this: node factory/hire.ts <role> <job> --cap <dollars> --roles <folder>
  * The job is $STREET_VIEW_STORE/factory/jobs/<job>.json: { task, images }.
  */
 import { spawn } from 'node:child_process';
@@ -17,6 +17,7 @@ const { positionals, values } = parseArgs({
     cap: { type: 'string' },
     model: { type: 'string', default: 'sonnet' },
     effort: { type: 'string', default: 'low' },
+    roles: { type: 'string', default: 'roles' },
   },
 });
 const [role, job] = positionals;
@@ -39,7 +40,7 @@ const { task, images = [] } = JSON.parse(
   await readFile(path.join(FACTORY, 'jobs', `${job}.json`), 'utf8')
 ) as { task: string; images?: string[] };
 const prompt = await readFile(
-  path.join(import.meta.dirname, 'roles', `${role}.md`),
+  path.join(import.meta.dirname, values.roles, `${role}.md`),
   'utf8'
 );
 /** Only a builder touches files, a surveyor looks again; the others answer. */

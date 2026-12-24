@@ -1,78 +1,50 @@
 {
   "round": "r1",
-  "budget": 4.5,
-  "houses": [
+  "block": 1040,
+  "street": "West 50 Street",
+  "buildings": [
     {
-      "name": "m1800-33",
-      "block": 1800,
-      "lot": 33,
-      "address": "352 East 124 Street",
+      "lot": 56,
+      "address": "252 West 50 Street",
       "photos": [
-        "nynyma_rec0040_1_01800_0033",
-        "nynyma_rec0040_1_01800_0032",
-        "nynyma_rec0040_1_01800_0034"
+        "nynyma_rec0040_1_01040_0056"
       ],
       "record": "no record of the building of 1940"
     },
     {
-      "name": "m832-78",
-      "block": 832,
-      "lot": 78,
-      "address": "874 6 Avenue",
+      "lot": 54,
+      "address": "348 West 50 Street",
       "photos": [
-        "nynyma_rec0040_1_00832_0078",
-        "nynyma_rec0040_1_00832_0079",
-        "nynyma_rec0040_1_00832_0079a"
-      ],
-      "record": "today's record: built 1910, front 6.4 m, lot 6.4 m, 4 floors"
-    },
-    {
-      "name": "m240-21",
-      "block": 240,
-      "lot": 21,
-      "address": "PIER 29 South Street",
-      "photos": [
-        "nynyma_rec0040_1_00240_0021",
-        "nynyma_rec0040_1_00240_0020",
-        "nynyma_rec0040_1_00240_0022"
+        "nynyma_rec0040_1_01040_0054"
       ],
       "record": "no record of the building of 1940"
     },
     {
-      "name": "m493-19",
-      "block": 493,
-      "lot": 19,
-      "address": "18 Prince Street",
+      "lot": 57,
+      "address": "356 West 50 Street",
       "photos": [
-        "nynyma_rec0040_1_00493_0019",
-        "nynyma_rec0040_1_00493_0020",
-        "nynyma_rec0040_1_00493_0017"
+        "nynyma_rec0040_1_01040_0057",
+        "nynyma_rec0040_1_01040_0057a"
       ],
       "record": "no record of the building of 1940"
     },
     {
-      "name": "m2143-33",
-      "block": 2143,
-      "lot": 33,
-      "address": "4136-4138 Broadway",
+      "lot": 59,
+      "address": "360 West 50 Street",
       "photos": [
-        "nynyma_rec0040_1_02143_0033",
-        "nynyma_rec0040_1_02143_0029",
-        "nynyma_rec0040_1_02143_0026"
-      ],
-      "record": "today's record: built 1927, front 18.3 m, lot 18.9 m, 1 floors"
-    },
-    {
-      "name": "m1348-6",
-      "block": 1348,
-      "lot": 6,
-      "address": "309 East 55 Street",
-      "photos": [
-        "nynyma_rec0040_1_01348_0006",
-        "nynyma_rec0040_1_01348_0005",
-        "nynyma_rec0040_1_01348_0007"
+        "nynyma_rec0040_1_01040_0059",
+        "nynyma_rec0040_1_01040_0059a"
       ],
       "record": "no record of the building of 1940"
     }
-  ]
+  ],
+  "change": {
+    "why": "One surveyor and one builder do the whole row of neighbours, instead of one each per building: they see the context, reuse the neighbour's shape, and the instructions are paid for once.",
+    "expect": "Same or better quality at a lower price per building.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
 }

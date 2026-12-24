@@ -1,0 +1,11 @@
+Parts you can use (`const h = maker(); const { openings, box, slab, run, band, reveal, face, window, sash, sill, add } = h;`). `Spot` is [number, number]. `look` is optional: { tint?: grey 0..255 if no photo shows it, twin?: x of its mirror axis, hidden?: true if the photo shows something else there, borrow?: [dx, dy] wears what stands that far right and up, sky?: greys brighter than this are sky }.
+
+- window(centre, halfWidth, frameWidth, [foot, spring, top], glassZ (negative), tint): arched if top > spring; cuts its opening. sill(x0, x1, y).
+- sash([x0, x1], [y0, y1], z (negative), { glass, wood, blind: greys, shade: 0 to 1 }): a modelled sash window that takes nothing from the photo; push its opening and add its reveal yourself.
+- openings: push an outline to cut it from the wall. arched(x0, x1, foot, spring, top), arc(x0, x1, spring, top), block([x0, x1], [y0, y1]) give outlines.
+- reveal(outline, [z0, z1], look): sides of an opening. face(outline, z, look, holes?): a flat face; the wall itself is `face(block([0, W], [0, TOP]), 0, {}, [...openings, ...low])`.
+- box([x0, x1], [y0, y1], [z0, z1], look). slab(outline, [z0, z1], look, holes?): an outline in x, y with thickness. run(outline in [z, y], [x0, x1], look): mouldings, cornices, rails, ramps. band([x0, x1], spring, top, thick, [z0, z1], look): arched band. add(geometry, look): any three.js geometry.
+- door(h): the deep arched and hooded brownstone door of 72-76 Perry Street, at x 1.19, sill 2.26. stoop(h, { left, width, landing (sill height), steps, run (depth of a step), edge (landing's reach), sides: 'balusters' | 'parapet', donor }): defaults are the stoop of 72. balustrade / fence(h, { from, to, out (z, 4.05), posts: [x…] }). basement(h, [{ x: Spot, y: Spot, over, up }]) returns holes `low`; panes wear the window `up` metres above.
+- From '../row.ts': at(x, y, z, u, v) makes a pair; body(h, W, TOP) side walls, back and roof; course(h, [x0, x1], y, out, tint) string course.
+- From '../b621-46/helpers.ts': tallCornice(h, W) (bracketed, 13.6 to 15 m: give your own `run` if yours differs in height), mansard(h, W), dormer(h, centre, 1 | 2).
+- End with `export const build = (kit: Kit) => house(kit, h, photos);`.

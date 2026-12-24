@@ -10,7 +10,7 @@ Read, in this order:
 
 1. This page
 2. [process/decisions.md](process/decisions.md): what the owner wants, and what never to do
-3. [factory/README.md](factory/README.md): how buildings are made, step by step
+3. [factory/README.md](factory/README.md): how the factory builds, scores itself and improves
 4. [README.md](README.md): the steps and the files, for a new block
 5. Only the job sheet or role for your job
 
@@ -20,8 +20,8 @@ Three blocks: 59 (Radio Row), 289 (the Bowery) and 621 (West Village). 28 of the
 
 ## How to work
 
-- The lead agent runs the factory and does none of its jobs: it changes rules and tools, sets the price before each batch (its own cost included) and shows results.
-- Show the owner every round worth judging, with its faults and its cost, then wait. Do not change the way of working while the owner is judging it.
+- Building happens only through `factory/climb.ts`; [AGENTS.md](../AGENTS.md) says why. The lead agent runs rounds and does no role's job.
+- The owner sets how much money may be spent, your own cost included. Report the score, what won and lost, the price and the picture of the round.
 - The owner looks at a private page, [New York, January 1940](https://claude.ai/artifact/Ff3NUTJi13o1ttzaQEZtgY). Only the owner can open it, and also the first [feasibility report](https://claude.ai/artifact/N4gGC9unX9cxCVgpDfE53A).
 - Every step worth showing goes into [build-log](build-log/README.md) with a picture. The owner may write a blog post from it.
 - Commit and push after every step: a cloud machine can vanish at any time.
@@ -42,15 +42,12 @@ In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `EN
 
 **The photo database.** A cloud session cannot reach the real one yet. Ask the owner for the SQLite copy, `fourtiesnyc-production-2026-12-23.sqlite` (374 MB), keep it outside the repository, and set `STREET_VIEW_DB` to it. Step 1 then reads it, and any block can be listed in full. Do not list a block through the website's API: that finds only the lots you think of asking for. The copy has two tables, `photos` and `effective_geocodes`. Its column `owner`, for the 1980s photos, holds names of people: never export or commit it.
 
-## Next: finish the factory
+## Next: climb
 
-The product is the factory, not a block. The three blocks are test pieces and are not mended (see [process/decisions.md](process/decisions.md)). What the factory lacks, in this order:
+1. Read [factory/SCORES.md](factory/SCORES.md), then run rounds of [factory/climb.ts](factory/README.md) within the money the owner has allowed.
+2. Between rounds, make what the teacher asks for under `tools` in the newest `factory/rounds/*.json`, one thing at a time, as a challenger.
+3. The factory is ready for whole neighborhoods when the score no longer rises and the owner accepts its quality and its price per building.
 
-1. **It cannot run itself.** The lead agent still starts every agent, writes job files by hand and puts houses in the street. It needs one command that takes a list of lots and a budget, and a role that runs the shift.
-2. **It does not learn.** The librarian and the teacher have never run, so faults have been mended in houses instead of in the roles' instructions.
-3. **It has no score.** Needed for each run: the share of buildings that pass the inspector the first time, the share that pass at all, cost per building, and faults by the step that caused them.
-4. **It has only seen three blocks.** Test it on lots drawn at random from all of Manhattan, new ones each round. A round is: run without help, score, let the teacher change the instructions, draw new lots. The next round's score says if the change was good. Old lots are never repaired.
-
-The factory is ready for whole blocks when the score holds on lots it has never seen, at a price the owner accepts.
+The three blocks on the page are test pieces and are not mended.
 
 How the blocks came out, what was tried and what failed is in [process/lessons.md](process/lessons.md) and [build-log](build-log/README.md). Depth and segmentation models did worse than plain questions, one depth model has a licence that forbids commercial use, and a stronger model for reading gave about the same answers at twice the price.

@@ -7,6 +7,9 @@ The blocks are test pieces. They get thrown out and built again as often as need
 - Never mend a building or a block. A fault is a question about the process: which instruction, tool or handover let it through? Change that, then prove it on a block nobody has touched.
 - Judge a change by how the next new block comes out without help, not by how an old one looks.
 - The lead agent does no job of the factory, and never patches what an agent made.
+- The way of working improves by climbing one score, quality less money, with a contest each round between the present version and one with a single change. The lead agent's own ideas must win a contest too.
+- The unit is a street face, not a building: neighbours resemble each other, and an agent that sees them together works better and cheaper. (The first contest tests this.)
+- The pieces to build are drawn at random, so that nobody can fall in love with a block.
 - Do not keep, restore, convert or re-read anything only to save an old block.
 
 These hold until the owner changes them. Add each new one here on the day it is made; a chat is not a place to keep it. The owner makes only the large choices, about look, scope and money, and expects the rest to be decided by whoever does the work.
