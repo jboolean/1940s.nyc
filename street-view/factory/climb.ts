@@ -450,7 +450,7 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
         {
           batch,
           budget,
-          cap: 0.2 + 0.15 * group.length,
+          cap: 0.3 + 0.15 * group.length,
           hand: plan.surveyor,
           roles,
         }
@@ -499,7 +499,11 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
       await hire('builder', job, {
         batch,
         budget,
-        cap: 0.2 + each * group.length,
+        cap:
+          0.2 +
+          each * group.length +
+          // A second front to build.
+          0.2 * group.filter(({ order }) => plan.sides && order.side).length,
         hand,
         roles,
       });
@@ -913,7 +917,7 @@ const climbOnce = async () => {
     // Rounds just before this one in which the same two versions met.
     const contest = [round];
     for (const one of rounds.slice(0, -1).toReversed()) {
-      if (one.outcome !== 'again') break;
+      if (one.outcome !== 'again' || one.change.why !== change.why) break;
       contest.push(one);
     }
     round.scores = {
