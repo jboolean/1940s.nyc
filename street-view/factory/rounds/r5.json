@@ -1,0 +1,49 @@
+{
+  "round": "r5",
+  "block": 633,
+  "street": "Perry Street",
+  "buildings": [
+    {
+      "lot": 60,
+      "address": "113-115 Perry Street",
+      "photos": [
+        "nynyma_rec0040_1_00633_0060",
+        "nynyma_rec0040_1_00633_0060a"
+      ],
+      "record": "today's record: built 1905, front 13.7 m, lot 13.7 m, 6 floors"
+    },
+    {
+      "lot": 27,
+      "address": "129 Perry Street",
+      "photos": [
+        "nynyma_rec0040_1_00633_0027"
+      ],
+      "record": "today's record: built 1902, front 7.6 m, lot 7.6 m, 6 floors"
+    },
+    {
+      "lot": 28,
+      "address": "131-133 Perry Street",
+      "photos": [
+        "nynyma_rec0040_1_00633_0028"
+      ],
+      "record": "today's record: built 1905, front 15.2 m, lot 15.2 m, 7 floors"
+    },
+    {
+      "lot": 30,
+      "address": "135 Perry Street",
+      "photos": [
+        "nynyma_rec0040_1_00633_0030"
+      ],
+      "record": "today's record: built 1890, front 7.6 m, lot 7.6 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "The front's own greys are stretched from black to white. Levels were set over the whole photo, where sky and film edge take the ends of the scale, so a front cut out of it looks washed out.",
+    "expect": "Higher quality at the same price, most of all for pale or murky photos.",
+    "by": "owner"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}

@@ -6,6 +6,7 @@ import {
   Vector3,
   type PerspectiveCamera,
 } from 'three';
+import { magnified } from './lens.ts';
 import type { PlanPoint } from '../src/planMath.ts';
 import type { HeightAt } from './still.ts';
 
@@ -47,6 +48,8 @@ export const makeMovement = (
   let glide: { from: Vector3; to: Vector3; elapsed: number } | null = null;
   let drag: { x: number; y: number; moved: number } | null = null;
 
+  /** A long lens turns slower, so that the street stays under the pointer. */
+  const lookSpeed = () => LOOK_SPEED / magnified(camera.fov);
   const aim = () => camera.rotation.set(pitch, yaw, 0, 'YXZ');
   const heading = (offset = 0) =>
     new Vector3(-Math.sin(yaw + offset), 0, -Math.cos(yaw + offset));
@@ -90,8 +93,8 @@ export const makeMovement = (
       y: event.clientY,
       moved: drag.moved + Math.abs(dx) + Math.abs(dy),
     };
-    yaw += dx * LOOK_SPEED;
-    pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch + dy * LOOK_SPEED));
+    yaw += dx * lookSpeed();
+    pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch + dy * lookSpeed()));
     aim();
   });
   canvas.addEventListener('pointerup', (event) => {

@@ -49,6 +49,22 @@ button[aria-pressed='true'] {
 button[aria-pressed='true'] {
   outline: 1px solid #f2efe8;
 }
+#lens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  min-height: 34px;
+  border-radius: 4px;
+  background: rgb(20 20 20 / 72%);
+}
+#lens input {
+  width: 130px;
+  accent-color: #f2efe8;
+}
+#lens output {
+  min-width: 52px;
+}
 #count {
   align-self: center;
   margin: 0;

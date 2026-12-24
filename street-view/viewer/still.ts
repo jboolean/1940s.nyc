@@ -259,12 +259,12 @@ export const makeStill = (
 };
 
 /** Leaves out what is too thin to see from here. */
-export const showFine = ({ drawn }: Still, from: Vector3) => {
+export const showFine = ({ drawn }: Still, from: Vector3, zoom: number) => {
   for (const mesh of drawn.children) {
     if (!(mesh instanceof Mesh) || !mesh.userData.isFine) continue;
     const { center, radius } = (mesh.geometry as BufferGeometry)
       .boundingSphere!;
-    mesh.visible = center.distanceTo(from) - radius < FINE_REACH;
+    mesh.visible = center.distanceTo(from) - radius < FINE_REACH * zoom;
   }
 };
 

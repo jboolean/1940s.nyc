@@ -19,6 +19,7 @@ import { bodyBehind } from '../src/houses.ts';
 import type { Markers } from '../src/markers.ts';
 import type { Scene } from '../src/scene.ts';
 import { makeDarkroom } from './darkroomPanel.ts';
+import { fieldOf, LENSES, magnified, USUAL_LENS } from './lens.ts';
 import { planOfFinished } from './finished.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { footing } from './footing.ts';
@@ -52,7 +53,7 @@ const markerFiles = import.meta.glob<{ default: Markers }>(
   '../data/block-*/markers.json'
 );
 const MARKERS_KEY = 'street-view-markers';
-const FIELD_OF_VIEW = 62;
+const LENS_KEY = 'street-view-lens';
 /** Grain and soft photos hide what more pixels would show. */
 const MAX_PIXEL_RATIO = 1.5;
 const AMBIENT_SHADE = { aoRadius: 1.6, distanceFalloff: 1, intensity: 2.6 };
@@ -97,7 +98,7 @@ renderer.shadowMap.type = PCFShadowMap;
 const { shadow, setRich } = await lightWorld(world);
 const drawShadows = makeShadowPass(renderer, world, shadow);
 
-const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 700);
+const camera = new PerspectiveCamera(fieldOf(USUAL_LENS), 1, 0.1, 700);
 const composer = new EffectComposer(
   renderer,
   new WebGLRenderTarget(1, 1, { type: HalfFloatType })
@@ -203,7 +204,8 @@ const drawFrame = () => {
       casters.visible = areShown;
     }
   });
-  for (const still of shownSets()) showFine(still, camera.position);
+  for (const still of shownSets())
+    showFine(still, camera.position, magnified(camera.fov));
   film.uniforms.depth!.value = shade.beautyRenderTarget.depthTexture;
   film.uniforms
     .toWorld!.value.copy(camera.matrixWorld)
@@ -432,10 +434,32 @@ window.addEventListener('keydown', ({ key, metaKey, ctrlKey, repeat }) => {
   if (!metaKey && !ctrlKey && !repeat) toggles[key.toLowerCase()]?.();
 });
 
+const lens = document.querySelector<HTMLInputElement>('#lens input')!;
+const stored = Number(localStorage.getItem(LENS_KEY));
+lens.max = String(LENSES.length - 1);
+lens.value = String(
+  LENSES.indexOf(!isStill && LENSES.includes(stored) ? stored : USUAL_LENS)
+);
+const setLens = () => {
+  const length = LENSES[Number(lens.value)]!;
+  document.querySelector('#lens output')!.textContent = `${length} mm`;
+  lens.setAttribute('aria-valuetext', `${length} millimetres`);
+  camera.fov = Number(query.get('fov')) || fieldOf(length);
+  camera.updateProjectionMatrix();
+};
+lens.addEventListener('input', () => {
+  query.delete('fov');
+  setLens();
+  localStorage.setItem(LENS_KEY, String(LENSES[Number(lens.value)]));
+});
+// The arrow keys walk; with the slider in hand they change the lens.
+lens.addEventListener('keydown', (event) => event.stopPropagation());
+// Else the keys would go on changing the lens.
+lens.addEventListener('pointerup', () => lens.blur());
+
 const resize = () => {
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = Number(query.get('fov')) || FIELD_OF_VIEW;
-  camera.updateProjectionMatrix();
+  setLens();
   renderer.setSize(innerWidth, innerHeight, false);
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.setSize(innerWidth, innerHeight);
