@@ -45,7 +45,188 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "30": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground-floor and upper windows are flat two-tone grey panels in plain frames that look pasted on. The photo's sashes, curtains and arched glazing are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement level and entrance surround are smeared and blotchy, with black fuzzy patches behind the railings and a black, featureless door with only the sign legible as a shape."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a blank grey made-up block and the railings are plain straight bars. The photo shows ornamental ironwork and iron railings at the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escapes are heavy solid black slabs and bars, with platforms that read as dark blocks, especially seen from the side. In the photo they are light, open lattice."
+          }
+        ],
+        "first": "A tall old brick tenement with fire escapes and carved stone ground floor, but with flat grey cut-out windows and a bare grey stoop on a smeared base."
+      },
+      "32": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor toward the right, where the car was taken out and around the second entrance, is a dark mottled smear. The rusticated stone and arched windows lose their shape, and the right door reads as a blotch with a bare grey frame."
+          },
+          {
+            "step": "builder",
+            "fault": "Left entrance is a flat black panel in a plain grey frame, with the sign almost gone. The photo shows a recessed doorway under a carved hood with a clear white sign."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop is a smooth pale block of steps with solid cheek walls, and the fence is thin straight bars. The photo shows a low stone entrance with ornamental iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "Inserted windows are flat two-tone grey rectangles in thick plain frames. Close by, especially on the arched ground floor, they look pasted on and do not fill the arches."
+          }
+        ],
+        "first": "A sooty old tenement with real depth in its fire escapes and carved window heads, but the ground floor is smeared and dark, with flat grey pasted-on windows and a plain made-up stoop."
+      },
+      "34": {
+        "quality": 22,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop: the photo slides off the stair shape. A painted newel and rail run up the front door, the treads break into two offset halves, and balusters and fence are printed flat on the lower steps. The photo shows one clean flight between two balustrades."
+          },
+          {
+            "step": "builder",
+            "fault": "Right of the stoop, a slanted wedge of painted steps and rail runs across the clapboard wall above the basement door."
+          },
+          {
+            "step": "builder",
+            "fault": "Seen from the sides, the stair is a jagged sawtooth with thin broken balusters and a flat white side slab that do not read as a solid stoop."
+          },
+          {
+            "step": "builder",
+            "fault": "Porch hood: the scalloped valance appears twice, on a projecting slab and again painted on the wall behind, and the slab's underside and ends are plain."
+          }
+        ],
+        "first": "The stoop is a smear: a second banister and newel are painted across the door, and the steps are split into mismatched halves with ghost railings on them."
+      },
+      "133": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor behind the fence: remnants of the photographed railing and posts are smeared into vertical streaks and blotches under both basement windows and across the areaway wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance door: the lower half dissolves into a dark blur with pale spots. The photo shows a glazed, panelled door."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is a generic spiked railing. The ornate turned posts and arched gate in the photo are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "Door hood, sills and window surrounds are flat from an angle, so the front looks like a pasted picture apart from the balconies."
+          }
+        ],
+        "first": "A real old stuccoed rowhouse with iron balconies, but the bottom of it is dark and smeared behind a plain new fence."
+      }
+    },
+    "challenger": {
+      "30": {
+        "quality": 43,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The fire escape's drop ladder runs down across the entrance to the top of the stoop, cutting through the doorway and porch railing. In the photo it is a thin open ladder hanging in front of the wall, and the doorway with its sign reads clearly."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor and basement are blotchy, streaked and smeared close by, with black patches (a dark figure-like blot left of the first window, mushy basement openings). The entrance surround and door are a dark, muddy smear with a faint blank sign."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows at all floors, worst at eye level, are uniform flat grey and white blocks in plain frames. They look pasted on and lose the curtains, reflections and depth seen in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a blank grey block of steps and the area railings are identical plain bars. The photo shows stone posts and ornamental scrolled ironwork."
+          }
+        ],
+        "first": "A tall old brick tenement with black fire escapes over a grimy, smeared stone ground floor, with flat grey panels for windows and a ladder hanging across the front door."
+      },
+      "32": {
+        "quality": null,
+        "faults": []
+      },
+      "34": {
+        "quality": 22,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stoop: the treads are streaked with painted balusters and fence, the steps and rails look gappy and jagged from the sides, and the newels are smeared white blocks. The photo shows solid steps and turned balusters."
+          },
+          {
+            "step": "builder",
+            "fault": "Base of the front at right: the wall and basement door stop short or are cut away, leaving a blank gap to the ground where the photo shows brick and an iron-grilled door."
+          },
+          {
+            "step": "builder",
+            "fault": "Front door: the photo does not sit on it. Clapboard and stair lines cross the door, so it reads as part of the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Porch hood: the underside is a large flat grey slab that dominates the view from the sidewalk."
+          }
+        ],
+        "first": "A broken-looking stoop with smeared, see-through steps, under a big blank grey slab for a porch roof."
+      },
+      "133": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor behind the fence: the photo's old railing, posts and gate are still painted on the wall and areaway, giving pale ghost bars and blotches across the lower door and both basement windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance door: its lower half is a muddle of smeared patches and doesn't read as a door. The photo shows a panelled, glazed door under the pediment."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is a generic spiked black railing that stands apart from the house with bare ground behind it. The photo's turned iron posts, arched gate and areaway step are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "Seen at an angle, the door hood and window surrounds are flat paint on the wall, with only the balconies and fence standing out."
+          }
+        ],
+        "first": "A real old stuccoed rowhouse with iron balconies, but its ground floor is smeared and doubled behind a new, stiff fence, and it stands alone as a thin slab."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 45.3,
+      "dollars": 0.356,
+      "score": 38.1
+    },
+    "challenger": {
+      "quality": 38.1,
+      "dollars": 0.37,
+      "score": 30.7
+    }
+  },
+  "outcome": "champion",
+  "isDone": true
 }
