@@ -43,7 +43,225 @@
     "draw": "corner"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "57": {
+        "quality": 43,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo does not sit on the shape at the ground floor. Window frames, rustication joints and the entrance columns are doubled, stepped and streaked, with jagged pieces at the left edge and by the left window."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is muddy: the door is a dark smudge, the columns and brackets are smeared into black blotches, and a pale box frame juts over the opening. The photo shows clear fluted columns and a panelled door."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain grey blocks with thin stick rails. The photo shows stone pedestals and ornate iron railings climbing the steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway railings are plain bars in front of smeared remnants of the photographed ironwork and basement openings."
+          }
+        ],
+        "first": "A grey, streaked tenement whose ground floor looks smeared and torn around the windows and door, above a blank grey stoop"
+      },
+      "58": {
+        "quality": 43,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo does not sit on the relief across the ground and second floors. Window frames, rusticated courses and lintels are doubled and broken into offset strips and slivers, worst at the left window and the door surround. The photo shows crisp frames and even stone courses."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is muddled. A plain grey slab stands at the right of the doorway, the column and hood are smeared, and a face-like blob sits left of the door. The photo shows a dark door between two clean columns under a bracketed hood."
+          },
+          {
+            "step": "builder",
+            "fault": "Flat white blank panels stand behind the fire-escape balconies where the photo shows windows with sashes and blinds."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, newel blocks and area base are plain flat grey, and the areaway's ornamental iron railing is replaced by straight bars."
+          }
+        ],
+        "first": "A patchy, smeared front with doubled lines around the windows and door, behind a clean grey stoop and black fire escape. It reads as a model with a bad photo pasted on, not a real wall."
+      },
+      "59": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop, posts and curb are plain flat grey, and the fence is a straight picket. The photo shows stone steps and posts with scrolled iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall at the lower left is smeared where the women, child and ironwork were taken out, leaving painted blotches and scroll fragments at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape's balconies and stairs remain painted on the wall and windows behind the modelled one, giving blotchy ghosts on the second floor."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is a near-black recess with faint detail and a seam across its lower part, so the door hardly reads."
+          }
+        ],
+        "first": "A believable old brick tenement with a rusticated stone base, windows and a fire escape, over a plain grey stoop."
+      },
+      "60": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape, its shadow and ladder are smeared as black blotches over the door hood, columns, lintel band and wall around the entrance. The photo shows a carved stone doorway with a bracketed cornice behind the iron, and here it reads as soot damage."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is a flat dark hole with a pale sliver and a dark bar floating across its foot. The column bases and door jambs slide and streak, so the photo does not sit on the recessed shape."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, cheek blocks and pedestals are plain untextured grey, with no newels or handrails, in front of a detailed stone front."
+          },
+          {
+            "step": "builder",
+            "fault": "The ornate scrolled iron railing and areaway with basement openings are replaced by a plain picket fence, and the basement wall behind is a washed blank band."
+          }
+        ],
+        "first": "A tenement with a real fire escape and stone ground floor, but the entrance is stained with black blotches and the stoop and posts in front are bare grey blocks."
+      }
+    },
+    "challenger": {
+      "57": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Stray dark and light bars run at waist height across both ground-floor windows, the door surround and the doorway, and another sticks out at the left end of the second-floor sill course. The photo has nothing of the kind, so they look like broken pieces floating on the front."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is flat untextured grey with plain slab cheek walls. The photo shows dark stone steps and heavy moulded stone balustrades curving down with caps."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway railings are plain straight black bars, set as two separate panels. The photo has ornamental iron railings with scrollwork and newel posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo is smeared around the foot of the front and the door jambs: blotches under the right window and beside the steps, and doubled edges at the entrance where the photo slides off the recess."
+          }
+        ],
+        "first": "A real brick tenement with a fire escape and a carved doorway, but the stoop is a smooth grey block and dark strips cross the ground floor"
+      },
+      "58": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The doorway is an empty dark hole with plain grey reveals and a stray horizontal strip across its foot. The photo shows a panelled wooden door."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop and newel blocks are plain flat grey and the areaway's ornamental railing is reduced to straight bars. The photo shows worn stone piers and scrolled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The columns and hood at the entrance, and the edges of the ground-floor windows, are streaked and stretched. The left window frame juts out in a ragged step."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement level beside the stoop is a dark, muddy smear where the photo shows basement openings behind the iron fence."
+          }
+        ],
+        "first": "A believable old tenement with a fire escape, sharp windows and stone courses, but with a bare grey stoop and a dark, hollow-looking doorway."
+      },
+      "59": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is muddled. The doorway holds a smeared patch with brick-like texture and a ghost of the person's head, set in a plain pale frame. Stubs of the photo's iron railings are painted on the column bases. The photo shows a clear dark double door."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop and newel posts are flat, untextured grey blocks with thin stick railings. The area fence is a generic picket, where the photo shows stone posts and scrolled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall behind the fences is smeared, with stretched scrollwork and streaks painted flat on it, mostly at the left."
+          },
+          {
+            "step": "photo",
+            "fault": "The left edge of the front is ragged and partly cut off, because the negative's black border eats into the first bay."
+          }
+        ],
+        "first": "A real old tenement with a fire escape and stone ground floor, but the stoop is a flat grey block shape in front of a dark, muddled doorway."
+      },
+      "60": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop and its big pedestals are flat grey blocks, and the thin stair rails stand loosely with slanted bars jutting out, seen clearly from the sides. The photo shows stone newels and steps."
+          },
+          {
+            "step": "builder",
+            "fault": "At the left of the areaway the iron newel post and railing from the photo are painted flat on the basement wall, with smeared basement openings. The scrolled railing is replaced by plain pickets."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance has a flat grey strip as door frame at top and right, and a horizontal band across the dark door, so the door looks pasted and misaligned."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smudges of the fire escape and its shadow remain on the wall around the door hood and the upper windows, doubling the modelled ironwork."
+          }
+        ],
+        "first": "A believable old walk-up with fire escape, stone base and columned doorway, over a grey toy-like stoop and fence."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 49,
+      "dollars": 0.415,
+      "score": 40.7
+    },
+    "challenger": {
+      "quality": 55.8,
+      "dollars": 0.289,
+      "score": 50
+    }
+  },
+  "outcome": "challenger",
+  "causes": {
+    "photo": "Good: sharp, evenly lit, and the ground floors are open. Only small losses. The film's black border cuts into the first bay of 444 and 440, a passer-by stands in the doorway of 444, and three people stand before 446.",
+    "choice of photo": "Each house was taken from its own board's photo. That is right for sharpness and steepness. For 444 the left edge is missing there but visible in the photos of its neighbours, so a second photo could have mended it. This costs one house a little.",
+    "corners": "Uprights and widths are right, but in all four straightened fronts the sills and string courses fall to the right, by about half a metre near the top and almost nothing at the foot. The upper corners are therefore slightly off. The mixed pictures still fit well and no fault names it, so it costs little here.",
+    "order": "Correct: right kind, right width, right differences. The foreman wrote its answer twice, which wastes a little money.",
+    "example": "b621-56 is the nearest in the library: same width, floors and fire escape. The fire escapes came out well. The library seems to have no stoop between stone piers with scrolled railings, so the stoops are made of plain boxes and the fences of straight pickets.",
+    "instructions": "The main cause. Rule 5 tells the builder to give steps, posts and fences `hidden: true` and one flat grey, because 'plain and clean is better than smeared'. The builder obeyed: in all four houses the steps, piers and cheek walls are bare grey blocks before a front that wears a real photo. The inspector names this in every house, and for three of the four it is part of what a passer-by notices first. It also goes against the owner's decision that drawing is only for what no photo shows. The rule cured smeared banisters but knows nothing between smeared and bare.",
+    "parts": "The cure is already there and rule 5 never mentions it: `borrow` lets a part wear another place of the same photo. What is missing is a scrolled iron railing and a ruler for the plane of the stoop.",
+    "model": "Sonnet at low effort read windows, courses and fire escapes well. The grey stoops come from obeying the text, so a dearer model would do the same.",
+    "looks": "Enough. The strips across the doors of 440, 442 and 446 were visible in the sheet and were left. I cannot tell from the pictures whether they come from masks or from parts. More looks would cost money on every house.",
+    "steps": "Nothing straightens the photo at the depth of the stoop, so its parts are read off a ruler that holds only at the wall. That is why their own photo seldom sits on them. It needs a program, see beyond."
+  },
+  "beyond": [
+    "A second ruler at the depth of the stoop. The camera is already solved, so flat.sh can also straighten the photo at the plane of the stoop's piers and of the fence, with its own metre lines. The builder then reads piers, steps and railings where they really stand, and they can wear their own photo without sliding. It would gain more than borrowed stone because it shows the real stoop and cures the cause of the smeared banisters the owner marked lowest. One round on a street of stoops shows it: same texts, one picture more, compare the marks for stoop and entrance.",
+    "Ironwork cut out of the photo. A program takes the area fence or stair rail from the photo straightened at its own plane, turns dark iron into solid and the lighter ground behind into clear, and hangs it as a see-through panel, repeating a clean stretch where people hide it. Scrolled railings would appear as they were instead of as pickets. It works only where the iron is darker than what lies behind, so the program should report poor contrast and leave the picket fence. The four houses of this round, built again with only the fence exchanged, would show it.",
+    "A door repair program. For a doorway crossed by rails or a person, it fills the masked part only from the door itself: first the mirrored leaf, then the same door in a second photo, then a neighbour's like door marked as borrowed, never the wall. Muddled or empty doorways are named in all four houses and stand where a passer-by looks. One round with the same models and only the fill changed would show its worth cheaply.",
+    "A levelling step after the surveyor. A program finds the long, nearly level lines in the straightened front (sills, string courses) and shifts the upper corners until they run level, without another run by the surveyor. All four fronts of this round fall to the right near the top. It should make fire escapes and cornices fit at the first look and save surveyor runs and repairs. One round shows it by the slope left over, the number of looks and the dollars per house."
+  ],
+  "isDone": true
 }
