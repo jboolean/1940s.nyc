@@ -9,24 +9,23 @@ const upper = (px: number, py: number): [number, number] => [566 + px / 3.006, 2
 const lower = (px: number, py: number): [number, number] => [566 + px / 3.006, 488 + py / 3.006];
 
 const W = 6.1;
-const TOP = 17.5;
+const TOP = 17.0;
 
 export const photos: Photo[] = [
   {
     id: 'nynyma_rec0040_1_00621_0043',
     start: [-7, 1.6, 17],
     pairs: [
-      at(0, 17.7, 0.62, ...upper(232, 143)),
+      at(0, 17.2, 0.62,...upper(232, 143)),
       at(0.53, 15.35, 0, ...upper(203, 462)),
       at(0.53, 13.5, 0, ...upper(204, 708)),
       at(5.52, 15.35, 0, ...upper(558, 710)),
       at(0.53, 10.2, 0, ...upper(215, 1165)),
       at(2.5, 12.25, 0, ...upper(373, 980)),
-      at(0.53, 8.8, 0, ...upper(224, 1337)),
+      at(0.53, 9.0, 0,...upper(224, 1337)),
       at(5.9, 13.4, 1, ...upper(714, 940)),
       at(4.48, 5.3, 0, ...lower(538, 582)),
       at(5.52, 2.4, 0, ...lower(602, 996)),
-      at(0.53, 2.4, 0, ...lower(248, 988)),
       at(6.1, 2.3, 0, ...lower(650, 1006)),
       at(6.1, 0, 0, ...lower(652, 1296)),
     ],
@@ -45,7 +44,7 @@ for (const centre of [1.05, 3.02, 5.0]) {
   for (const [foot, top] of [
     [13.5, 15.35],
     [10.2, 12.25],
-    [6.7, 8.8],
+    [6.85, 9.0],
     [2.4, 5.3],
   ] as const) {
     window(centre, 0.52, 0.09, [foot, top, top], -0.18, 90);
@@ -55,7 +54,7 @@ for (const centre of [1.05, 3.02, 5.0]) {
 }
 
 // Cornice, as 78's but higher.
-const Y = 2.5;
+const Y = 2.0;
 const profile: Spot[] = [
   [-0.7, 13.6], [0, 13.6], [0.07, 13.64], [0.09, 13.78], [0.04, 13.82], [0.04, 14.54], [0.2, 14.6],
   [0.22, 14.72], [0.52, 14.76], [0.54, 14.9], [0.62, 15.02], [0.62, 15.2], [-0.7, 15.26],
@@ -67,15 +66,14 @@ run(
 );
 for (let x = 0.05; x < W - 0.1; x += 0.52)
   box([x, x + 0.18], [14.25 + Y, 14.76 + Y], [0.04, 0.45], { tint: 75 });
-course(h, [0, W], 16.15, 0.08);
+course(h, [0, W], 15.8, 0.08);
 
 body(h, W, TOP);
 // The side wall standing forward of 84: the photo shows it.
-const side = new ShapeGeometry(new Shape(points(block([0, 5], [0, TOP]))));
+const side = new ShapeGeometry(new Shape(points(block([0, 2], [0, TOP]))));
 side.rotateY(-Math.PI / 2);
-side.translate(-0.006, 0, -5);
+side.translate(-0.006, 0, -2);
 add(side, {});
-box([0.3, 0.9], [TOP, 18.6], [-3, -2.2], { tint: 70 });
 
 // Pale basement: two arched windows and a door.
 const low: Spot[][] = [];

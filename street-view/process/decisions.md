@@ -100,3 +100,9 @@ These hold until the owner changes them. Add each new one here on the day it is 
 - Build or buy, for each type of object.
 - Rights: commercial use of the tax photos may need a contract with the Municipal Archives. To settle before a public launch.
 - Access to S3 for large data. Nothing needs it yet: whatever is not in Git can be downloaded or made again.
+
+## First run of the agent factory (Perry Street, nine houses)
+
+- $3.71 for agents: foreman $0.12; seven adjusted by Sonnet at $0.25 to $0.34 (average $0.29); two from scratch by Opus at $0.93 and $0.65, the second stopped by its limit with a usable model. From scratch cost about $3 before.
+- The lead agent did the inspector's and librarian's work itself this time, to stay within the owner's $5. Those roles and the teacher are untested.
+- A corner house needs a photo of its own that shows it well: 56 Perry was taken from its neighbour's steep photo and is smeared.

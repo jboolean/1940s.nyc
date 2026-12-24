@@ -1,0 +1,44 @@
+[
+  {
+    "name": "b621-46",
+    "street": "Perry Street",
+    "is": "brownstone, three windows wide, four floors, no stoop, door under a balustrade at ground level",
+    "file": "trial/b621-46/model.ts"
+  },
+  {
+    "name": "b621-47",
+    "street": "Perry Street",
+    "is": "brownstone with high stoop, arched door with pedimented hood, hooded windows, bracketed cornice",
+    "file": "trial/b621-47/model.ts"
+  },
+  {
+    "name": "perry-a",
+    "street": "Perry Street",
+    "is": "brownstone with high stoop and mansard roof with dormers",
+    "file": "trial/perry-a/model.ts"
+  },
+  {
+    "name": "b621-42",
+    "street": "Perry Street",
+    "is": "plain brick tenement, three windows wide, five floors, front fire escape, bracketed cornice",
+    "file": "trial/b621-42/model.ts"
+  },
+  {
+    "name": "b621-43",
+    "street": "Perry Street",
+    "is": "plain house with high iron-railed stoop on the right, flat front, chimney",
+    "file": "trial/b621-43/model.ts"
+  },
+  {
+    "name": "b621-44",
+    "street": "Perry Street",
+    "is": "wide ornate brick and stone tenement, paired round-arched ground-floor windows, arched entrance, stepped parapet, made from scratch",
+    "file": "trial/b621-44/model.ts"
+  },
+  {
+    "name": "b621-56",
+    "street": "Perry Street",
+    "is": "tenement, four windows wide, five floors, rough stone ground floor, fire escape, heavy cornice, made from scratch",
+    "file": "trial/b621-56/model.ts"
+  }
+]

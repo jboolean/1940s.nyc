@@ -51,3 +51,5 @@ Commands run in this folder. A cloud machine can vanish at any time: commit and 
 - A depth model and a segmentation model to find what stands before a building: both did worse than plain questions with better instructions. One well-known depth model was left out because its licence forbids commercial use.
 - A stronger model for reading: about the same answers at twice the price.
 - Drawing cars by hand: looked like toys.
+
+Houses are built by agents: read `factory/README.md` before you build one.

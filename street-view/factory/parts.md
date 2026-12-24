@@ -1,4 +1,5 @@
 Parts you can use (`const h = maker(); const { openings, box, slab, run, band, reveal, face, window, sill, add } = h;`). `Spot` is [number, number]. `look` is optional: { tint?: grey 0..255 if no photo shows it, twin?: x of its mirror axis, hidden?: true if the photo shows something else there, borrow?: [dx, dy] wears what stands that far right and up, sky?: greys brighter than this are sky }.
+
 - window(centre, halfWidth, frameWidth, [foot, spring, top], glassZ (negative), tint): arched if top > spring; cuts its opening. sill(x0, x1, y).
 - openings: push an outline to cut it from the wall. arched(x0, x1, foot, spring, top), arc(x0, x1, spring, top), block([x0, x1], [y0, y1]) give outlines.
 - reveal(outline, [z0, z1], look): sides of an opening. face(outline, z, look, holes?): a flat face; the wall itself is `face(block([0, W], [0, TOP]), 0, {}, [...openings, ...low])`.

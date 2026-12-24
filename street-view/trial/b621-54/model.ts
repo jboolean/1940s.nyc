@@ -6,7 +6,7 @@ import { at, body } from '../row.ts';
 import { tallCornice } from '../b621-46/helpers.ts';
 
 const W = 6.36;
-const TOP = 14.4;
+const TOP = 15;
 
 const upper = (px: number, py: number): [number, number] => [584 + px / 2.5554, 0 + py / 2.5554];
 const lower = (px: number, py: number): [number, number] => [584 + px / 2.551, 547 + py / 2.551];
@@ -16,18 +16,18 @@ export const photos: Photo[] = [
     id: 'nynyma_rec0040_1_00621_0055',
     start: [12, 1.6, 17],
     pairs: [
-      at(4.7, 12.55, -0.2, ...upper(697, 400)),
-      at(5.82, 12.55, -0.2, ...upper(833, 327)),
-      at(5.82, 10.6, -0.2, ...upper(855, 632)),
-      at(2.62, 10.6, -0.2, ...upper(470, 838)),
-      at(0.55, 12.55, -0.2, ...upper(248, 692)),
-      at(0.55, 7.1, -0.2, ...upper(278, 1478)),
-      at(5.82, 7.1, -0.2, ...upper(893, 1240)),
+      at(4.7, 13.05, -0.2, ...upper(697, 400)),
+      at(5.82, 13.05, -0.2, ...upper(833, 327)),
+      at(5.82, 11.05, -0.2, ...upper(855, 632)),
+      at(2.62, 11.05, -0.2, ...upper(470, 838)),
+      at(0.55, 13.05, -0.2, ...upper(248, 692)),
+      at(0.55, 7.35, -0.2, ...upper(278, 1478)),
+      at(5.82, 7.35, -0.2, ...upper(893, 1240)),
       at(1.2, 6.02, 0, ...lower(360, 272)),
-      at(5.82, 5.82, -0.15, ...lower(918, 180)),
-      at(2.62, 2.85, -0.15, ...lower(535, 675)),
-      at(3.9, 1.1, 4.05, ...lower(468, 1068)),
-      at(2.4, 1.1, 4.05, ...lower(200, 1075)),
+      at(5.83, 5.75, -0.15, ...lower(918, 180)),
+      at(2.62, 2.9, -0.15, ...lower(535, 675)),
+      at(-0.07, 6.55, 0.42, ...lower(165, 232)),
+      at(2.57, 6.55, 0.42, ...lower(478, 140)),
     ],
     masks: [
       // sky
@@ -47,8 +47,8 @@ const { openings, box, run, band, reveal, face, window, sill } = h;
 for (const centre of [1.12, 3.19, 5.26]) {
   const x: Spot = [centre - 0.72, centre + 0.72];
   for (const [foot, top] of [
-    [10.6, 12.55],
-    [7.1, 9.3],
+    [11.05, 13.05],
+    [7.35, 9.6],
   ] as const) {
     window(centre, 0.57, 0.11, [foot, top, top], -0.2, 120);
     sill(...x, foot - 0.02);
@@ -74,7 +74,7 @@ for (const centre of [1.12, 3.19, 5.26]) {
 }
 // Parlour windows under low arched hoods, with iron guards.
 for (const centre of [3.19, 5.26]) {
-  window(centre, 0.57, 0.12, [2.85, 5.82, 6.04], -0.15, 100);
+  window(centre, 0.57, 0.12, [2.9, 5.75, 5.98], -0.15, 100);
   band([centre - 0.75, centre + 0.75], 6.15, 6.45, 0.14, [0, 0.18], {
     twin: centre,
     tint: 74,
@@ -104,7 +104,7 @@ run(
 door(h);
 
 // The cornice sits a little lower than the tall one of 74.
-const DY = -0.4;
+const DY = 0;
 tallCornice(
   {
     ...h,
