@@ -175,7 +175,25 @@ box([0.24, END], [3.12, 3.25], [-0.1, 0.05], { tint: 120 });
 box([0.24, END], [3.9, 3.98], [-0.05, 0.03], { tint: 120 });
 for (const x of [1.18, 2.05, 3.2, 4.2, 5.3, 6.05])
   box([x - 0.035, x + 0.035], [3.25, 3.9], [-0.05, 0.015], { tint: 140 });
-face(block([0.24, END], [0.93, 3.14]), -0.08, { tint: 58 });
+// The photos see the glass almost along it: dark panes, and on them only the
+// paper and the white band that can be told apart.
+for (const [x0, x1] of [
+  [0.36, 2.2],
+  [2.2, 4.19],
+  [4.26, 5.6],
+  [5.6, END],
+] as Spot[])
+  for (const y of [
+    [0.93, 1.5],
+    [1.5, 2.1],
+    [2.1, 2.7],
+    [2.7, 3.14],
+  ] as Spot[])
+    face(block([x0, x1], y), -0.08, { hidden: true, tint: 50 });
+box([0.55, 2.02], [2.64, 3.1], [-0.08, -0.06], { tint: 190 });
+box([2.2, 4.17], [2.72, 2.98], [-0.08, -0.06], { tint: 120 });
+box([4.26, END], [2.72, 2.98], [-0.08, -0.06], { tint: 120 });
+box([2.17, 2.21], [0.93, 3.14], [-0.08, -0.03], { hidden: true, tint: 120 });
 box([4.19, 4.26], [0.93, 3.14], [-0.08, 0], { tint: 170 });
 run(
   [
@@ -187,7 +205,17 @@ run(
   [0.2, END + 0.04],
   { tint: 170 }
 );
-face(block([0.24, END], [0, 0.82]), 0, { tint: 64 });
+for (const [x0, x1] of [
+  [0.36, 2.5],
+  [2.5, 4.7],
+  [4.7, END],
+] as Spot[]) {
+  box([x0, x1], [0, 0.82], [-0.1, 0], { hidden: true, tint: 58 });
+  box([x0 + 0.15, x1 - 0.15], [0.16, 0.68], [0, 0.015], {
+    hidden: true,
+    tint: 66,
+  });
+}
 // The door to the floors above.
 const door: Spot = [END + 0.16, W - 0.08];
 reveal(block(door, [0.12, 3.6]).reverse(), [-0.45, -0.19], {
