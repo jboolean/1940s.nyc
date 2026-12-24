@@ -36,5 +36,7 @@
   "results": {
     "champion": {},
     "challenger": {}
-  }
+  },
+  "outcome": "void",
+  "isDone": true
 }
