@@ -1,5 +1,5 @@
 import { dot, type PlanPoint } from './planMath.ts';
-import type { Scene, SceneStreet } from './scene.ts';
+import type { SceneStreet } from './scene.ts';
 
 const SAME_CORNER_METERS = 1.5;
 const USUAL_CROSSING_METERS = 18;
