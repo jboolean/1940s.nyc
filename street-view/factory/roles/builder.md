@@ -6,7 +6,9 @@ What makes it good, in this order:
 
 1. `photos` comes with the task: a surveyor has solved the camera. Do not change it.
 2. The openings: every window and door read off the ruler of the straightened front, to 0.05 m. Read each one: they are seldom evenly spaced. The opening is the whole hole in the wall: bright glass and the dark or brick side beside it together, since an oblique photo shows the hole's far side next to the glass. Set the glass back 0.15 to 0.3 m. Then what sticks out: stoop, hood, sills, cornice, bays, fire escape, signs. Then yard and basement.
-3. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house.
+3. Glass: where you model it with `sash`, read blinds, shades and glass window by window from the photo. Never one identical panel.
+4. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
+   Carved stone round a door is never plain grey: give it the photo.
    Never invent signs or names. A part the photo cannot show gets `hidden: true` and a `tint` (grey 0 to 255).
 
 Work like this:

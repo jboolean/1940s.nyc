@@ -1,6 +1,6 @@
 # 1940 street view
 
-Builds a walkable New York as it stood in January 1940, one tax block at a time, from the city's 1940 tax photos. A building with a photo must match its photo. A gap may be invented, but it has to be plausible for the date and is marked `invented`.
+Builds a walkable New York as it stood in January 1940, one tax block at a time, from the city's 1940 tax photos. A building with a photo must match its photo. Buildings are modelled one by one by [the factory](factory/README.md); the steps below make the streets, the objects and the plain buildings, which stand until the factory reaches them. A gap may be invented, but it has to be plausible for the date and is marked `invented`.
 
 This folder does not depend on `frontend/`, `backend/` or `edge/`.
 
@@ -13,6 +13,8 @@ New here? Read [START-HERE.md](START-HERE.md) first: the state of the work, how 
 | 621   | West Village: Hudson, Perry, W 4th and Charles, split by Bleecker                                         | walkable                          |
 | 59    | Radio Row: West, Dey, Greenwich and Cortlandt, split by Washington; demolished for the World Trade Center | walkable                          |
 | 289   | The Bowery: Bowery, Bayard, Chrystie and Division, with two elevated railways                             | walkable, weak on the Bowery side |
+
+Block 1049, Columbus Circle, was read as a test of hard shapes. It is not built and has no map data yet.
 
 To walk around, once the steps below have run:
 
@@ -36,7 +38,7 @@ Downloads go to `~/Library/Application Support/1940s-street-view`. Set `STREET_V
 
 ## Steps
 
-Each step takes a Manhattan tax block number. Run them in order.
+Each step takes a Manhattan tax block number. Run them in order. The fronts of steps 8, 8c and 9 are the plain buildings until the factory reaches them.
 
 | Step                                  | Command                                                   | Done when                                                               |
 | ------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -66,6 +68,8 @@ Step 4 usually fails the first time on a new block. It lists the lots that need 
 
 Before step 7, write `corrections.json` for the block if a source is wrong. It also names a side of the block (`sideStreets`) that no photo's address names. Before step 9 write `streets.json`, sometimes `heights.json` ([process/lay-out-streets.md](process/lay-out-streets.md)), and `street-signs.json` ([process/street-signs.md](process/street-signs.md)). Copy the ones of block 59; they hold the few facts that no source gives.
 
+A block is matched, built and checked in this order: 8b, 8c for the hopeless fronts, 9, `check-scene`, fixed views, walk test, speed test, page update. Reading a photo in one conversation (step 6) costs about $0.11. Fronts with `shownWell` under 0.3 in `scene.json` may be made anew by an image model, within the budget in [process/decisions.md](process/decisions.md); block 289 uses seven such pictures.
+
 Steps 6 and 8 use a model. Their job sheets are [process/read-photo.md](process/read-photo.md) and [process/measure-front.md](process/measure-front.md). A finished building costs about 14,900 tokens: 6,800 to read and 8,100 to measure. `node src/report-usage.ts` shows the tokens used so far. To see which agents worked when, on which model and at what list price, see [process/see-the-work.md](process/see-the-work.md).
 
 `node src/check-speed.ts` is slow and heavy. Run it once when a block is finished, or after a change that adds a lot to draw, not after every change. [process/keep-it-fast.md](process/keep-it-fast.md) has the limits and what to do above them.
@@ -92,6 +96,7 @@ A block passes through these jobs. Each sheet is meant for an agent with no cont
 | Read every wall, thing and business in a photo    | [read-walls.md](process/read-walls.md)                 |
 | Measure the fronts                                | [measure-front.md](process/measure-front.md)           |
 | Build the photo fronts                            | [build-fronts.md](process/build-fronts.md)             |
+| Model a building from its photo (the factory)     | [factory/README.md](factory/README.md)                 |
 | Put a building modelled from its photo in place   | [model-from-photo.md](process/model-from-photo.md)     |
 | Draw fronts, shops and invented buildings         | [draw-fronts.md](process/draw-fronts.md)               |
 | Lay out the streets                               | [lay-out-streets.md](process/lay-out-streets.md)       |
@@ -114,7 +119,7 @@ See [START-HERE.md](START-HERE.md).
 
 Vehicles are off: `SHOW_VEHICLES` in `viewer/street.ts`. Their places stay in `scene.json` until models are chosen.
 
-Next:
+Still open in these steps:
 
 1. Fix step 7: a second run on block 622 restyles its lots without photos as brownstones, so their records were put back by hand.
 2. Go on with [process/objects-wanted.md](process/objects-wanted.md), trees first: read the 21 photos that were not read for objects, and place what is waiting. The owner decides what to build and what to buy.
@@ -135,6 +140,8 @@ Next:
 | `data/block-N/heights.json`                | street heights from the 1930 atlas, only where the ground has changed     |
 | `data/block-N/fronts/LOT.json`             | a measured front: camera position, edges, windows, signs                  |
 | `data/block-N/scene.json`                  | what the browser loads                                                    |
+| `data/block-N/houses.json`                 | which modelled houses stand on which fronts                               |
+| `trial/<house>/model.ts`                   | the shape of a modelled house                                             |
 | `data/front-marks/`, `data/front-layouts/` | raw answers from step 8                                                   |
 | `data/readings/`                           | raw answers from step 6, by prompt version, model, photo width and effort |
 | `data/truth.json`                          | 20 labelled photos for comparing models; labelled by an AI, not a person  |
