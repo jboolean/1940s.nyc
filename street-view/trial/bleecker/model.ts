@@ -6,19 +6,16 @@
 import {
   BoxGeometry,
   type BufferGeometry,
-  Group,
   Matrix4,
-  Mesh,
   Path,
-  type ShaderMaterial,
   Shape,
   ShapeGeometry,
   ExtrudeGeometry,
   Vector2,
   Vector3,
 } from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Kit } from '../page.ts';
+import { house, type Look, maker } from '../parts.ts';
 import type { Pair, Photo } from '../projector.ts';
 
 const WIDTH = 7.9;
@@ -95,6 +92,14 @@ export const photos: Photo[] = [
         [596, 684],
         [596, 693],
         [554, 688],
+      ],
+      // What stands before the foot of the wall.
+      [
+        [610, 838],
+        [625, 829],
+        [768, 829],
+        [768, 905],
+        [610, 905],
       ],
       // Lamp post, two men, handcart and the railing of the areaway.
       [
@@ -184,6 +189,13 @@ export const photos: Photo[] = [
       pair(WIDTH, 6.801, -1.655, [143.2, 782.1]),
     ],
     masks: [
+      // The dark foot of the wall.
+      [
+        [164, 935],
+        [352, 925],
+        [352, 1070],
+        [164, 1070],
+      ],
       // People, the parked car and the railings.
       [
         [95, 948],
@@ -201,103 +213,6 @@ export const photos: Photo[] = [
     ],
   },
 ];
-
-/** Where the photos show nothing: a well seen piece of the same stuff. */
-type Fill = {
-  color: string;
-  /** A bare piece in photo 0, repeated like tiles: corner, along, up. */
-  patch?: [Vector3, Vector3, Vector3];
-  /** The place mirrored about this x, for the unseen half of the shop door. */
-  mirrorX?: number;
-  /** Brighter than this is sky, not the building. */
-  sky?: number;
-  /** Makes the repeated piece darker or lighter. */
-  tone?: number;
-  /** Below this height the repeated piece takes over from the photo. */
-  fadeBelow?: number;
-  /** The half beyond `mirrorX` is always the other half, turned over. */
-  isTwin?: boolean;
-  /** Below this height only the colour: the hydrant stood in both photos. */
-  plainBelow?: number;
-};
-/**
- * The wrapped photo of the kit, widened: it asks several photos in turn, is
- * stricter about what hides what, and ends with a piece of the same wall.
- */
-const wrapOf =
-  (kit: Kit) =>
-  (
-    order: number[],
-    {
-      color,
-      patch,
-      mirrorX,
-      sky = 2,
-      tone = 1,
-      fadeBelow,
-      isTwin,
-      plainBelow = -9,
-    }: Fill
-  ) => {
-    const material: ShaderMaterial = kit.photo(0, { color });
-    const all = [0, 1, 2].map((number) => kit.photo(number).uniforms);
-    for (const [i, uniforms] of all.entries())
-      for (const key of ['photo', 'mask', 'depth', 'toPhoto', 'from'])
-        material.uniforms[`${key}${i}`] = uniforms[key]!;
-    const [corner, along, up] = patch ?? [0, 0, 0].map(() => new Vector3());
-    Object.assign(material.uniforms, {
-      corner: { value: corner },
-      along: { value: along },
-      up: { value: up },
-    });
-    const ask = (number: number) => `
-      vec4 look${number}(vec3 at3, vec3 facing, bool strict) {
-        vec4 seen = toPhoto${number} * vec4(at3, 1.0);
-        vec3 at = seen.xyz / seen.w * 0.5 + 0.5;
-        if (seen.w < 0.0 || any(lessThan(at.xy, vec2(0.006))) || any(greaterThan(at.xy, vec2(0.994)))) return vec4(0.0);
-        if (texture2D(mask${number}, at.xy).r > 0.5) return vec4(0.0);
-        float slant = dot(facing, normalize(from${number} - at3));
-        if (strict && slant < 0.12) return vec4(0.0);
-        if (strict && seen.w > away(texture2D(depth${number}, at.xy).r) + 0.05 + 0.02 / max(slant, 0.1)) return vec4(0.0);
-        vec3 c = texture2D(photo${number}, at.xy).rgb * ${[1, 1, 0.69][number]!.toFixed(2)};
-        if (c.r > ${sky.toFixed(2)}) return vec4(0.0);
-        ${
-          sky < 0.6
-            ? `for (int i = 1; i < 4; i++) if (texture2D(photo${number}, at.xy + vec2(0.0, 0.0008 * float(i))).r > 0.74) return vec4(0.0);`
-            : ''
-        }
-        return vec4(c, 1.0);
-      }`;
-    material.fragmentShader = `
-      ${[0, 1, 2].map((n) => `uniform sampler2D photo${n}, mask${n}, depth${n}; uniform mat4 toPhoto${n}; uniform vec3 from${n};`).join('\n')}
-      uniform vec3 fill, corner, along, up; uniform bool showsUnseen;
-      varying vec3 place; varying vec2 vUv; varying vec3 side;
-      float away(float d) { float z = d * 2.0 - 1.0; return 300.0 / (500.3 - z * 499.7); }
-      float fold(float v) { return 1.0 - abs(mod(v, 2.0) - 1.0); }
-      ${[0, 1, 2].map(ask).join('\n')}
-      void main() {
-        vec3 facing = normalize(side);
-        vec4 c = vec4(0.0);
-        ${isTwin ? `vec3 here = vec3(${mirrorX!.toFixed(3)} - abs(place.x - ${mirrorX!.toFixed(3)}), place.yz);` : ''}
-        ${order.map((n) => `if (c.a < 0.5) c = look${n}(${isTwin ? 'here' : 'place'}, facing, true);`).join('\n')}
-        if (place.y < ${plainBelow.toFixed(2)}) c = vec4(0.0);
-        bool open = c.a > 0.5;
-        ${mirrorX === undefined || isTwin ? '' : `vec3 other = vec3(${(2 * mirrorX).toFixed(3)} - place.x, place.yz); vec3 turned = facing * vec3(-1.0, 1.0, 1.0);${order.map((n) => `if (c.a < 0.5) c = look${n}(other, turned, true);`).join('\n')}`}
-        ${
-          patch
-            ? `vec4 piece = look0(corner + along * fold((place.x + place.z) / length(along)) + up * fold(place.y / length(up)), facing, false) * vec4(vec3(${tone.toFixed(2)}), 1.0);
-        if (c.a < 0.5) c = piece;
-        ${fadeBelow ? `else c = mix(piece, c, smoothstep(${(fadeBelow - 0.7).toFixed(2)}, ${fadeBelow.toFixed(2)}, place.y));` : ''}`
-            : ''
-        }
-        // Grain, so that a plain colour does not stand out beside the film.
-        if (c.a < 0.5) c.rgb = fill * (0.8 + 0.4 * fract(sin(dot(floor(place * 60.0), vec3(12.99, 78.23, 37.72))) * 43758.5));
-        if (!open && showsUnseen) c.rgb = vec3(1.0, 0.2, 0.6);
-        gl_FragColor = vec4(c.rgb, 1.0);
-        #include <colorspace_fragment>
-      }`;
-    return material;
-  };
 
 type Point = [number, number];
 const outline = (points: Point[]) =>
@@ -394,63 +309,34 @@ const around = (left: number, end: number) => [
   { at: [WIDTH, -end] as Point, out: [1, 0] as Point },
 ];
 
+/** What the photos need to know of a part; most need nothing. */
+const WALL: Look = {};
+const STONE: Look = {};
+const PANE: Look = {};
+const UNSEEN: Look = { hidden: true };
+const WOOD: Look = { tint: 54 };
+const LINING: Look = { tint: 86 };
+const PAPER: Look = { hidden: true, tint: 175 };
+const SLATE: Look = { sky: 140 };
+const DORMER: Look = { sky: 140 };
+const OLD: Look = { sky: 148, tint: 48 };
+/** The shop is the same on both sides of its door. */
+const SHOP: Look = { twin: 4.83, tint: 35 };
+/** A woman stands in its right half. */
+const DOOR: Look = { twin: 4.83, until: 4.84, tint: 27 };
+const STEP: Look = { hidden: true, tint: 46 };
+const IRON: Look = { hidden: true, tint: 38 };
+
 export const build = (kit: Kit) => {
-  const wrap = wrapOf(kit);
   const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
-  const bleeckerBrick: Fill['patch'] = [
-    v(2.25, 7, 0),
-    v(0.95, 0, 0),
-    v(0, 5.5, 0),
-  ];
-  const charlesBrick: Fill['patch'] = [
-    v(WIDTH, 5.2, -2.1),
-    v(0, 0, -4.2),
-    v(0, 8, 0),
-  ];
-  const slate: Fill['patch'] = [
-    v(3.25, 15.75, -0.12),
-    v(1.05, 0, 0),
-    v(0, 1.4, -0.33),
-  ];
-  const materials = {
-    bleeckerWall: wrap([0, 1], { color: '#636363', patch: bleeckerBrick }),
-    charlesWall: wrap([0, 2], {
-      color: '#9f9f9f',
-      patch: charlesBrick,
-      tone: 0.8,
-      fadeBelow: 2.6,
-    }),
-    bleeckerTrim: wrap([0, 1], { color: '#4c4c4c' }),
-    charlesTrim: wrap([0, 2], { color: '#747474' }),
-    bleeckerFrame: wrap([0, 1], { color: '#333' }),
-    charlesFrame: wrap([0, 2], { color: '#3d3d3d' }),
-    roof: wrap([0, 2, 1], { color: '#666', patch: slate, sky: 0.48 }),
-    glass: wrap([0, 2, 1], { color: '#777' }),
-    shop: wrap([0, 1], { color: '#232323', mirrorX: 4.83 }),
-    door: wrap([1, 0], {
-      color: '#1b1b1b',
-      mirrorX: 4.83,
-      isTwin: true,
-      plainBelow: 1.02,
-    }),
-    dormer: wrap([0, 2, 1], { color: '#5c5c5c', sky: 0.48 }),
-    old: wrap([0, 1], { color: '#303030', sky: 0.3 }),
-    step: wrap([], { color: '#2e2e2e' }),
-    unseen: wrap([], { color: '#8b8b8b', patch: charlesBrick, tone: 0.76 }),
-    lining: wrap([], { color: '#565656' }),
-    paper: wrap([0], { color: '#bdbdbd' }),
-    dark: kit.plain('#2b2b2b'),
-  };
-  type Name = keyof typeof materials;
-  const heaps = new Map<Name, BufferGeometry[]>();
-  const add = (name: Name, parts: BufferGeometry[], frame?: Matrix4) => {
-    const heap = heaps.get(name) ?? [];
-    heaps.set(name, heap);
-    for (const part of parts) {
-      const loose = part.index ? part.toNonIndexed() : part;
-      if (frame) loose.applyMatrix4(frame);
-      heap.push(loose);
-    }
+  const h = maker();
+  const add = (
+    look: Look | undefined,
+    parts: BufferGeometry[],
+    frame?: Matrix4
+  ) => {
+    for (const part of parts)
+      h.add(frame ? part.applyMatrix4(frame) : part, look);
   };
   /** Along the front, up, out of the wall. */
   const bleecker = new Matrix4();
@@ -462,8 +348,8 @@ export const build = (kit: Kit) => {
     frame: Matrix4,
     [l, r]: readonly [number, number],
     [b, s]: readonly [number, number],
-    trim: Name,
-    wood: Name
+    trim: Look,
+    wood: Look
   ) => {
     // Lintel of brownstone with an arched underside, and the sill.
     const lintel = new Shape();
@@ -530,7 +416,7 @@ export const build = (kit: Kit) => {
       frame
     );
     add(
-      'glass',
+      PANE,
       [
         flat(arched(new Shape(), [l + 0.07, r - 0.07, middle, s - 0.06]), -0.2),
         flat(
@@ -545,10 +431,10 @@ export const build = (kit: Kit) => {
   /** Brick with its openings; each opening is lined by its reveal. */
   const wall = (
     frame: Matrix4,
-    name: Name,
+    name: Look,
     shape: Shape,
     openings: [number, number, number, number][],
-    lining: Name
+    lining: Look
   ) => {
     for (const opening of openings) {
       shape.holes.push(arched(new Path(), opening));
@@ -585,7 +471,7 @@ export const build = (kit: Kit) => {
     );
   wall(
     bleecker,
-    'bleeckerWall',
+    WALL,
     outline([
       [0, 4.3],
       [WIDTH, 4.3],
@@ -593,14 +479,14 @@ export const build = (kit: Kit) => {
       [0, BRICK_TOP],
     ]),
     openingsOf(BLEECKER_BAYS),
-    'bleeckerFrame'
+    WOOD
   );
   const blind = CHARLES_BAYS.slice(1).map(
     ([l, r]): [number, number, number, number] => [l, r, 0.78, 3.27]
   );
   wall(
     charles,
-    'charlesWall',
+    WALL,
     outline([
       [0, -0.15],
       [DEPTH, -0.15],
@@ -608,11 +494,11 @@ export const build = (kit: Kit) => {
       [0, 4.3],
     ]),
     blind,
-    'lining'
+    LINING
   );
   wall(
     charles,
-    'charlesWall',
+    WALL,
     outline([
       [0, 4.3],
       [DEPTH, 4.3],
@@ -620,16 +506,16 @@ export const build = (kit: Kit) => {
       [0, BRICK_TOP],
     ]),
     openingsOf(CHARLES_BAYS),
-    'charlesFrame'
+    WOOD
   );
   add(
-    'unseen',
+    UNSEEN,
     blind.map((o) => flat(arched(new Shape(), o), -0.13)),
     charles
   );
   for (const [frame, bays, trim, wood] of [
-    [bleecker, BLEECKER_BAYS, 'bleeckerTrim', 'bleeckerFrame'],
-    [charles, CHARLES_BAYS, 'charlesTrim', 'charlesFrame'],
+    [bleecker, BLEECKER_BAYS, STONE, WOOD],
+    [charles, CHARLES_BAYS, STONE, WOOD],
   ] as const)
     for (const bay of bays)
       for (const floor of FLOORS) windowIn(frame, bay, floor, trim, wood);
@@ -652,8 +538,8 @@ export const build = (kit: Kit) => {
     [0, 15.47],
   ];
   const [toBleecker, corniceEnd, toCharles] = around(0.2, DEPTH);
-  add('bleeckerTrim', sweep(cornice, [toBleecker!, corniceEnd!]));
-  add('charlesTrim', sweep(cornice, [corniceEnd!, toCharles!]));
+  add(STONE, sweep(cornice, [toBleecker!, corniceEnd!]));
+  add(STONE, sweep(cornice, [corniceEnd!, toCharles!]));
   const bracket = outline([
     [0.04, 14.12],
     [0.13, 14.12],
@@ -679,8 +565,8 @@ export const build = (kit: Kit) => {
     [0.08, 15.08],
   ]);
   for (const [frame, name, places] of [
-    [bleecker, 'bleeckerTrim', [0.45, 2.39, 4.18, 6.06, 7.72]],
-    [charles, 'charlesTrim', [0.2, 2.22, 4.05, 5.85, 7.67, 9.5, 11.28, 13.1]],
+    [bleecker, STONE, [0.45, 2.39, 4.18, 6.06, 7.72]],
+    [charles, STONE, [0.2, 2.22, 4.05, 5.85, 7.67, 9.5, 11.28, 13.1]],
   ] as const) {
     add(
       name,
@@ -709,8 +595,8 @@ export const build = (kit: Kit) => {
     [-0.47, ROOF],
     [-0.6, ROOF],
   ];
-  add('roof', sweep(slope, around(0.3, DEPTH - 0.2)));
-  add('roof', [
+  add(SLATE, sweep(slope, around(0.3, DEPTH - 0.2)));
+  add(SLATE, [
     box(0, WIDTH - 0.55, ROOF - 0.1, ROOF - 0.01, 0.1 - DEPTH, -0.55),
     // Fire walls that rise a little above the slate.
     slab(
@@ -731,13 +617,13 @@ export const build = (kit: Kit) => {
     [-1.6, 15.3],
   ]);
   add(
-    'roof',
+    SLATE,
     [turned(fireWall, 0, 0.26).translate(DEPTH - 0.13, 0, 0)],
     charles
   );
 
   add(
-    'unseen',
+    UNSEEN,
     [turned(fireWall, 0, 0.01).translate(DEPTH + 0.006, 0, 0)],
     charles
   );
@@ -747,8 +633,8 @@ export const build = (kit: Kit) => {
     frame: Matrix4,
     middle: number,
     kind: 'pediment' | 'gable',
-    trim: Name,
-    wood: Name
+    trim: Look,
+    wood: Look
   ) => {
     const isWide = kind === 'pediment';
     const half = isWide ? 0.7 : 0.62;
@@ -794,10 +680,10 @@ export const build = (kit: Kit) => {
     );
     add(trim, [slab(face, -0.16, -0.1)], frame);
     add(wood, [slab(sash, -0.22, -0.17)], frame);
-    add('glass', [flat(arched(new Shape(), light, rise), -0.21)], frame);
+    add(PANE, [flat(arched(new Shape(), light, rise), -0.21)], frame);
     // Cheeks, clad in slate.
     add(
-      'roof',
+      SLATE,
       [
         box(middle - half, middle - half + 0.04, 15.4, eave, -0.6, -0.12),
         box(middle + half - 0.04, middle + half, 15.4, eave, -0.6, -0.12),
@@ -814,7 +700,7 @@ export const build = (kit: Kit) => {
         [middle - wide, low + thick],
       ]);
     if (!isWide) {
-      add('roof', [slab(gable(0.69, 16.8, top, 0.07), -0.95, -0.04)], frame);
+      add(SLATE, [slab(gable(0.69, 16.8, top, 0.07), -0.95, -0.04)], frame);
       return;
     }
     add(
@@ -839,24 +725,24 @@ export const build = (kit: Kit) => {
       frame
     );
     add(
-      'roof',
+      SLATE,
       [slab(gable(1.02, eave + 0.1, top - 0.01, 0.1), -1.25, -0.3)],
       frame
     );
   };
   for (const middle of [2.37, 5.24])
-    dormer(bleecker, middle, 'pediment', 'dormer', 'bleeckerFrame');
+    dormer(bleecker, middle, 'pediment', DORMER, WOOD);
   for (const [middle, kind] of [
     [4.88, 'gable'],
     [6.95, 'pediment'],
     [9.22, 'gable'],
     [11.12, 'pediment'],
   ] as const)
-    dormer(charles, middle, kind, 'dormer', 'charlesFrame');
+    dormer(charles, middle, kind, DORMER, WOOD);
 
   // The chimney in the Charles Street slope, with two sunk strips.
   add(
-    'charlesTrim',
+    STONE,
     [
       box(2.0, 3.34, 15.4, 17.52, -1.15, -0.03),
       box(2.0, 2.16, 16.02, 17.52, -0.03, 0.05),
@@ -869,7 +755,7 @@ export const build = (kit: Kit) => {
     charles
   );
   // Pipes and an aerial on the roof.
-  add('dark', [
+  add(IRON, [
     box(3.6, 6.9, 17.72, 17.77, -0.85, -0.8),
     box(3.57, 3.67, 17.4, 17.85, -0.87, -0.77),
     box(6.84, 6.94, 17.4, 17.95, -0.87, -0.77),
@@ -877,7 +763,7 @@ export const build = (kit: Kit) => {
   ]);
 
   // The old ground floor left of the shop: pillar, house door, entablature.
-  add('old', [
+  add(OLD, [
     box(0, 0.49, 0.45, 3.4, -0.35, 0.13),
     box(0, 0.54, 0.1, 0.45, -0.35, 0.18),
     box(0, 0.54, 3.38, 3.55, -0.35, 0.19),
@@ -916,7 +802,7 @@ export const build = (kit: Kit) => {
   const BACK = -0.8;
   const [LEFT, DOOR_LEFT, DOOR_RIGHT] = [2.1, 3.95, 5.7];
   const plinth = -0.02;
-  add('shop', [
+  add(SHOP, [
     // Plinth and floor.
     box(LEFT, DOOR_LEFT, -0.15, 0.44, BACK, plinth),
     box(DOOR_RIGHT, WIDTH, -0.15, 0.44, BACK, plinth),
@@ -946,7 +832,7 @@ export const build = (kit: Kit) => {
     ),
     box(DOOR_LEFT, DOOR_RIGHT, 3.45, 3.5, BACK, GLASS),
   ]);
-  add('step', [
+  add(STEP, [
     box(DOOR_LEFT, DOOR_RIGHT, -0.15, 0.17, BACK, 0.02),
     // Panels at the foot of the two leaves.
     ...[4.18, 4.98].map((x) => box(x, x + 0.5, 0.3, 0.68, BACK, BACK + 0.065)),
@@ -963,7 +849,7 @@ export const build = (kit: Kit) => {
   ];
   for (const [l, r] of panes)
     doors.holes.push(arched(new Path(), [l, r, 0.78, 2.65], 0));
-  add('door', [
+  add(DOOR, [
     slab(doors, BACK, BACK + 0.05),
     box(DOOR_LEFT, DOOR_RIGHT, 2.76, 2.84, BACK, BACK + 0.09),
     flat(
@@ -994,17 +880,17 @@ export const build = (kit: Kit) => {
     [0, 4.35],
   ];
   const [signLeft, signCorner, signEnd] = around(2.53, 4.15);
-  add('bleeckerTrim', [
+  add(STONE, [
     ...sweep(mould, [mouldLeft!, mouldCorner!]),
     ...sweep(sign, [signLeft!, signCorner!]),
   ]);
-  add('charlesTrim', [
+  add(STONE, [
     ...sweep(mould, [mouldCorner!, mouldEnd!]),
     ...sweep(sign, [signCorner!, signEnd!]),
   ]);
   // The rolled awnings, with a corner of the cloth hanging down.
   add(
-    'charlesTrim',
+    STONE,
     [
       box(0.6, 2.8, 3.33, 3.45, 0.27, 0.38),
       slab(
@@ -1022,7 +908,7 @@ export const build = (kit: Kit) => {
     ],
     charles
   );
-  add('bleeckerTrim', [
+  add(STONE, [
     slab(
       outline([
         [2.0, 3.46],
@@ -1038,7 +924,7 @@ export const build = (kit: Kit) => {
 
   // The carpenter's board on the wall behind the railing.
   add(
-    'charlesTrim',
+    STONE,
     [
       slab(
         outline([
@@ -1058,7 +944,7 @@ export const build = (kit: Kit) => {
     charles
   );
   // A bill pasted beside the shop.
-  add('paper', [box(3.06, 3.42, 1.36, 2.24, 0, 0.02)], charles);
+  add(PAPER, [box(3.06, 3.42, 1.36, 2.24, 0, 0.02)], charles);
   // The iron railing of the areaway.
   const RAIL = 0.72;
   const railing: BufferGeometry[] = [
@@ -1076,23 +962,16 @@ export const build = (kit: Kit) => {
       box(at, at + 0.06, 0, 1.6, RAIL - 0.03, RAIL + 0.03),
       box(at + 0.01, at + 0.05, 1.6, 1.8, RAIL - 0.02, RAIL + 0.02)
     );
-  add('dark', railing, charles);
-  add(
-    'charlesTrim',
-    [box(2.8, 12.45, -0.15, 0.1, RAIL - 0.1, RAIL + 0.1)],
-    charles
-  );
+  add(IRON, railing, charles);
+  add(STONE, [box(2.8, 12.45, -0.15, 0.1, RAIL - 0.1, RAIL + 0.1)], charles);
 
   // The two sides no street sees.
-  add('unseen', [
+  add(UNSEEN, [
     box(0, 0.05, 0, ROOF - 0.05, -DEPTH, -0.4),
     box(0.002, 0.05, 0, BRICK_TOP, -0.4, -0.004),
     box(0, WIDTH - 0.6, 0, ROOF - 0.05, -DEPTH, 0.05 - DEPTH),
     box(WIDTH - 0.7, WIDTH - 0.01, 0, BRICK_TOP, -DEPTH, 0.05 - DEPTH),
   ]);
 
-  const house = new Group();
-  for (const [name, parts] of heaps)
-    house.add(new Mesh(mergeGeometries(parts), materials[name]));
-  return house;
+  return house(kit, h, photos);
 };

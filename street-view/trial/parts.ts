@@ -1,17 +1,13 @@
 /**
  * Parts for houses modelled straight from a photo: helpers for openings,
- * mouldings and stoop pieces, and a projector that fills what the photo does
- * not show with mirrored and shifted pieces of it.
+ * mouldings, stoops and yard edges. `house` wraps the photos round them.
  */
 import {
   BoxGeometry,
   BufferGeometry,
-  Color,
   ExtrudeGeometry,
   Float32BufferAttribute,
-  Group,
   LatheGeometry,
-  Mesh,
   Path,
   Shape,
   ShapeGeometry,
@@ -19,67 +15,24 @@ import {
   Vector2,
 } from 'three';
 import type { Kit } from './page.ts';
+import type { Photo } from './projector.ts';
+import { type Look, type Part, wrap } from './wrap.ts';
 
-const NOTHING = 1e6;
+export type { Look } from './wrap.ts';
+
 /** Rise and run of one step of the stoop. */
 export const STEP = [0.2255, 0.33] as const;
 
-export type Look = {
-  /** Grey, 0 to 255, where the photo shows neither the face nor its twin. */
-  tint?: number;
-  /** The part is the same on both sides of this x. */
-  twin?: number;
-  hidden?: boolean;
-  /** Looks like the step so many places further down. */
-  steps?: number;
-  /** Looks like the part so far right and up from it. */
-  borrow?: [number, number];
-};
-
-/** Collects all parts in one mesh. */
+/** Collects the parts of one house. */
 const collector = () => {
-  const lists = {
-    position: [] as number[],
-    normal: [] as number[],
-    tint: [] as number[],
-    twin: [] as number[],
-    steps: [] as number[],
-    borrow: [] as number[],
-  };
+  const parts: Part[] = [];
   const add = (geometry: BufferGeometry, look: Look = {}) => {
-    const flat = geometry.index ? geometry.toNonIndexed() : geometry;
-    const { position, normal } = flat.attributes;
-    const grey = new Color().setStyle(`rgb(${Array(3).fill(look.tint ?? 92)})`);
-    for (let i = 0; i < position!.count; i += 1) {
-      lists.position.push(
-        position!.getX(i),
-        position!.getY(i),
-        position!.getZ(i)
-      );
-      lists.normal.push(normal!.getX(i), normal!.getY(i), normal!.getZ(i));
-      lists.tint.push(grey.r);
-      lists.steps.push(look.steps ?? 0);
-      lists.borrow.push(...(look.borrow ?? [0, 0]));
-      lists.twin.push(look.hidden ? -NOTHING : (look.twin ?? NOTHING));
-    }
+    parts.push({
+      geometry: geometry.index ? geometry.toNonIndexed() : geometry,
+      look,
+    });
   };
-  const finish = () => {
-    const all = new BufferGeometry();
-    for (const [name, list] of Object.entries(lists))
-      all.setAttribute(
-        name,
-        new Float32BufferAttribute(
-          list,
-          name === 'position' || name === 'normal'
-            ? 3
-            : name === 'borrow'
-              ? 2
-              : 1
-        )
-      );
-    return all;
-  };
-  return { add, finish };
+  return { add, parts };
 };
 
 export type Spot = [number, number];
@@ -119,9 +72,9 @@ export const block = ([x0, x1]: Spot, [y0, y1]: Spot): Spot[] => [
   [x0, y1],
 ];
 
-/** One house: its parts are gathered in one mesh. */
+/** One house: its parts, to be wrapped by `house`. */
 export const maker = () => {
-  const { add, finish } = collector();
+  const { add, parts } = collector();
   /** The openings of the windows, to cut out of the wall. */
   const openings: Spot[][] = [];
   const box = ([x0, x1]: Spot, [y0, y1]: Spot, [z0, z1]: Spot, look?: Look) => {
@@ -292,7 +245,7 @@ export const maker = () => {
   };
   return {
     add,
-    finish,
+    parts,
     openings,
     box,
     slab,
@@ -419,33 +372,36 @@ export const stoop = ({ add, box, run, baluster }: House) => {
   outline.push([edge - 0.04 + 7 * RUN, 0]);
   run(outline, [0.03, 2.33], look);
   const tread = { twin, tint: 96 };
+  /** Balusters hide the upper steps: they look like the lowest, seen best. */
+  const like = (step: number): Look => ({
+    borrow: [0, (step - 8) * RISE, (8 - step) * RUN],
+  });
   box([0, 2.36], [LANDING - 0.05, LANDING], [0, edge], tread);
   box(
     [0.2, 2.16],
     [LANDING - 0.05, LANDING + 0.002],
     [edge - 0.04, edge + 0.004],
-    { ...tread, steps: 8 }
+    { ...tread, ...like(0) }
   );
   box(
     [0.2, 2.16],
     [LANDING - RISE, LANDING - 0.05],
     [edge - 0.06, edge - 0.034],
-    { ...look, steps: 8 }
+    { ...look, ...like(0) }
   );
   box([0.01, 2.35], [LANDING - 0.24, LANDING - 0.2], [0, edge - 0.02], look);
   for (let i = 1; i <= 7; i += 1) {
     const y = LANDING - i * RISE;
     const z = edge + i * RUN;
     box([0, 2.36], [y - 0.05, y], [z - RUN - 0.05, z], tread);
-    // Between the rails the balusters hide the steps; the lowest are clear.
     const inner: Spot = [0.2, 2.16];
     box(inner, [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], {
       ...tread,
-      steps: 8 - i,
+      ...like(i),
     });
     box(inner, [y - RISE, y - 0.05], [z - 0.06, z - 0.034], {
       ...look,
-      steps: 8 - i,
+      ...like(i),
     });
   }
   for (const i of [8, 9]) {
@@ -453,6 +409,8 @@ export const stoop = ({ add, box, run, baluster }: House) => {
     const z = edge + i * RUN;
     box([0.2, 2.26], [0, y - 0.05], [z - RUN - 0.05, z - 0.04], look);
     box([0.18, 2.28], [y - 0.05, y], [z - RUN - 0.05, z], tread);
+    box([0.2, 2.16], [y - 0.05, y + 0.002], [z - 0.04, z + 0.004], tread);
+    box([0.2, 2.16], [y - RISE, y - 0.05], [z - 0.06, z - 0.034], look);
   }
   for (const x of [0.1, 2.26]) {
     const rail = { twin, tint: 88 };
@@ -523,113 +481,103 @@ export const stoop = ({ add, box, run, baluster }: House) => {
   }
 };
 
-/** The iron railing before the sunk yard, up to the next stoop. */
-export const railing = ({ add, box }: House, end: number, posts: number[]) => {
-  const iron = { hidden: true, tint: 34 };
-  box([2.63, end], [0, 0.08], [3.98, 4.12], { hidden: true, tint: 110 });
+/** A post of the yard: plinth, shaft, cap and ball, along the street at x. */
+const yardPost = ({ add, box }: House, x: number, z: number, high: number) => {
+  const look = { twin: x, tint: 46 };
+  const post = (half: number, y: Spot) =>
+    box([x - half, x + half], y, [z - half, z + half], look);
+  post(0.19, [0, 0.3]);
+  post(0.16, [0.3, 0.38]);
+  post(0.135, [0.38, high - 0.12]);
+  post(0.18, [high - 0.12, high]);
+  const cap = new LatheGeometry(
+    [new Vector2(0.24, high), new Vector2(0.05, high + 0.06)],
+    4
+  );
+  cap.rotateY(Math.PI / 4);
+  cap.translate(x, 0, z);
+  add(cap, look);
+  const ball = new SphereGeometry(0.115, 16, 10);
+  ball.translate(x, high + 0.16, z);
+  add(ball, look);
+};
+
+/** The edge of the sunk yard along the sidewalk. */
+export type Yard = {
+  from: number;
+  to: number;
+  /** Where along z it stands; the posts of the stoops stand at 4.05. */
+  out?: number;
+  /** Places of the posts: of stone with a ball, or bars of the fence. */
+  posts?: number[];
+  look?: Look;
+};
+/** Stone: a plinth, turned balusters and a rail between posts. */
+export const balustrade = (
+  h: House,
+  { from, to, out = 4.05, posts = [from, to], look }: Yard
+) => {
+  const { box, run, baluster } = h;
+  const HIGH = 0.8;
+  const stone = { tint: 50, ...look };
+  for (const x of posts) yardPost(h, x, out, 0.98);
+  const ends = [from, ...posts.filter((x) => x > from && x < to), to];
+  for (const [i, right] of ends.entries()) {
+    if (i === 0) continue;
+    const left = ends[i - 1]!;
+    box([left, right], [0, 0.1], [out - 0.15, out + 0.15], stone);
+    box([left, right], [0.1, 0.16], [out - 0.11, out + 0.11], stone);
+    run(
+      [
+        [out - 0.1, HIGH - 0.16],
+        [out + 0.1, HIGH - 0.16],
+        [out + 0.11, HIGH - 0.09],
+        [out + 0.15, HIGH - 0.07],
+        [out + 0.15, HIGH - 0.02],
+        [out + 0.1, HIGH],
+        [out - 0.1, HIGH],
+        [out - 0.15, HIGH - 0.02],
+        [out - 0.15, HIGH - 0.07],
+        [out - 0.11, HIGH - 0.09],
+      ],
+      [left, right],
+      stone
+    );
+    const room = right - left - 0.36;
+    const many = Math.max(1, Math.round(room / 0.235));
+    for (let k = 0; k < many; k += 1) {
+      const x = left + 0.18 + ((k + 0.5) * room) / many;
+      baluster(x, 0.16, out, HIGH - 0.32, x);
+    }
+  }
+};
+
+/** Iron: pointed bars on a kerb, between two rails. */
+export const fence = (
+  { add, box }: House,
+  { from, to, out = 4.05, posts = [from, to], look }: Yard
+) => {
+  // Too thin for the photo: what it shows there is the yard behind.
+  const iron = { hidden: true, tint: 34, ...look };
+  box([from, to], [0, 0.08], [out - 0.07, out + 0.07], {
+    hidden: true,
+    tint: 92,
+  });
   for (const y of [0.2, 1.02])
-    box([2.63, end], [y, y + 0.035], [4.035, 4.065], iron);
-  for (let x = 2.72; x < end; x += 0.125) {
-    box([x - 0.011, x + 0.011], [0.08, 1.16], [4.04, 4.062], iron);
+    box([from, to], [y, y + 0.035], [out - 0.015, out + 0.015], iron);
+  for (let x = from + 0.09; x < to; x += 0.125) {
+    box([x - 0.011, x + 0.011], [0.08, 1.16], [out - 0.01, out + 0.012], iron);
     const tip = new LatheGeometry(
       [new Vector2(0.026, 1.16), new Vector2(0, 1.27)],
       4
     );
-    tip.translate(x, 0, 4.05);
+    tip.translate(x, 0, out);
     add(tip, iron);
   }
   for (const x of posts)
-    box([x - 0.025, x + 0.025], [0, 1.3], [4.02, 4.08], iron);
+    box([x - 0.025, x + 0.025], [0, 1.3], [out - 0.03, out + 0.03], iron);
 };
 
-const fromSwatch = ([x, y, w, h]: [number, number, number, number]) => `
-      if (got.a < 0.5) {
-        vec2 size = vec2(${w.toFixed(3)}, ${h.toFixed(3)});
-        // Two turns of the piece, of different sizes, so no checks show.
-        vec3 piece = vec3(0.0);
-        for (int i = 0; i < 2; i += 1) {
-          vec2 along = i == 0 ? flatAt : flatAt * 0.618 + vec2(1.7, 0.21);
-          vec2 to = 1.0 - abs(mod(along / size, 2.0) - 1.0);
-          vec4 cloth = toPhoto * vec4(vec2(${x.toFixed(3)}, ${y.toFixed(3)}) + to * size, 0.0, 1.0);
-          piece += 0.5 * texture2D(photo, cloth.xy / cloth.w * 0.5 + 0.5).rgb;
-        }
-        // 0.089 is the grey of a plain wall (84 of 255) in linear light.
-        color = piece * clamp(grey / 0.089, 0.08, 1.7) * light;
-      }`;
-
-/**
- * The mesh of a house in the wrapped photo. `steps` of a part counts in
- * `rise` and `run`. `swatch` is a clean piece of the front (x0, y0, width,
- * height): where nothing else is seen it is repeated, mirrored, in place of
- * grey, lighter or darker after the tint of the part.
- */
-export const house = (
-  kit: Kit,
-  geometry: BufferGeometry,
-  {
-    rise,
-    run,
-    swatch,
-  }: { rise: number; run: number; swatch?: [number, number, number, number] }
-) => {
-  const material = kit.photo();
-  // Changes to the shared projector: a face the photo
-  // does not show takes the colour of its twin on the other side of the part;
-  // the depth test is finer; and the rest gets a grey of its own with a grain.
-  material.vertexShader = `
-    attribute float tint, twin, steps;
-    attribute vec2 borrow; varying vec2 moved;
-    varying vec3 place, side; varying float grey, middle, lower;
-    void main() {
-      vec4 world = modelMatrix * vec4(position, 1.0);
-      place = world.xyz; grey = tint; middle = twin; lower = steps; moved = borrow;
-      side = normalize(mat3(modelMatrix) * normal);
-      gl_Position = projectionMatrix * viewMatrix * world;
-    }`;
-  material.fragmentShader = `
-    uniform sampler2D photo, mask, depth; uniform mat4 toPhoto;
-    uniform vec3 from; uniform bool showsUnseen;
-    varying vec3 place, side; varying float grey, middle, lower;
-    varying vec2 moved;
-    float away(float d) { float z = d * 2.0 - 1.0; return 300.0 / (500.3 - z * 499.7); }
-    float front(vec2 at) {
-      vec2 s = vec2(1.6 / 1400.0, 1.6 / 2100.0);
-      float d = texture2D(depth, at).r;
-      d = min(d, texture2D(depth, at + vec2(s.x, 0.0)).r);
-      d = min(d, texture2D(depth, at - vec2(s.x, 0.0)).r);
-      d = min(d, texture2D(depth, at + vec2(0.0, s.y)).r);
-      d = min(d, texture2D(depth, at - vec2(0.0, s.y)).r);
-      return away(d);
-    }
-    vec4 look(vec3 spot, vec3 normal) {
-      vec4 seen = toPhoto * vec4(spot, 1.0);
-      vec2 at = seen.xy / seen.w * 0.5 + 0.5;
-      bool open = dot(normal, normalize(from - spot)) > 0.05
-        && seen.w < front(at) + 0.15 && texture2D(mask, at).r < 0.3;
-      return vec4(texture2D(photo, at).rgb, open ? 1.0 : 0.0);
-    }
-    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-    float noise(vec2 p) {
-      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
-        mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-    }
-    void main() {
-      vec3 n = normalize(side);
-      vec3 spot = place + lower * vec3(0.0, -${rise.toFixed(4)}, ${run.toFixed(4)}) + vec3(moved, 0.0);
-      vec4 got = middle < -1e5 ? vec4(0.0) : look(spot, n);
-      if (got.a < 0.5 && abs(middle) < 1e5)
-        got = look(vec3(2.0 * middle - spot.x, spot.yz), n * vec3(-1.0, 1.0, 1.0));
-      vec2 flatAt = abs(n.x) > 0.7 ? place.zy : abs(n.y) > 0.7 ? place.xz : place.xy;
-      float grain = 0.72 + 0.3 * noise(flatAt * 3.0) + 0.26 * noise(flatAt * 45.0);
-      float light = n.y > 0.5 ? 1.5 : n.y < -0.5 ? 0.45 : 1.0;
-      vec3 color = got.a > 0.5 ? got.rgb : vec3(grey * grain * light);
-      ${swatch ? fromSwatch(swatch) : ''}
-      if (got.a < 0.5 && showsUnseen) color = vec3(1.0, 0.2, 0.6);
-      gl_FragColor = vec4(color, 1.0);
-      #include <colorspace_fragment>
-    }`;
-  const group = new Group();
-  group.add(new Mesh(geometry, material));
-  return group;
-};
+/** The house, wrapped in its photos; what they do not show is healed. */
+export const house = (kit: Kit, { parts }: House, photos: Photo[]) =>
+  wrap(kit, parts, photos.length);
