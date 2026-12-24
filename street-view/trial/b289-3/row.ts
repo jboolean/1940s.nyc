@@ -115,7 +115,9 @@ const landing = ({ x: [x0, x1], y, out, hole, rail = 0.87 }: Landing) => {
   for (let i = 0; i <= many; i += 1) {
     const x = x0 + ((x1 - x0) * i) / many;
     const isOpen = hole && x > hole[0] && x < hole[1];
-    bars.push(bar([x, y - 0.01, 0], [x, y - 0.01, isOpen ? hole[2] : out], 0.04));
+    bars.push(
+      bar([x, y - 0.01, 0], [x, y - 0.01, isOpen ? hole[2] : out], 0.04)
+    );
     if (i % 2 === 0)
       bars.push(bar([x, y - 0.42, 0.02], [x, y - 0.03, out * 0.8], 0.03));
   }
@@ -164,7 +166,7 @@ const ladder = ([x0, x1]: Spot, [y0, y1]: Spot, z: number) => {
 
 /** The iron of each lot, in the line of the row. */
 const platforms: Record<Lot, Landing[]> = {
-  3: [4.55, 7.9, 10.8].map((y, i) => ({
+  3: [4.55, 7.9, 10.8, 13.62].map((y, i) => ({
     x: [6.6, 11.2],
     y,
     out: 1,
@@ -177,7 +179,8 @@ const climbs: Record<Lot, Bar[]> = {
   3: [
     ...flight([8.1, 4.6], [10.1, 7.93], [0.38, 0.95], 0.235, 0.2),
     ...flight([8.1, 7.95], [10.1, 10.83], [0.38, 0.95], 0.235, 0.2),
-    ...ladder([10.6, 11], [10.85, 15.9], 0.3),
+    ...flight([8.1, 10.85], [10.1, 13.65], [0.38, 0.95], 0.235, 0.2),
+    ...ladder([10.6, 11], [13.65, 16.2], 0.55),
   ],
   4: [
     ...flight([0.55, 5.1], [1.5, 8.35], [0.14, 0.6], 0.31, 0.022),
@@ -198,7 +201,7 @@ const cellar = () => {
   const { x, z, high } = CELLAR;
   const bars: Bar[] = [];
   const pipe = (a: Point, b: Point) => bars.push(bar(a, b, 0.05));
-  for (const y of [high, 0.5]) {
+  for (const y of [high, 0.3]) {
     pipe([x[0], y, z[1]], [-2.75, y, z[1]]);
     pipe([x[0], y, z[0]], [x[0], y, z[1]]);
   }
@@ -239,21 +242,45 @@ const letters = (
   pen.restore();
 };
 const SLAB = '900 {}px "Rockwell", "Roboto Slab", "DejaVu Serif", serif';
-const HAND = 'italic 700 {}px "Brush Script MT", "DejaVu Serif", cursive, serif';
-const PLAIN = '700 {}px "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif';
+const HAND =
+  'italic 700 {}px "Brush Script MT", "DejaVu Serif", cursive, serif';
+const PLAIN =
+  '700 {}px "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif';
 const sized = (font: string, size: number) => font.replace('{}', String(size));
 /** A painted hand that points right, as on both cellar boards. */
-const hand = (pen: CanvasRenderingContext2D, x: number, y: number, s: number) => {
-  pen.strokeStyle = pen.fillStyle = '#bdbab2';
-  pen.lineWidth = s * 0.07;
-  pen.lineCap = 'round';
+const hand = (
+  pen: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  s: number
+) => {
+  pen.fillStyle = pen.strokeStyle = '#c4c1b8';
+  // Cuff, fist with its fingers, and the finger that points.
+  pen.fillRect(x - s, y - s * 0.26, s * 0.24, s * 0.56);
   pen.beginPath();
-  pen.moveTo(x - s, y + s * 0.3);
-  pen.quadraticCurveTo(x - s * 0.5, y - s * 0.3, x + s * 0.2, y - s * 0.22);
-  pen.lineTo(x + s, y - s * 0.12);
-  pen.lineTo(x + s * 0.3, y);
-  pen.moveTo(x - s, y + s * 0.42);
-  pen.quadraticCurveTo(x - s * 0.2, y + s * 0.5, x + s * 0.25, y + s * 0.12);
+  pen.ellipse(
+    x - s * 0.28,
+    y + s * 0.03,
+    s * 0.42,
+    s * 0.27,
+    0,
+    0,
+    Math.PI * 2
+  );
+  pen.fill();
+  pen.lineCap = 'round';
+  pen.lineWidth = s * 0.17;
+  pen.beginPath();
+  pen.moveTo(x - s * 0.3, y - s * 0.13);
+  pen.lineTo(x + s * 0.92, y - s * 0.13);
+  pen.stroke();
+  pen.strokeStyle = '#2b2a28';
+  pen.lineWidth = s * 0.05;
+  pen.beginPath();
+  for (const down of [0, 0.13]) {
+    pen.moveTo(x - s * 0.2, y + s * down);
+    pen.lineTo(x + s * 0.12, y + s * down);
+  }
   pen.stroke();
 };
 const BOARDS: Board[] = [
@@ -264,11 +291,11 @@ const BOARDS: Board[] = [
     z: [0.2, 1.58],
     deep: 0.16,
     draw: (pen, w, h) => {
-      pen.fillStyle = '#77756f';
+      pen.fillStyle = '#a19e96';
       pen.fillRect(0, 0, w, h);
-      pen.fillStyle = '#34332f';
+      pen.fillStyle = '#4d4b46';
       pen.fillRect(w * 0.035, h * 0.065, w * 0.93, h * 0.87);
-      pen.fillStyle = '#4d4b47';
+      pen.fillStyle = '#6f6c66';
       pen.fillRect(w * 0.05, h * 0.09, w * 0.9, h * 0.82);
       // BELMONT stands on a low arch, its letters upright.
       const word = 'BELMONT';
@@ -287,10 +314,17 @@ const BOARDS: Board[] = [
           font,
           [w * (0.13 + 0.76 * at), h * (0.4 + 0.13 * bend * bend)],
           (wide[i]! / all) * w * 0.74,
-          '#dedbd2'
+          '#f4f1e8'
         );
       });
-      letters(pen, 'HOTEL', sized(SLAB, h * 0.38), [w / 2, h * 0.85], w * 0.74, '#e2dfd6');
+      letters(
+        pen,
+        'HOTEL',
+        sized(SLAB, h * 0.38),
+        [w / 2, h * 0.85],
+        w * 0.74,
+        '#f4f1e8'
+      );
     },
   },
   {
@@ -302,14 +336,46 @@ const BOARDS: Board[] = [
     draw: (pen, w, h) => {
       pen.fillStyle = '#272624';
       pen.fillRect(0, 0, w, h);
-      letters(pen, 'Bowery', sized(HAND, h * 0.17), [w * 0.55, h * 0.24], w * 0.72);
-      letters(pen, 'SUITS', sized(SLAB, h * 0.2), [w * 0.52, h * 0.47], w * 0.82);
-      letters(pen, 'Pants', sized(PLAIN, h * 0.1), [w * 0.25, h * 0.61], w * 0.32);
+      letters(
+        pen,
+        'Bowery',
+        sized(HAND, h * 0.17),
+        [w * 0.55, h * 0.24],
+        w * 0.72
+      );
+      letters(
+        pen,
+        'SUITS',
+        sized(SLAB, h * 0.2),
+        [w * 0.52, h * 0.47],
+        w * 0.82
+      );
+      letters(
+        pen,
+        'Pants',
+        sized(PLAIN, h * 0.1),
+        [w * 0.25, h * 0.61],
+        w * 0.32
+      );
       hand(pen, w * 0.7, h * 0.58, w * 0.18);
       pen.fillStyle = '#55534e';
       pen.fillRect(w * 0.04, h * 0.67, w * 0.92, h * 0.012);
-      letters(pen, 'TAILOR', sized(PLAIN, h * 0.11), [w * 0.5, h * 0.79], w * 0.6, '#8f8c85');
-      letters(pen, 'BARBER-SHOP', sized(PLAIN, h * 0.1), [w * 0.5, h * 0.92], w * 0.8, '#8f8c85');
+      letters(
+        pen,
+        'TAILOR',
+        sized(PLAIN, h * 0.11),
+        [w * 0.5, h * 0.79],
+        w * 0.6,
+        '#8f8c85'
+      );
+      letters(
+        pen,
+        'BARBER-SHOP',
+        sized(PLAIN, h * 0.1),
+        [w * 0.5, h * 0.92],
+        w * 0.8,
+        '#8f8c85'
+      );
     },
   },
   {
@@ -321,23 +387,66 @@ const BOARDS: Board[] = [
     draw: (pen, w, h) => {
       pen.fillStyle = '#2b2a28';
       pen.fillRect(0, 0, w, h);
-      letters(pen, '15 Bowery', sized(HAND, h * 0.13), [w * 0.5, h * 0.17], w * 0.84);
+      letters(
+        pen,
+        '15 Bowery',
+        sized(HAND, h * 0.13),
+        [w * 0.5, h * 0.17],
+        w * 0.84
+      );
       hand(pen, w * 0.55, h * 0.26, w * 0.2);
       ['Suits', 'Pants', 'Coats', 'Shoes'].forEach((word, i) =>
-        letters(pen, word, sized(PLAIN, h * 0.085), [w * 0.6, h * (0.42 + i * 0.1)], w * 0.42, '#aaa79f')
+        letters(
+          pen,
+          word,
+          sized(PLAIN, h * 0.085),
+          [w * 0.6, h * (0.42 + i * 0.1)],
+          w * 0.42,
+          '#aaa79f'
+        )
       );
-      letters(pen, 'TAILOR', sized(PLAIN, h * 0.1), [w * 0.52, h * 0.85], w * 0.62, '#aaa79f');
-      letters(pen, 'CLEANER', sized(PLAIN, h * 0.09), [w * 0.52, h * 0.96], w * 0.7, '#aaa79f');
+      letters(
+        pen,
+        'TAILOR',
+        sized(PLAIN, h * 0.1),
+        [w * 0.52, h * 0.85],
+        w * 0.62,
+        '#aaa79f'
+      );
+      letters(
+        pen,
+        'CLEANER',
+        sized(PLAIN, h * 0.09),
+        [w * 0.52, h * 0.96],
+        w * 0.7,
+        '#aaa79f'
+      );
     },
   },
 ];
 /** The white cards of the two hotels, flat on the shop fronts. */
-export const card = (lines: [string, string]) => (pen: CanvasRenderingContext2D, w: number, h: number) => {
-  pen.fillStyle = '#d3d0c8';
-  pen.fillRect(0, 0, w, h);
-  letters(pen, lines[0], sized(PLAIN, h * 0.32), [w / 2, h * 0.42], w * 0.86, '#62605b');
-  letters(pen, lines[1], sized(PLAIN, h * 0.32), [w / 2, h * 0.86], w * 0.7, '#62605b');
-};
+export const card =
+  (lines: [string, string]) =>
+  (pen: CanvasRenderingContext2D, w: number, h: number) => {
+    pen.fillStyle = '#d3d0c8';
+    pen.fillRect(0, 0, w, h);
+    letters(
+      pen,
+      lines[0],
+      sized(PLAIN, h * 0.32),
+      [w / 2, h * 0.42],
+      w * 0.86,
+      '#62605b'
+    );
+    letters(
+      pen,
+      lines[1],
+      sized(PLAIN, h * 0.32),
+      [w / 2, h * 0.86],
+      w * 0.7,
+      '#62605b'
+    );
+  };
 
 const ironOf = (lot: Lot) => [
   ...platforms[lot].flatMap(landing),
@@ -353,7 +462,11 @@ const armsOf = (lot: Lot) =>
     : [];
 
 /** The outline round some points of the photo, wider by a few pixels. */
-const outlineOf = (camera: PerspectiveCamera, corners: Point[], more: number) => {
+const outlineOf = (
+  camera: PerspectiveCamera,
+  corners: Point[],
+  more: number
+) => {
   const inFront = corners.filter(([x]) => x > camera.position.x + 1);
   if (inFront.length < corners.length) return [];
   const spots = corners
@@ -389,6 +502,21 @@ const masksOf = (camera: PerspectiveCamera) => {
     ...[...climbs[lot], ...armsOf(lot)].map(({ from, to }) =>
       outlineOf(camera, [from, to], 3)
     ),
+    // The far cage as a whole: its bars are finer than the photo.
+    ...(lot === 3
+      ? platforms[lot].map(({ x, y, out }) =>
+          outlineOf(
+            camera,
+            x.flatMap((a) =>
+              [y - 0.3, y + 1].flatMap((b): Point[] => [
+                [a, b, 0],
+                [a, b, out],
+              ])
+            ),
+            3
+          )
+        )
+      : []),
     ...platforms[lot].flatMap((one) => [
       // The slats as a whole, then each bar of the railing.
       outlineOf(
@@ -421,27 +549,131 @@ const masksOf = (camera: PerspectiveCamera) => {
 const OTHERS: Spot[][][] = [
   [
     // The passer-by and the car, the board, the man in the door, the sky.
-    [[0, 585], [112, 640], [168, 755], [168, 905], [238, 912], [238, 1140], [0, 1140]],
-    [[362, 984], [664, 992], [662, 1070], [362, 1062]],
-    [[515, 1000], [515, 975], [535, 958], [550, 975], [550, 1000]],
-    [[369, 895], [378, 874], [398, 878], [402, 900], [414, 930], [414, 1000], [369, 1000]],
-    [[286, 982], [312, 982], [312, 1052], [286, 1052]],
+    [
+      [0, 585],
+      [112, 640],
+      [168, 755],
+      [168, 905],
+      [238, 912],
+      [238, 1140],
+      [0, 1140],
+    ],
+    [
+      [362, 984],
+      [664, 992],
+      [662, 1070],
+      [362, 1062],
+    ],
+    [
+      [515, 1000],
+      [515, 975],
+      [535, 958],
+      [550, 975],
+      [550, 1000],
+    ],
+    [
+      [369, 895],
+      [378, 874],
+      [398, 878],
+      [402, 900],
+      [414, 930],
+      [414, 1000],
+      [369, 1000],
+    ],
+    [
+      [316, 408],
+      [370, 456],
+      [370, 566],
+      [326, 540],
+    ],
+    [
+      [286, 982],
+      [312, 982],
+      [312, 1052],
+      [286, 1052],
+    ],
     // Lamp, wires and sign rod of number 9.
-    [[388, 700], [440, 700], [446, 782], [404, 782]],
-    [[395, 726], [560, 722], [560, 742], [395, 742]],
-    [[0, 0], [1000, 0], [1000, 22], [0, 22]],
+    [
+      [388, 700],
+      [440, 700],
+      [446, 782],
+      [404, 782],
+    ],
+    [
+      [395, 726],
+      [560, 722],
+      [560, 742],
+      [395, 742],
+    ],
+    [
+      [0, 0],
+      [1000, 0],
+      [1000, 22],
+      [0, 22],
+    ],
     // A window that looks along the street, beside the camera.
-    [[0, 0], [104, 0], [104, 420], [0, 590]],
+    [
+      [0, 0],
+      [104, 0],
+      [104, 420],
+      [0, 590],
+    ],
   ],
   [
-    [[0, 0], [312, 0], [312, 1100], [0, 1100]],
-    [[305, 850], [388, 846], [404, 900], [404, 1100], [305, 1100]],
-    [[368, 896], [456, 896], [456, 985], [368, 985]],
-    [[428, 862], [456, 862], [456, 985], [428, 985]],
-    [[314, 974], [590, 982], [590, 1050], [314, 1050]],
-    [[452, 990], [470, 948], [488, 990]],
-    [[444, 776], [474, 776], [474, 802], [444, 802]],
-    [[0, 0], [1000, 0], [1000, 20], [0, 20]],
+    [
+      [0, 0],
+      [312, 0],
+      [312, 1100],
+      [0, 1100],
+    ],
+    [
+      [305, 850],
+      [388, 846],
+      [404, 900],
+      [404, 1100],
+      [305, 1100],
+    ],
+    [
+      [368, 896],
+      [456, 896],
+      [456, 985],
+      [368, 985],
+    ],
+    [
+      [428, 862],
+      [456, 862],
+      [456, 985],
+      [428, 985],
+    ],
+    [
+      [314, 974],
+      [590, 982],
+      [590, 1050],
+      [314, 1050],
+    ],
+    [
+      [404, 584],
+      [446, 616],
+      [446, 694],
+      [404, 660],
+    ],
+    [
+      [452, 990],
+      [470, 948],
+      [488, 990],
+    ],
+    [
+      [444, 776],
+      [474, 776],
+      [474, 802],
+      [444, 802],
+    ],
+    [
+      [0, 0],
+      [1000, 0],
+      [1000, 20],
+      [0, 20],
+    ],
   ],
 ];
 
@@ -451,11 +683,13 @@ export const photosOf = (lot: Lot): Photo[] =>
     id,
     start: [at[0] - LOTS[lot].left, at[1], at[2]],
     pairs: known.flatMap((x): Pair[] =>
-      ([
-        [x, 0.5, 0],
-        [x, 4, 1.5],
-        [x, 9, 0],
-      ] as Point[]).map((point) => ({
+      (
+        [
+          [x, 0.5, 0],
+          [x, 4, 1.5],
+          [x, 9, 0],
+        ] as Point[]
+      ).map((point) => ({
         at: [point[0] - LOTS[lot].left, point[1], point[2]],
         seen: seenAt(cameras[i]!, point),
       }))
@@ -488,11 +722,13 @@ export const finish = (
   };
   const here = (bars: Bar[]) =>
     bars.map((one) => solid(one).translate(-left, 0, 0));
-  put('#4b4946', [...here(ironOf(lot)), ...more]);
-  put('#33322f', [
-    ...here(armsOf(lot)),
-    ...(lot === 5 ? here(cellar()) : []),
-  ]);
+  put('#6a6863', [...here(ironOf(lot)), ...more]);
+  put('#4a4844', [...here(armsOf(lot)), ...(lot === 5 ? here(cellar()) : [])]);
+  // The dark way down to the cellar, in the sidewalk.
+  if (lot === 5)
+    put('#1d1c1b', [
+      new BoxGeometry(1.45, 0.012, 1).translate(-1.83 - left, 0.008, 0.8),
+    ]);
   const picture = (
     [w, high]: Spot,
     draw: Board['draw'],
@@ -509,9 +745,7 @@ export const finish = (
     if (whose !== lot) continue;
     const at = [x - left, (y[0] + y[1]) / 2, (z[0] + z[1]) / 2] as const;
     const size: Spot = [z[1] - z[0], y[1] - y[0]];
-    put('#4a4844', [
-      new BoxGeometry(deep, size[1], size[0]).translate(...at),
-    ]);
+    put('#4a4844', [new BoxGeometry(deep, size[1], size[0]).translate(...at)]);
     for (const side of [-1, 1])
       picture(
         size,
@@ -539,23 +773,36 @@ export const sash = (
   h: House,
   [x0, x1]: Spot,
   [foot, spring, top]: [number, number, number],
-  { tint = 84, wall = 100, deep = 0.2 } = {}
+  { tint = 84, wall = 100, deep = 0.2, hidden = false, blind = 0 } = {}
 ) => {
   const hole =
     top > spring
       ? arched(x0, x1, foot, spring, top)
       : block([x0, x1], [foot, top]).reverse();
   const mid = foot + (top - foot) * 0.5;
-  const wood: Look = { tint: 120 };
+  const wood: Look = { hidden, tint: 120 };
   h.openings.push(hole);
-  h.reveal(hole, [-deep, 0], { tint: wall * 0.8 });
-  h.face(hole, -deep, { tint });
+  h.reveal(hole, [-deep, 0], { hidden, tint: wall * 0.8 });
+  h.face(hole, -deep, { hidden, tint });
+  // A roller blind behind the glass, for windows that no photo shows well.
+  if (blind)
+    h.face(
+      block([x0 + 0.05, x1 - 0.05], [top - (top - foot) * blind, spring]),
+      -deep + 0.006,
+      { hidden: true, tint: 148 }
+    );
   const low = -deep + 0.03;
   h.box([x0, x0 + 0.05], [foot, spring], [-deep, low + 0.02], wood);
   h.box([x1 - 0.05, x1], [foot, spring], [-deep, low + 0.02], wood);
-  h.box([x0 + 0.05, x1 - 0.05], [mid - 0.03, mid + 0.03], [-deep, low + 0.02], wood);
+  h.box(
+    [x0 + 0.05, x1 - 0.05],
+    [mid - 0.03, mid + 0.03],
+    [-deep, low + 0.02],
+    wood
+  );
   h.box([x0 + 0.05, x1 - 0.05], [foot, foot + 0.07], [-deep, low], wood);
   h.box([x0 - 0.1, x1 + 0.1], [foot - 0.14, foot], [0, 0.1], {
+    hidden,
     tint: wall * 1.1,
   });
 };
@@ -566,7 +813,14 @@ export const light = (
   x: Spot,
   y: Spot,
   z: number,
-  { lights = 1, bar: wide = 0.07, tint = 50, wood = 70, deep = 0.06 } = {}
+  {
+    lights = 1,
+    bar: wide = 0.07,
+    tint = 50,
+    wood = 70,
+    deep = 0.06,
+    hidden = false,
+  } = {}
 ) => {
   const holes: Spot[][] = [];
   const room = (x[1] - x[0] - wide) / lights;
@@ -574,9 +828,9 @@ export const light = (
     const a = x[0] + wide + i * room;
     const hole = block([a, a + room - wide], [y[0] + wide, y[1] - wide]);
     holes.push(hole.reverse());
-    h.face(hole, z - deep, { tint });
+    h.face(hole, z - deep, { tint, hidden });
   }
-  h.slab(block(x, y), [z - deep, z + 0.03], { tint: wood }, holes);
+  h.slab(block(x, y), [z - deep, z + 0.03], { tint: wood, hidden }, holes);
 };
 
 /** Side walls, back and roof. */
