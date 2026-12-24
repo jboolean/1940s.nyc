@@ -19,6 +19,7 @@ import { bodyBehind, frontsLeft } from '../src/houses.ts';
 import type { Scene } from '../src/scene.ts';
 import { seeded } from '../src/seed.ts';
 import { buildBody } from './bodies.ts';
+import { makeDarkroom } from './darkroomPanel.ts';
 import { planOfFinished } from './finished.ts';
 import { makeFilmPass } from './filmPass.ts';
 import { footing } from './footing.ts';
@@ -423,7 +424,17 @@ const setMovement = (next: 'step' | 'walk') => {
       ? 'Click the ground or press up and down to step. Drag to look. Click a building for its photo.'
       : 'W A S D or arrows to walk, Shift to hurry. Drag to look. Click a building for its photo.';
 };
+const darkroom = makeDarkroom({
+  root: byId('darkroom'),
+  opener: byId('darkroom-button'),
+  isStored: !isStill,
+  apply: film.setLook,
+  onMix: () => {
+    if (isInColor()) toggles.b!();
+  },
+});
 const toggles: Record<string, () => void> = {
+  i: darkroom.toggle,
   b: () => {
     setColor(!isInColor());
     localStorage.setItem(COLOR_KEY, isInColor() ? 'on' : 'off');
@@ -524,6 +535,7 @@ if (isStill) {
     last = now;
     movement.update(seconds);
     drawFrame();
+    darkroom.measure(canvas, now);
   });
   await new Promise(requestAnimationFrame);
   await new Promise(requestAnimationFrame);

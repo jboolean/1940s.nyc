@@ -30,6 +30,7 @@ body {
 }
 .group {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 button {
@@ -93,6 +94,98 @@ button[aria-pressed='true'] {
   top: 12px;
   right: 12px;
 }
+#darkroom {
+  position: fixed;
+  z-index: 1;
+  top: var(--below, 64px);
+  left: 12px;
+  width: 280px;
+  max-height: calc(100vh - var(--below, 64px) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px 12px;
+  border-radius: 6px;
+  background: rgb(24 23 21 / 96%);
+}
+#darkroom[hidden] {
+  display: none;
+}
+#darkroom header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 8px;
+  background: rgb(24 23 21);
+}
+#darkroom h2 {
+  margin: 0;
+  font-size: 16px;
+}
+#darkroom canvas {
+  width: 100%;
+  height: 56px;
+  background: #0d0d0c;
+}
+#darkroom button {
+  padding: 5px 9px;
+  background: #3a3833;
+  touch-action: manipulation;
+}
+#darkroom button:hover {
+  background: #4c4942;
+}
+#darkroom .presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+#darkroom summary {
+  padding: 8px 0 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#darkroom label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  user-select: none;
+}
+#darkroom output {
+  font-variant-numeric: tabular-nums;
+}
+#darkroom input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: #d8d3c6;
+  /* A finger moving up or down still scrolls the panel. */
+  touch-action: pan-y;
+}
+#darkroom textarea {
+  width: 100%;
+}
+/* A narrow screen: a sheet at the bottom, with the picture above it. */
+@media (max-width: 600px) {
+  #darkroom {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: 55vh;
+    border-radius: 10px 10px 0 0;
+  }
+  #darkroom canvas {
+    height: 40px;
+  }
+}
+.no-interface #darkroom,
 .no-interface #controls,
 .no-interface #help,
 .no-interface #panel {
