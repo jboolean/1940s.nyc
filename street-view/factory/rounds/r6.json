@@ -42,7 +42,203 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "26": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The whole ground floor below the sign is invented. Both shop windows and the door are identical grainy dark panels with thin pale frames, plain grey bases and grey side strips. There is no glass, depth or goods, and the photo's transoms and recessed entrance are barely there."
+          },
+          {
+            "step": "builder",
+            "fault": "The bare tree in front of the building is left painted on the facade as white streaks over the windows and fire escapes, plain from across the street."
+          },
+          {
+            "step": "builder",
+            "fault": "The awning's underside and face are a smeared, blotchy stretch of the photo with streaks and stray pale patches, and it dominates the view from the sidewalk."
+          },
+          {
+            "step": "builder",
+            "fault": "The sign carries the dark awning brace and tree trunk across its lettering, so GODLEY is broken."
+          }
+        ],
+        "first": "A shopfront with a readable ZENITH-GODLEY sign under a heavy awning, but its windows and door are flat, dark, mottled panels that look made up."
+      },
+      "27": {
+        "quality": 46,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is invented and blank: a large gridded window of flat grey and flat door panels, with a smeared photo patch in the middle door. It does not show the photo's recessed entrance and posted sign."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower 'RAY CHEESE CORP' sign is badly smeared, with its left half unreadable where the ladder and truck were taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The marquee underside and the fire escapes are flat, solid black shapes. They read as cardboard cut-outs, heavier than the thin ironwork in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Along the left edge at sign height, the neighbour's 'EGGS' sign and carved stonework are stretched onto this front."
+          }
+        ],
+        "first": "A plain, made-up grey shop window and doors below readable signs, under a flat dark marquee."
+      },
+      "28": {
+        "quality": 46,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Left ground-floor arch below the fanlight is filled with an invented flat black frame and four panes of wavy noise. The photo has a truck there, and the neighbouring bays show what the arch joinery and doors look like."
+          },
+          {
+            "step": "builder",
+            "fault": "Middle doorway is a deep box lined with streaked rock-like texture. It reads as a cave or a rendering error, not an open entrance with a door, lamp and interior."
+          },
+          {
+            "step": "builder",
+            "fault": "Lower part of the right bay has flat grey and dark rectangles where the car and number board were removed, so the left door leaf and base are blank."
+          },
+          {
+            "step": "builder",
+            "fault": "Arch heads in the middle and right bays have pale, jagged cut edges where the recessed glazing does not meet the arches. The side sign text is also clipped and doubled ('MERSEL' cut off, 'EGG' repeated)."
+          }
+        ],
+        "first": "A handsome arched cast-iron front with crisp signs, but the left ground-floor bay is a big dark made-up panel with a smeared wavy texture, next to an equally odd black hole in the middle."
+      },
+      "29": {
+        "quality": 45,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Lower half of the three left ground-floor bays is made up: dark brick texture split by a single bar over blank grey panels. It looks boarded or bricked up, with no believable doors or glazing where the photo has a storefront behind trucks."
+          },
+          {
+            "step": "builder",
+            "fault": "The bays cut off at different heights, with the grille and the third bay's glass ending in hard horizontal edges. The column bases are flat grey strips unlike the photographed shafts above."
+          },
+          {
+            "step": "photo",
+            "fault": "A white diagonal wire or scratch is baked across the upper wall and the right side of the storefront."
+          }
+        ],
+        "first": "Good signs and upper floors over a ground floor whose lower half is blank dark slabs and brick-filled openings."
+      }
+    },
+    "challenger": {
+      "26": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is a murky smear of what was behind the removed truck. A bright white wedge sits in the doorway, the same white ghost blob repeats in both shop windows, and truck remnants show at the top of the left window."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escapes and tree are a tangle of white shards and bright slanted slabs sticking out from the upper facade, obvious from across the street and from both sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The awning is a huge, stretched, streaky blur that fills the top of the close view."
+          },
+          {
+            "step": "builder",
+            "fault": "The sign is garbled where the brace and tree cross it, reading GODDLY, and the small line under it is mush."
+          }
+        ],
+        "first": "A dim, smeared shopfront with a white cone-like spike glowing in the doorway, under a big streaked awning."
+      },
+      "27": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor below the signs is flat grey noise in the left bay and dark empty recesses in the middle and right, with no door, glazing or frames. The photo's truck hid much of it, but the doorway, the posted notice and the wall were not convincingly rebuilt."
+          },
+          {
+            "step": "builder",
+            "fault": "The marquee underside carries stretched, smeared photo with white blotches. It hangs over the passer-by as a dirty, broken slab."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower signs are blurred and ghosted by the fire ladder painted onto them, with a separate ladder in front. 'RAY CHEESE CORP' and 'VINELAND BUTTER' break up close by."
+          },
+          {
+            "step": "builder",
+            "fault": "Fire escapes and marquee rods are partly painted flat on the wall as well as modelled, so the stairs and rails double and smear when seen from the side."
+          }
+        ],
+        "first": "A shopfront at eye level made of blank, grainy grey panels and a dark box for a doorway, under a huge black, smeared marquee slab."
+      },
+      "28": {
+        "quality": 60,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Middle doorway is filled with dark wavy noise texture instead of the recessed entrance, doors and hanging lamp seen in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Left bay has a blank flat grey bar across it at transom height, and its doors are a made-up copy of the right bay."
+          },
+          {
+            "step": "builder",
+            "fault": "Flat dark and grey rectangles at the foot of the left and right doors, and a smeared lower part of the pilaster under the trucking sign, where the car, board and bushes were removed."
+          },
+          {
+            "step": "builder",
+            "fault": "Arch heads have ragged pale edges where the recessed glazing misses the arches. The sign ends are clipped or doubled ('MERSEL' cut, 'EGG' followed by a stray 'G')."
+          }
+        ],
+        "first": "A convincing old arched storefront with readable signs and three matching bays, though the middle entrance is a flat dark patterned opening and there are grey blocks low down."
+      },
+      "29": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Lower half of the three left ground-floor bays, hidden by trucks in the photo, is invented: identical gridded frames filled with dark brick texture over blank grey panels. It reads as bricked-up openings, not shop doors and glass."
+          },
+          {
+            "step": "builder",
+            "fault": "Lower parts of the cast-iron columns are flat grey strips with a hard tone break at mid-height against the photographed shafts above."
+          },
+          {
+            "step": "photo",
+            "fault": "A white wire or scratch runs diagonally across the second floor and the right side of the storefront, painted onto the wall, transoms and column."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron grille in the left bay stops abruptly halfway down, where the photo texture ends and the made-up fill begins."
+          }
+        ],
+        "first": "Fine painted signs and brick above, but the lower storefront turns into flat dark made-up doors with brick showing where the glass should be."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 46,
+      "dollars": 0.375,
+      "score": 38.5
+    },
+    "challenger": {
+      "quality": 47,
+      "dollars": 0.362,
+      "score": 39.8
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

@@ -58,5 +58,11 @@
     "street": "101 Front Street",
     "is": "Four-floor brick, ground-floor office front, low side stoop, flat roof, fire balcony",
     "file": "trial/r4b-35-15/model.ts"
+  },
+  {
+    "name": "r6b-141-28",
+    "street": "172 Duane Street",
+    "is": "Two-floor cast-iron commercial front, three arched bays per floor, sign bands, flat roof",
+    "file": "trial/r6b-141-28/model.ts"
   }
 ]
