@@ -42,6 +42,36 @@ export const addressRanges = (photos: Photo[]) => {
   );
 };
 
+const rangesOf = (ranges: Range[], face: MapFace) => {
+  const block = Number(face.key.split('-')[0]);
+  return face.street
+    ? ranges.filter(
+        (range) =>
+          range.street === streetName(face.street!) &&
+          range.block === block &&
+          face.building.lots.includes(range.lot)
+      )
+    : [];
+};
+
+/** How far a number is from the numbers of a face's own lots. */
+export const numberGapIn =
+  (ranges: Range[]) =>
+  (face: MapFace, number: number): number | null => {
+    const own = rangesOf(ranges, face);
+    return own.length === 0
+      ? null
+      : Math.min(
+          ...own.map(({ numbers }) =>
+            Math.max(
+              0,
+              Math.floor(Math.min(...numbers)) - number,
+              number - Math.max(...numbers)
+            )
+          )
+        );
+  };
+
 /** A shop's sign may be a house off, or a figure of it misread. */
 const NEAR = 2;
 
@@ -49,24 +79,8 @@ const NEAR = 2;
 const CLEAR_OF_EDGE = 20;
 
 /** Whether a face's address says that a number cannot be on it. */
-const isElsewhere = (ranges: Range[], face: MapFace, number: number) => {
-  if (!face.street) return false;
-  const block = Number(face.key.split('-')[0]);
-  const own = ranges.filter(
-    (range) =>
-      range.street === streetName(face.street!) &&
-      range.block === block &&
-      face.building.lots.includes(range.lot)
-  );
-  return (
-    own.length > 0 &&
-    !own.some(
-      ({ numbers }) =>
-        number >= Math.floor(Math.min(...numbers)) - NEAR &&
-        number <= Math.max(...numbers) + NEAR
-    )
-  );
-};
+const isElsewhere = (ranges: Range[], face: MapFace, number: number) =>
+  (numberGapIn(ranges)(face, number) ?? 0) > NEAR;
 
 export const doubtsOf = (
   photo: string,

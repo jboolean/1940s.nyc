@@ -6,7 +6,7 @@ Step 6 (`src/6-read-photos.ts`) runs it on every photo of a block. Step 8b (`src
 
 ## Which wall of the map is it?
 
-A photo's camera is worked out from its walls, then every wall is laid against the faces on the map (`src/wallViews.ts`). The code turns down a match when:
+Which house each wall is, is told [below](#which-wall-of-the-map-is-it-1). Before a match is used for the look of a building, the code (`src/wallViews.ts`) turns it down when:
 
 - the roof in the photo is much lower or higher than the building can be (`roofFits`). This catches a row of houses that was read as one wall and squeezed onto one narrow house;
 - the wall is in the photo as a street front and on the map as a hidden side, or the other way round, unless nothing else fits;
@@ -91,15 +91,32 @@ Nothing in the scene may show half a word as if it were the whole sign. The firs
 
 ## Which wall of the map is it
 
-Step 8b matches the walls a reader found with the walls on the map. What it goes by, and what to do when it is wrong:
+Step 8b places the camera of every photo on the city map, and so finds which house each wall is. It asks no model.
 
-- The surveyor's board stands before the photographed lot, but it may stand beyond the nearest house. Trust the board, not the largest house. On the Bowery the nearest house filled half of the picture, and the shop numbers proved the board right.
-- A wall cut off at the top of the photo says nothing about its roof, so its height is not compared. Under an elevated railway that is most walls.
-- Look at the contact sheet and at pictures of the matched walls. If a photo is matched wrongly, read a house number or shop name in it, find that lot in the database, and write it into `knownWalls` in `corrections.json`. An empty list leaves a wall out.
+1. **Each photo by itself** (`src/planCamera.ts`). Level and upright lines give the camera's tilt. The arrow of the lot board, the streets' directions and the photo's own lot give places to try. Each place is judged by how well the map explains the photo: joints between houses, level lines, the foot and roof of each wall, front or bare side, house numbers, and the arrow. The ten best places are kept.
+2. **All photos of the block together** (`src/matchRows.ts`). Photos that show the same house must agree on its height, its look (`src/faceTexture.ts`) and the names on it. Of each photo's places, the one that agrees best with the others is taken. What the others say has a limit, so they cannot push a photo off a place that fits it well.
+3. **Doubts.** A wall is listed in `doubts` if another place fits nearly as well, if the photo as a whole fits badly, if no face fits, or if a house number or the board's arrow speaks against it. A wall that is less than half sure is not used.
+
+What it goes by, and what to do when it is wrong:
+
+- The board's arrow points at the lot, or within about 45 grid units of it. Trust it, not the largest house: on the Bowery the nearest house filled half of the picture.
+- A sign may hang on the house beside its shop. The first pins for the Bowery went by signs and were all one house off; the restaurant at number 15 has its number on its own window, and the arrows agree with it.
+- A wall cut off at the top of the photo is at least as high as it shows, no more is known. Under an elevated railway that is most walls.
+- Look at the contact sheet. If a photo is matched wrongly, find out why first. Only if that cannot be cured, write the walls into `knownWalls` in `corrections.json`. An empty list leaves a wall out.
 - A photo filed under the wrong lot, or taken after the lot changed, goes into `leaveOut`.
 - Storeys that no photo shows get photographed windows from the stock (`src/unseenStoreys.ts`). How many storeys comes from the atlas; `floors` in `corrections.json` overrules it.
 
-Step 8b also lists matches to check (`doubts` in `walls.json`): a house number read on a wall that the matched house cannot have, and a lot board whose arrow points at a house of another lot. They are still used, and many are false alarms. `node src/score-walls.ts <block>` scores the matches against `data/matched-walls.json`. On block 289 the rules alone get 10 of 40 checked walls, so its pins stay. Tried without success: weighing house numbers in the fit, and holding the wall behind the board to the photo's lot, which shifted good rows.
+`node src/8b-find-walls.ts <block> out.json` tries the matching without any pins and writes only that file and the contact sheets. `node src/score-walls.ts <block> out.json` scores it against `data/matched-walls.json`. A wall that got only some of its houses counts as right and is counted apart.
+
+| Block, without pins | Rules before | Now        | Now wrong and not listed | Time  |
+| ------------------- | ------------ | ---------- | ------------------------ | ----- |
+| 289                 | 8 of 43      | 37 of 43   | 2                        | 1 min |
+| 621 with 622        | 318 of 347   | 314 of 347 | 19                       | 3 min |
+| 59                  | 95 of 96     | 90 of 96   | 2                        | 47 s  |
+
+The truth for 59 and 621 began as the old rules' own matches. It was corrected only where the new ones differed and the photo settled it, so it favours the old rules. `walls.json` of those two blocks still holds the old matches, some of them wrong: on 621 the photos 30, 53, 73a and 74a, and 66, 67 and 161 of block 622, were a house off.
+
+Still weak: the far end of a row (Bleecker Street lots 23 and 24 in the photos of lots 19 and 20), walls that stand outside the mapped blocks, photos across a wide junction (621 lot 1), and side walls seen over a low roof.
 
 ## Paving
 
