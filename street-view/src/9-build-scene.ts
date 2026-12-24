@@ -71,7 +71,7 @@ import { findSigns, standingIn, type FoundSign } from './hangingSigns.ts';
 import { hangOnce } from './oneSign.ts';
 import { align, MIN_ALIKE } from './alignLayers.ts';
 import { carryOn, mendLayer } from './mendLayer.ts';
-import { readWalls } from './wallReading.ts';
+import { isLater, readWalls } from './wallReading.ts';
 import {
   crownOf,
   fillFrom,
@@ -493,6 +493,22 @@ if (faceRecords.size === 0)
 const isClear = (record: FaceRecord | undefined) =>
   record?.views.some(({ pixels }) => pixels >= LEAST.best) ?? false;
 
+/** Retakes from after 1940, see `isLater`. */
+const later = new Set(
+  await Promise.all(
+    [...faceRecords.values()]
+      .flatMap(({ views }) => views.map(({ identifier }) => identifier))
+      .map(async (id) => (isLater(id, await readWalls(id)) ? id : ''))
+  )
+);
+/** The views of 1940, or all there are if there is none. */
+const ofThen = (views: FaceView[]) => {
+  const then = views.filter(({ identifier }) => !later.has(identifier));
+  return then.length > 0 ? then : views;
+};
+const laterLast = (a: FaceView, b: FaceView) =>
+  Number(later.has(a.identifier)) - Number(later.has(b.identifier));
+
 const usefulViews = (record: FaceRecord | undefined) =>
   (isClear(record) ? record!.views : [])
     .filter(
@@ -500,7 +516,7 @@ const usefulViews = (record: FaceRecord | undefined) =>
         pixels >= LEAST.pixels &&
         share >= (record!.street ? LEAST.share : LEAST.bareShare)
     )
-    .toSorted((a, b) => worthOf(b) - worthOf(a))
+    .toSorted((a, b) => laterLast(a, b) || worthOf(b) - worthOf(a))
     .slice(0, MOST_VIEWS);
 
 /** The street fronts, and every bare wall that a photo shows. */
@@ -690,7 +706,7 @@ const WRONG_HOUSE = 3.3;
 
 /** The roof line of a face that most of its photos agree on; two at least. */
 const roofLineOf = ({ views, width }: Face) => {
-  const roofs = views
+  const roofs = ofThen(views)
     .filter(({ cut, share }) => !cut.includes('top') && share > 0.3)
     .flatMap((view) => roofIn(view, width) ?? []);
   const [most] = roofs
@@ -744,11 +760,13 @@ const raisedTop = (measured: MeasuredFront, by: number): MeasuredFront => {
 const signsOf = async ({ views, width }: Face) =>
   findSigns(
     await Promise.all(
-      views.map(async ({ identifier, pose, wall }) => ({
-        attached: (await readWalls(identifier))?.attached ?? [],
-        pose,
-        wall,
-      }))
+      views
+        .filter(({ identifier }) => !later.has(identifier))
+        .map(async ({ identifier, pose, wall }) => ({
+          attached: (await readWalls(identifier))?.attached ?? [],
+          pose,
+          wall,
+        }))
     ),
     width
   );
@@ -777,7 +795,8 @@ const saveSigns = async (
   for (const sign of found) {
     if (sign.bottom > height) continue;
     const { corners, x, from, to, bottom, top, outline, view } = sign;
-    const photo = await readGreyPhoto(views[view]!.identifier);
+    const then = views.filter(({ identifier }) => !later.has(identifier));
+    const photo = await readGreyPhoto(then[view]!.identifier);
     const [width, tall] = [to - from, top - bottom].map((meters) =>
       Math.max(8, Math.round(meters * PIXELS_PER_METER))
     );
@@ -829,12 +848,13 @@ const drawBuilding = async (
       (view) => view.pixels * view.share > ownPixels! * MUCH_BETTER
     )
   );
-  const measured = isTrusted
-    ? await withRoofLine(
-        seen!,
-        roofLines.find((roof) => roof.lot === lot)?.drop
-      )
-    : null;
+  const measured =
+    isTrusted && !later.has(seen!.identifier)
+      ? await withRoofLine(
+          seen!,
+          roofLines.find((roof) => roof.lot === lot)?.drop
+        )
+      : null;
   if (seen && !measured)
     console.log(`lot ${lot}: put together from all its photos`);
   const counted = countedFloors.some((entry) => entry.lot === lot);
@@ -896,8 +916,9 @@ const drawBuilding = async (
     let plain = face.street
       ? kitLayout(silent, face.width, height, bays.count, isMain, id)
       : blankLayout(face.width, height, []);
+    // A later photo may show a house that has lost storeys since.
     const crown = await crownOf(
-      views,
+      ofThen(views),
       face.width,
       height,
       Boolean(face.street)
@@ -968,7 +989,7 @@ const drawBuilding = async (
         reading,
         colors,
         id,
-        await isLettered(views),
+        await isLettered(ofThen(views)),
         mainWall,
         face.street ? movedDown(plain, top - height) : undefined,
         height,
@@ -1164,9 +1185,9 @@ const layersOf = async (
       view,
       worth: worthOf(view) * usableShare(sights.get(view)!, face.width, height),
     }))
-    .toSorted((a, b) => b.worth - a.worth)
+    .toSorted((a, b) => laterLast(a.view, b.view) || b.worth - a.worth)
     .map(({ view }) => view);
-  const flatten = async (view: FaceView, fit?: Fit) =>
+  const flatten = async (view: FaceView, fit?: Fit, isForFit = false) =>
     layerOf(
       view,
       face,
@@ -1175,7 +1196,8 @@ const layersOf = async (
       taken,
       fit,
       sights.get(view),
-      await signsStanding(signs, view)
+      await signsStanding(signs, view),
+      isForFit
     );
   let base = first;
   const layers: Layer[] = [];
@@ -1202,7 +1224,7 @@ const layersOf = async (
     layers.push(base);
   }
   for (const view of shown) {
-    const other = await flatten(view);
+    const other = await flatten(view, undefined, true);
     if (!other) continue;
     const fit = await align(base, other, width!, tall!);
     if (fit && fit.alike < MIN_ALIKE) {
@@ -1211,7 +1233,10 @@ const layersOf = async (
       );
       continue;
     }
-    const moved = fit ? await flatten(view, fit) : other;
+    const moved =
+      fit || later.has(view.identifier)
+        ? await flatten(view, fit ?? undefined)
+        : other;
     if (moved) layers.push(moved);
   }
   return layers;

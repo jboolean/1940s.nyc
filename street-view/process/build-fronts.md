@@ -16,6 +16,8 @@ A face wears the photos that show it, own photo or not (`layersOf` in `src/9-bui
 4. The last holes take the light around them (`src/closeHoles.ts`).
 5. The wall ends at its true roof line (`crownOf`). Hanging signs become thin boards that wear their own picture (`src/hangingSigns.ts`).
 
+**The date is January 1940.** A photo whose id ends in a letter and shows no lot board is a retake from up to about 1955 (`isLater` in `src/wallReading.ts`). It supplies only what no photo of 1940 shows of upper storeys and plain walls: never a ground floor, sign, marquee, awning or demolition. Its views come last, its lowest 4.5 m and everything the reading lists as hung on the wall are cut out, no hanging sign or measured front is taken from it, and the roof line comes from the 1940 photos. Lettering painted on an upper wall is cut only where the reading lists it as a sign; look for it by eye.
+
 A face is drawn only if no photo shows it, and then without lettering. Paving follows the photos, not `streets.json`, once two photos agree (`src/paving.ts`).
 
 The numbered list below is how a front with a step 8 measurement is made. It comes first, and the other photos fill what it lacks.

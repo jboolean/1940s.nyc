@@ -13,7 +13,7 @@ import {
   warp,
   type GreyImage,
 } from './flattenFront.ts';
-import { readWalls, type WallReading } from './wallReading.ts';
+import { isLater, readWalls, type WallReading } from './wallReading.ts';
 
 /**
  * A face as one photo shows it. `usable` is 255 where it is the wall. What is
@@ -147,6 +147,20 @@ const narrowed = async (seen: Uint8Array, width: number, height: number) => {
   return Uint8Array.from(soft, (value) => (value > 215 ? 255 : 0));
 };
 
+/** What a later photo shows under this is another time's shops. */
+const LATER_GROUND_METERS = 4.5;
+const HUNG = /sign|letter|marquee|awning|canopy|banner|poster|flag/i;
+
+/** Outlines of the signs, marquees and awnings in a photo. */
+export const hungOn = ({ attached }: WallReading) =>
+  attached.filter(({ type }) => HUNG.test(type)).map(({ outline }) => outline);
+
+/** Leaves out the ground floor of a face's picture, `top` metres high. */
+export const dropGround = (usable: Uint8Array, width: number, top: number) => {
+  const above = Math.round((top - LATER_GROUND_METERS) * PIXELS_PER_METER);
+  usable.fill(0, Math.max(0, above) * width);
+};
+
 /** Flattens one view into a picture of the face, this high in metres. */
 export const layerOf = async (
   view: FaceView,
@@ -159,7 +173,9 @@ export const layerOf = async (
   fit: Fit = SAME,
   shows?: Shows,
   /** Outlines in the photo of the signs that stand before the wall. */
-  standing: Point[][] = []
+  standing: Point[][] = [],
+  /** A later photo gives all it shows, to lie it on the others by. */
+  isForFit = false
 ): Promise<Layer | null> => {
   const reading = await readWalls(view.identifier);
   if (!reading?.walls.some(({ id }) => id === view.wall)) return null;
@@ -195,9 +211,13 @@ export const layerOf = async (
     height
   ).data;
   const usable = await narrowed(seen, width, height);
-  const cut = await signMask(photo, standing);
+  // What a later photo shows below, or hung on the wall, was not there in 1940.
+  const isTrimmed = !isForFit && isLater(view.identifier, reading);
+  if (isTrimmed) dropGround(usable, width, top);
+  const gone = isTrimmed ? [...standing, ...hungOn(reading)] : standing;
+  const cut = await signMask(photo, gone);
   const sign =
-    standing.length > 0
+    gone.length > 0
       ? warp(cut, corners, width, height).data.map((value, i) =>
           value > SIGN_GROW && usable[i] === 255 ? 1 : 0
         )
