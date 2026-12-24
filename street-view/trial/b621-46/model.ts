@@ -10,7 +10,19 @@ import { body, course, tallCornice } from './helpers.ts';
 const W = 6;
 const TOP = 15;
 
-export const photos = [shot('0046', 46), shot('0048', 46)];
+// Not _0048: it sees this front too aslant. The stoop of 76 stands before it.
+export const photos = [
+  shot('0046', 46, [
+    [
+      [325, 690],
+      [430, 765],
+      [470, 765],
+      [500, 780],
+      [500, 870],
+      [325, 870],
+    ],
+  ]),
+];
 
 const h = maker();
 const { openings, box, reveal, face, window, sill } = h;
@@ -56,7 +68,9 @@ for (const [x0, x1, foot, spring, top, bars] of [
       });
 }
 box([0.95, 2.55], [2.25, 2.45], [0, 0.14], { tint: 86 });
-face(block([0, W], [0, 3.05]), 0, { tint: 82 }, low);
+// The photo shows the fence here: plain stone.
+face(block([0, W], [0, 2.9]), 0, { hidden: true, tint: 72 }, low);
+face(block([0, W], [2.9, 3.05]), 0, { tint: 82 });
 face(block([0, W], [3.05, TOP]), 0, {}, openings);
 fence(h, { from: 0.04, to: 1.1, out: 1.3 });
 fence(h, {

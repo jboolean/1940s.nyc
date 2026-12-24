@@ -132,7 +132,7 @@ for (const centre of [3.0, 4.85]) {
   reveal(hole, [-0.2, 0], { hidden: true, tint: 50 });
   face(hole, -0.2, { hidden: true, tint: 34 });
 }
-face(block([0, W], [0, 1.9]), 0, { tint: 78 }, basement);
+face(block([0, W], [0, 1.9]), 0, { hidden: true, tint: 58 }, basement);
 face(
   [
     [0, 1.9],
@@ -148,11 +148,15 @@ face(
   openings.filter((hole) => hole !== doorway)
 );
 lowStoop(h, 0);
+// Its posts and balusters too are too small for the photo: plain stone.
+const before = h.parts.length;
 balustrade(h, {
+  look: { hidden: true, tint: 58 },
   from: 2.3,
   to: W - 0.05,
   out: 2.8,
   posts: [2.35, 4.2, W - 0.05],
 });
+for (const { look } of h.parts.slice(before)) look.hidden = true;
 
 export const build = (kit: Kit) => house(kit, h, photos);

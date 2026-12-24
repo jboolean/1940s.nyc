@@ -21,7 +21,7 @@ const TOP = 14.4;
 const SINGLE = 1.05;
 const PAIR = [3.4, 4.35];
 
-export const photos = [shot('0051', 50), shot('0048', 50)];
+export const photos = [shot('0051', 50)];
 
 const h = maker();
 const { openings, box, slab, run, reveal, face, window, sill } = h;
@@ -122,7 +122,7 @@ for (const centre of [3.0, 4.65]) {
   reveal(hole, [-0.2, 0], { hidden: true, tint: 50 });
   face(hole, -0.2, { hidden: true, tint: 34 });
 }
-face(block([0, W], [0, 1.9]), 0, { tint: 76 }, basement);
+face(block([0, W], [0, 1.9]), 0, { hidden: true, tint: 58 }, basement);
 face(
   [
     [0, 1.9],
@@ -138,11 +138,15 @@ face(
   openings.filter((hole) => hole !== doorway)
 );
 lowStoop(h, 0);
+// Its posts and balusters too are too small for the photo: plain stone.
+const before = h.parts.length;
 balustrade(h, {
+  look: { hidden: true, tint: 58 },
   from: 2.3,
   to: W - 0.05,
   out: 2.8,
   posts: [2.35, 4.1, W - 0.05],
 });
+for (const { look } of h.parts.slice(before)) look.hidden = true;
 
 export const build = (kit: Kit) => house(kit, h, photos);

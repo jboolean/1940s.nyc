@@ -125,7 +125,11 @@ export const mansard = ({ run, box }: House, width: number) => {
       tint: 80,
       sky: 185,
     });
-  box([0, width], [17, 17.1], [-DEPTH, -0.55], { hidden: true, tint: 80 });
+  const plain = { hidden: true, tint: 80 };
+  box([0, width], [17, 17.1], [-DEPTH, -0.55], plain);
+  for (const x of [0, width - 0.02])
+    box([x, x + 0.02], [14.38, 17.1], [-DEPTH, -4], plain);
+  box([0, width], [14.38, 17.1], [-DEPTH, 0.02 - DEPTH], plain);
 };
 
 /** A dormer with one or two round-headed lights. */
@@ -176,11 +180,11 @@ export const dormer = (
  * `left` is where the stoop begins along the front.
  */
 export const lowStoop = (h: House, left: number) => {
-  const { add, box, run, baluster } = h;
+  const { add, box, run } = h;
   const [LANDING, RUN, EDGE, STEPS] = [1.9, 0.27, 0.7, 8];
   const rise = LANDING / (STEPS + 1);
   const x1 = left + 2.1;
-  const look = { twin: left + 1.05, tint: 58 };
+  const look = { hidden: true, tint: 58 };
   box([left, x1], [LANDING - 0.08, LANDING], [0, EDGE], { ...look, tint: 90 });
   box([left + 0.03, x1 - 0.03], [0, LANDING - 0.08], [0, EDGE - 0.02], look);
   for (let i = 1; i <= STEPS; i += 1) {
@@ -198,6 +202,7 @@ export const lowStoop = (h: House, left: number) => {
   const end = EDGE + STEPS * RUN - 0.1;
   const at = (z: number) => LANDING + 0.78 - Math.max(0, z - 0.55) * 0.69;
   for (const x of [left + 0.1, x1 - 0.1]) {
+    const dark = { hidden: true, tint: 42 };
     run(
       [
         [0, at(0) - 0.1],
@@ -208,14 +213,18 @@ export const lowStoop = (h: House, left: number) => {
         [0.55, at(0.55) - 0.12],
       ],
       [x - 0.09, x + 0.09],
-      { twin: x, tint: 70 }
+      { hidden: true, tint: 70 }
     );
     for (let z = 0.15; z < end - 0.1; z += 0.27) {
       const foot =
         z < EDGE ? LANDING : LANDING - Math.ceil((z - EDGE) / RUN) * rise;
-      baluster(x, foot, z, at(z) - 0.12 - foot, x);
+      box(
+        [x - 0.05, x + 0.05],
+        [foot, at(z) - 0.1],
+        [z - 0.05, z + 0.05],
+        dark
+      );
     }
-    const dark = { twin: x, tint: 42 };
     const z = end + 0.1;
     box([x - 0.17, x + 0.17], [0, 0.25], [z - 0.17, z + 0.17], dark);
     box([x - 0.12, x + 0.12], [0.25, 1.1], [z - 0.12, z + 0.12], dark);

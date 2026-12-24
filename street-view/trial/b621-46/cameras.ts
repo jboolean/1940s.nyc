@@ -96,6 +96,13 @@ type Outline = [number, number][];
 /** What stands before the houses, and the sky: once for each photo. */
 const MASKS: Record<string, Outline[]> = {
   '0046': [
+    // The black edge of the negative.
+    [
+      [0, 0],
+      [1000, 0],
+      [1000, 30],
+      [0, 30],
+    ],
     // Sky and the tall house on the right.
     [
       [0, 0],
