@@ -10,7 +10,7 @@ import {
   Matrix4,
   Vector3,
 } from 'three';
-import { balcony, bar, place, sash, shot } from '../b289-10/row.ts';
+import { balcony, bar, place, plane, sash, shot } from '../b289-10/row.ts';
 import type { Kit } from '../page.ts';
 import { block, house, maker, type Spot } from '../parts.ts';
 
@@ -22,8 +22,29 @@ const GABLE = 14.1;
 const LEAN = 0.075;
 const EAVE = 12.74;
 
+/** Hides a rope or a wire: a narrow band along these places in a photo. */
+const strip = (along: [number, number][], half = 3): [number, number][] => [
+  ...along.map(([u, v]): [number, number] => [u, v - half]),
+  ...along.toReversed().map(([u, v]): [number, number] => [u, v + half]),
+];
+
 export const photos = [
   shot('0013', 0, [
+    strip([
+      [55, 897],
+      [100, 895],
+      [140, 901],
+      [280, 905],
+      [400, 898],
+    ]),
+    strip([
+      [30, 914],
+      [120, 917],
+      [190, 926],
+      [260, 931],
+      [340, 927],
+      [400, 919],
+    ]),
     // The balcony of number 27.
     [
       [488, 458],
@@ -43,6 +64,13 @@ export const photos = [
       [392, 520],
       [378, 482],
     ],
+    [
+      [292, 775],
+      [340, 795],
+      [399, 822],
+      [399, 990],
+      [288, 990],
+    ],
     // The light smear of somebody who moved.
     [
       [150, 830],
@@ -52,6 +80,30 @@ export const photos = [
     ],
   ]),
   shot('0012', 0, [
+    strip([
+      [0, 903],
+      [50, 897],
+      [100, 901],
+      [210, 905],
+      [300, 904],
+      [390, 900],
+    ]),
+    strip([
+      [0, 921],
+      [60, 914],
+      [130, 921],
+      [200, 928],
+      [270, 928],
+      [390, 920],
+    ]),
+    // The men at the shop on the Bowery; the other photo sees more of it.
+    [
+      [392, 770],
+      [430, 785],
+      [480, 806],
+      [480, 960],
+      [392, 960],
+    ],
     [
       [452, 458],
       [500, 455],
@@ -97,6 +149,17 @@ const h = maker();
     [0.28, W],
     { tint: 72, sky: 170 }
   );
+  plane(
+    h,
+    [
+      [W, 0, 0],
+      [W, 12.7, 0],
+      [W, 12.7, -GABLE],
+      [W, 0, -GABLE],
+    ],
+    [1, 0, 0],
+    { hidden: true, tint: 96 }
+  );
   // Shop: a panel, the folding gate before the door, a panel.
   const HEAD = 3.18;
   const GATE: Spot = [2.72, 4.98];
@@ -130,7 +193,7 @@ const h = maker();
     );
   }
   box([0, 0.3], [0, HEAD], [-0.3, 0.03], { tint: 150 });
-  box([7.7, W], [0, HEAD], [-0.3, 0.05], { tint: 60 });
+  box([7.7, W - 0.03], [0, HEAD], [-0.3, 0.05], { tint: 60 });
   reveal(block(GATE, [0.05, HEAD]).reverse(), [-0.7, -0.02], {
     hidden: true,
     tint: 40,
@@ -264,12 +327,26 @@ const span = (near: number, far: number): Spot => [at(far), at(near)];
       { hidden: true, tint: 104 }
     );
   });
-  slab(wall.slice(2, 9), [-0.34, -0.32], { hidden: true, tint: 100 });
+  const unseen = { hidden: true, tint: 100 };
+  plane(
+    b,
+    [
+      [at(2.6), 14.5, -0.35],
+      [at(2.6), 17.1, -0.35],
+      [at(11.6), 17.1, -0.35],
+      [at(11.6), 14.5, -0.35],
+    ],
+    [0, 0, -1],
+    unseen
+  );
   for (const [near, far] of [
     [2.15, 4],
     [9.7, 11.6],
   ] as Spot[]) {
-    box(span(near, far), [14.8, 18.05], [-1.5, 0.04], { tint: 84 });
+    box(span(near, far), [14.8, 18.05], [-1.5, 0.04], {
+      tint: 104,
+      sky: 190,
+    });
     box([at(far) - 0.06, at(near) + 0.06], [17.9, 18.12], [-1.56, 0.1], {
       hidden: true,
       tint: 78,
@@ -291,23 +368,62 @@ const span = (near: number, far: number): Spot => [at(far), at(near)];
   for (let x = 0.3; x < at(GABLE + 0.3); x += 0.62)
     box([x, x + 0.12], [8.36, 8.6], [0.06, 0.24], { tint: 70 });
   // The roof: two slopes behind the gable, and that of the wing.
-  slab(
-    [
-      [at(GABLE), 12.6],
-      [at(0.1), 12.6],
-      [at(2.6), 14.7],
-      [at(6.8), 16.6],
-      [at(11.6), 14.7],
-    ],
-    [-W + 0.02, -0.34],
-    { hidden: true, tint: 66 }
-  );
-  box([0, at(GABLE)], [8.6, 8.7], [-W, -0.02], { hidden: true, tint: 66 });
-  box([0, 0.02], [0, 8.7], [-W, 0], { hidden: true, tint: 100 });
-  box([at(GABLE) - 0.02, at(GABLE)], [8.7, 12.7], [-W, -0.02], {
-    hidden: true,
-    tint: 100,
+  const roof = { hidden: true, tint: 66 };
+  const rise: Spot[] = [
+    [at(0.1), 12.6],
+    [at(2.6), 14.7],
+    [at(6.8), 16.6],
+    [at(11.6), 14.7],
+    [at(GABLE), 12.6],
+  ];
+  rise.forEach(([x, y], i) => {
+    const next = rise[i + 1];
+    if (next)
+      plane(
+        b,
+        [
+          [x, y, -0.05],
+          [next[0], next[1], -0.05],
+          [next[0], next[1], -W],
+          [x, y, -W],
+        ],
+        [0, 1, 0],
+        roof
+      );
   });
+  plane(
+    b,
+    rise.map(([x, y]) => [x, y, -W]),
+    [0, 0, -1],
+    unseen
+  );
+  const wing = at(GABLE);
+  plane(
+    b,
+    [
+      [0, 8.7, 0],
+      [wing, 8.7, 0],
+      [wing, 8.7, -W],
+      [0, 8.7, -W],
+    ],
+    [0, 1, 0],
+    roof
+  );
+  for (const [x, foot, top] of [
+    [0, 0, 8.72],
+    [wing, 8.7, 12.7],
+  ] as [number, number, number][])
+    plane(
+      b,
+      [
+        [x, foot, 0],
+        [x, top, 0],
+        [x, top, -W],
+        [x, foot, -W],
+      ],
+      [-1, 0, 0],
+      unseen
+    );
 
   // Shop windows: posts, a low wall, panels over the glass.
   const HEAD = 3.24;
@@ -323,27 +439,31 @@ const span = (near: number, far: number): Spot => [at(far), at(near)];
     [0, LONG],
     { tint: 170 }
   );
-  const posts = [
-    0.02, 2.08, 4.62, 6.9, 9.1, 11.35, 13.6, 16, 18.4, 20.8, 21.95,
-  ];
+  const posts = [0.02, 1.95, 4.5, 6.5, 11.6, 14.3, 16.9, 19.5, 21.95];
   for (const [i, t] of posts.entries()) {
-    const wide = i === 0 ? 0.4 : 0.2;
+    const wide = i < 2 ? 0.36 : i === 2 ? 0.08 : 0.2;
     box(span(t, Math.min(LONG, t + wide)), [SILL, HEAD], [-0.2, 0.03], {
       tint: 170,
     });
-    box(span(t, Math.min(LONG, t + 0.12)), [HEAD + 0.1, 4.05], [-0.05, 0.02], {
-      tint: 170,
-    });
+    if (i !== 2 && i !== 3)
+      box(
+        span(t, Math.min(LONG, t + 0.12)),
+        [HEAD + 0.1, 4.05],
+        [-0.05, 0.02],
+        {
+          tint: 170,
+        }
+      );
   }
   // Two house doors break the row of windows.
   const doors: Spot[] = [
-    [5.95, 6.9],
-    [11.55, 12.45],
+    [6.72, 7.5],
+    [11.8, 12.65],
   ];
   const glazed: Spot[] = [
-    [0.02, 5.95],
-    [6.9, 11.55],
-    [12.45, LONG],
+    [0.02, 6.72],
+    [7.5, 11.8],
+    [12.65, LONG],
   ];
   for (const [near, far] of glazed) {
     face(block(span(near, far), [SILL, HEAD]), -0.1, { tint: 74 });
@@ -355,7 +475,7 @@ const span = (near: number, far: number): Spot => [at(far), at(near)];
   }
   for (const [near, far] of doors) {
     const x = span(near, far);
-    reveal(block(x, [0.1, HEAD]).reverse(), [-0.4, 0.02], {
+    reveal(block(x, [0.12, HEAD]).reverse(), [-0.4, 0.01], {
       hidden: true,
       tint: 60,
     });
@@ -367,7 +487,10 @@ const span = (near: number, far: number): Spot => [at(far), at(near)];
       [block([x[0] + 0.2, x[1] - 0.2], [1, 2.25])]
     );
     box(x, [2.44, 2.52], [-0.4, -0.31], { hidden: true, tint: 80 });
-    box(x, [0, 0.1], [-0.4, 0.1], { hidden: true, tint: 130 });
+    box([x[0] - 0.02, x[1] + 0.02], [0, 0.12], [-0.42, 0.1], {
+      hidden: true,
+      tint: 130,
+    });
   }
   box(span(0.02, 0.38), [3.34, 3.8], [0.0, 0.16], { tint: 205 });
 
@@ -380,7 +503,8 @@ place(
   b,
   new Matrix4()
     .makeBasis(
-      new Vector3(LEAN, 0, 1).normalize(),
+      // Lengths are counted along the street line of the map.
+      new Vector3(LEAN, 0, 1),
       new Vector3(0, 1, 0),
       new Vector3(-1, 0, LEAN).normalize()
     )

@@ -11,6 +11,14 @@ const W = 7.69;
 const LEFT = 8;
 const TOP = 14.29;
 
+/** Below the first floor only the nearest photo counts. */
+const LOW: [number, number][] = [
+  [440, 752],
+  [1000, 752],
+  [1000, 1100],
+  [440, 1100],
+];
+
 /** Number 29 before it: the end of its shop cornice, its wall and its roof. */
 export const photos = [
   shot('0011', LEFT, [
@@ -44,6 +52,7 @@ export const photos = [
     ],
   ]),
   shot('0013', LEFT, [
+    LOW,
     [
       [440, 620],
       [525, 688],
@@ -66,6 +75,7 @@ export const photos = [
     ],
   ]),
   shot('0012', LEFT, [
+    LOW,
     [
       [400, 620],
       [488, 690],
@@ -157,32 +167,30 @@ run(
   [0, W],
   { tint: 150 }
 );
-const END = 6.6;
-box([0, 0.24], [0, 3.98], [-0.2, 0.04], { tint: 140 });
+const END = 6.86;
+box([0.012, 0.36], [0, 3.98], [-0.2, 0.04], { tint: 140 });
 box([END, END + 0.16], [0, 3.98], [-0.2, 0.04], { tint: 140 });
-face(block([0.24, END], [2.86, 3.98]), -0.05, { tint: 120 });
-box([0.24, END], [2.76, 2.88], [-0.1, 0.05], { tint: 120 });
+face(block([0.24, END], [3.24, 3.98]), -0.05, { tint: 120 });
+box([0.24, END], [3.12, 3.25], [-0.1, 0.05], { tint: 120 });
 box([0.24, END], [3.9, 3.98], [-0.05, 0.03], { tint: 120 });
-for (let i = 1; i < 8; i += 1) {
-  const x = 0.24 + ((END - 0.24) * i) / 8;
-  box([x - 0.03, x + 0.03], [2.88, 3.9], [-0.05, 0.015], { tint: 140 });
-}
-face(block([0.24, END], [0.98, 2.78]), -0.08, { tint: 58 });
-box([4.4, 4.46], [0.98, 2.78], [-0.08, 0], { tint: 170 });
+for (const x of [1.18, 2.05, 3.2, 4.2, 5.3, 6.05])
+  box([x - 0.035, x + 0.035], [3.25, 3.9], [-0.05, 0.015], { tint: 140 });
+face(block([0.24, END], [0.93, 3.14]), -0.08, { tint: 58 });
+box([4.19, 4.26], [0.93, 3.14], [-0.08, 0], { tint: 170 });
 run(
   [
-    [-0.1, 0.86],
-    [0.07, 0.88],
-    [0.09, 0.97],
-    [-0.1, 1.0],
+    [-0.1, 0.8],
+    [0.07, 0.82],
+    [0.09, 0.9],
+    [-0.1, 0.94],
   ],
   [0.2, END + 0.04],
   { tint: 170 }
 );
-face(block([0.24, END], [0, 0.88]), 0, { tint: 64 });
+face(block([0.24, END], [0, 0.82]), 0, { tint: 64 });
 // The door to the floors above.
 const door: Spot = [END + 0.16, W - 0.08];
-reveal(block(door, [0.12, 3.6]).reverse(), [-0.45, 0.02], {
+reveal(block(door, [0.12, 3.6]).reverse(), [-0.45, -0.19], {
   hidden: true,
   tint: 48,
 });
@@ -196,7 +204,10 @@ slab(
 box(door, [2.54, 2.62], [-0.45, -0.36], { hidden: true, tint: 64 });
 box(door, [0, 0.12], [-0.45, 0.1], { hidden: true, tint: 120 });
 face(block(door, [3.6, 3.98]), 0.02, { hidden: true, tint: 70 });
-box([W - 0.08, W], [0, 3.98], [-0.45, 0.03], { hidden: true, tint: 78 });
+box([W - 0.08, W - 0.012], [0, 3.98], [-0.45, 0.03], {
+  hidden: true,
+  tint: 78,
+});
 // The rain pipe between this house and number 29.
 bar(h, [0.06, 1.4, 0.09], [0.06, 4, 0.09], 0.09, { hidden: true, tint: 150 });
 bar(h, [0.06, 4.7, 0.07], [0.06, 12.6, 0.07], 0.1, { hidden: true, tint: 66 });

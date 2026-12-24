@@ -7,7 +7,9 @@
  */
 import {
   BoxGeometry,
+  BufferGeometry,
   CanvasTexture,
+  Float32BufferAttribute,
   type Group,
   Matrix4,
   Mesh,
@@ -25,6 +27,43 @@ import type { Pair, Photo } from '../projector.ts';
 
 export type House = ReturnType<typeof maker>;
 type Outline = [number, number][];
+
+/**
+ * A flat part with one side only, its corners in order round it, that looks
+ * the way `out`. For walls and roofs that nobody sees from behind: the second
+ * side of a slab costs as much of the picture as the first.
+ */
+export const plane = (
+  h: House,
+  corners: [number, number, number][],
+  out: [number, number, number],
+  look: Look
+) => {
+  const at = corners.map((corner) => new Vector3(...corner));
+  const normal = new Vector3();
+  const [first] = at;
+  at.slice(1).forEach((p, i) => {
+    const q = at[i + 2];
+    if (q) normal.add(p.clone().sub(first!).cross(q.clone().sub(first!)));
+  });
+  if (normal.normalize().dot(new Vector3(...out)) < 0) {
+    normal.negate();
+    at.reverse();
+  }
+  const list = at
+    .slice(1, -1)
+    .flatMap((p, i) => [at[0]!, p, at[i + 2]!].flatMap((v) => v.toArray()));
+  const part = new BufferGeometry();
+  part.setAttribute('position', new Float32BufferAttribute(list, 3));
+  part.setAttribute(
+    'normal',
+    new Float32BufferAttribute(
+      list.map((_, i) => normal.getComponent(i % 3)),
+      3
+    )
+  );
+  h.add(part, look);
+};
 
 /** Where the photographer stood, how the camera was turned, what hid the row. */
 const SHOTS: Record<string, { from: number[]; masks: Outline[] }> = {

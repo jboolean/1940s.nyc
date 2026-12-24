@@ -50,6 +50,13 @@ export const photos = [
       [386, 975],
       [364, 975],
     ],
+    // Goods that the other photo shows too, at another place on the glass.
+    [
+      [95, 785],
+      [165, 785],
+      [165, 843],
+      [95, 843],
+    ],
     // The drop ladder.
     [
       [118, 28],
@@ -162,7 +169,14 @@ const openings = FLOORS.flatMap((y, floor) =>
   )
 );
 const wall = { tint: 150 };
-face(block([0, W], [4.4, 19.4]), 0, wall, openings);
+// The photos see no more than the edges of the upper floors.
+face(block([0, W], [4.4, 8.3]), 0, wall, openings.slice(0, 4));
+face(
+  block([0, W], [8.3, 19.4]),
+  0,
+  { hidden: true, tint: 150 },
+  openings.slice(4)
+);
 // A moulding with small blocks over the first floor of the hotel.
 run(
   [
@@ -254,19 +268,21 @@ for (const x of [0.02, W - 0.27])
 // them a step, side walls and the door.
 const GLASS = 0.33;
 for (const [x0, x1] of [
-  [0, 0.3],
+  [0.012, 0.3],
   [1.71, 2.11],
 ] as Spot[]) {
   // The edge of the photo cuts through the left one.
-  const hidden = x0 === 0;
+  const hidden = x0 < 1;
   box([x0, x1], [1.56, 3.56], [-0.18, 0.31], { tint: 205, hidden });
   box([x0, x1], [0, 1.56], [-0.18, 0.31], { tint: 40, hidden });
 }
 const hall = { hidden: true, tint: 58 };
 reveal(block([0.3, 1.71], [0.16, 3.52]).reverse(), [-0.95, -0.18], hall);
-face(block([0.3, 1.71], [0.16, 3.52]), -0.95, { hidden: true, tint: 38 });
+face(block([0.3, 1.71], [2.6, 3.52]), -0.95, { hidden: true, tint: 38 });
+face(block([0.5, 1.5], [0.7, 2.1]), -0.93, { hidden: true, tint: 38 });
+face(block([0.5, 1.5], [2.1, 2.4]), -0.93, { hidden: true, tint: 38 });
 slab(
-  block([0.42, 1.59], [0.16, 2.5]),
+  block([0.3, 1.71], [0.16, 2.6]),
   [-0.95, -0.88],
   { hidden: true, tint: 66 },
   [block([0.56, 1.45], [0.75, 2.36])]
@@ -357,10 +373,11 @@ reveal(block([RIGHT + 0.08, 8.45], [0.05, HEAD]).reverse(), [-0.9, 0.05], {
   hidden: true,
   tint: 46,
 });
-face(block([RIGHT + 0.08, 8.45], [0.05, HEAD]), -0.9, {
-  hidden: true,
-  tint: 30,
-});
+const dark = { hidden: true, tint: 30 };
+face(block([RIGHT + 0.08, 8.45], [2.5, HEAD]), -0.9, dark);
+face(block([RIGHT + 0.08, 7.26], [0.1, 2.5]), -0.9, dark);
+face(block([8.29, 8.45], [0.1, 2.5]), -0.9, dark);
+face(block([7.38, 8.17], [0.8, 2.4]), -0.88, dark);
 slab(
   block([7.25, 8.3], [0.12, 2.5]),
   [-0.9, -0.84],
@@ -377,7 +394,7 @@ for (let i = 0; i < 6; i += 1) {
 box([8.43, 9.07], [1.32, 1.4], [0.06, 0.15], pilaster);
 box([8.43, 9.07], [1.08, 1.14], [0.06, 0.15], pilaster);
 box([8.43, 9.07], [3.38, 3.56], [0.06, 0.16], pilaster);
-box([9.05, W], [0, HEAD], [-0.9, 0.02], { hidden: true, tint: 78 });
+box([9.05, W - 0.02], [0, HEAD], [-0.9, 0.02], { hidden: true, tint: 78 });
 
 // The awning is rolled up: its lettered edge, and cloth hanging at both ends.
 run(
