@@ -1,0 +1,248 @@
+{
+  "round": "r28",
+  "block": 1730,
+  "street": "West 133 Street",
+  "buildings": [
+    {
+      "lot": 47,
+      "address": "18 West 133 Street",
+      "photos": [
+        "nynyma_rec0040_1_01730_0047"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 147,
+      "address": "20 West 133 Street",
+      "photos": [
+        "nynyma_rec0040_1_01730_0147"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 48,
+      "address": "22 West 133 Street",
+      "photos": [
+        "nynyma_rec0040_1_01730_0048"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 49,
+      "address": "24 West 133 Street",
+      "photos": [
+        "nynyma_rec0040_1_01730_0049"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+    "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+    "by": "owner's idea, built by the lead"
+  },
+  "results": {
+    "champion": {
+      "47": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop and the three fence posts are flat, featureless grey blocks. The photo shows textured stone posts with pointed caps and worn steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement is flat and muddled: the left entry and the pier are smeared onto the wall with no recess, and the windows are blurry."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's stair and rail traces and shadows are smeared on the wall beside and behind the stoop at the right of the basement and doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The front doorway has a flat grey frame strip at its top and left that does not match the carved surround."
+          }
+        ],
+        "first": "A believable old brownstone with sharp windows, carved surrounds and the sign, with a plain grey stoop and posts in front. The basement is the photo itself, somewhat smeared but coherent."
+      },
+      "48": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance and high stoop are missing altogether. The photo shows a tall stoop with iron railings rising to a parlor-floor door, the most prominent thing at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is made up of three repeated barred openings with flat grey fill and pasted-on surrounds that have hard rectangular edges. The photo shows a basement door and one curtained, barred window."
+          },
+          {
+            "step": "builder",
+            "fault": "The third parlor window and the third-bay details are copies of the middle bay, with a visible vertical seam, standing in for the part hidden by the brick building."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The outlined front is shifted one bay to the right. It omits this house's own door and includes a hidden bay, and the left edge carries a piece of the neighbour's door pilaster."
+          }
+        ],
+        "first": "A brownstone with no way in: there is no stoop and no front door, only three identical barred windows along the ground."
+      },
+      "49": {
+        "quality": 35,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor right of the door and at the far left is covered in smeared, broken pieces of other imagery: vertical streaks, ghost shapes and patches that don't meet. The photo shows even, regular brick there, with only a person, a marker and a can in front."
+          },
+          {
+            "step": "foreman",
+            "fault": "A five-storey tenement with windows and cornice rises behind and beside the small building as part of it, with dark and smeared side walls. In the photo that is the neighbouring row, not this two-storey house of worship."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower half of the central door is a flat grey box standing over the arched doors, with a hard edge and a ragged remnant of railing above it. The photo shows the door behind a low iron fence."
+          },
+          {
+            "step": "builder",
+            "fault": "The projecting left bay, with its own side face and chimney pier, is flattened into the front. The basement entrance is a crooked opening with smeared jambs."
+          }
+        ],
+        "first": "A pointed-window brick front whose bottom and right side turn into a smeared patchwork, with a tall tenement block stuck on behind it."
+      },
+      "147": {
+        "quality": 74,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is flat grey with pale stripes on the treads and dark blocks at the foot. It looks newer and more artificial than the stone front. The photo shows heavy stone steps, a solid curved handrail and turned newel posts."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement door at lower left is muddy and smudged where the number board's pointed marker was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The side edges of the front are ragged and lean, most visibly the left edge by the first-floor lintel and basement. The front looks like a tapered cut-out, while the straightened photo has upright sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway in front of the basement is bare, with no ironwork or low wall at the foot of the front, so the house meets the ground abruptly."
+          }
+        ],
+        "first": "A believable old brownstone with a high stoop. Windows, lintels, the door surround and the house number sit well from all sides. The stoop is clean but plainly modelled."
+      }
+    },
+    "challenger": {
+      "47": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Basement windows are covered by flat dark plank panels that sit over the photo. The photo shows curtained windows with carved lintels."
+          },
+          {
+            "step": "builder",
+            "fault": "At the basement's left, a flat made-up dark door and frame stands in a slab-like patch. The photo shows a recessed entry with a door and a pier beside it."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, newels and posts are plain, mottled blocks, and the stoop's side is bare. The photo shows stone steps with snowy edges and capped stone posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The front doorway has a flat grey frame band set inside the carved surround, and the door is very dark."
+          }
+        ],
+        "first": "A believable brownstone with crisp windows and a readable Furnished Rooms sign, but below the parlour floor it turns flat and made up: plank-like shutters in the basement, a pasted-on door at the far left, and a plain stoop."
+      },
+      "48": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The outlined front is shifted one bay to the right. It leaves out this house's own door and stoop at the left and takes in a bay hidden behind the brick building. So the model has its entrance and stoop on the right, where the photo shows the stoop to the left of the two parlor windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The made-up right bay is plain: a flat dark window on the third floor and a smooth grey door surround with blank doors. It stands out against the photographed stone and windows beside it."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall is washed and smudged where the man, railing and stoop were, especially at the left and around the barred window. The basement door is a flat dark panel."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The left edge leans and cuts through the neighbour's door pilaster and cornice, leaving a sliver of another entrance on the front."
+          }
+        ],
+        "first": "A believable narrow brownstone with a tall clean stoop up to a dark double door on the right. The windows and carved lintels read well, but the right bay over the door is flat and dark."
+      },
+      "49": {
+        "quality": 50,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "foreman",
+            "fault": "A tall tenement and a blank dark slab rise behind and to the right of the small building as part of the model. The photo's two-storey building ends at its gable, and the tenement belongs to the neighbours."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom storey has a band of replacement brick with a different tone and scale and a hard horizontal seam at about railing height on both sides of the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower half of the central door is a flat plain panel with a hard edge, not meeting the photographed arched doors above. The low iron fence in the photo is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The projecting left bay with its side face and chimney pier is flattened into the front, so the photographed side brick slides onto a flat wall, and the left entrance looks like a cut slot."
+          }
+        ],
+        "first": "A believable brick chapel front with pointed windows, but the bottom is visibly patched and a tall block and dark slab stand behind it."
+      },
+      "147": {
+        "quality": 76,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop has a uniform speckled texture, and its side wall and newels are blocky. Its thin railings stand in for the photo's solid curved handrail and turned newel posts."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement door at lower left is muddy and smudged where the number board's pointed marker was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The side edges of the front are ragged and lean, most visibly the left edge by the first-floor lintel and basement. The straightened photo has upright sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway in front of the basement is bare, with no ironwork or low wall, so the house meets the ground abruptly."
+          }
+        ],
+        "first": "A believable brownstone with a stone-toned stoop that belongs to the front. Windows, door and carved trim read clearly from straight in front and from both sides."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 59.3,
+      "dollars": 0.226,
+      "score": 54.8
+    },
+    "challenger": {
+      "quality": 60.2,
+      "dollars": 0.223,
+      "score": 55.7
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}

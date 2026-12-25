@@ -184,5 +184,11 @@
     "street": "408 East 50 Street",
     "is": "Five-floor brownstone rowhouse, no stoop, arched ground door, rooftop studio windows, flat roof",
     "file": "trial/r27b-1361-46/model.ts"
+  },
+  {
+    "name": "r28a-1730-47",
+    "street": "18 West 133 Street",
+    "is": "Four-floor brownstone, four windows wide, high right stoop, basement, bracketed cornice, railings",
+    "file": "trial/r28a-1730-47/model.ts"
   }
 ]
