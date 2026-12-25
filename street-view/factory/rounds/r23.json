@@ -42,7 +42,207 @@
     "by": "lead, from the records of rounds 17 and 18"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "8": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right half of the front behind the fire escape: the carved lintels and arched heads in the photo are largely lost, replaced by plain or dim filled brick, so the two halves of the facade do not match."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance at right: a blank grey frame and dim brick in the doorway, without the columns, hood and door seen in the photo, partly hidden by plain stoop and fence."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement and ground wall behind the fence is made-up, washed-out brick with leftover smudges and no basement windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground and second-floor windows are flat grey panes, and the belt course above the ground floor has a glaring white strip."
+          }
+        ],
+        "first": "A plausible old brick tenement with a clean fire escape, though the right side and the bottom look patched and washed, with flat grey ironwork."
+      },
+      "9": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor: the photo's fire-escape shadows, lamp post and dark patches are smeared over the stone as large black blotches, mainly left of and around the door. The rusticated arches and door surround are muddied and hard to read."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper floors: the fire escapes and their shadows stay painted on the wall beside and behind the modelled one, so the brick looks stained and doubled, especially along the left edge."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows are flat pasted frames with plain dark or grey panes, several not sitting on the photo's openings. The right ground-floor arch is a blank grey shape."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance and areaway: a plain grey box doorway, stoop and picket fence replace the carved hood, curved stoop rails and the left basement steps."
+          }
+        ],
+        "first": "A blotchy, smeared front with big black stains across the ground floor and lower storeys, behind a flat grey fire escape."
+      },
+      "10": {
+        "quality": 45,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor around the door and under the first balcony: black and white smeared patches where the fire escape and its shadow were painted out, leaving a broken-looking door hood and surround."
+          },
+          {
+            "step": "builder",
+            "fault": "Whole front: the wall is wiped to a flat, pale, blurry surface with little brick or stone, and the lintels and sills shown in the photo are largely lost."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows: flat, identical made-up panes pasted on, with the top-floor arches and their stone hoods reduced to plain dark shapes."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance: a blank dark rectangle in place of the deep framed doorway, with plain grey steps and thin fence."
+          }
+        ],
+        "first": "A pale, washed-out front with a clean black fire escape, and large grey and black smudges around the entrance and down the left edge."
+      },
+      "11": {
+        "quality": 22,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor at eye level: the photo, including the parked car's area and the shop entrance, is smeared flat into streaks and blobs. There is no door, window or storefront, though the photo shows a candy and soda shop with posts and awning."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop signs and cornice band above the ground floor are broken into mismatched boxes. The SODA CANDY sign is lost and the Coca-Cola sign is cut and doubled."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper wall is washed out and smudged, with lintels, sills and the top storeys' stone detail largely lost. The windows are flat, uniform dark inserts."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape is a thin, simplified dark version with single narrow stairs, and it is much plainer than the heavy ironwork in the photo."
+          }
+        ],
+        "first": "The whole ground floor is a smeared, glossy blur with no shopfront or door, like a wet or melted picture, under a clean fire escape."
+      }
+    },
+    "challenger": {
+      "8": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor and basement: the photo's iron fence, shadows and the person are smeared flat on the wall behind the modelled fence, leaving black blotches from the sidewalk to the first-floor windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Right half of the front: the photo's fire escape, ladders and shadows are painted on the wall behind the modelled fire escape, so the ironwork appears twice and the windows and lintels there are muddled."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance at right: the columns and hood carry streaked photo, and the doorway and person area are a dark, muddy patch that does not read as a door."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows on all lower floors are flat, uniform grey inserted panes that look pasted on, unlike the deep dark sash windows in the photo."
+          }
+        ],
+        "first": "An old tenement with carved window heads and a fire escape, but the wall is streaked with black smears and doubled ironwork, worst behind the front fence and around the entrance."
+      },
+      "9": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Whole lower front: the photo's fire escapes, shadows and drain pipes remain painted on the wall behind the modelled fire escape, giving a doubled, streaked, muddled surface."
+          },
+          {
+            "step": "builder",
+            "fault": "Bottom left: the photo's stoop steps and iron railing are painted flat on the wall behind the modelled fence."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance: a blank grey recess with a smeared door and plain grey steps. The carved hood and brackets from the photo are mostly lost or flat."
+          },
+          {
+            "step": "builder",
+            "fault": "The modelled fire escape, rails and fence carry streaks of photo, so they look glinting and patchy rather than like iron."
+          }
+        ],
+        "first": "A harsh, streaked black-and-white front with fire-escape shadows all over it, though the arched ground-floor windows and stonework can be made out."
+      },
+      "10": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground and second floors: the photo's fire-escape ironwork and shadows are smeared across the wall as dark streaks and blotches, over the arched windows and door surround, and they double the modelled fire escape."
+          },
+          {
+            "step": "builder",
+            "fault": "Entrance: the deep arched doorway with its carved brackets and hood has become a flat, box-like brick panel with a plain square frame, and the column-like surround is smeared."
+          },
+          {
+            "step": "photo",
+            "fault": "Whole front, above all close by: the oblique, soft photo is stretched, so brick, stone courses and lintels are blurred and muddy."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop and areaway: plain grey steps and a thin picket fence stand in for the iron railings and newel posts, and the side stair rails in the photo are missing."
+          }
+        ],
+        "first": "An old tenement with a fire escape, arched windows and a stoop, but the wall is blotched with dark smeared shadows and ghost ironwork, worst around the ground floor."
+      },
+      "11": {
+        "quality": 33,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape remains painted on the wall behind the modelled one, giving doubled stairs, platforms and dark blotches on every floor."
+          },
+          {
+            "step": "builder",
+            "fault": "Above the shopfront, the sign band is broken: the SODA CANDY sign is gone into blank grey patches and smears, and only a piece of the Coca-Cola sign survives."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is an invented, uniform dark glazed grid with no door, awning, posts or lettering, where the photo shows a shop entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper brickwork and stone trim are washed out and muddled, so the window surrounds and courses barely read."
+          }
+        ],
+        "first": "A plain, made-up grey shopfront under a wall smeared with the ghost of the fire escape and its shadows."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 44.5,
+      "dollars": 0.263,
+      "score": 39.2
+    },
+    "challenger": {
+      "quality": 47.6,
+      "dollars": 0.214,
+      "score": 43.3
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
