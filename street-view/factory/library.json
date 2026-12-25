@@ -250,5 +250,11 @@
     "street": "298-300 Grand Street",
     "is": "Two-floor painted brick, twin shopfronts, pitched roof, two dormers, no stoop",
     "file": "trial/r40a-413-25/model.ts"
+  },
+  {
+    "name": "r41b-1727-38",
+    "street": "2112 5 Avenue",
+    "is": "Five-floor rowhouse, banded limestone below brick, bracketed ledge, low stoop, flat cornice",
+    "file": "trial/r41b-1727-38/model.ts"
   }
 ]

@@ -10,7 +10,7 @@
     "effort": "low"
   },
   "builder": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "low"
   },
   "scratch": {

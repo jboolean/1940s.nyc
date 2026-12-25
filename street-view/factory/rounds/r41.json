@@ -1,0 +1,261 @@
+{
+  "round": "r41",
+  "block": 1727,
+  "street": "5 Avenue",
+  "buildings": [
+    {
+      "lot": 37,
+      "address": "2108 5 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01727_0037"
+      ],
+      "record": "today's record: built 1910, front 5.1 m, lot 5.1 m, 5 floors"
+    },
+    {
+      "lot": 137,
+      "address": "2110 5 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01727_0137"
+      ],
+      "record": "today's record: built 1909, front 4.9 m, lot 5.0 m, 5 floors"
+    },
+    {
+      "lot": 38,
+      "address": "2112 5 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01727_0038"
+      ],
+      "record": "today's record: built 1910, front 4.9 m, lot 5.0 m, 5 floors"
+    },
+    {
+      "lot": 39,
+      "address": "2116 5 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01727_0039"
+      ],
+      "record": "today's record: built 1920, front 10.1 m, lot 10.0 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "A stronger builder. Every contest so far changed a text or a tool, never who builds: Sonnet adjusts an example, Opus builds only when there is none. The faults that remain are mostly the builder's (smeared ground floors, masks drawn too large, steps that hide the door), so the hand itself may be the limit. Opus at low effort builds everything; all else is equal.",
+    "expect": "The builder's price about doubles, some 10 cents a house, so it must win at least 2 points of quality to pay for itself.",
+    "by": "teacher's idea, queued by the lead"
+  },
+  "results": {
+    "champion": {
+      "37": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "No stoop at the main door. The photo's steps, stone blocks and iron railing are smeared flat onto the wall as pale vertical blurs, and painted bars stand in the doorway. The photo shows steps with two stone blocks leading up to the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The front fence is three separate plain panels with odd gaps and thick end posts. The photo shows a continuous ornate iron fence with a tall decorated gate post."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the left basement door and the wall beside it are washed into blurred streaks."
+          },
+          {
+            "step": "builder",
+            "fault": "The deep stone cornice and scroll brackets over the third floor, and the window surrounds above, read mostly as flat picture from the sides."
+          }
+        ],
+        "first": "A good rusticated stone front with sharp windows, but the entrance at eye level is a flat, smeared patch behind crude black fence panels, with no stoop."
+      },
+      "38": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's iron railing and ornate post are left painted flat on the basement door, the wall below it and beside the main door, behind the modelled fence, so the ironwork shows twice and slides as the visitor moves."
+          },
+          {
+            "step": "builder",
+            "fault": "The modelled fence is thick plain bars in three disconnected panels with a narrow stray piece in the middle. The photo shows a fine, dense iron fence with ornate gate posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop before the main door is barely modelled: the steps lie almost flat on the wall as part of the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "At the left edge, around the second floor and below, a ragged strip of mismatched stone and smear from the neighbour or its balcony railing sits on the front."
+          }
+        ],
+        "first": "A sharp, convincing limestone and brick front, but at the bottom a crude stick fence stands in broken pieces before a doorway that still has the photo's ironwork painted on it."
+      },
+      "39": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Grey blurred smears cover the lower left corner, around the small door and beside the main doorway, running up to the first-floor band. The photo shows clear stone and doors there."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's stair rail and newel post are painted flat across the main doorway and step, so the entrance reads as broken."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is crude bare bars, with loose narrow pieces and wide gaps at the left. The photo shows an ornate iron fence with posts and gates."
+          },
+          {
+            "step": "builder",
+            "fault": "Remains of the photo's railings are smeared on the ground-floor wall behind the fence, including a post top at the far right."
+          }
+        ],
+        "first": "A good upper front, but a smeared, ghostly ground floor at the left and entrance, behind a broken-looking fence."
+      },
+      "137": {
+        "quality": 36,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bottom of the ground floor is smeared. The photo's fence, ornate post and stoop are painted flat on the wall and blurred into streaks across the entrance and right-hand door, with no real steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The front fence is in disconnected pieces with wide gaps and a stray section off to the right. The photo shows a continuous iron fence with a gate."
+          },
+          {
+            "step": "builder",
+            "fault": "The second-floor windows behind the balcony are flat grey panels, with their curtains and sashes lost. The photo shows white shades and curtained lower sashes."
+          },
+          {
+            "step": "builder",
+            "fault": "The balcony railing is made of floating half-hoops over thin bars, which does not resemble the dense scrolled ironwork in the photo."
+          }
+        ],
+        "first": "A brick house whose bottom is a blurry smear behind broken bits of fence, under a balcony of odd hoops."
+      }
+    },
+    "challenger": {
+      "37": {
+        "quality": 69,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is a faint, plain flight with one stone block on the left only. The right block and iron railings in the photo are missing or lie flat against the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The base of the wall and the lower left basement door are smudged and pale where the photo's fence and blocks were removed, leaving a ghost door panel and streaks."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is simplified and broken into separate runs, with a wide gap at the left entry. The photo shows a dense ornate fence across the front."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper cornice and scroll brackets are shallow and largely painted on, so they flatten when seen from the sides."
+          }
+        ],
+        "first": "A believable old stone and brick townhouse with its windows in place, a doorway hood on brackets, steps up to the door and an iron fence with posts."
+      },
+      "38": {
+        "quality": 73,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bottom of the front at the left, by the basement door and under it, keeps smeared traces and patched blocks where the photo's fence and bin were."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is only a couple of small plain steps, and the entrance reads nearly flat."
+          },
+          {
+            "step": "builder",
+            "fault": "The bracketed balcony-like cornice, window surrounds and sills have little or no depth, so from the sides the upper front looks like a pasted picture."
+          },
+          {
+            "step": "builder",
+            "fault": "The left edge at the second floor and below has a thin ragged strip of mismatched wall that does not continue the stone courses."
+          }
+        ],
+        "first": "A sharp, believable old front with stone courses, windows and doorway in place, behind a neat iron fence with gate posts."
+      },
+      "39": {
+        "quality": 74,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is flat and dim: a dark patched doorway, a small grey block of steps, and the little left door half lost behind the fence. The photo shows a recessed door with steps and ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is generic and very regular. The photo's ornate gate posts, stair rails and inner railing are missing."
+          },
+          {
+            "step": "photo",
+            "fault": "Pale washed patches remain on the ground-floor stone at the far right."
+          },
+          {
+            "step": "builder",
+            "fault": "The brackets, cornices and door hood are mostly flat photo with thin slabs, so they look pasted on from the sides."
+          }
+        ],
+        "first": "A handsome old stone and brick front, sharp and well set, behind a neat iron fence."
+      },
+      "137": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The balcony railing is a made-up pattern of large and small circles, heavier and more regular than the fine scrollwork with ornaments in the photo. It stands out at the middle of the front."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a few plain grey blocks and the doorway and areaway are very simple. The photo shows steps with cheek blocks, an ornate iron post and stair railings."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor wall is washed out and soft, with smudged patches and a dark block painted under the right-hand door where the fence and objects were removed."
+          }
+        ],
+        "first": "A narrow old brick house with stone window surrounds, a heavy iron balcony, a clean pale ground floor and an iron fence. It reads as a real building from all three sides."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 47.8,
+      "dollars": 0.114,
+      "score": 45.5
+    },
+    "challenger": {
+      "quality": 71.5,
+      "dollars": 0.358,
+      "score": 64.3
+    }
+  },
+  "outcome": "challenger",
+  "causes": {
+    "photo": "Good. All four are sharp, evenly lit and taken almost square on. The one real obstacle is the iron area fence, about 1.2 m high on the ruler, which crosses the foot of every front. Bins, a pedestrian pair (lot 39) and stoop blocks stand there too. The wall can be seen between the bars, but no photo shows it free.",
+    "choice of photo": "Right. Each front has its own board photo, and the overlays sit well. A second photo from the neighbour's place would show the same fence, only shifted, so choosing another would not have cured the foot of the wall.",
+    "corners": "Good enough: windows and courses line up in all four overlays. Two small misses. The left edge of 37 and 38 takes in a dark strip beside the stone, which gives the ragged edge named on 38. The wall's top is set at different places under one continuous cornice (about 16.4, 15.4, 15.7 and 15.8 m), so the row would step. The inspector sees single houses and does not mark that.",
+    "order": "The foreman's orders are lost, so I cannot judge them. The right houses were built with the right number of floors, so no large fault points there.",
+    "example": "The files do not say which example was used. The same lattice posts and spear fence stand before all four houses, and the balcony on 137 has a regular circle pattern that is not in its photo. These look like stock or copied parts, not parts read from each photo. The library now holds 2112 Fifth Avenue, so this kind is no longer missing.",
+    "instructions": "The main cause. Rule 5 speaks of steps, rails and fences only as something to make plain and grey: 'plain and clean is better than smeared'. It never asks for their number, sides, gates or pattern. It also orders them masked, and the mask is filled from the wall around. With a fence across the whole front, that is a strip over a metre high, and the fill smears it. This gives the ghost door panel on 37, the dark block under the door on 137, the patched blocks on 38 and the pale patches on 39. The foot of the wall, stoop or ironwork is named on all four houses.",
+    "parts": "Sufficient. `borrow` can carry clean wall and door straight down behind the fence, and `add` can draw a railing's own pattern. The builder is not told to use them for this. The automatic fill is weak on wide strips that hold both doors and wall.",
+    "model": "Opus at low effort won the last round by 19 points and is not the limit here. More effort would add to a price that already costs about 7 points a house. Going back to Sonnet would lose far more than it saves.",
+    "looks": "Three looks are enough. The smears show plainly in the close view from the road, but the check after a look speaks only of windows and the doorway, so nothing sends the builder back to the foot of the wall.",
+    "steps": "No step makes a clean wall behind a fence before building. The builder has to do it, and is told only to mask. A program could do it better later (see beyond)."
+  },
+  "beyond": [
+    "See past the fence with several cameras. On this row most fronts stand in two to four photos taken from different places. The fence is a metre or more before the wall, so its bars fall on different spots of the wall in each photo. A program straightens the same front from every photo the surveyor marked, lines them up on the window corners, evens their greys, and takes for each point of the lowest 2.5 m the value most photos agree on, or the brighter one where a dark bar crosses a pale wall. Thin bars, lamp posts, bare branches and people who walked on should largely vanish, and what remains is real wall and real doors. It would gain more than my challenger because nothing is borrowed or repeated, and it also helps with trees, which no text has cured. One round shows it: the same builder and texts on a row with fences and overlapping photos, one version with the cleaned foot, comparing the marks for the ground floor.",
+    "Lift the ironwork out of the photo. A program takes the outline of a fence, balcony or fire escape on the straightened front and picks out the thin dark lines against the paler ground (or pale lines on dark). It makes them a cut-out picture with clear gaps, hung on a plane at the depth the builder names, and fills the lines on the wall from the pixels just beside each bar, not from the edge of one large mask. The real scrollwork on 2110 Fifth Avenue would replace the invented circles, and the wall behind would keep its own stone. Top rail, posts and brackets stay solid so that it holds from the side. The builder would write one line where it now writes a loop of bars, so it should also be cheaper. One round on a street with balconies and area fences would show it. Where iron and ground have the same grey, it falls back to modelled bars.",
+    "Survey the row as one wall. After the single fronts are marked, one step compares neighbours: shared cornice, string courses, sidewalk line and party walls. Here one continuous cornice was given wall heights from about 15.4 to 16.4 m, so the finished row would step where the photo runs straight. The step sets common heights, closes gaps and overlaps, and gives one stretch of greys to the whole row. The inspector must then also judge one picture of the houses standing side by side, or the gain stays unseen. One round with that extra picture, scored for both versions, would show it."
+  ],
+  "isDone": true
+}
