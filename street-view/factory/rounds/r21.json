@@ -1,0 +1,241 @@
+{
+  "round": "r21",
+  "block": 199,
+  "street": "Mulberry Street",
+  "buildings": [
+    {
+      "lot": 23,
+      "address": "79 Mulberry Street",
+      "photos": [
+        "nynyma_rec0040_1_00199_0023",
+        "nynyma_rec0040_1_00199_0023a"
+      ],
+      "record": "today's record: built 1880, front 7.6 m, lot 7.6 m, 5 floors"
+    },
+    {
+      "lot": 22,
+      "address": "81 Mulberry Street",
+      "photos": [
+        "nynyma_rec0040_1_00199_0022"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 21,
+      "address": "83 Mulberry Street",
+      "photos": [
+        "nynyma_rec0040_1_00199_0021"
+      ],
+      "record": "today's record: built 1920, front 15.2 m, lot 15.1 m, 5 floors"
+    },
+    {
+      "lot": 20,
+      "address": "85 Mulberry Street",
+      "photos": [
+        "nynyma_rec0040_1_00199_0020"
+      ],
+      "record": "today's record: built 1920, front 7.6 m, lot 7.8 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+    "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+    "by": "lead, from the records of rounds 17 and 18"
+  },
+  "results": {
+    "champion": {
+      "20": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "At the entrance on the right, a plain dark slab like a crate or gate sticks up at eye level and does not fit the door, which the photo shows as a recessed doorway between pilasters."
+          },
+          {
+            "step": "builder",
+            "fault": "A grey ghost of the car roof is left over the lower doorway, and a car fender remains across the bottom of the shop window."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the shopfront is smeared, with a blurred band and a stray flat ledge where the car and number board stood."
+          },
+          {
+            "step": "builder",
+            "fault": "The large hanging pizzeria sign, a main feature of the front, is missing. Only a stub of its bracket remains."
+          }
+        ],
+        "first": "A lively grocery under an old tenement, but at the right a dark box stands in front of the doorway with a grey car-shaped blob above it."
+      },
+      "21": {
+        "quality": 46,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat grey panelled barrier, about waist to chest high or more, spans the full width at the sidewalk. It hides the lower shopfronts, the doorway and the basement entrance with its railing. The photo has a brick stack and sand there, not a wall or fence."
+          },
+          {
+            "step": "builder",
+            "fault": "A blank dark rectangle fills the left end of the ground floor up to window height. It stands out as a slab where the shopfront and the edge of the neighbouring bay should continue."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape painted in the photo stays on the wall behind the modelled one, so upper floors show doubled, ghosted stairs and platforms, seen most from across the street."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is grainy and blurred, with a smeared patch in the left window over the word RESTAURANT and around the doorway where people and bricks stood."
+          }
+        ],
+        "first": "An old brick tenement with fire escapes and readable Silver Cord restaurant windows, but a tall dull panelled barrier runs across the whole bottom of the shopfront and a blank dark slab stands at its left."
+      },
+      "22": {
+        "quality": 29,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor, full width: a dark panelled wall with a regular grid covers everything up to shop-window height, including the door and the foot of the right shop. The photo shows shopfronts and an entrance behind the parked car."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper floors: the photographed fire escape remains on the wall beside the modelled one, giving double stairs and smeared windows, especially on the right."
+          },
+          {
+            "step": "builder",
+            "fault": "Right shopfront: the meat market sign has become a blank projecting slab with no readable lettering, though the photo shows it clearly."
+          }
+        ],
+        "first": "A tall dark gridded slab, like a construction hoarding, hides the whole lower half of both shops and the entrance."
+      },
+      "23": {
+        "quality": 61,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is motion-blurred: the shop windows, the lettering on the grocery window and both doorways are muddy and hard to read close by."
+          },
+          {
+            "step": "builder",
+            "fault": "At the lower left, where the truck was removed, the base of the shopfront is a made-up blank patch with a slanted edge. A pale blob from the vehicle remains at the lower right, and the stand and rails in front of the shop are smeared flat onto the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront is one flat sheet, with the doors and the cellar or stair entrance painted on without depth. Only the cornice and awning stand out."
+          },
+          {
+            "step": "builder",
+            "fault": "The window frames and lintels added on the upper floors sit slightly off the photographed windows, giving doubled edges, most visibly on the second floor behind the fire escape."
+          }
+        ],
+        "first": "A real old brick tenement with a crisp fire escape over a dim, smeared storefront."
+      }
+    },
+    "challenger": {
+      "20": {
+        "quality": 62,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bottom of the shop, at knee to waist height, is smeared into pale blurred blocks where the parked car and number board were taken out. Crates and stands lose their shape, and a piece of car fender remains at the lower right."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance at the right is muddled: a flat smeared panel and a blurred patch fill the lower doorway, where the photo shows a dark door between iron pilasters, partly behind the car."
+          },
+          {
+            "step": "builder",
+            "fault": "The big hanging pizzeria sign is a washed-out, nearly blank slab, with its lettering lost, and the window behind it is smudged."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escapes are plain dark stock railings that stand out harshly against the pale photo. The lowest one covers much of the second floor, and the lacy ironwork of the photo is simplified."
+          }
+        ],
+        "first": "A real old tenement with fire escapes and a lively Italian grocery with a readable awning, but the bottom of the shopfront melts into pale smears and the hanging sign looks like a blank slab."
+      },
+      "21": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A grey panelled barrier of uneven height spans the whole bottom at the sidewalk, hiding the lower shopfronts, door and basement entrance. The photo shows a brick stack and sand there."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The left edge of the front takes in the neighbour's meat market: cut lettering 'ET', a hanging cloth and a piece of its cornice sit as offset, mismatched patches at the left end of the ground floor."
+          },
+          {
+            "step": "builder",
+            "fault": "Remnants of the brick stack, the white bundle and the blurred figures remain smeared across the shop windows and doorway just above the barrier."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is grainy and soft close by, and the doorway is a muddy dark area."
+          }
+        ],
+        "first": "An old tenement with fire escapes and restaurant signs, but the ground floor is cut off by a grey panelled barrier with leftover bits of bricks, the meat market and smears above it."
+      },
+      "22": {
+        "quality": 34,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor, full width: where the car, man and crates stood there are flat, smeared grey panels with posts. The shop windows and door stop in mid-air above them, and there is no sill, bulkhead or doorway to the ground."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper floors: the photographed fire escape is still on the wall, mostly to the right, behind the modelled one, giving ghost stairs and rails and smeared windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Meat market sign and right shopfront: the sign stands out as a detached slab with its lettering partly cut off, and the window lettering repeats down the glass."
+          }
+        ],
+        "first": "A flat grey barrier of blank panels runs across the whole bottom of the shops, cutting off the windows and the doorway at chest height."
+      },
+      "23": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is motion-blurred: the shop windows, grocery lettering and doorways are muddy close by."
+          },
+          {
+            "step": "builder",
+            "fault": "At the lower left, where the truck was removed, the shopfront base is a made-up blank patch with a slanted edge. A pale vehicle blob remains at the lower right, and the stand and rails are smeared flat onto the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smudges are left on the brick under the lowest fire escape balcony, just above the shop cornice, where the photographed ironwork was not cleanly removed."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront is a flat sheet with no recessed doors or depth, apart from the cornice and awning."
+          }
+        ],
+        "first": "A believable old brick tenement with a fire escape, above a blurred, dark shopfront."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 50.9,
+      "dollars": 0.278,
+      "score": 45.3
+    },
+    "challenger": {
+      "quality": 50.1,
+      "dollars": 0.227,
+      "score": 45.6
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
