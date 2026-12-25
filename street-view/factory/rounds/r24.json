@@ -1,0 +1,48 @@
+{
+  "round": "r24",
+  "block": 2215,
+  "street": "Marble Hill Avenue",
+  "buildings": [
+    {
+      "lot": 515,
+      "address": "39 Marble Hill Avenue",
+      "photos": [
+        "nynyma_rec0040_1_02215_0515"
+      ],
+      "record": "today's record: built 1925, front 7.6 m, lot 6.5 m, 2.5 floors"
+    },
+    {
+      "lot": 512,
+      "address": "43-45 Marble Hill Avenue",
+      "photos": [
+        "nynyma_rec0040_1_02215_0512"
+      ],
+      "record": "today's record: built 1931, front 15.2 m, lot 15.2 m, 6 floors"
+    },
+    {
+      "lot": 511,
+      "address": "47 Marble Hill Avenue",
+      "photos": [
+        "nynyma_rec0040_1_02215_0511"
+      ],
+      "record": "today's record: built 1920, front 5.7 m, lot 5.7 m, 2 floors"
+    },
+    {
+      "lot": 510,
+      "address": "49 Marble Hill Avenue",
+      "photos": [
+        "nynyma_rec0040_1_02215_0510"
+      ],
+      "record": "today's record: built 1920, front 5.7 m, lot 5.7 m, 2 floors"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+    "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+    "by": "lead, from the records of rounds 17 and 18"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
