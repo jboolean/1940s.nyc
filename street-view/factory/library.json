@@ -262,5 +262,11 @@
     "street": "711 Broadway",
     "is": "Two-floor brick hat shop, sign band, wide upper window, tall panelled parapet, flat",
     "file": "trial/r42a-546-34/model.ts"
+  },
+  {
+    "name": "r43a-1046-63",
+    "street": "858 9 Avenue",
+    "is": "Five-floor brick, two-storey glazed shopfront, four windows, no stoop, bracketed cornice",
+    "file": "trial/r43a-1046-63/model.ts"
   }
 ]

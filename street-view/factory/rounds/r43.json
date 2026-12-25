@@ -1,0 +1,249 @@
+{
+  "round": "r43",
+  "block": 1046,
+  "street": "9 Avenue",
+  "buildings": [
+    {
+      "lot": 64,
+      "address": "856 9 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01046_0064"
+      ],
+      "record": "today's record: built 1920, front 7.8 m, lot 7.8 m, 5 floors"
+    },
+    {
+      "lot": 63,
+      "address": "858 9 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01046_0063"
+      ],
+      "record": "today's record: built 1920, front 7.7 m, lot 7.7 m, 5 floors"
+    },
+    {
+      "lot": 62,
+      "address": "860 9 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01046_0062"
+      ],
+      "record": "today's record: built 1910, front 7.6 m, lot 7.7 m, 5 floors"
+    },
+    {
+      "lot": 61,
+      "address": "862 9 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01046_0061",
+        "nynyma_rec0040_1_01046_0061a"
+      ],
+      "record": "today's record: built 1930, front 7.3 m, lot 7.3 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose their first points in the same zone: the lowest metre and what stands before it. The wall behind the fence is smeared by the fill of one wide mask. The stoops lack their cheek blocks and rails, and the ironwork is a stock pattern or an invented one. Rule 5 of builder.md causes this, because it asks for plain grey parts and a mask, and nothing more. I rewrite that one rule. What stands before the foot is built as this photo shows it. The strip of wall behind it is not left to the fill but wears the clean wall and doors straight above it, through the existing `borrow` and in the wall's own plane. One sentence in the check after a look goes with it. The relief contest (rounds 6 and 7) asked a weaker builder for more solids all over the front. The borrowed stone contest (rounds 14 and 15) dressed projecting steps, where the borrowed place slides with depth. Here the borrowing lies in the wall's plane, where nothing slides, and the new shapes are limited to the stoop and ironwork the owner has asked for.",
+    "expect": "Quality up by about 3 to 5 points on street faces with area fences, stoops or iron balconies, and little change on shops that open on the sidewalk. The price should rise by one or two cents a house for the extra parts, so the net gain is about 2 to 4 points and may need several faces to prove. The main risk is a borrowed strip that catches a lintel or window sill. The rule limits the source to the clean stretch, and the first look should show a miss.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "61": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower ground floor, to above head height, is flat dark rectangles that read as a placeholder, with no believable doors or shop windows. They meet the photo in a hard horizontal line. The photo shows storefronts behind the car."
+          },
+          {
+            "step": "photo",
+            "fault": "The shop level above the panels is blurred and stretched. The meat market sign, awning and doorways are muddy and hard to read."
+          },
+          {
+            "step": "builder",
+            "fault": "The sign band is cut at both edges: the groceries lettering is almost all lost at the left and Upholstering is truncated to 'Upholste' at the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper windows are flat, bright, uniform panes that look pasted on against the grainy brick, unlike the varied glass in the photo."
+          }
+        ],
+        "first": "A good brick front with windows and fire escape stops on a band of blank dark panels where the shops should be."
+      },
+      "62": {
+        "quality": 27,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Flat dark rectangles of different heights cover the lower ground floor from left to right. They hide the shop windows, door and piers and break the front at eye level. The photo has cars and people there, which needed a plausible shopfront base and doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The left shop window and the upholstering signs are a muddled, smeared patchwork. The upper sign is cut to 'RING' with a dark block beside it, and the pieces do not meet cleanly."
+          },
+          {
+            "step": "builder",
+            "fault": "The H. Garrou Wines hanging sign is a blank dark box from the left and a pale block from straight in front, so it reads only from the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice is printed almost flat, and the heavy bracketed cornice in the photo loses its depth."
+          }
+        ],
+        "first": "A row of black and dark grey boxes standing across the whole bottom of the shopfront, like crates or missing pieces."
+      },
+      "63": {
+        "quality": 69,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat black strip runs across the foot of the shopfront and door, broken by a gap beside the door. It replaces the bottom of the display and entrance hidden by the number board in the photo."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground-floor shop is blurred and muddled: the glass, goods, doorway and reflections merge into one flat picture with little depth."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice is a thin flat strip with the photo on it. The photo shows a deep projecting cornice with heavy brackets."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper-floor windows are redrawn as stark, uniform bright panes with hard black frames, looking pasted on compared with the photo."
+          }
+        ],
+        "first": "A real old brick front with a readable EDINBURG sign and shop lettering, standing on a plain black strip at the bottom."
+      },
+      "64": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Two plain dark rectangles stick over the ground floor, one in front of the shop entrance and one at the right house door. The photo has people there, with the doorway, window and door behind them."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is smeared and soft. Window displays and the lower signs turn into white streaks from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape ladder is a stark white, clean frame that looks stuck on and draws the eye. In the photo it is a thinner pair of grey rails running down through the stairs."
+          },
+          {
+            "step": "builder",
+            "fault": "The rear part of the right side wall is a flat, striped brick fill with no windows. The photo shows a lighter rear wall with several windows there."
+          }
+        ],
+        "first": "A real old tenement with a readable Daniel Reeves sign and a fire escape, but two flat dark blocks stand in the blurred shopfront at street level."
+      }
+    },
+    "challenger": {
+      "61": {
+        "quality": 32,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The grocery and meat market sign is a slab that stands out from the wall, tilted and overhanging the building's left edge. It cuts across the fire escape's foot and the storefront. In the photo it is a flat sign band on the front."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole lower ground floor, to above head height, is plain dark rectangles with no readable doors, glass or frames. The photo has shopfronts there, partly hidden by the car. The photo strip above stops abruptly on these panels."
+          },
+          {
+            "step": "builder",
+            "fault": "The Active Studio Upholstering sign, the most readable thing on the front, is cut to a stub reading 'UP' on a small block at the right edge."
+          },
+          {
+            "step": "photo",
+            "fault": "The shop level that survives above the panels is smeared and blurred by the steep angle, with the awning and doorways muddled."
+          }
+        ],
+        "first": "A long crooked sign board juts across the front above the shops, and below it the street level is flat dark blank panels."
+      },
+      "62": {
+        "quality": 45,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Flat dark rectangles sit at the doorway and lower right of the wine shop, cutting off the window and door where the photo had a car and a person."
+          },
+          {
+            "step": "builder",
+            "fault": "The left shop window is a blurred smear with streaks of the removed cars along its bottom, with no clear sill, base or glazing."
+          },
+          {
+            "step": "builder",
+            "fault": "The H. Garrou Wines hanging sign is a blank dark box from the left and a pale block from straight in front, so it reads only from the right."
+          },
+          {
+            "step": "builder",
+            "fault": "A smeared pale patch lies on the brick and the second-floor windows at the left, above the upholstering sign."
+          }
+        ],
+        "first": "A real old shop with upholstering and wine signs under brick floors, but the ground floor is smeared and dark, with flat blocks at the lower right."
+      },
+      "63": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat black band with a raised notch covers the bottom of the shop window and entrance, where the photo's number board and sidewalk clutter stood. It reads as a slab pasted on, not as a bulkhead under the glass."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground-floor shop is blurred and muddled: the display glass, rolls of linoleum, doorway and reflections of cars merge into one flat picture with little depth."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice is a thin flat strip with the photo on it. The photo shows a deep projecting cornice with heavy brackets."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper-floor windows are redrawn as stark, uniform bright panes with hard black frames. They look pasted on compared with the softer windows and surrounds in the photo."
+          }
+        ],
+        "first": "A real old brick front with a readable EDINBURG sign and the upper shop window lettering, but a flat black slab runs along the foot of the shopfront."
+      },
+      "64": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is patched where people stood: a dark slab under the right shop window, a dark block over the right house door, and a horizontal seam across the entrance where the pieces do not quite meet."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is smeared and soft. Window displays and the lower signs turn into white streaks from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape ladder is a stark white, clean frame that looks stuck on. In the photo it is a greyer pair of rails set among the stairs."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark blotchy smudges lie on the wall left of the fire escape, around the second- and third-floor left windows, where the photo shows even brick."
+          }
+        ],
+        "first": "A believable old tenement with its Daniel Reeves sign and fire escape, over a blurred shopfront with dark patches and a broken line at the bottom."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 48,
+      "dollars": 0.356,
+      "score": 40.9
+    },
+    "challenger": {
+      "quality": 51.8,
+      "dollars": 0.399,
+      "score": 43.8
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
