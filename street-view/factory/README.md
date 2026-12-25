@@ -12,7 +12,7 @@ One round:
 1. **Draw** three or four neighbours on one street, at random, on a block never seen before. No address can be given.
 2. **Build** the street face twice: once by `champion/`, the best way of working so far, once by `challenger/`, a copy with one thing changed. Each has the same money.
 3. **Score.** An inspector who does not know which is which grades each model from 0 to 100, as someone walking past would: the worst thing near eye level sets the grade. Score = grade - 20 x dollars per building (`goal.json`). A building that did not get made scores 0.
-4. **Decide.** The higher score stays or becomes the champion. If they are within 2 points, the same two meet again on another street face, up to three times, and the score is taken over all their meetings.
+4. **Decide.** The higher score stays or becomes the champion. The same two meet again on new street faces until one is ahead by more than luck can explain, or six faces are done; the score is taken over all their meetings. Luck was measured on 25 December: the champion against itself differed by 10 points a house, so by 5 on four houses and 2 on twenty-four. A lead counts as clear at twice that: 10 points after one face of four houses, 6 after three, 4 after six.
 5. **Next challenger.** The first change waiting in `queue/`, or, if none waits, the teacher's. The teacher sees the champion's faults and pictures, all earlier contests, the owner's remarks and `ideas.md`. It may change any text and the plan: models, effort, how many neighbours one agent does. It may not touch the inspector or the goal.
 6. **Stock.** The librarian adds good houses of a new form to the library. All other models leave the project for the store.
 

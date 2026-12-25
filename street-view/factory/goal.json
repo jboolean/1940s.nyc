@@ -1,5 +1,6 @@
 {
   "pointsPerDollar": 20,
-  "margin": 2,
+  "luckPerHouse": 10,
+  "streets": 6,
   "libraryFrom": 60
 }

@@ -55,8 +55,6 @@ const LIBRARY = path.join(HERE, 'library.json');
 const CHANGE = path.join(HERE, 'challenger', 'change.json');
 /** Changes waiting for their contest, by name: only the files they change. */
 const QUEUE = path.join(HERE, 'queue');
-/** So often two versions that score alike meet, before the higher one wins. */
-const MEETINGS = 3;
 const FACE = 4;
 const FEWEST = 3;
 /** For the inspector, the teacher and the librarian; the rest is for building. */
@@ -136,7 +134,10 @@ type Order = {
 
 const goal = await readJson<{
   pointsPerDollar: number;
-  margin: number;
+  /** By how much a house differs from its twin, built twice in the same way. */
+  luckPerHouse: number;
+  /** After so many street faces the higher score wins, however close. */
+  streets: number;
   libraryFrom: number;
 }>(path.join(HERE, 'goal.json'));
 
@@ -855,7 +856,7 @@ const teach = async (round: Round, rounds: Round[]) => {
   await writeJson(jobFile(job), {
     task: [
       ...texts,
-      `Points per dollar: ${goal.pointsPerDollar}. A challenger wins if it is ahead by at least ${goal.margin}.`,
+      `Points per dollar: ${goal.pointsPerDollar}. The same two meet on new street faces until one is clearly ahead, by 10 points after one face, 6 after three, 4 after six; after ${goal.streets} faces the higher score wins. So a small gain costs many faces to prove: go for large ones.`,
       `What the owner said of earlier models: ${owner}`,
       `What the owner decided about photos. Where the champion's texts go against this, that comes first: ${decided}`,
       `What earlier work taught: ${learned}`,
@@ -1090,7 +1091,10 @@ const climbOnce = async () => {
     };
     await showRound(round);
     const lead = round.scores.challenger.score - round.scores.champion.score;
-    const isClose = Math.abs(lead) < goal.margin && contest.length < MEETINGS;
+    const houses = contest.reduce((sum, one) => sum + one.buildings.length, 0);
+    // Twice what luck does to so many houses.
+    const clear = (2 * goal.luckPerHouse) / Math.sqrt(houses);
+    const isClose = Math.abs(lead) < clear && contest.length < goal.streets;
     round.outcome = isClose ? 'again' : lead > 0 ? 'challenger' : 'champion';
     if (round.outcome === 'challenger') {
       await rm(path.join(HERE, 'champion'), { recursive: true });

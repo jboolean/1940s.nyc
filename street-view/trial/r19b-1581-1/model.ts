@@ -7,7 +7,7 @@ import { at, body, corner } from '../row.ts';
 
 const seen = (px: number, py: number): [number, number] => [245 + px / 1.457, 184 + py / 1.457];
 const poly = (p: number[][]) => p.map(([x, y]) => seen(x, y));
-const rect = (a: number, b: number, c: number, d: number) => poly([[a, c], [b, c], [b, d], [a, d]]);
+const rect = (a: number, c: number, b: number, d: number) => poly([[a, c], [b, c], [b, d], [a, d]]);
 export const photos: Photo[] = [
   {
     id: 'nynyma_rec0040_1_01581_0001',

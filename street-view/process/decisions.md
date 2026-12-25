@@ -13,7 +13,6 @@ The blocks are test pieces. They get thrown out and built again as often as need
 - The unit is a street face, not a building: neighbours resemble each other, and an agent that sees them together works better and cheaper. (The first contest tests this.)
 - **The owner trains the inspector; the inspector grades the climb; the climb runs by itself.** The owner's grades (`factory/owner-grades.json`) are the measure. The inspector's instructions change only to come closer to them (`factory/calibrate.ts`), never to lift a score. After some rounds the owner grades new buildings, which show whether the inspector still sees as the owner does.
 - There is no fixed budget for the climb: keep going, and report what it costs. Each round keeps its own cap. Work on the viewer is apart from it.
-- Two versions within 2 points meet again on other street faces, at most three times, before one is dropped.
 - Levels of a photo should be set on the front itself, not on the whole picture (in the queue as a challenger).
 - Record how vehicles stand (where the wheels touch, which way they point) and every kind of ground that shows, such as dirt, grass and parks (`read-things.prompt.md`). Before 24 December only the paving of the roadway was asked for.
 - **A wall that the photo shows gets built, not only the front.** 101 Front Street got 27 although its front is good: "What about the side of the building? It's in the photo, but it got totally lost in the model". 56 Perry Street has the same fault and got 66 the first time, when the page said side walls do not count: that grade is out.
@@ -44,6 +43,8 @@ The owner, 24 December: an AI builds to a constraint or raises a number, but rar
 - Watch the rate as well as the sum (24 December: "You are burning usage very quickly"): at most two agents at a time, fresh ones with short tasks, and a price told before each batch.
 - Do not change the way of working while the owner is judging it (24 December: "How am I to evaluate the solution if you are changing approaches in the middle?"). Finish a stretch in one way, put it on the page, say exactly which part to judge and what it cost, then wait.
 - It must **learn** from every block: new shapes, objects, landmarks, odd things, and its own mistakes. See [learn.md](learn.md).
+- **A contest runs on up to six new, random street faces** (25 December), until the lead is larger than luck. The champion against itself came out up to 6 points apart on one face, so a limit of 2 points was picking winners by chance.
+- **No fixed set of test houses.** The owner on a proposal to measure on the same 24: "I feel like asking you to test on the same set of photos is how we started this project, where I gave you 3 blocks to test on. And then you just ended up building those blocks." To see progress, let an old version meet the newest on fresh streets.
 
 ## Photos
 

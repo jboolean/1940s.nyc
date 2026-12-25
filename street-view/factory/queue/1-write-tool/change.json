@@ -1,0 +1,5 @@
+{
+  "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+  "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+  "by": "lead, from the records of rounds 17 and 18"
+}
