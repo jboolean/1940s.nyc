@@ -244,5 +244,11 @@
     "street": "126 West 80 Street",
     "is": "Four-floor brownstone, basement, high stoop, two-storey bowed bay, flat roof, cornice",
     "file": "trial/r38b-1210-46/model.ts"
+  },
+  {
+    "name": "r40a-413-25",
+    "street": "298-300 Grand Street",
+    "is": "Two-floor painted brick, twin shopfronts, pitched roof, two dormers, no stoop",
+    "file": "trial/r40a-413-25/model.ts"
   }
 ]

@@ -1,0 +1,204 @@
+{
+  "round": "r40",
+  "block": 413,
+  "street": "Grand Street",
+  "buildings": [
+    {
+      "lot": 28,
+      "address": "292 Grand Street",
+      "photos": [
+        "nynyma_rec0040_1_00413_0028"
+      ],
+      "record": "today's record: built 1900, front 7.6 m, lot 7.7 m, 2 floors"
+    },
+    {
+      "lot": 26,
+      "address": "294-296 Grand Street",
+      "photos": [
+        "nynyma_rec0040_1_00413_0026"
+      ],
+      "record": "today's record: built 1900, front 15.2 m, lot 15.4 m, 2 floors"
+    },
+    {
+      "lot": 25,
+      "address": "298-300 Grand Street",
+      "photos": [
+        "nynyma_rec0040_1_00413_0025"
+      ],
+      "record": "today's record: built 1900, front 7.9 m, lot 7.9 m, 2.5 floors"
+    },
+    {
+      "lot": 23,
+      "address": "302-306 Grand Street",
+      "photos": [
+        "nynyma_rec0040_1_00413_0023"
+      ],
+      "record": "today's record: built 1900, front 15.2 m, lot 15.3 m, 3 floors"
+    }
+  ],
+  "change": {
+    "why": "The doorway is at fault on all four houses and is named first or second on three. The photos show doors, number and surround, but builder.md orders a deep doorway to be masked and modelled, so a clean photograph is replaced by a smeared panel in a pale frame. I take the doorway out of that list. It stays in the photo, uncut and in the wall's plane, however deep it lies. Only a hood that sticks out is modelled, and the landing meets the sill read off the ruler. The check after each look now includes the doorway. This carries on the photo-first rule that won round 19 by 12 points. It differs from the lost contests of rounds 16 and 17, which put photo-wearing panes and doors at their own depth, where a small error shows the jamb; here nothing is set back.",
+    "expect": "Quality up by about 3 to 6 points on street faces with stoops and framed entrances, and little change on shops, whose doors mostly stay in the photo already. Cost the same or slightly lower, since frames, reveals and door panels are no longer written. The main risk is that a very deep doorway looks flat from the side. The 18 for 110 looks like a misjudgement, so this round's average understates the champion, and the next round may rise for both versions without any change.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "23": {
+        "quality": 28,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Two rectangular copies of drapery are pasted over the bottom of the left shop window, where the stacked boxes stood. Their hard edges and repeated picture show plainly at eye level. The photo shows one continuous window display behind the boxes."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The left end of the ground floor is a blank dark grey slab with a patch of made-up brick above it. The front runs past the edge of the photo, and the TEXTILE CO sign and shop window are cut off against it."
+          },
+          {
+            "step": "builder",
+            "fault": "Modelled windows are set over the LINENS and CURTAINS signs and do not match the photo's windows. CURTAINS is cut off and broken, with its last letter displaced below."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape and its shadows remain smeared across the upper wall and cornice band behind the modelled fire escape, making the brick a muddy blur, especially on the right."
+          }
+        ],
+        "first": "An old shop building with fire escapes, but a flat dark grey slab runs up its left end and the shop window and signs look cut up and pasted back."
+      },
+      "25": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "In all three upper windows, added frames or sashes don't line up with the painted ones. This leaves extra horizontal bars and doubled lines across the panes, most plainly in the two right-hand windows, which the photo shows as single clean panes."
+          },
+          {
+            "step": "builder",
+            "fault": "The eagle and '300' tabs above the Eagle Dry Goods sign are cut through and muddled by the window sills and sign edge."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop entrances and show windows read as nearly flat. The recessed doorways and angled display bays in the photo have little depth when seen from the sides."
+          }
+        ],
+        "first": "The same believable old shopfront with strong signs, but the upper windows look doubled, with extra bars across them."
+      },
+      "26": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "no usable front: NOT SAVED: factory/flat.sh failed on all four runs with 'extract_area: bad extract area' (factory/flat.ts line 187, while cropping the side-by-side picture), so no result file or comparison picture was written. The cause is not found; the tool needs checking and this house needs a rerun. Suggested corners: '206,1244 197,278 831,287 856,1188', height 12 m. These are interpolated between tried values and not visually confirmed. Runs with nearby corners put the ground floor on the edges but left the parapet slightly tilted. A man and a sign post hide a little at the lower left; photo 0028 might show that spot, but no second photo was tried."
+          }
+        ]
+      },
+      "28": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The awning's scalloped edge is laid over the lower fascia sign, so 'AARON PITTER & CO.' is broken and doubled with dark scallops at eye level. The photo shows this sign fully clear below the awning."
+          },
+          {
+            "step": "builder",
+            "fault": "The sloped roof between and beside the dormers is largely missing or ragged, so the dormers and the 292 plaque look like cut-outs, while the photo shows a continuous roof."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront is nearly flat. The bale, boxes, display goods and deep entrance are painted on one surface and read poorly from the sides."
+          }
+        ],
+        "first": "A good old quilt shop front, but the large shop sign above the entrance is chewed up: a scalloped awning edge runs through the letters of AARON PITTER & CO."
+      }
+    },
+    "challenger": {
+      "23": {
+        "quality": 36,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The left end of the ground floor is a blank dark grey slab with made-up brick above it. The front runs past the edge of the photo, so the shop window and TEXTILE sign stop abruptly."
+          },
+          {
+            "step": "builder",
+            "fault": "Modelled windows cover parts of the LINENS and CURTAINS signs and sit off the photo's windows. CURTAINS reads only as CURT."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape is smeared over the upper wall and the sign band. It garbles the end of TEXTILE CO and leaves the brick muddy behind the modelled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The stacked boxes on the sidewalk are painted flat onto the left shop window and slide from the side views."
+          }
+        ],
+        "first": "An old shop building with fire escapes and readable shop windows, but a flat dark grey slab stands at its left end and the upper wall is smeared."
+      },
+      "25": {
+        "quality": 76,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left awning valance under the M. Haddad sign is squeezed and partly hidden by the sign or ledge above it. 'CURTAINS – M. HADDAD – SPREADS' turns into a broken smear, though the photo shows it clearly."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop entrances and show windows read as nearly flat. The recessed doorways and angled display bays in the photo have little depth when seen from the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The small '300' tabs at the ends of the Eagle sign are clipped, the right one to '30'."
+          }
+        ],
+        "first": "A believable old two-storey shopfront with dormers. The big M. Haddad and Eagle Dry Goods signs read clearly, and the brick and windows sit in place from all sides."
+      },
+      "26": {
+        "quality": 0,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "no usable front: NOT SAVED: factory/flat.sh failed on all four runs with 'extract_area: bad extract area' (factory/flat.ts line 187, while cropping the side-by-side picture), so no result file or comparison picture was written. The cause is not found; the tool needs checking and this house needs a rerun. Suggested corners: '206,1244 197,278 831,287 856,1188', height 12 m. These are interpolated between tried values and not visually confirmed. Runs with nearby corners put the ground floor on the edges but left the parapet slightly tilted. A man and a sign post hide a little at the lower left; photo 0028 might show that spot, but no second photo was tried."
+          }
+        ]
+      },
+      "28": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The awning over the shopfront has its lettering cut through. 'AARON PITTER & CO INC' on the valance is sliced to fragments from straight in front, though the photo shows it clearly."
+          },
+          {
+            "step": "builder",
+            "fault": "The sloped roof behind the big sign and around the dormers is mostly missing. The dormers and the 292 plaque stand up as separate cut-outs against the sky, while the photo shows a continuous roof."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront is nearly flat. The white bale, the boxes, the display goods and the deep entrance are painted on one surface and do not shift properly when seen from the side."
+          }
+        ],
+        "first": "A believable old quilt shop: the big AARON PITTER sign, four brick-framed windows, two dormers and a deep shopfront, all sharp and in place from the front and both sides."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 50.7,
+      "dollars": 0.172,
+      "score": 47.2
+    },
+    "challenger": {
+      "quality": 51.7,
+      "dollars": 0.174,
+      "score": 48.2
+    }
+  },
+  "outcome": "challenger",
+  "isDone": true
+}
