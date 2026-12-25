@@ -48,11 +48,21 @@ page.on('pageerror', ({ message }) => console.error('ERROR', message));
 page.on('console', (line) => {
   if (line.type() === 'error') console.error(line.text().slice(0, 600));
 });
+const failed = new Promise<never>((_, reject) =>
+  page.on('pageerror', ({ message }) =>
+    reject(new Error(`The model does not load: ${message}`))
+  )
+);
+failed.catch(() => {});
 await page.goto(`${server.resolvedUrls!.local[0]}?model=${name}`);
-await page.waitForSelector('body[data-ready]', {
-  timeout: 240_000,
-  state: 'attached',
-});
+// A model that fails to load never gets ready: stop then, others are waiting.
+await Promise.race([
+  page.waitForSelector('body[data-ready]', {
+    timeout: 240_000,
+    state: 'attached',
+  }),
+  failed,
+]);
 type Shown = {
   show: (...args: unknown[]) => string;
   facts: { cameras: unknown[] };
