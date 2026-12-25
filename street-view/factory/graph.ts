@@ -75,7 +75,7 @@ text{fill:var(--soft);font-size:13px}.value{fill:var(--ink);font-weight:600}
 <h1>The climb</h1>
 <p>${count} fair ${count === 1 ? 'round' : 'rounds'} so far, of ${rows.length} started. Score = the inspector's grade (0 to 100), less 20 points for each dollar a building costs.</p>
 <h2>Score in each round</h2>
-<p class="soft">Compare the two dots within a round. Each round is another street, and some streets are harder than others.</p>
+<p class="soft">Compare the two dots within a round. Each round is another street, and some streets are harder than others. From round 24 on, the houses are seen from the road instead of the sidewalk. That view is kinder, so higher scores there are not progress by themselves.</p>
 <div class="key"><span><i style="background:var(--a)"></i>Champion</span><span><i style="background:var(--b)"></i>Challenger</span></div>
 <figure><svg id="scores" role="img" aria-label="Score of champion and challenger by round; the table below has all values"></svg><div id="tip" hidden></div></figure>
 <h2>Points gained since the first version</h2>
@@ -91,19 +91,20 @@ const draw=(svg,lines,top,labels)=>{
   svg.replaceChildren();const W=svg.clientWidth,H=svg.clientHeight,L=34,R=16,T=16,B=30;
   const x=(i)=>L+(W-L-R)*(i+.5)/rows.length,y=(v)=>H-B-(H-T-B)*v/top;
   for(let i=0;i<=4;i++){const v=top*i/4;add(svg,'line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--grid)'});add(svg,'text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v)}
-  rows.forEach((r,i)=>{add(svg,'text',{x:x(i),y:H-8,'text-anchor':'middle'},(rows.length<9?'Round ':'')+r.round);
+  rows.forEach((r,i)=>{add(svg,'text',{x:x(i),y:H-8,'text-anchor':'middle'},W<600&&i%3?'':(rows.length<9?'Round ':'')+r.round);
     if(labels&&!r.champion)add(svg,'text',{x:x(i),y:y(top/2)-10,'text-anchor':'middle'},r.result==='Under way'?'under way':'void')});
+  const road=rows.findIndex((r)=>+r.round===24);if(labels&&road>0){const at=x(road)-(W-L-R)/rows.length/2;add(svg,'line',{x1:at,x2:at,y1:T,y2:H-B,stroke:'var(--soft)','stroke-dasharray':'4 4'});add(svg,'text',{x:at-6,y:T+10,'text-anchor':'end'},'Seen from the road')}
   for(const {of,color,joined,aside=0} of lines){
     const dots=rows.map((r,i)=>[i,of(r)]).filter(([,v])=>v!==undefined);
     if(joined)add(svg,'polyline',{points:dots.map(([i,v])=>x(i)+aside+','+y(Math.max(0,v))).join(' '),fill:'none',stroke:color,'stroke-width':2});
-    for(const [i,v] of dots)add(svg,'circle',{cx:x(i)+aside,cy:y(Math.max(0,v)),r:6,fill:color,stroke:'var(--bg)','stroke-width':2});
-    if(!labels)for(const [i,v] of dots)add(svg,'text',{x:x(i),y:y(v)-12,'text-anchor':'middle',class:'value'},'+'+v)}
+    for(const [i,v] of dots)add(svg,'circle',{cx:x(i)+aside,cy:y(Math.max(0,v)),r:rows.length>20?4:6,fill:color,stroke:'var(--bg)','stroke-width':2});
+    if(!labels)for(const [n,[i,v]] of dots.entries())if(!n||v!==dots[n-1][1])add(svg,'text',{x:x(i),y:y(v)-12,'text-anchor':'middle',class:'value'},'+'+v)}
   if(labels)rows.forEach((r,i)=>{const hit=add(svg,'rect',{x:x(i)-(W-L-R)/rows.length/2,y:0,width:(W-L-R)/rows.length,height:H,fill:'transparent',tabindex:0});
     const show=()=>{const t=$('#tip');t.textContent='Round '+r.round+', '+r.street+'\\n'+(r.champion?'Champion '+r.champion.score+'\\nChallenger '+r.challenger.score+'\\n':'')+r.result;t.hidden=false;t.style.left=Math.max(0,Math.min(W-t.offsetWidth,x(i)-t.offsetWidth/2))+'px';t.style.top='0px'};
     for(const e of ['pointerenter','focus','click'])hit.addEventListener(e,show);for(const e of ['pointerleave','blur'])hit.addEventListener(e,()=>{$('#tip').hidden=true})})
 };
 const all=()=>{
-  draw($('#scores'),[{of:(r)=>r.champion?.score,color:'var(--a)',joined:true,aside:-8},{of:(r)=>r.challenger?.score,color:'var(--b)',aside:8}],100,true);
+  draw($('#scores'),[{of:(r)=>r.champion?.score,color:'var(--a)',joined:true,aside:-4},{of:(r)=>r.challenger?.score,color:'var(--b)',aside:4}],100,true);
   draw($('#gain'),[{of:(r)=>r.gained,color:'var(--a)',joined:true}],Math.max(20,Math.ceil(${gained}/20)*20),false)};
 const watcher=new ResizeObserver(all);watcher.observe($('#scores'));
 const cell=(s)=>s?s.score+' (grade '+s.quality+', $'+s.dollars.toFixed(2)+')':'';
