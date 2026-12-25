@@ -46,7 +46,203 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "33": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The car in front of the shop is left as white streaks and a blurred smear across the lower ground floor, at eye level. The photo shows a car roof there, not the building."
+          },
+          {
+            "step": "photo",
+            "fault": "The two lower storeys are so dark that the windows, shop cornice and entrance can hardly be made out from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The J. Cohen Tailor sign at the right corner stands almost edge-on and cannot be read from straight in front or from the left. It is the most readable thing in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The low balcony railing on the second floor, left, is only a faint flat print on the wall, while the upper fire escapes stand out from it."
+          }
+        ],
+        "first": "A tall old brick corner house whose lower half is nearly black, with a smeared, streaked shopfront at street level."
+      },
+      "34": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor below the signboard is a near-black, grainy mass in which the door and shop windows can hardly be made out."
+          },
+          {
+            "step": "builder",
+            "fault": "A plain flat dark band runs along the foot of the shopfront where the cars were. It cuts off the lower window lettering and looks like a painted-on strip that stops short of the right pier."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's scratch and pole leave vertical smears and a dark blot through the upper windows and the brick band below them."
+          },
+          {
+            "step": "builder",
+            "fault": "Pieces of the neighbour's fire escape are smeared as dark blotches down the right pier."
+          }
+        ],
+        "first": "An old brick front with a readable hat shop sign, above a black ground floor that ends in a blank dark strip."
+      },
+      "35": {
+        "quality": 37,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance bays either side of the central column have flat black four-pane windows that start abruptly halfway up, under smeared dark photo. They read as pasted-on panels, not the doorways and shopfront with signs of a real entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole lower front is crushed to near black, much darker than the grey stone in the photo. Signs, doors and stone detail can hardly be read from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower part hidden by cars and truck is filled by repeating and stretching strips: stepped dark blotches between the side pilasters and banded stone, with no base, door sills or real doors."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice pieces over the side doors stick out as separate slabs with a white streak from the truck roof or a photo blemish, and do not meet the wall cleanly."
+          }
+        ],
+        "first": "A very dark, murky ground floor: tall columns and pilasters, with two flat black four-pane panels stuck in the entrance either side of the middle column."
+      },
+      "37": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A plain black box at the left, just above eye level, covers where the photo shows the lettered LA PRIMADORA sign. It reads as a wrong slab that doesn't meet the wall or the barber board below."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is an almost black, blurred mass with no readable door or shop window."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper windows are flat black and stark white blocks, and the middle one has an odd white stripe. They look like cut-outs, not glass with blinds."
+          },
+          {
+            "step": "photo",
+            "fault": "The signs and barber board are soft and smeared, and LINDNERS is only faintly readable."
+          }
+        ],
+        "first": "A blank dark slab sticking out over the left of the shopfront, on a very dark old brick house."
+      }
+    },
+    "challenger": {
+      "33": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The car in front of the shop is left as white streaks and a blurred smear across the lower ground floor, at eye level. The photo shows a car roof there, not the building."
+          },
+          {
+            "step": "photo",
+            "fault": "The two lower storeys are nearly black, so the windows and entrance are muddled and there is little to see at the ground floor, especially on the left."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escapes are modelled over their own printed image on the wall, which doubles the ladder and rails at the upper left when seen from the side."
+          }
+        ],
+        "first": "An old brick corner house with fire escapes and a tailor's sign, very dark below, with a smeared shopfront at street level."
+      },
+      "34": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The whole ground floor below the signboard is a near-black, grainy mass. The shop windows, door and piers can hardly be made out, and only the lamp and faint window lettering show. The photo is as dark there."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront is flat, with no recessed entrance or separate display windows, so from either side it reads as a dark printed panel down to the pavement."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's scratch and pole leave a vertical smudge with a dark blot down the middle of the brick band under the windows and into the sign."
+          },
+          {
+            "step": "builder",
+            "fault": "Pieces of the neighbour's fire escape and bracket are smeared as dark blotches down the right pier, next to the sign and the upper windows."
+          }
+        ],
+        "first": "An old three-storey brick front with a clearly readable 'P. Liebman & Son, Hats & Caps' sign over a nearly black shopfront."
+      },
+      "35": {
+        "quality": 33,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance between the pilasters is a dark smear of repeated horizontal strips with small copied blips beside the central column. There are no doors or glazing where the photo shows a deep entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole lower front is crushed to near black, far darker than the photo, so there is little to look at from the road and the signs are barely legible."
+          },
+          {
+            "step": "builder",
+            "fault": "The area hidden by vehicles is made of tiled bands, leaving visible seams and stair-like dark blotches down the side bays and pilasters, with no base or side doorways."
+          },
+          {
+            "step": "builder",
+            "fault": "The left pier beside the entrance is broken by offset patches that do not line up, so it looks pieced together."
+          }
+        ],
+        "first": "A nearly black, smeared ground floor, with tall columns and pilasters and nothing that reads as a door or shop."
+      },
+      "37": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor below the signs is an almost black, blurred mass. The door, shop window and frames can't be made out, and only the small white sign and barber pole stand out."
+          },
+          {
+            "step": "photo",
+            "fault": "The signs and barber shop board are soft and smeared, so only LINDNERS and part of the left sign can be read."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The front's left edge takes in part of the neighbour's sign, so it shows as a cut-off 'MADORA' running off the corner."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower halves of the three upper windows are flat, glaring white panels that look pasted on. The photo shows duller blinds, and an uneven one in the middle window."
+          }
+        ],
+        "first": "A small old brick house with two dormers, three upper windows and a readable LINDNERS sign over a very dark, murky shopfront."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 45.8,
+      "dollars": 0.348,
+      "score": 38.8
+    },
+    "challenger": {
+      "quality": 52.5,
+      "dollars": 0.369,
+      "score": 45.1
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

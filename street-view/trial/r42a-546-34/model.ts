@@ -1,11 +1,11 @@
-/** 711: P. Liebman & Son, hats and caps: two floors under a brick parapet. */
+/** r42a-546-34 (711): two-floor hat shop with a panelled brick parapet. */
 import type { Kit } from '../page.ts';
-import { house, maker, type Spot } from '../parts.ts';
+import { block, house, maker, type Spot } from '../parts.ts';
 import type { Photo } from '../projector.ts';
 import { at, body } from '../row.ts';
 
 const W = 7.6;
-const TOP = 9.7;
+const TOP = 9.75;
 const seen = (px: number, py: number): [number, number] => [296 + px / 2.8736, 486 + py / 2.8736];
 const mask = (...p: Spot[]) => p.map(([x, y]) => seen(x, y));
 
@@ -20,14 +20,16 @@ export const photos: Photo[] = [
       at(7.6, 0, 0, 540, 928),
     ],
     masks: [
-      // cars and board
-      mask([-50, 1172], [150, 1183], [218, 1300], [262, 1285], [305, 1275], [312, 1215], [348, 1215], [368, 1275], [400, 1226], [528, 1214], [526, 1184], [600, 1192], [660, 1195], [664, 1230], [720, 1290], [890, 1290], [890, 1510], [-50, 1510]),
-      // the truck
-      mask([-50, 935], [186, 962], [182, 985], [150, 1000], [150, 1190], [-50, 1190]),
       // the scratch
-      mask([357, 0], [367, 0], [378, 370], [392, 760], [408, 1140], [418, 1300], [408, 1300], [398, 1140], [382, 760], [367, 370]),
+      mask([357, 0], [368, 0], [384, 500], [401, 900], [426, 1500], [414, 1500], [390, 900], [373, 500]),
+      // truck
+      mask([-50, 850], [185, 962], [185, 985], [150, 1000], [150, 1190], [-50, 1190]),
       // the neighbour's fire escape and sign
-      mask([708, 335], [800, 335], [800, 1010], [689, 1003], [690, 900], [655, 842], [655, 760], [702, 755]),
+      mask([654, 755], [720, 745], [720, 860], [680, 855], [656, 842]),
+      mask([686, 900], [730, 900], [730, 1010], [686, 1005]),
+      mask([694, 340], [730, 340], [730, 440], [694, 435]),
+      // cars, cone, board
+      mask([-50, 1165], [130, 1180], [190, 1235], [230, 1280], [300, 1270], [300, 1215], [350, 1212], [375, 1250], [420, 1215], [522, 1210], [530, 1185], [660, 1192], [690, 1230], [760, 1300], [882, 1230], [882, 1550], [-50, 1550]),
     ],
     levels: [44, 133],
   },
@@ -36,27 +38,22 @@ export const photos: Photo[] = [
 const h = maker();
 const { box, slab, run, face } = h;
 
-// The wall with its stepped parapet; windows and shop stay in the photo.
-face([[0, 0], [W, 0], [W, 9.8], [6.75, 9.8], [6.75, 10.2], [0.2, 10.2], [0.2, 9.7], [0, 9.7]], 0, {});
-slab([[0.2, 9.6], [W, 9.6], [W, 9.8], [6.75, 9.8], [6.75, 10.2], [0.2, 10.2]], [-0.3, -0.01], {
-  hidden: true,
-  tint: 105,
-  of: 'brick',
-});
+// The front, window band and shop included, wears the photo.
+const top: Spot[] = [[W, 9.8], [6.85, 9.8], [6.85, 10.2], [0.2, 10.2], [0.2, 9.75], [0, 9.75]];
+face([[0, 0], [W, 0], ...top], 0, {});
+slab([[0, 9.5], [W, 9.5], ...top], [-0.3, -0.01], { hidden: true, tint: 105, of: 'brick' });
 
-// The shop's sign between its mouldings.
-box([0, 7.0], [2.4, 3.8], [0, 0.1], {});
-run([[0, 3.8], [0.18, 3.85], [0.22, 3.98], [0, 4.03]], [0, 7.05], {});
-run([[0, 2.14], [0.25, 2.18], [0.3, 2.3], [0.1, 2.42], [0, 2.42]], [0, 7.05], {});
+// Ledge under the sign, its cap, and the window sill.
+box([0, 7.05], [2.17, 2.4], [0, 0.16], {});
+box([0, 7.05], [3.88, 4.0], [0, 0.1], {});
 
-// The skylight on the roof, its dark end to the right.
-const light: Spot[] = [[-0.7, 9.6], [-0.7, 10.2], [-1.7, 11.5], [-2.7, 10.2], [-2.7, 9.6]];
-run(light, [3.4, 5.9], { hidden: true, tint: 88, of: 'iron' });
-run([[-0.85, 9.7], [-0.85, 10.15], [-1.7, 11.3], [-2.55, 10.15], [-2.55, 9.7]], [5.9, 5.93], {
-  hidden: true,
-  tint: 40,
-  of: 'wood',
-});
+// The shop's foot, behind the cars.
+box([0, 6.95], [0, 0.45], [0, 0.03], { hidden: true, tint: 30, of: 'wood' });
+
+// The tin-roofed skylight.
+const light: Spot[] = [[-0.7, 9.7], [-0.7, 9.95], [-2.1, 11.4], [-3, 9.7]];
+run(light, [3, 5.5], { hidden: true, tint: 78, of: 'planks' });
+run(light, [5.5, 5.52], { hidden: true, tint: 30, of: 'wood' });
 
 body(h, W, TOP);
 

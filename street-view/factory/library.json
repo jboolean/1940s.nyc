@@ -256,5 +256,11 @@
     "street": "2112 5 Avenue",
     "is": "Five-floor rowhouse, banded limestone below brick, bracketed ledge, low stoop, flat cornice",
     "file": "trial/r41b-1727-38/model.ts"
+  },
+  {
+    "name": "r42a-546-34",
+    "street": "711 Broadway",
+    "is": "Two-floor brick hat shop, sign band, wide upper window, tall panelled parapet, flat",
+    "file": "trial/r42a-546-34/model.ts"
   }
 ]
