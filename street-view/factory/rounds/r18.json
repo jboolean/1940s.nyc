@@ -1,0 +1,48 @@
+{
+  "round": "r18",
+  "block": 947,
+  "street": "East 16 Street",
+  "buildings": [
+    {
+      "lot": 39,
+      "address": "420 East 16 Street",
+      "photos": [
+        "nynyma_rec0040_1_00947_0039"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 38,
+      "address": "422 East 16 Street",
+      "photos": [
+        "nynyma_rec0040_1_00947_0038"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 37,
+      "address": "424 East 16 Street",
+      "photos": [
+        "nynyma_rec0040_1_00947_0037"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 36,
+      "address": "426 East 16 Street",
+      "photos": [
+        "nynyma_rec0040_1_00947_0036"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell. 59 of 69 builders so far sent their models through the shell, which refused them; 38% of all they wrote was thrown away and written again. In round 17 a builder ran out of money that way and delivered two houses it had never looked at.",
+    "expect": "About a quarter cheaper on large houses, and better, since the money goes into looking and repairing.",
+    "by": "lead, from the records of round 17"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
