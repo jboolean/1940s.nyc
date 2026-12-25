@@ -104,7 +104,8 @@
       "why": "If chance moves one house by 12 points, which is my guess, it moves an average of 4 houses by 6 points and an average of 24 by about 2.4. Only then does a gain of 5 points mean something. The champion is not paid for again each time: 24 houses at $0.19 are about $4.60 a try. The sealed set keeps the owner's rule that nobody falls in love with a block.",
       "test": "Let the champion compete with itself. Build the rows of rounds 14, 15 and 16 once more with exactly the same texts, and grade the old and new builds together without saying which is which. The 12 houses cost about $3.60 at the prices of those rounds, and grading about $1.20.",
       "wrongIf": "In all three rows the two identical ways come out within 2 points of each other. Then the duels can see small differences, and I am wrong.",
-      "testDollars": 5
+      "testDollars": 5,
+      "result": "The champion against itself, 25 December: rounds 14, 15 and 16 built once more with the present champion, old and new graded together without saying which is which. New less old: -0.8, -2.8 and -5.8 points; over all 12 houses -3.1. One house differs from its twin by 10 points as a rule (standard deviation), so a round of four houses by 5, twelve by 3, twenty-four by 2. The present limit is 2 points, so two equal ways of working would be told apart by mistake in about two rounds of three. The same pictures graded on two days also differ by 8 points a house. The outsider is right. Each new build had its own survey, which rounds now share where they can, so there the luck is somewhat less. A fixed set of 24 goes against the owner's rule of fresh random blocks: proposed to the owner, not decided. $4.73."
     },
     {
       "name": "Stand in the road, as Street View does",
