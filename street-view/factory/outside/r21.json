@@ -94,7 +94,8 @@
       "why": "The owner already chose stepping from point to point, so where the points lie is ours to set. In the road the visitor is nearer to where the photographer stood, so the photo slides less over the shape and its coarseness shows about 3 times less than from 3 m. Later, cars parked at the curb could hide the same patches of wall that they hid in 1940. That last part is a guess, since there are no accepted cars yet.",
       "test": "Take 24 finished models from the last rounds. With street.ts, stand them in rows and take pictures from the road at 9 m, every 10 m, looking ahead and to both sides. Let the inspector grade those pictures and the present sidewalk pictures separately: 24 x 2 x about $0.05. A kinder view gives a higher number by itself, so the number is not enough: the owner steps through two of the rows and says whether it feels like Street View and whether the sidewalk is missed.",
       "wrongIf": "The road grades are less than 10 points higher, or the same faults still come first, or the owner says that walking on the sidewalk is part of the wish.",
-      "testDollars": 2.4
+      "testDollars": 2.4,
+      "result": "Begun on 25 December: the four houses of round 19 (York Avenue) were stood in a row and shown from the road and from the sidewalk. From the road they read as a real 1940 street, much better than one by one; from the sidewalk the coarse photo shows. Not graded, since a kinder view gives a higher number by itself. The owner was asked where a visitor stands; the inspector's pictures stay as they are until the answer."
     },
     {
       "name": "2. A plain box for every house, a builder only where something sticks out",
