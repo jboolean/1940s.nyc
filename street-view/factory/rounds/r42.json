@@ -1,0 +1,52 @@
+{
+  "round": "r42",
+  "block": 546,
+  "street": "Broadway",
+  "buildings": [
+    {
+      "lot": 37,
+      "address": "705 Broadway",
+      "photos": [
+        "nynyma_rec0040_1_00546_0037",
+        "nynyma_rec0040_1_00546_0037a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 35,
+      "address": "707-709 Broadway",
+      "photos": [
+        "nynyma_rec0040_1_00546_0035",
+        "nynyma_rec0040_1_00546_0035a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 34,
+      "address": "711 Broadway",
+      "photos": [
+        "nynyma_rec0040_1_00546_0034",
+        "nynyma_rec0040_1_00546_0034a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 33,
+      "address": "713 Broadway",
+      "photos": [
+        "nynyma_rec0040_1_00546_0033",
+        "nynyma_rec0040_1_00546_0033a"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose their first points in the same zone: the lowest metre and what stands before it. The wall behind the fence is smeared by the fill of one wide mask. The stoops lack their cheek blocks and rails, and the ironwork is a stock pattern or an invented one. Rule 5 of builder.md causes this, because it asks for plain grey parts and a mask, and nothing more. I rewrite that one rule. What stands before the foot is built as this photo shows it. The strip of wall behind it is not left to the fill but wears the clean wall and doors straight above it, through the existing `borrow` and in the wall's own plane. One sentence in the check after a look goes with it. The relief contest (rounds 6 and 7) asked a weaker builder for more solids all over the front. The borrowed stone contest (rounds 14 and 15) dressed projecting steps, where the borrowed place slides with depth. Here the borrowing lies in the wall's plane, where nothing slides, and the new shapes are limited to the stoop and ironwork the owner has asked for.",
+    "expect": "Quality up by about 3 to 5 points on street faces with area fences, stoops or iron balconies, and little change on shops that open on the sidewalk. The price should rise by one or two cents a house for the extra parts, so the net gain is about 2 to 4 points and may need several faces to prove. The main risk is a borrowed strip that catches a lintel or window sill. The rule limits the source to the clean stretch, and the first look should show a miss.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
