@@ -1,0 +1,248 @@
+{
+  "round": "r30",
+  "block": 1140,
+  "street": "West 69 Street",
+  "buildings": [
+    {
+      "lot": 36,
+      "address": "108 West 69 Street",
+      "photos": [
+        "nynyma_rec0040_1_01140_0036"
+      ],
+      "record": "today's record: built 1886, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 37,
+      "address": "110 West 69 Street",
+      "photos": [
+        "nynyma_rec0040_1_01140_0037"
+      ],
+      "record": "today's record: built 1924, front 14.9 m, lot 14.8 m, 9 floors"
+    },
+    {
+      "lot": 39,
+      "address": "116-118 West 69 Street",
+      "photos": [
+        "nynyma_rec0040_1_01140_0039"
+      ],
+      "record": "today's record: built 1887, front 9.8 m, lot 9.6 m, 4 floors"
+    },
+    {
+      "lot": 139,
+      "address": "118 West 69 Street",
+      "photos": [
+        "nynyma_rec0040_1_01140_0139"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+    "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+    "by": "owner's idea, built by the lead"
+  },
+  "results": {
+    "champion": {
+      "36": {
+        "quality": 69,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop, newels and cheek walls are flat dark grey with light tread strips, looking like a plain computer model beside the photographed stone. The photo's carved newels and ornate railing are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The long areaway wall at the right is a slab with stretched photo smeared on its face. It juts forward and hides the foot of the basement."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement is dark and muddy, with a dark square patch on the left window and faint scratches where the lot marker was removed."
+          },
+          {
+            "step": "builder",
+            "fault": "The extra railing and side wall on the right of the stoop crowd the left basement arch and largely hide it in the left view."
+          }
+        ],
+        "first": "A tall brownstone with good carved stone and windows, a plain dark grey stoop to a dark door, and a long low wall in front of the basement."
+      },
+      "37": {
+        "quality": 64,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat grey block stands against the left jamb of the entrance at the base and covers the foot of the door surround. The photo shows the stone pilaster running down to the ground behind the parked car."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor windows have heavy, evenly spaced black bars over flat grey and speckled panes. The photo shows sash windows with small lights and curtains."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat near-black four-panel slab, and the two wall lanterns beside it are missing. The photo shows a deep doorway with a lantern on each side."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows on all floors are redrawn as flat dark frames with blocks of plain grey. The photo's bright sashes, curtains and variety are largely lost."
+          }
+        ],
+        "first": "A tall, believable brick apartment house with regular windows, but a flat, black doorway and barred ground-floor windows that look drawn on."
+      },
+      "39": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement to the right of the stoop is a blank rough wall at eye level with no opening or detail, with a hard break below the parlor window sill."
+          },
+          {
+            "step": "builder",
+            "fault": "The large arched window on the second floor is mostly a heavy flat dark frame with three small panes. The photo shows a wide three-part window with large sashes and a shade. The other windows are also flat pale cut-outs."
+          },
+          {
+            "step": "photo",
+            "fault": "The stone around the door and along the left edge is blurred and smeared."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is flat untextured grey with simple rails and no newel posts. The photo shows heavy stone side walls and a stone newel."
+          }
+        ],
+        "first": "A narrow old house with a long, clean grey stoop, arched windows and a gable. The basement beside the stairs is blank, and the windows look drawn on."
+      },
+      "139": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat, plain dark panel under the hood. The photo shows a deep arched doorway with a panelled, glazed door between columns."
+          },
+          {
+            "step": "builder",
+            "fault": "The outer side walls of the stoop are smeared, streaky texture, seen from left and right. The photo shows smooth dressed stone there."
+          },
+          {
+            "step": "builder",
+            "fault": "The arched basement doorway in the side of the stoop is missing. The photo shows it clearly beside the basement windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch columns and brackets are mostly flat photo on the wall, so from the sides the hood hangs over a shallow entrance."
+          }
+        ],
+        "first": "A tall old brownstone with a high stoop. The windows, pediments, balcony and rusticated stone read well, but the stoop is flat grey and the doorway is a dark slab."
+      }
+    },
+    "challenger": {
+      "36": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop, newels and low walls are flat, grainy grey blocks. The photo shows a stone stoop with carved newel posts, an ornate left railing and the house number on a riser."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway at the right front is reduced to two separate grey blocks with a gap between them. The photo shows a continuous low wall and ironwork before the basement windows."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement is dark and muddy, with leftover marks where the lot marker was removed: a dark square on the left window and faint scratches between the arches."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround has a thin, flat pale frame that reads as a pasted edge at the left and top of the entrance."
+          }
+        ],
+        "first": "A tall brownstone with good carved stone and windows, a clean plain grey stoop climbing to a dark double door, and plain blank side walls."
+      },
+      "37": {
+        "quality": 70,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The windows are uniform redrawn sashes with flat grey and speckled dark panes. The photo's bright upper sashes and curtains are lost, so the front looks dull and synthetic."
+          },
+          {
+            "step": "builder",
+            "fault": "The door is a flat dark pair of panels set almost flush, with little of the depth of the photo's doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The stone base and door surround carry a mottled, generic concrete-like texture, and the carved mouldings and capitals of the entrance are reduced to plain slabs."
+          },
+          {
+            "step": "builder",
+            "fault": "The small fitting on the base to the right of the door is missing, leaving only a black vent slot."
+          }
+        ],
+        "first": "A tidy, believable brick apartment house with a stone base, a framed entrance with lanterns and regular windows, though it is flat and grey."
+      },
+      "39": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement to the right of the stoop, under the arched parlor window, is a flat blank grey block at eye level with no window, door, sill or stonework. The photo shows the stoop's sloping side wall, a newel post and ironwork across this area."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are redrawn as flat pale panes and plain dark bars, most obviously the large parlor window. The photo shows curtains, shades and deeper reveals, so they look pasted on."
+          },
+          {
+            "step": "photo",
+            "fault": "The stone around the door and at the left edge is blurred and blotchy, with dark smears beside the stoop."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is straight, plain and narrow, with thin rails. The photo shows heavy sloping stone side walls with curved iron handrails."
+          }
+        ],
+        "first": "A narrow old stone house with a tall plain stoop, arched windows and a gable. It reads as a real building, but the ground floor is murky and the basement beside the stoop is a blank slab."
+      },
+      "139": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The areaway railing and its kerb stand well out from the basement windows as a detached frame that seems to float, especially from straight in front. In the photo it is a low iron rail on the ground."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat dark rectangle. The photo shows an arched, deep doorway with a panelled, glazed door."
+          },
+          {
+            "step": "builder",
+            "fault": "The arched doorway under the stoop is missing; the stoop side is a blank wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, newels and porch piers have a speckled, blotchy stone texture that looks pasted on and clashes with the photo's front."
+          }
+        ],
+        "first": "A tall old brownstone with a big, mottled grey stoop. The upper front is convincing, while the dark doorway and a loose railing stand out below."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 59.8,
+      "dollars": 0.269,
+      "score": 54.4
+    },
+    "challenger": {
+      "quality": 62,
+      "dollars": 0.259,
+      "score": 56.8
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}

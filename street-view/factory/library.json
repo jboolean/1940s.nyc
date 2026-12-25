@@ -196,5 +196,17 @@
     "street": "328 East 83 Street",
     "is": "Six-floor brick tenement, six windows wide, stone base, two stoops, bracketed cornice",
     "file": "trial/r29b-1545-36/model.ts"
+  },
+  {
+    "name": "r30b-1140-139",
+    "street": "118 West 69 Street",
+    "is": "Four-floor stone house, basement, high stoop, balustraded door hood, round balcony, gable",
+    "file": "trial/r30b-1140-139/model.ts"
+  },
+  {
+    "name": "r30b-1140-37",
+    "street": "110 West 69 Street",
+    "is": "Ten-floor brick apartments, four windows wide, stone base, central door, no stoop",
+    "file": "trial/r30b-1140-37/model.ts"
   }
 ]
