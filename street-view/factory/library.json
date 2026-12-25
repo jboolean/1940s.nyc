@@ -118,5 +118,17 @@
     "street": "126 East 71 Street",
     "is": "Five-floor light masonry rowhouse, low stoop, rusticated base, garlanded frieze, cornice",
     "file": "trial/r16a-1405-62/model.ts"
+  },
+  {
+    "name": "r17b-2069-20",
+    "street": "91 Saint Nicholas Place",
+    "is": "One-floor brick service station, arched windows, stepped parapet, tiled canopy, garage bay",
+    "file": "trial/r17b-2069-20/model.ts"
+  },
+  {
+    "name": "r17b-2069-8",
+    "street": "79-81 Saint Nicholas Place",
+    "is": "Six-floor wide brick apartments, no stoop, arched entry, gabled parapet, central fire escape",
+    "file": "trial/r17b-2069-8/model.ts"
   }
 ]

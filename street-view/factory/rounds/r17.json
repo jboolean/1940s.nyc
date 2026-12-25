@@ -42,7 +42,207 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "8": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance at centre: the door is a dark, mottled panel with a few plain bars under a somewhat pointed arch. The stone surround is smeared, with black blotches round the arch. The photo shows a round-headed stone portal with a deep doorway."
+          },
+          {
+            "step": "photo",
+            "fault": "Ground-floor brick is blotchy, high in contrast and blurred close by, with dark patches around the sills and the base."
+          },
+          {
+            "step": "builder",
+            "fault": "Scratch lines from the negative and a trace of the street tree are left on the brick, most visibly near the left corner."
+          },
+          {
+            "step": "builder",
+            "fault": "Window glass is flat, pale and speckled, so the ground-floor windows look pasted and alike. The photo shows shades, curtains and dark sashes."
+          }
+        ],
+        "first": "A believable old brick apartment house with rows of sash windows, a fire escape and an arched entrance. Close by, the brick is grainy and the doorway looks flat and dark."
+      },
+      "11": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Porch: columns, balustrades and balcony are uniform pale grey, plainly added pieces that do not match the weathered stone in the photo. The porch ceiling is blank and the entrance behind is a thin, flat door."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop: a small, narrow set of plain steps sits off to the right against a blank, speckled base wall and does not convincingly lead to the door."
+          },
+          {
+            "step": "photo",
+            "fault": "The blurred photo makes the rusticated ground floor and brick coarse, blotchy and dark close by, with smudges near the bottom left corner and the right side."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows: flat two-tone panes with grey frames, repeated and lifeless, especially on the ground floor at eye level."
+          }
+        ],
+        "first": "A believable old apartment front with fire escape, fences and a clean white columned porch, though the porch looks new and plastic against the grainy, dirty wall."
+      },
+      "14": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor and lower storeys are bleached and blurred. The rusticated stone, quoins and keystones of the photo turn into pale blotches and streaks on a nearly flat wall, very plain up close."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows all over, worst on the ground and second floors, are blank grey two-tone panes with uniform frames. The photo's sashes, shades and depth are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance porch is made-up plain grey: columns without their capitals, blocky balustrade, featureless door and stoop. The porch lettering and stone detail are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark and white streaks smear across the porch ceiling, entablature and the string course above the ground floor."
+          }
+        ],
+        "first": "A tall old apartment house with a fire escape and a columned porch, but washed out and ghostly at street level, with flat grey windows and a bare grey porch and stoop."
+      },
+      "20": {
+        "quality": 71,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Lower wall where the car stood is patched with mismatched brick, slanting seams and smears, a little more noticeable below the middle windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Garage opening at the far right of the side wall carries a striped smear in place of the dark open doorway in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Front windows are whitish, uniform grids with pale glass, looking pasted on. The photo shows darker panes and sashes."
+          },
+          {
+            "step": "photo",
+            "fault": "Brickwork is grainy and soft close up."
+          }
+        ],
+        "first": "A believable old brick garage with a row of arched windows and a readable sign, with a patchy, muddled base."
+      }
+    },
+    "challenger": {
+      "8": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance at centre: the arched recess has blank pale inner walls and a small, plain flat door set off to one side in the oblique view. Black blotches ring the arch. The photo shows a finished stone portal around a tall doorway."
+          },
+          {
+            "step": "photo",
+            "fault": "Ground-floor brick is blotchy, high in contrast and blurred close by, with dark patches around the sills and the base."
+          },
+          {
+            "step": "builder",
+            "fault": "Scratch lines from the negative run down the ground-floor brick near the left corner and just left of the entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "Window glass is flat, pale and speckled, so the ground-floor windows look pasted and alike. The photo shows shades, curtains and dark sashes."
+          }
+        ],
+        "first": "A believable old brick apartment house with sash windows, a fire escape and a deep arched entrance. Close by, the brick is grainy and the porch looks bare and smudged."
+      },
+      "11": {
+        "quality": 45,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance: the photo is smeared over the porch columns, entablature and pedestals, with dark streaks and the scratch lines from the negative running down them. The porch ceiling and door are flat grey blanks, and the photo's dark, deep doorway between the columns is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop and porch base: a blotchy photo-covered block with faint, pale steps set against it that do not read as a way up to the door. The stone balustrade shown beside the entrance in the photo becomes a flat slatted rail."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows on all floors, most obvious on the ground floor: flat pale panes with random patches and grey frames that look pasted on, unlike the sashes and shades in the photo."
+          },
+          {
+            "step": "photo",
+            "fault": "The hazy, scratched photo turns into coarse, blotchy stone and brick close by, with patchy light and dark on the quoins and rusticated base."
+          }
+        ],
+        "first": "An old apartment house with fire escape and columned porch, but the ground floor is dark, grainy and smeared, and the porch and stoop look like a muddle of grey blocks."
+      },
+      "14": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "At the porch the photo is smeared over columns, balustrade and entablature. Balusters are broken up and streaked, and the posts at the left are flat dark and grey bars that do not read as the stone columns in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "A large black-and-white smudge sits over the ground-floor window left of the porch, with more blotches on the rusticated wall and cornice band."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron fence is missing on the left of the stoop, and on the right it stands crooked with rails jutting loose. The photo shows upright fences on both sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows are blank grey panes, some filled with mottled wall texture, losing the sashes in the photo."
+          }
+        ],
+        "first": "A pale, smeared old apartment house whose entrance looks damaged: blotches over the stone, streaked porch and odd dark posts."
+      },
+      "20": {
+        "quality": 73,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Lower wall under and between the right-hand windows, where the car stood, has patched brick with slanting seams, broken courses and blotches, visible from the sidewalk."
+          },
+          {
+            "step": "builder",
+            "fault": "Garage opening at the far right of the side wall is filled with what looks like a brick slab. The photo shows an open, deep doorway."
+          },
+          {
+            "step": "photo",
+            "fault": "Brickwork is grainy and shimmering close up, with soft edges around the arches and the base."
+          },
+          {
+            "step": "builder",
+            "fault": "Window glass is flat and pale with drawn-on white frames. The photo shows dark panes, and lettering in the right-hand front window."
+          }
+        ],
+        "first": "A believable old brick service station with arched windows and a clear CITIES SERVICE OILS sign, the brickwork grainy and smudged low down."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 60.4,
+      "dollars": 0.439,
+      "score": 51.6
+    },
+    "challenger": {
+      "quality": 56.9,
+      "dollars": 0.443,
+      "score": 48
+    }
+  },
+  "outcome": "champion",
+  "isDone": true
 }

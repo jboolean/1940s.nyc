@@ -6,7 +6,7 @@ What makes it good, in this order:
 
 1. `photos` comes with the task: a surveyor has solved the camera. Do not change it.
 2. The openings: every window and door read off the ruler of the straightened front, to 0.05 m. Read each one: they are seldom evenly spaced. The opening is the whole hole in the wall: bright glass and the dark or brick side beside it together, since an oblique photo shows the hole's far side next to the glass. Set the glass back 0.15 to 0.3 m. Then what sticks out: stoop, hood, sills, cornice, bays, fire escape, signs. Then yard and basement.
-3. Glass and doors wear the photo, upstairs and in shopfronts: `face(outline, z, {})` at the depth of the glass, or `window`. Blinds, reflections, bars and goods come with it: do not draw over them. If a strip of wall shows along one edge of a pane, correct its z or its opening. Where something hides the glass, `borrow` from the clearest like window or door of this front. Only if there is none, or the pane is a mere smear, model it with `sash`, its greys and shade read from the photo. Never one identical panel.
+3. Glass: where you model it with `sash`, read blinds, shades and glass window by window from the photo. Never one identical panel.
    What sticks out has a real shape, seen from both sides: a marquee, awning or sign that hangs out is never a flat picture or a plain box. The top of the wall follows the photo: steps, gables, curves.
 4. A side wall, if the task has a picture of one: the house then has two fronts. Build both with equal care, it is the first thing people see who come from there. Read its openings off its own ruler, repeat them in a loop where they are alike, and let shopfront, cornice and string courses run round the corner.
 5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Unless the view from the sidewalk shows it clean, give them `hidden: true` and the grey they have in the photo: plain and clean is better than smeared. Mask them in the photo, or they show again on the wall behind.
@@ -21,3 +21,12 @@ Work like this:
 2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the sidewalk. In the views from the sidewalk each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
 3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
    End with one line: DONE, or DONE BUT and what is still wrong.
+
+## The photo first
+
+This comes before all rules above. A clean photo on a flat wall beats a drawn window. So start from the bare wall that wears the photo, with only the masks, and add a part only for one of these reasons:
+
+- It sticks out or lies back by more than 0.3 m: stoop, bay, cornice, hood, awning, marquee, balcony, fire escape, hanging sign, deep doorway. Mask it in the photo and model it.
+- The photo does not show it: something stands before it, or it is a mere smear. Then borrow from a clean like part of this front, and model it only if there is none.
+
+Windows, doors, shopfronts, bars, sills and lettering that the photo shows clean stay in the photo: cut no opening for them, draw nothing over them. Set back only the glass of windows on a front seen fairly straight, and let it wear the photo there.
