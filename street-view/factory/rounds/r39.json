@@ -42,7 +42,191 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "38": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is a flat, mottled grey mass with solid side walls. It juts far out and hides the lower right of the doorway. The photo shows crisp steps with light treads and slimmer side walls."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall and window are made up: a blank dark slab and a flat window with ruled black bars and grey blocks. It reads as pasted on beside the photographic front above, where the photo shows a barred window with a curtain behind it."
+          },
+          {
+            "step": "builder",
+            "fault": "The right newel post with its ball stands apart from the end of the side wall, with a gap between them, so it looks like a loose post."
+          }
+        ],
+        "first": "A real old brownstone with carved bands, framed windows and a ROOMS sign on the door, behind a big, plain, dark grey stoop."
+      },
+      "39": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A plain flat grey slab stands before the left side of the basement, with a small stub above it. It looks like a stray panel, where the photo shows a sloping stone banister with steps beyond."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a dark, flat grey mass with barely readable steps and solid walls. The photo shows crisp light-edged treads and moulded banisters."
+          },
+          {
+            "step": "builder",
+            "fault": "The newel post at the foot of the right side of the stoop is a crude block and ball with a slot-like gap between it and the wall."
+          }
+        ],
+        "first": "A good carved brownstone front, with a big dull grey stoop and a blank grey slab standing at the lower left."
+      },
+      "40": {
+        "quality": 28,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A raised flat grey panel sits at the lower left of the basement, with a pale triangle covering much of the left window. The triangle is the cone by the photo's number sign, and the photo shows a whole barred window there, partly behind the neighbour's stoop."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a flat, dark grey mass with solid high walls and faint steps. The photo's curved, moulded banister and the arched iron gate under it are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the bay windows is smeared into streaked bands where the sill and the sashes slide across the projecting shape. The photo shows clean windows with curtains above a panelled base."
+          }
+        ],
+        "first": "A blank grey box frame with a pale triangle stuck over the left basement window, beside a big plain grey stoop."
+      },
+      "140": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement is a blank flat slab with two bright, identical made-up windows. The photo shows one grilled window, carved stonework and an arched entrance under the stoop."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a dark, featureless mass whose steps and side walls merge. The photo shows smooth curved side walls and square newels."
+          },
+          {
+            "step": "builder",
+            "fault": "The front of the bay at the right has a rough, grainy patch of made-up texture that does not match the smooth brownstone around it."
+          },
+          {
+            "step": "builder",
+            "fault": "A thin pale frame is laid over the entrance and cuts across the photographed door and transom."
+          }
+        ],
+        "first": "A good upper brownstone front that stops at a blank dark base with two toy-like windows, beside a plain grey stoop."
+      }
+    },
+    "challenger": {
+      "38": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat striped slab, meant as a fence or grille, sits over the lower half of the basement window and the wall below it, like a piece of another picture. The photo shows a whole barred window there, hidden at the bottom only by a car."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop finials are flat black discs. One floats in front of the left side wall with no post under it, and the right one barely touches its post."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall keeps blurred smears and the outline left where the parked car was removed, which gives a muddy patch at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain dark grey mass with solid side walls that juts out and hides part of the doorway. The photo shows crisp light-edged steps."
+          }
+        ],
+        "first": "A good brownstone front, but two black balls hang at the stoop, and a striped dark panel covers the basement window."
+      },
+      "39": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is one flat, dull grey mass with faint steps and solid cheek walls. The photo shows crisp steps with light treads and moulded banisters, so the lower right of the view reads as a plain block."
+          },
+          {
+            "step": "builder",
+            "fault": "A black ball sticks to the face of the left stoop wall, partway up, like a floating disc. The other sits on a post with a slot-like gap beside it. The photo shows no such ball on the left banister."
+          },
+          {
+            "step": "builder",
+            "fault": "The left banister of the neighbouring stoop, which runs down in front of the basement's left side in the photo, is missing. The front ends there as a bare flat edge."
+          }
+        ],
+        "first": "A good carved brownstone front with sharp windows and door, and a big, flat grey stoop in front of it with two black balls on it."
+      },
+      "40": {
+        "quality": 42,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Black round balls sit on the stoop, one on the left banister halfway across the steps and clear of any post. They read as stray discs, and the photo shows a smooth curved banister with no balls."
+          },
+          {
+            "step": "builder",
+            "fault": "The neighbour's stoop and part of its number or wall detail are painted flat on the lower left of the basement, reaching the left window as a ghostly slanted patch."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower parts of the bay windows are wavy and broken, with sashes and curtains doubled and jagged, above all in the middle and right panes."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a flat grey mass. The photo's moulded curved banister and the arched iron gate beneath it are lost."
+          }
+        ],
+        "first": "A good brownstone front with a bay, behind a plain grey stoop with black balls stuck on it, one in mid-air over the steps."
+      },
+      "140": {
+        "quality": 49,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement is made up. A flat grey box and two identical slatted panels stand where the photo shows carved brownstone, one small grilled window and an arched entrance under the stoop. It looks like vents or placeholders."
+          },
+          {
+            "step": "builder",
+            "fault": "A piece of the neighbour's stoop balustrade is printed on the wall at the left, just above the basement box, and is cut off by it."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain dark grey mass with black balls floating on the posts. The photo shows heavy, smooth brownstone side walls curving down to square newels."
+          },
+          {
+            "step": "builder",
+            "fault": "The right face of the bay window is smeared and streaked, so its narrow window hardly reads."
+          }
+        ],
+        "first": "A good brownstone front with bay and door above a flat grey stoop, but the ground floor beside the stoop is a pasted-on block with two striped slabs."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 53.1,
+      "dollars": 0.172,
+      "score": 49.7
+    },
+    "challenger": {
+      "quality": 52.8,
+      "dollars": 0.173,
+      "score": 49.3
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
