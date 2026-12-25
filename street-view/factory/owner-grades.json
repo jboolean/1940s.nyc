@@ -106,5 +106,47 @@
     "address": "2003 Seventh Avenue",
     "grade": 64,
     "remark": ""
+  },
+  {
+    "name": "r16b-1405-61",
+    "address": "130 East 71 Street",
+    "grade": 70,
+    "remark": ""
+  },
+  {
+    "name": "r15a-68-7",
+    "address": "81-87 Maiden Lane",
+    "grade": 40,
+    "remark": "It's a pretty crude model, not a real building"
+  },
+  {
+    "name": "r16b-1405-60",
+    "address": "132 East 71 Street",
+    "grade": 73,
+    "remark": "Mostly, but what is this weird black thing on the roof when in the photo there's a little white fence"
+  },
+  {
+    "name": "r13b-821-32",
+    "address": "11-19 West 19 Street",
+    "grade": 45,
+    "remark": "This is interesting because if we were, say, making a video game, this would be a passable low-res model, but I'm making a history website, and this seems to leave out most of the historic details like the gargoyles and realism"
+  },
+  {
+    "name": "r15a-68-10",
+    "address": "81 Maiden Lane",
+    "grade": 68,
+    "remark": "Why are we getting these weird artifacts in the windows and on part of the sign? It looks like part of the image got corrupted"
+  },
+  {
+    "name": "r14b-1136-156",
+    "address": "164 West 65 Street",
+    "grade": 49,
+    "remark": "It doesn't look very good, but neither does the photo"
+  },
+  {
+    "name": "r15b-68-9",
+    "address": "83 Maiden Lane",
+    "grade": 48,
+    "remark": "This image is very small, so it might need processing through our image model, meeting our hopeless criteria"
   }
 ]
