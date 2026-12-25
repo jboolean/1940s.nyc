@@ -1,0 +1,48 @@
+{
+  "round": "r17",
+  "block": 2069,
+  "street": "Saint Nicholas Place",
+  "buildings": [
+    {
+      "lot": 8,
+      "address": "79-81 Saint Nicholas Place",
+      "photos": [
+        "nynyma_rec0040_1_02069_0008"
+      ],
+      "record": "today's record: built 1921, front 18.3 m, lot 18.3 m, 6 floors"
+    },
+    {
+      "lot": 11,
+      "address": "83 Saint Nicholas Place",
+      "photos": [
+        "nynyma_rec0040_1_02069_0011"
+      ],
+      "record": "today's record: built 1905, front 15.2 m, lot 15.2 m, 6 floors"
+    },
+    {
+      "lot": 14,
+      "address": "87 Saint Nicholas Place",
+      "photos": [
+        "nynyma_rec0040_1_02069_0014"
+      ],
+      "record": "today's record: built 1905, front 15.2 m, lot 15.7 m, 6 floors"
+    },
+    {
+      "lot": 20,
+      "address": "91 Saint Nicholas Place",
+      "photos": [
+        "nynyma_rec0040_1_02069_0020"
+      ],
+      "record": "today's record: built 1920, front 12.2 m, lot 41.7 m, 1 floors"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose points at street level for the same thing: glass and doors are drawn as flat grey panels although the photo shows them. Rule 3 of builder.md causes it, because it names only `sash`, which takes nothing from the photo. I turn the rule round. Glass and doors wear the photo at their own depth. Hidden ones borrow a clear window or door from the same front. `sash` is left for what neither can give. No contest has tried this. The relief contest asked for more solids and the stoop contest dressed steps in borrowed stone; neither touched glass. Only rule 3 changes.",
+    "expect": "Quality up by about 3 to 5 points, most on shopfronts and on fronts seen fairly straight, less on very steep or blurred photos. Cost the same or slightly lower, since fewer bars and panes are written. The main risk is a strip of wall or jamb on a pane whose depth or opening is off. The rule says how to cure that, and the first look shows it. A house with a bad camera, like lot 7, will gain little.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
