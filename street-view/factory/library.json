@@ -220,5 +220,11 @@
     "street": "114 West 71 Street",
     "is": "Narrow brownstone, two windows wide, four floors over basement, high right stoop, cornice",
     "file": "trial/r34b-1142-38/model.ts"
+  },
+  {
+    "name": "r35b-268-55",
+    "street": "260 Henry Street",
+    "is": "Two-floor brick Federal house, basement, high right stoop, pitched roof, two dormers",
+    "file": "trial/r35b-268-55/model.ts"
   }
 ]

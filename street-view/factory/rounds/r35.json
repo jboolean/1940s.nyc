@@ -1,0 +1,244 @@
+{
+  "round": "r35",
+  "block": 268,
+  "street": "Henry Street",
+  "buildings": [
+    {
+      "lot": 58,
+      "address": "254 Henry Street",
+      "photos": [
+        "nynyma_rec0040_1_00268_0058"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 57,
+      "address": "256 Henry Street",
+      "photos": [
+        "nynyma_rec0040_1_00268_0057"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 56,
+      "address": "258 Henry Street",
+      "photos": [
+        "nynyma_rec0040_1_00268_0056"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 55,
+      "address": "260 Henry Street",
+      "photos": [
+        "nynyma_rec0040_1_00268_0055"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "The doorway is at fault on all four houses and is named first or second on three. The photos show doors, number and surround, but builder.md orders a deep doorway to be masked and modelled, so a clean photograph is replaced by a smeared panel in a pale frame. I take the doorway out of that list. It stays in the photo, uncut and in the wall's plane, however deep it lies. Only a hood that sticks out is modelled, and the landing meets the sill read off the ruler. The check after each look now includes the doorway. This carries on the photo-first rule that won round 19 by 12 points. It differs from the lost contests of rounds 16 and 17, which put photo-wearing panes and doors at their own depth, where a small error shows the jamb; here nothing is set back.",
+    "expect": "Quality up by about 3 to 6 points on street faces with stoops and framed entrances, and little change on shops, whose doors mostly stay in the photo already. Cost the same or slightly lower, since frames, reveals and door panels are no longer written. The main risk is that a very deep doorway looks flat from the side. The 18 for 110 looks like a misjudgement, so this round's average understates the champion, and the next round may rise for both versions without any change.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "55": {
+        "quality": 53,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A broad smooth grey blob slopes from the door down to the left over the wall and base. It hides the bottom of the doorway and does not read as a landing or steps. The photo shows clear stone steps and a landing there."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is shifted right of the door and sticks out to the building's right edge or past it, so the steps and rails do not lead squarely up to the entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "Pieces of the photo's handrails are painted flat on the wall and across the grey smear, left of the stoop."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall behind the fence is a blurred blank grey, and the ornate iron stoop railing is reduced to plain bars."
+          }
+        ],
+        "first": "A good brick front with posters, but a large grey smear spills from the doorway across the wall, and the stoop sits off to the right of the door."
+      },
+      "56": {
+        "quality": 73,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Foot of the doorway at the top of the stoop is a pale grey blurred blob over the lower posters and door, where the photo's railings and newel were removed."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop and railings are plain grey steps and thin bars. The ornate newel posts and iron railings in the photo are gone."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement wall behind the fence is a dim, muddy smear. The photo shows a stone base with pale basement window openings."
+          },
+          {
+            "step": "builder",
+            "fault": "A small dark knob is left on the wall right of the middle ground-floor window, a remnant of the ironwork in the photo."
+          }
+        ],
+        "first": "A believable old brick rowhouse with boarded windows and readable posters, with a clean plain stoop and iron fence in front."
+      },
+      "57": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower sashes on all floors are a flat grainy grey close to the brick tone, so the windows look half bricked up. Glazing bars appear only in the upper sash. The photo shows glass with bars, curtains and reflections in both halves."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is plain grey slabs around a flat dark door. The photo shows round columns with capitals, a deep dark opening, two lamps and a sign. Only one lamp remains."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall and windows behind the fence are blurred and nearly blank, with bright smudges at both ends."
+          }
+        ],
+        "first": "A believable old brick rowhouse with a clean fence and door, though the lower half of each window looks like brick or blank board and the doorway is a plain grey frame."
+      },
+      "58": {
+        "quality": 43,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left third of the ground and second floors is a washed-out smear. The left arched window and its arch dissolve into blotches, though the photo shows a full arch and window there behind the thin ladder."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor windows are plain rectangular modern sashes laid over the arched windows. They cut across the arches and lose the curtains and frames the photo shows."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat dark panel with a plain double door filling the arch. The deep porch of the photo is gone and the columns read as paint."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a wide blank block in front of a thin, floating-looking fence. The photo has steps at the left of centre, with posts and iron railings."
+          }
+        ],
+        "first": "A tall arched tenement with fire escapes, but its ground floor is smeared on the left, and flat grey panes and a flat dark slab are pasted into the arched entrance and windows."
+      }
+    },
+    "challenger": {
+      "55": {
+        "quality": 62,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The top of the stoop, below the door, is a smeared grey ramp with no treads or landing edge. It covers the lower part of the door and its posters, where the photo shows steps rising to a landing with an ornate iron railing."
+          },
+          {
+            "step": "builder",
+            "fault": "A stub of the photo's handrail is left painted flat on the wall left of the stoop, and the two curved rails there are not modelled."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement band and area wall behind the fence, at lower left, is a blurred blank grey where people, railings and snow were removed from the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop's ornate iron railing is replaced by thin plain bars, and the fence is generic."
+          }
+        ],
+        "first": "A believable old brick house with boarded windows and readable posters, but the top of the stoop melts into a smooth grey slide in front of the door."
+      },
+      "56": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Foot of the doorway is a pale grey blurred blob over the lower posters and door, where the railings were removed from the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Stoop and fence are plain and crude, with thick black slab posts at both ends, the right one standing apart beside the stair. The photo has ornate newels and fine iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "A dark remnant of the ironwork sticks on the wall above the base, right of the middle ground-floor window, and reads as a stray object."
+          },
+          {
+            "step": "builder",
+            "fault": "Basement wall behind the fence is a dim smear without the pale window openings the photo shows."
+          }
+        ],
+        "first": "A believable old brick rowhouse with boarded windows and posters, behind a plain fence with heavy end posts and a grey stoop."
+      },
+      "57": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance at bottom right is a smeared photo of the columns, lintel and dark doorway, with a flat dark box stuck across its lower half and a cut-off post knob above it. The photo shows a clear doorway between two columns, with an iron railing and a newel post in front."
+          },
+          {
+            "step": "builder",
+            "fault": "All the windows are plain flat panes in blocks of grey, with no small panes. The photo shows six-over-six sashes with glazing bars, curtains and reflections."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall and windows behind the fence are a blurred, flat smear, and the fence hides little of it. The photo shows two barred basement windows."
+          },
+          {
+            "step": "builder",
+            "fault": "A separate short piece of fence stands alone to the right of the entrance, joined to nothing."
+          }
+        ],
+        "first": "A believable old brick rowhouse with three rows of windows under a cornice, but the windows look flat and empty and the entrance at the bottom right is a muddle."
+      },
+      "58": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left third of the ground and second floors is smeared into vertical streaks and blotches. The left arched window is barely readable, though the photo shows it clearly behind the thin ladder."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging sign at the left is a black frame with a blank white arch shape. The photo shows a framed sign with an oval panel."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a narrow plain grey flight that does not match the steps and cheek walls in the photo, and the fence stands as a separate flat screen on slabs."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper windows are flat, dark, uniform panes, and the top cornice is flat, losing its brackets and round pediments."
+          }
+        ],
+        "first": "A rich arched old front with fire escapes, a good entrance and right window, but the left side of the lower floors is a blurry smear with a broken black sign on it."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 58,
+      "dollars": 0.151,
+      "score": 55
+    },
+    "challenger": {
+      "quality": 61,
+      "dollars": 0.16,
+      "score": 57.8
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
