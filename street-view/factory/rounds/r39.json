@@ -1,0 +1,48 @@
+{
+  "round": "r39",
+  "block": 1827,
+  "street": "West 112 Street",
+  "buildings": [
+    {
+      "lot": 38,
+      "address": "208 West 112 Street",
+      "photos": [
+        "nynyma_rec0040_1_01827_0038"
+      ],
+      "record": "today's record: built 1890, front 4.9 m, lot 5.1 m, 3 floors"
+    },
+    {
+      "lot": 39,
+      "address": "210 West 112 Street",
+      "photos": [
+        "nynyma_rec0040_1_01827_0039"
+      ],
+      "record": "today's record: built 1890, front 4.9 m, lot 5.1 m, 3 floors"
+    },
+    {
+      "lot": 40,
+      "address": "212 West 112 Street",
+      "photos": [
+        "nynyma_rec0040_1_01827_0040"
+      ],
+      "record": "today's record: built 1900, front 5.2 m, lot 5.2 m, 3 floors"
+    },
+    {
+      "lot": 140,
+      "address": "214 West 112 Street",
+      "photos": [
+        "nynyma_rec0040_1_01827_0140"
+      ],
+      "record": "today's record: built 1900, front 4.9 m, lot 4.9 m, 3 floors"
+    }
+  ],
+  "change": {
+    "why": "The doorway is at fault on all four houses and is named first or second on three. The photos show doors, number and surround, but builder.md orders a deep doorway to be masked and modelled, so a clean photograph is replaced by a smeared panel in a pale frame. I take the doorway out of that list. It stays in the photo, uncut and in the wall's plane, however deep it lies. Only a hood that sticks out is modelled, and the landing meets the sill read off the ruler. The check after each look now includes the doorway. This carries on the photo-first rule that won round 19 by 12 points. It differs from the lost contests of rounds 16 and 17, which put photo-wearing panes and doors at their own depth, where a small error shows the jamb; here nothing is set back.",
+    "expect": "Quality up by about 3 to 6 points on street faces with stoops and framed entrances, and little change on shops, whose doors mostly stay in the photo already. Cost the same or slightly lower, since frames, reveals and door panels are no longer written. The main risk is that a very deep doorway looks flat from the side. The 18 for 110 looks like a misjudgement, so this round's average understates the champion, and the next round may rise for both versions without any change.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}

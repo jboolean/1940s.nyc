@@ -16,6 +16,11 @@ import {
   SRGBColorSpace,
   TextureLoader,
   WebGLRenderer,
+  type Texture,
+  BufferGeometry,
+  Float32BufferAttribute,
+  ShaderMaterial,
+  Vector3,
 } from 'three';
 import { lights, stand } from './stand.ts';
 
@@ -85,16 +90,139 @@ for (const [from, step, z] of [
     x = to;
   }
 
+const views: { camera: PerspectiveCamera; texture: Texture; left: number }[] =
+  [];
 const houses: { scene: Scene; left: number }[] = [];
 let left = 0;
 for (const [i, name] of names.entries()) {
-  const { scene } = await stand(name, renderer);
+  const { scene, seen } = await stand(name, renderer);
+  views.push({ ...seen[0]!, left });
   scene.background = null;
   houses.push({ scene, left });
   left += widths[i]!;
 }
 
+/** Laid on the fronts and the ground from where the photographer stood. */
+const laid = views.map(({ camera: from, texture }) => {
+  from.updateMatrixWorld();
+  const material = new ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    side: 2,
+    uniforms: {
+      map: { value: texture },
+      see: {
+        value: from.projectionMatrix.clone().multiply(from.matrixWorldInverse),
+      },
+      weight: { value: 1 },
+    },
+    vertexShader:
+      'uniform mat4 see; varying vec4 at; void main(){ at=see*vec4(position,1.); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader:
+      'uniform sampler2D map; uniform float weight; varying vec4 at; void main(){ if(at.w<=0.) discard; vec2 p=at.xy/at.w*.5+.5; vec2 e=min(p,1.-p); if(min(e.x,e.y)<=0.) discard; float a=smoothstep(.03,.12,e.x)*smoothstep(.03,.1,e.y); gl_FragColor=vec4(texture2D(map,p).rgb,a*weight);\n#include <colorspace_fragment>\n}',
+  });
+  const planes = new BufferGeometry();
+  const [a, b, top, near] = [-70, 90, 60, 40];
+  planes.setAttribute(
+    'position',
+    new Float32BufferAttribute(
+      [
+        a,
+        0,
+        0,
+        b,
+        0,
+        0,
+        a,
+        top,
+        0,
+        b,
+        top,
+        0,
+        a,
+        0,
+        0,
+        b,
+        0,
+        0,
+        a,
+        0,
+        near,
+        b,
+        0,
+        near,
+      ],
+      3
+    )
+  );
+  planes.setIndex([0, 1, 2, 2, 1, 3, 4, 5, 6, 6, 5, 7]);
+  const scene = new Scene();
+  const mesh = new Mesh(planes, material);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  return { scene, material };
+});
+/** Between the spots n and m of the row, a part t of the way. */
+const between = (
+  n: number,
+  m: number,
+  t: number,
+  angle: number,
+  width: number,
+  height: number,
+  withPhoto = true
+) => {
+  const smooth = (v: number) => {
+    const c = Math.min(1, Math.max(0, v));
+    return c * c * (3 - 2 * c);
+  };
+  const [p, q] = [n, m].map((i) => {
+    const { camera, left } = views[i]!;
+    camera.updateMatrixWorld();
+    const eye = new Vector3().setFromMatrixPosition(camera.matrixWorld);
+    eye.x += left;
+    const ahead = new Vector3();
+    camera.getWorldDirection(ahead);
+    return {
+      eye,
+      yaw: Math.atan2(ahead.x, -ahead.z),
+      pitch: Math.asin(ahead.y),
+    };
+  });
+  const s = smooth(t);
+  const eye = p!.eye.clone().lerp(q!.eye, s);
+  const yaw = p!.yaw + (q!.yaw - p!.yaw) * s;
+  const pitch = p!.pitch + (q!.pitch - p!.pitch) * s;
+  const aim = (left: number) => {
+    const camera = new PerspectiveCamera(angle, width / height, 0.1, 500);
+    camera.position.set(eye.x - left, eye.y, eye.z);
+    camera.lookAt(
+      eye.x - left + Math.sin(yaw) * Math.cos(pitch),
+      eye.y + Math.sin(pitch),
+      eye.z - Math.cos(yaw) * Math.cos(pitch)
+    );
+    return camera;
+  };
+  renderer.setSize(width, height);
+  renderer.clear();
+  for (const { scene, left } of [{ scene: street, left: 0 }, ...houses])
+    renderer.render(scene, aim(left));
+  if (withPhoto)
+    for (const [i, weight] of [
+      [n, 1 - smooth((t - 0.25) / 0.5)],
+      [m, smooth((t - 0.1) / 0.6)],
+    ] as const) {
+      laid[i]!.material.uniforms.weight!.value = weight;
+      renderer.render(laid[i]!.scene, aim(views[i]!.left));
+    }
+  return renderer.domElement.toDataURL('image/jpeg', 0.92);
+};
 Object.assign(window, {
+  between,
+  spots: views.map(({ camera, left }) => {
+    const e = new Vector3().setFromMatrixPosition(camera.matrixWorld);
+    return [e.x + left, e.y, e.z];
+  }),
   shot: (
     eye: number[],
     toward: number[],
