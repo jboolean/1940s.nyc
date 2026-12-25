@@ -53,6 +53,18 @@ BAYS.forEach((x, i) => {
 box([0, W], [14.7, 14.9], [0, 0.2]);
 box([0, W], [6.05, 6.2], [0, 0.08]);
 
+// The shopfront, which the car hides: plain windows, doors and piers.
+const shop = block([0.3, 7.3], [0, 2.5]);
+openings.push(shop);
+reveal(shop, [-0.25, 0], { hidden: true, tint: 90 });
+face(shop, -0.25, { hidden: true, tint: 55 });
+box([0.3, 7.3], [0, 0.55], [-0.25, -0.08], { hidden: true, tint: 95 });
+box([0.3, 7.3], [2.05, 2.15], [-0.25, -0.15], { hidden: true, tint: 115 });
+for (const x of [0.3, 1.7, 3.1, 3.7, 4.7, 6.0, 7.22])
+  box([x, x + 0.08], [0, 2.5], [-0.25, -0.12], { hidden: true, tint: 120 });
+box([3.78, 4.7], [0, 2.05], [-0.25, -0.2], { hidden: true, tint: 40 });
+for (const x of [0, 7.3]) box([x, x + 0.3], [0, 2.55], [0, 0.08], { hidden: true, tint: 150 });
+
 face(block([0, W], [0, TOP]), 0, {}, openings);
 
 // The shop's cornice and its two signs.
