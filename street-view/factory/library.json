@@ -238,5 +238,11 @@
     "street": "302 East 33 Street",
     "is": "Four-floor brick house, two windows wide, stone base, low right stoop, cornice",
     "file": "trial/r37a-938-64/model.ts"
+  },
+  {
+    "name": "r38b-1210-46",
+    "street": "126 West 80 Street",
+    "is": "Four-floor brownstone, basement, high stoop, two-storey bowed bay, flat roof, cornice",
+    "file": "trial/r38b-1210-46/model.ts"
   }
 ]

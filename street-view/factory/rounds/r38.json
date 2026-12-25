@@ -1,0 +1,249 @@
+{
+  "round": "r38",
+  "block": 1210,
+  "street": "West 80 Street",
+  "buildings": [
+    {
+      "lot": 44,
+      "address": "120 West 80 Street",
+      "photos": [
+        "nynyma_rec0040_1_01210_0044"
+      ],
+      "record": "today's record: built 1895, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 45,
+      "address": "122 West 80 Street",
+      "photos": [
+        "nynyma_rec0040_1_01210_0045a",
+        "nynyma_rec0040_1_01210_0045b"
+      ],
+      "record": "today's record: built 1895, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 46,
+      "address": "126 West 80 Street",
+      "photos": [
+        "nynyma_rec0040_1_01210_0046"
+      ],
+      "record": "today's record: built 1895, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 47,
+      "address": "128 West 80 Street",
+      "photos": [
+        "nynyma_rec0040_1_01210_0047"
+      ],
+      "record": "today's record: built 1895, front 6.1 m, lot 6.1 m, 4 floors"
+    }
+  ],
+  "change": {
+    "why": "The doorway is at fault on all four houses and is named first or second on three. The photos show doors, number and surround, but builder.md orders a deep doorway to be masked and modelled, so a clean photograph is replaced by a smeared panel in a pale frame. I take the doorway out of that list. It stays in the photo, uncut and in the wall's plane, however deep it lies. Only a hood that sticks out is modelled, and the landing meets the sill read off the ruler. The check after each look now includes the doorway. This carries on the photo-first rule that won round 19 by 12 points. It differs from the lost contests of rounds 16 and 17, which put photo-wearing panes and doors at their own depth, where a small error shows the jamb; here nothing is set back.",
+    "expect": "Quality up by about 3 to 6 points on street faces with stoops and framed entrances, and little change on shops, whose doors mostly stay in the photo already. Cost the same or slightly lower, since frames, reveals and door panels are no longer written. The main risk is that a very deep doorway looks flat from the side. The 18 for 110 looks like a misjudgement, so this round's average understates the champion, and the next round may rise for both versions without any change.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "44": {
+        "quality": 31,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The front is pieced from slabs that do not meet. A blank low wall with a post sticks out left of the building, and separate grey panels stand before the basement. The photo shows no such blank wall there."
+          },
+          {
+            "step": "builder",
+            "fault": "The stair to the door is broken into thin wedges and plain slabs, with no steps and no pierced banisters as in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower basement and left ground wall are blank dark grey or smeared. The photo shows rough stone blocks and an arched opening."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop's front wall has a pointed marker shape painted on it at the right, over the stonework, and its arch is cut off by a dark band."
+          }
+        ],
+        "first": "A jumble of dark blocks at the foot of a good front: a stray low wall juts out on the left and the stoop does not hold together."
+      },
+      "45": {
+        "quality": 25,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The front of the areaway below the balustrade is a flat smeared slab with repeated streaks. The photo shows rough stone with a large radiating arch and a grilled basement window there, and all of it is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is broken. The steps are gone or a dark smear, and the banisters are flat wedges with the photo painted down them, rising out of the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The pieces at ground level do not meet. A low plain box juts out at the left, the parapet block overhangs at the right and the layers step unevenly, so it reads as stacked crates from either side."
+          },
+          {
+            "step": "builder",
+            "fault": "The pierced balustrade is flattened into a row of small notches with a plain bar like a pipe below it, where the photo shows a carved stone parapet with posts."
+          }
+        ],
+        "first": "A big blank, grainy dark block across the bottom of the house, with mismatched slabs stacked in front of the entrance"
+      },
+      "46": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A blank grey block stands at the lower right of the stoop, and shows as a detached slab from both sides. The photo has a low pierced stone balustrade and areaway there."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop has no steps or balustrades, only large plain slopes and slabs that look like a ramp and cut across the bottom of the door. The photo shows a clear flight of steps with pierced rails."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop front is a tall, oversized box with the photo smeared on it: the basement arch is a dark blur and the top edge is broken, with fragments of the balustrade."
+          },
+          {
+            "step": "builder",
+            "fault": "From left and right the stoop parts do not meet each other or the wall: there are gaps, floating blocks and flat grey sides."
+          }
+        ],
+        "first": "A good upper front behind a dark, heavy box of a stoop, with blank grey slabs standing in front and beside it."
+      },
+      "47": {
+        "quality": 42,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop doesn't hold together. The photo's sloping stair, balustrade and rusticated base are pasted on an upright box, and above its top edge there is a hard break. The plain grey cheeks and steps don't meet it, so from the road no believable stair leads from the pavement to the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop block is out of register with the house. It is wider on one side and has ragged notches and loose stubs at its corners and at the right post. From both sides it reads as a separate piece stuck on."
+          },
+          {
+            "step": "builder",
+            "fault": "Parts of the stair and neighbouring details are smeared on the wall and window beside the door. The right ground-floor windows carry streaked, doubled reflections and are cut off at the edge."
+          },
+          {
+            "step": "builder",
+            "fault": "The underside of the lower bay is a thin, flat shelf with a visible seam against the wall below, where the photo shows a solid rounded base."
+          }
+        ],
+        "first": "A handsome brownstone with curved bays, but at street level the stoop is a flat, box-like slab of photo standing in front of the door, with the stair above it reduced to grey blocks that don't join it."
+      }
+    },
+    "challenger": {
+      "44": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop has no readable flight of steps. The photo shows steps with two pierced stone banisters rising to the door. The model has a flat balustraded screen standing in front, thin slabs behind it and a gap, so the pieces do not meet and the door seems unreachable."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall left of the stoop and the stoop's side faces are covered in a smeared, maze-like made-up texture and stretched photo. The photo shows rough-cut stone there."
+          },
+          {
+            "step": "builder",
+            "fault": "The sloped left side of the stoop is a warped grey smear with a blurred bulge below the planters, clearest when passing from the left. The photo shows a carved banister."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the front stoop wall fades into a dark blur, and the arched basement opening is only half readable. The photo's sign and marker hid part of this."
+          }
+        ],
+        "first": "A good brownstone with round bays, but the stoop is a flat box stuck in front, with no steps to the door and a smeared, muddy base beside it."
+      },
+      "45": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop has no readable steps. The banisters and planters are ghosted flat onto sloping slabs and the door wall, doubled and blurred, where the photo shows two stone banisters flanking a flight of steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway wall stands as a separate panel that does not join the house. From the sides there are gaps and raw slab edges, and at the left the neighbouring steps are painted flat on the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The balustrade openings are painted on a flat panel and look muddled, with ragged, uneven slots."
+          },
+          {
+            "step": "builder",
+            "fault": "A strip of sidewalk from the photo and a plain ledge are carried onto the foot of the front wall, which makes it look like a raised board."
+          }
+        ],
+        "first": "A good brownstone with a bay front and a rusticated arched basement wall, but the stoop behind that wall is a smear"
+      },
+      "46": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop flight up to the door is a smooth grey slope between plain cheek walls. The photo shows separate stone steps and a pierced, sloping balustrade on each side."
+          },
+          {
+            "step": "builder",
+            "fault": "Right of the stoop, a narrow upright slab carries a smeared piece of the photo and stands out from the wall. The bottom edge and outline are jagged and stepped, so the stoop, areaway and front do not meet cleanly, most visibly from the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop's side faces are blurred or flat grey with stretched photo, seen from the left and right. The photo shows rusticated stone and a balustrade there."
+          },
+          {
+            "step": "builder",
+            "fault": "The terrace balustrade and end posts are ragged: broken slivers between the balusters and a square block sticking up at the left end."
+          }
+        ],
+        "first": "A handsome brownstone with curved bays, a carved doorway and a stoop with a balustrade and rusticated arch. The stoop looks a bit patched, with a smooth ramp where the steps should be."
+      },
+      "47": {
+        "quality": 35,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo of the stair rail and planters is smeared onto the wall right of the door and on the steps, leaving ghostly, doubled pots and balusters at eye level. This is especially clear from straight in front and from the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a flat upright box carrying the photo of the sloping stair and balustrade. Only two thin grey rails and a plain landing stand for the stairs, and they don't connect to anything below."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop box and areaway don't meet the front. There are offsets and ragged edges at the base, and large blurred or blank side faces, seen from the right as a smeared wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The underside of the lower bay is a flat, dark disc-like shelf that juts out and doesn't match the moulded rounded base in the photo."
+          }
+        ],
+        "first": "Curved bays and a carved doorway above a muddled stoop: ghostly flower pots and smeared railings hang beside the door over a flat slab of balustrade."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 53.1,
+      "dollars": 0.169,
+      "score": 49.7
+    },
+    "challenger": {
+      "quality": 53.6,
+      "dollars": 0.179,
+      "score": 50
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
