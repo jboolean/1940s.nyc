@@ -1,0 +1,48 @@
+{
+  "round": "r19",
+  "block": 1581,
+  "street": "York Avenue",
+  "buildings": [
+    {
+      "lot": 1,
+      "address": "1594 York Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01581_0001"
+      ],
+      "record": "today's record: built 1900, front 7.6 m, lot 7.6 m, 5 floors"
+    },
+    {
+      "lot": 2,
+      "address": "1596 York Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01581_0002"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 3,
+      "address": "1598 York Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01581_0003"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 4,
+      "address": "1600 York Avenue",
+      "photos": [
+        "nynyma_rec0040_1_01581_0004"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "Photo first, shape only where it sticks out. In a blind test on 25 December plain boxes that only wear the photo scored 60 on three flat fronts, where the finished models had 51: the builder had replaced good photographed windows, doors and railings with drawn ones. Before houses with stoops the same boxes scored 22 against 57. So the shape belongs to what sticks out, and the flat wall belongs to the photo. The builder first asks of each part whether the photo shows it clean and whether it stands out by more than 0.3 m; only then does it model anything.",
+    "expect": "Quality up on flat fronts and shops by 5 points or more, no loss on houses with stoops, and a lower price, since far fewer parts are written.",
+    "by": "lead, from the outsider's test"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
