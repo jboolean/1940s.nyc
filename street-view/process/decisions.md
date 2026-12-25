@@ -46,6 +46,7 @@ The owner, 24 December: an AI builds to a constraint or raises a number, but rar
 - **A contest runs on up to six new, random street faces** (25 December), until the lead is larger than luck. The champion against itself came out up to 6 points apart on one face, so a limit of 2 points was picking winners by chance.
 - **No fixed set of test houses.** The owner on a proposal to measure on the same 24: "I feel like asking you to test on the same set of photos is how we started this project, where I gave you 3 blocks to test on. And then you just ended up building those blocks." To see progress, let an old version meet the newest on fresh streets.
 - **A visitor normally stands in the road**, where Google's car drives (25 December, after seeing one row from both places). So buildings are built and judged for that view, about 9 m from the front. The sidewalk close by the wall is an extra: no money goes into what shows only there. This replaces the older rule to judge things that stick out from the sidewalk; they are now judged from the road, from both sides.
+- **Blocks 2215 (Marble Hill) and 1390 (East 75 and 76 Street) as challenges** (25 December). The climb draws a random row on each, once, in an ordinary contest (`factory/challenges.json`), and never again. They are not blocks to finish.
 
 ## Photos
 

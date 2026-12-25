@@ -284,7 +284,10 @@ const roundsSoFar = async () =>
     )
   ).sort((a, b) => Number(a.round.slice(1)) - Number(b.round.slice(1)));
 
-/** A few neighbours on one side of a street, on a block never seen. */
+/**
+ * A few neighbours on one side of a street, on a block never seen. The blocks
+ * that the owner names as a challenge come first, each once, like any other.
+ */
 const drawFace = async (before: Round[], { draw }: Change) => {
   const seen = new Set([
     ...before.map(({ block }) => block),
@@ -293,14 +296,22 @@ const drawFace = async (before: Round[], { draw }: Change) => {
     ),
   ]);
   const db = new DatabaseSync(process.env.STREET_VIEW_DB!, { readOnly: true });
-  const starts = db
-    .prepare(
-      `SELECT block, street_name AS street, bldg_number_start AS number
-        FROM photos WHERE borough = 'Manhattan' AND collection = '1940'
-        AND NOT is_outtake AND CAST(bldg_number_start AS INTEGER) > 0
-        AND street_name IS NOT NULL ORDER BY random() LIMIT 200`
-    )
-    .all() as { block: number; street: string; number: string }[];
+  const startsOn = (where: string, ...blocks: number[]) =>
+    db
+      .prepare(
+        `SELECT block, street_name AS street, bldg_number_start AS number
+          FROM photos WHERE borough = 'Manhattan' AND collection = '1940'
+          AND NOT is_outtake AND CAST(bldg_number_start AS INTEGER) > 0
+          AND street_name IS NOT NULL ${where} ORDER BY random() LIMIT 200`
+      )
+      .all(...blocks) as { block: number; street: string; number: string }[];
+  const challenges = await readJson<number[]>(
+    path.join(HERE, 'challenges.json')
+  );
+  const starts = [
+    ...challenges.flatMap((block) => startsOn('AND block = ?', block)),
+    ...startsOn(''),
+  ];
   const alongside = db.prepare(
     `SELECT identifier, lot, address, CAST(bldg_number_start AS INTEGER) AS number
       FROM photos WHERE borough = 'Manhattan' AND collection = '1940'
