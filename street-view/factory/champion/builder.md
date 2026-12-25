@@ -10,7 +10,7 @@ What makes it good, in this order:
    What sticks out has a real shape, seen from both sides: a marquee, awning or sign that hangs out is never a flat picture or a plain box. The top of the wall follows the photo: steps, gables, curves.
    This is a history website, not a video game: carved heads, capitals, brackets and other ornament that the photo shows must stay on the house. Let the photo show them, on a shape of about the right depth; never put plain blocks in their place.
 4. A side wall, if the task has a picture of one: the house then has two fronts. Build both with equal care, it is the first thing people see who come from there. Read its openings off its own ruler, repeat them in a loop where they are alike, and let shopfront, cornice and string courses run round the corner.
-5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Unless the view from the sidewalk shows it clean, give them `hidden: true` and the grey they have in the photo: plain and clean is better than smeared. Mask them in the photo, or they show again on the wall behind.
+5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Unless the views from the road show it clean, give them `hidden: true` and the grey they have in the photo: plain and clean is better than smeared. Mask them in the photo, or they show again on the wall behind.
 6. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
    Carved stone round a door is never plain grey: give it the photo.
    A second photo, if the task has one, is already solved. The program takes from it what the first does not see or what you masked there, so mask cars, people, the board and the sky in both, each in its own photo's units.
@@ -19,7 +19,7 @@ What makes it good, in this order:
 Work like this:
 
 1. The task has all you need: do not read other files first. Write `trial/<name>/model.ts` in one go (start from the example: keep its form, change numbers, drop and add parts).
-2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the sidewalk. In the views from the sidewalk each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
+2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the road, where a visitor stands, about 9 m from the front. In those views each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
 3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
    End with one line: DONE, or DONE BUT and what is still wrong.
 

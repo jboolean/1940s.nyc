@@ -1,6 +1,6 @@
 /**
  * Takes pictures of a trial model, in grey: from where the photographer stood
- * (beside the photo, and half through it), and from the street.
+ * (beside the photo, and half through it), and from the road.
  * Usage: node trial/look.ts <name> ['x,y,z>x,y,z' ...more street views]
  * Pictures go to $STREET_VIEW_VIEWS/<name>-*.jpg
  */
@@ -124,10 +124,20 @@ for (const [i, { id }] of photos.entries()) {
     .jpeg({ quality: 88 })
     .toFile(path.join(out, `${name}-photo${i}.jpg`));
 }
+/** The front's width, if the surveyor has straightened it. */
+const { width: wide } = JSON.parse(
+  await readFile(
+    path.join(STORE_DIR, 'factory/flat', `${name}.json`),
+    'utf8'
+  ).catch(() => '{"width":9}')
+) as { width: number };
+// A visitor stands in the road, where Google's car drives: 9 m from the front.
+const middle = wide / 2;
 const views = [
-  '-7,1.6,5>4,4,0',
-  '5,1.6,16>5,5,0',
-  '17,1.6,5>5,4,0',
+  `-4,1.65,9>${middle},4,0`,
+  `${middle},1.65,17>${middle},6,0`,
+  `${wide + 4},1.65,9>${middle},4,0`,
+  `${middle},1.65,9>${middle},3.5,0`,
   ...extra,
 ].map((view) => view.split('>').map((point) => point.split(',').map(Number)));
 for (const isUnseen of [false, true]) {
