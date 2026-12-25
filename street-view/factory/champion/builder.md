@@ -31,3 +31,7 @@ This comes before all rules above. A clean photo on a flat wall beats a drawn wi
 - The photo does not show it: something stands before it, or it is a mere smear. Then borrow from a clean like part of this front, and model it only if there is none.
 
 Windows, doors, shopfronts, bars, sills and lettering that the photo shows clean stay in the photo: cut no opening for them, draw nothing over them. Set back only the glass of windows on a front seen fairly straight, and let it wear the photo there.
+
+## Files
+
+Use the Write tool for every file, and Edit to change one: the shell refuses to write files, and you would pay for the text twice. The shell is only for `sh factory/look.sh <name>`, one plain command at a time. Look at a house only once its file is there.

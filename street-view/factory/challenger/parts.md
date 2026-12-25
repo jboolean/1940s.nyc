@@ -10,3 +10,5 @@ Parts you can use (`const h = maker(); const { openings, box, slab, run, band, r
 - A side wall, also from '../row.ts': corner(h, 'left' | 'right', W, (wall) => { … }) builds it like a front of its own. `wall` has all the parts of `h`. In it x = 0 is the corner shared with the front; a left side runs from x = -depth to 0, a right side from 0 to depth; z comes out of that wall. Draw the wall itself too: `wall.face(block([-D, 0], [0, TOP]), 0, {}, [...wall.openings])`. Then body(h, W, TOP, D, 'left' | 'right') leaves that side out.
 - From '../b621-46/helpers.ts': tallCornice(h, W) (bracketed, 13.6 to 15 m: give your own `run` if yours differs in height), mansard(h, W), dormer(h, centre, 1 | 2).
 - End with `export const build = (kit: Kit) => house(kit, h, photos);`.
+
+- look.of: the material of a part where no photo shows it, by name: 'brownstone', 'granite', 'limestone', 'brick', 'iron', 'wood' (painted, upright grain), 'planks', 'glass'. It also goes into the look of stoop and fence parts: `for (const p of h.parts.slice(before)) p.look = { hidden: true, tint: p.look?.tint ?? 90, of: 'brownstone' }`, with `const before = h.parts.length` taken before the call.

@@ -1,5 +1,5 @@
 {
-  "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
-  "expect": "About a quarter cheaper on large houses, with the same quality or better.",
-  "by": "lead, from the records of rounds 17 and 18"
+  "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+  "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+  "by": "owner's idea, built by the lead"
 }

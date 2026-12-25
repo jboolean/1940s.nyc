@@ -1,0 +1,249 @@
+{
+  "round": "r25",
+  "block": 1390,
+  "street": "East 75 Street",
+  "buildings": [
+    {
+      "lot": 11,
+      "address": "11 East 75 Street",
+      "photos": [
+        "nynyma_rec0040_1_01390_0011"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 111,
+      "address": "13 East 75 Street",
+      "photos": [
+        "nynyma_rec0040_1_01390_0111"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 12,
+      "address": "15 East 75 Street",
+      "photos": [
+        "nynyma_rec0040_1_01390_0012",
+        "nynyma_rec0040_1_01390_0012a"
+      ],
+      "record": "today's record: built 1889, front 5.2 m, lot 5.2 m, 5 floors"
+    },
+    {
+      "lot": 13,
+      "address": "17 East 75 Street",
+      "photos": [
+        "nynyma_rec0040_1_01390_0013"
+      ],
+      "record": "today's record: built 1889, front 6.1 m, lot 6.1 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+    "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+    "by": "lead, from the records of rounds 17 and 18"
+  },
+  "results": {
+    "champion": {
+      "11": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor between the two doors: where the car was, there is a blotched patch with a slanted pale edge and mottled brick around and below the barred window. The ironwork crest above the window is only a dark smear on the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are flat dark grey panels with faint noisy cross lines. They read as blanks, not as the panelled door and deep entrance of a house."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows on all floors are dark, noisy fills with thin muntins. The pale reveals, sashes and curtains in the photo are largely lost, so the glazing looks dead."
+          },
+          {
+            "step": "builder",
+            "fault": "The left edge of the door surround at street level is a streaked, stretched strip of stone that runs into the building's corner and looks soft from the road."
+          }
+        ],
+        "first": "A believable old brick townhouse with a pedimented doorway, keyed lintels and three bays. The ground floor is smudged and the doors and windows are flat and dark."
+      },
+      "12": {
+        "quality": 65,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement wall is muddy and blotched where the car was taken out, with dark and pale patches around the small window. The photo shows a plain stone base with a window and ornamental ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance at the lower right is a flat dark slab under a box-like hood, hardly readable as a door and half lost behind the fence. The photo shows a deep doorway with ironwork and a lamp."
+          },
+          {
+            "step": "builder",
+            "fault": "The ornate iron areaway railing is replaced by a plain thin-barred fence that runs straight across the whole front, entrance included."
+          },
+          {
+            "step": "builder",
+            "fault": "The band under the arched windows has a pale smear and a black blot at its left end, where the neighbour's balcony railing overlaps in the photo."
+          }
+        ],
+        "first": "A tall, narrow old stone house with a rounded bay, rusticated stone and two arched windows that read well; below them is a dim, smudged basement behind a flat black fence."
+      },
+      "13": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The areaway fence at the lower left is painted flat on the front, across the rustication and left door, stretched and blurred. In the photo it is a free-standing iron fence in front of the wall."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is grainy and blurred: the doors are black smudges and the rustication edges are soft."
+          },
+          {
+            "step": "builder",
+            "fault": "The mansard and dormers are a flat, broken-looking white patchwork of smeared photo, where the photo shows a slate roof with two distinct dormers."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper balconies are thin frames over smeared shadows and brackets left in the photo, so the ironwork looks doubled and muddy."
+          }
+        ],
+        "first": "A pale narrow townhouse with balconies, whose ground floor is blurry, with an iron fence smeared flat onto the wall and door."
+      },
+      "111": {
+        "quality": 55,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is a nearly blank mottled wall with one flat door and one small window, placed off balance under the two arches. It has no rustication or iron areaway fence, and is emptier than a house of this kind would be."
+          },
+          {
+            "step": "builder",
+            "fault": "The balcony is a plain modern railing on a heavy black slab with three stick brackets. The photo shows ornate ironwork and no such brackets."
+          },
+          {
+            "step": "builder",
+            "fault": "The For Sale sign is a washed-out white patch with broken lettering."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is very dark and grainy, so the stone detail under the bay is muddy, with a scratch line beside the right arch."
+          }
+        ],
+        "first": "A good old bay-windowed front over a balcony on black brackets, with a bare dark wall below holding one door and one small window."
+      }
+    },
+    "challenger": {
+      "11": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Entrance surround: the lower jambs are flat, smooth light-grey slabs with block bases. They do not match the grainy photo stone above them, and there is a visible break where the two meet."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are flat dark panels with faint noisy lines, without the depth or door detail of a real entrance. A plain grey strip also stands at the left of the small right-hand door."
+          },
+          {
+            "step": "builder",
+            "fault": "Windows are dark, noisy fills with thin muntins. The pale reveals, sashes and curtains in the photo are mostly lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The modelled grille is crisp and uniform, with a regular scalloped crest that differs from the photo's ornate ironwork. Faint patching from the removed car remains on the brick to its left."
+          }
+        ],
+        "first": "A believable brick townhouse with a pedimented entrance and an iron window grille. The entrance has plain pale blocks pasted at its foot, and the doors are dark blanks."
+      },
+      "12": {
+        "quality": 63,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A large soft blob sits at the left edge just below the left arched window, a remnant of the neighbour's balcony, over what the photo shows as rusticated stone and a band course."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat dark panel with a heavy grey hood that juts past the building's right edge. It does not match the deep doorway and ironwork in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The sill ledge under the arched windows is a thin dark strip that starts partway across and stops short of the left side, so it looks stuck on."
+          },
+          {
+            "step": "builder",
+            "fault": "The ornate iron railing is replaced by a plain fence that stops abruptly beside the door, in front of a largely blank basement wall."
+          }
+        ],
+        "first": "The same kind of narrow old stone house with a good bay and arched windows, but with a grey blur at the left edge above a plain basement, and a stuck-on door hood and fence."
+      },
+      "13": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The tall second-floor windows and upper windows are flat dark panels with speckled noise in the lower halves. The sashes and many small panes visible in the photo are mostly lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The two ground-floor doors are flat near-black slabs with a crude grid, with little depth, frame or door detail."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway fence at the lower left is a plain row of bars that stands across the left door. The ornamental scrolled top seen in the photo is gone."
+          },
+          {
+            "step": "builder",
+            "fault": "The stone is bleached and streaked, with smeared vertical edges and blurred rustication joints. The top cornice with its round ornaments is nearly lost."
+          }
+        ],
+        "first": "A tall, narrow, pale stone townhouse with iron balconies, a rusticated ground floor and two dark doors. It reads as a real old house, though clean and a bit flat."
+      },
+      "111": {
+        "quality": 58,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The whole ground floor below the balcony is a blank mottled slab with two identical black windows and a flat door. It does not carry on the rusticated stone above. The photo has a car and deep shadow there, so it had to be made up, but it reads as fake from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The balcony rail is a thin, evenly spaced modern grille on a plain black slab. The photo shows ornate ironwork with scrolls."
+          },
+          {
+            "step": "builder",
+            "fault": "The For Sale sign is a glaring white, washed-out patch, much brighter than in the photo, and its lettering is barely readable."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is very dark and grainy, so the carving and stonework under the bay merge into murk, with a thin scratch line running down past the right arch."
+          }
+        ],
+        "first": "A handsome dark stone house with a round bay and arched windows, standing on a flat, made-up base with two black barred windows and a dark door."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 49.5,
+      "dollars": 0.328,
+      "score": 42.9
+    },
+    "challenger": {
+      "quality": 53.5,
+      "dollars": 0.285,
+      "score": 47.8
+    }
+  },
+  "outcome": "challenger",
+  "isDone": true
+}

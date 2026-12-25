@@ -154,5 +154,17 @@
     "street": "49 Marble Hill Avenue",
     "is": "Three-floor brick house, ground garage, high side stoop, flat stepped parapet",
     "file": "trial/r24a-2215-510/model.ts"
+  },
+  {
+    "name": "r25b-1390-11",
+    "street": "11 East 75 Street",
+    "is": "Five-floor brick Georgian house, pedimented doorway, two doors, no stoop, flat roof",
+    "file": "trial/r25b-1390-11/model.ts"
+  },
+  {
+    "name": "r25b-1390-13",
+    "street": "17 East 75 Street",
+    "is": "Pale stone townhouse, five floors plus dormered mansard, iron balconies, no stoop",
+    "file": "trial/r25b-1390-13/model.ts"
   }
 ]
