@@ -51,3 +51,5 @@ In a cloud session, set `NODE_USE_ENV_PROXY=1`, or every download fails with `EN
 The three blocks on the page are test pieces and are not mended.
 
 How the blocks came out, what was tried and what failed is in [process/lessons.md](process/lessons.md) and [build-log](build-log/README.md). Depth and segmentation models did worse than plain questions, one depth model has a licence that forbids commercial use, and a stronger model for reading gave about the same answers at twice the price.
+
+**Wide photos.** About one tax photo in a hundred is wide (4 of the first 384). `src/photoStore.ts` gives it black above and below when it is stored, since every step counts places on an upright frame; the original stays in `photos/wide/`. Until round 40 such photos were squeezed, and 294-296 Grand Street got no model for it. Older readings of 289-13a count on the squeezed photo.
