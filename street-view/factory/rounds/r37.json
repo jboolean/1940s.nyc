@@ -42,7 +42,203 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "61": {
+        "quality": 31,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower sash of nearly every window shows brickwork, so the windows look half bricked up or patched with another picture. The photo shows glass and curtains."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is a made-up, very dark, repetitive storefront with barely visible frames, no clear entrance, no 308 and no signs."
+          },
+          {
+            "step": "builder",
+            "fault": "The carved window hoods, pediments and quoins of the upper floors are flat and washed into the wall, and some are distorted around the fire escape."
+          }
+        ],
+        "first": "A dull, nearly black ground floor under a tenement whose windows look half filled with brick."
+      },
+      "62": {
+        "quality": 73,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance at ground right is a flat, featureless black shape with a plain grey block for a step. It reads as a hole, though the photo shows a recessed doorway under a carved hood."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway railing at ground level is thin bars hanging below the base line, over a smeared photo of the same railing and basement, so it reads doubled and muddled."
+          },
+          {
+            "step": "photo",
+            "fault": "The two ground-floor windows look like copies of each other, with the same dark blot in each. The truck and people hid the left one in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escapes stop short at the right edge and cover only the third window bay. In the photo they run on across to the neighbouring bay."
+          }
+        ],
+        "first": "A believable old brick tenement with arched windows, stone hoods and fire escapes; the doorway is a flat black slab."
+      },
+      "63": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The doorway is a flat, featureless black slab filling the arch. The photo shows a recessed open entry with some depth and an inner door."
+          },
+          {
+            "step": "builder",
+            "fault": "The second-floor window behind the fire escape and the middle one carry a copied dark tied-curtain shape with smeared patches. In the photo only the right window has that shape, and the others differ."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor windows are washed out and blurry, pale against the wall, with muddy frames."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the wall where the car was removed is plain, smudged brick with no sill-level or basement detail."
+          }
+        ],
+        "first": "An old brick tenement with arched lintels and iron fire escapes, dark and a bit soft, with a solid black door."
+      },
+      "64": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is plain smooth grey blocks with thin bar rails. The photo shows worn steps between ornate iron newel posts."
+          },
+          {
+            "step": "builder",
+            "fault": "Remains of the photo's left newel post and rail are painted on the stone wall beside the door, just left of the modelled rail, so it shows as a pale ghost."
+          },
+          {
+            "step": "photo",
+            "fault": "Pale blotches lie on the brick and boards around the second-floor windows, mostly at the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The fence is thin, widely spaced and looks stuck on in front of a dim, smeared basement wall where the photo's own fence was."
+          }
+        ],
+        "first": "A narrow old brick house with boarded windows, a rough stone ground floor and a dark door up a plain grey stoop. It reads as real from the front and both sides."
+      }
+    },
+    "challenger": {
+      "61": {
+        "quality": 27,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower sash of nearly every window on every floor shows brickwork, as if the windows were half bricked up or had another picture laid over them. The photo shows glass, curtains and sashes there."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole ground floor is a made-up, near-black row of identical panes, with no door, no 308 and nothing to look at. Trucks hide much of it in the photo, but it reads as a flat dark slab."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice over the shopfront has photo smear on it below the fire escape: a white zigzag from the wire in the photo, dark blotches and ghost ladder marks. It also changes abruptly to a plain band at the right."
+          },
+          {
+            "step": "builder",
+            "fault": "Pale slanted slabs float at the foot of the shop windows like loose shelves. The photo shows nothing like them."
+          }
+        ],
+        "first": "A black, blank storefront under an old tenement whose windows seem to have brick filling their lower halves."
+      },
+      "62": {
+        "quality": 27,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground-floor wall is pieced together from brick patches of different tone and scale, with hard seams, steps and a grey square at the left. The pieces do not meet, while the photo shows continuous brickwork."
+          },
+          {
+            "step": "builder",
+            "fault": "Both ground-floor windows are flat grey panels with made-up bars under pasted hoods. The photo shows a sash window with curtains."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway has a flat black rectangle laid over its lower part, with a plain block for a step and jambs that are broken up by patches."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway railing and basement, seen in the photo to the left of the door, are missing."
+          }
+        ],
+        "first": "The ground floor is a patchwork of mismatched brick rectangles with flat grey cut-out windows, unlike the photographic floors above."
+      },
+      "63": {
+        "quality": 45,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower half of the ground floor, where the car stood, is filled with much lighter, streaky brick that does not match the dark wall above. It meets it in a hard horizontal line across the full width. The photo shows one even dark brick."
+          },
+          {
+            "step": "builder",
+            "fault": "The two ground-floor windows are made up: smooth grey panes with one bar and dark blank lower halves. The photo shows multi-pane sashes with shades and curtains. Broken sill scraps sit under them."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway has a flat black slab across its lower part with a visible seam against the photo's doorway above, so it reads as two pieces."
+          },
+          {
+            "step": "builder",
+            "fault": "The brick at ground level is a coarse, speckled repeating pattern that looks like printed text from the road."
+          }
+        ],
+        "first": "A pale patch of different brick across the whole bottom of the front, ending in a hard straight edge, as if the wall had been patched together."
+      },
+      "64": {
+        "quality": 74,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is plain smooth grey blocks with thin rails, where the photo has worn steps and ornate iron newel posts."
+          },
+          {
+            "step": "photo",
+            "fault": "Pale blotches lie on the brick and boards around the second-floor windows, mostly at the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall behind the fence is dim and smeared, with little of a real areaway to it."
+          },
+          {
+            "step": "builder",
+            "fault": "Traces of the photo's left newel post remain on the wall between the door and the ground-floor window, beside the modelled rail."
+          }
+        ],
+        "first": "A narrow old brick house with boarded windows, stone ground floor, dark door, stoop and iron fence. It is convincing as an old front."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 59.3,
+      "dollars": 0.173,
+      "score": 55.9
+    },
+    "challenger": {
+      "quality": 56.3,
+      "dollars": 0.183,
+      "score": 52.7
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

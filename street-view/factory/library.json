@@ -232,5 +232,11 @@
     "street": "266 Avenue B",
     "is": "Five-floor wide brick tenement, projecting arched entrance, storefronts, fire escape, flat roof",
     "file": "trial/r36a-973-32/model.ts"
+  },
+  {
+    "name": "r37a-938-64",
+    "street": "302 East 33 Street",
+    "is": "Four-floor brick house, two windows wide, stone base, low right stoop, cornice",
+    "file": "trial/r37a-938-64/model.ts"
   }
 ]
