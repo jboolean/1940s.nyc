@@ -190,5 +190,11 @@
     "street": "18 West 133 Street",
     "is": "Four-floor brownstone, four windows wide, high right stoop, basement, bracketed cornice, railings",
     "file": "trial/r28a-1730-47/model.ts"
+  },
+  {
+    "name": "r29b-1545-36",
+    "street": "328 East 83 Street",
+    "is": "Six-floor brick tenement, six windows wide, stone base, two stoops, bracketed cornice",
+    "file": "trial/r29b-1545-36/model.ts"
   }
 ]

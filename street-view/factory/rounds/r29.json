@@ -46,7 +46,207 @@
     "by": "owner's idea, built by the lead"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "32": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Both ground-floor windows are blank mottled panels, the right one especially, like plywood. The photo shows glazed sashes, curtains and potted plants."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape and shadows are smeared on the wall behind the modelled one, with dark blotches and streaks around the lower balconies, window heads and above the entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a plain black rectangle. The white badge sign over the door, the one readable feature in the photo, is gone, and the carved door surround is weak."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, side walls, newels and fence are plain grey blocks and thin bars. The photo shows turned newel posts, a balustrade and ornate iron railing."
+          }
+        ],
+        "first": "An old tenement front with a fire escape and a stoop, grimy and smudged, with a black doorway and two blank, boarded-looking ground-floor windows."
+      },
+      "33": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat, thin grey-framed glass pane with murky smears. The photo shows a deep recess with a dark panelled double door between carved pilasters."
+          },
+          {
+            "step": "builder",
+            "fault": "Where the fire escape, railings and car were taken out, the wall is left with smears and dark blotches: above the door under the lowest balcony, along the base below both ground-floor windows, and beside the right-hand windows on the upper floors."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain grey blocks with flat bar rails, and a straight picket fence stands in front. The photo shows ornate iron railings and newel posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The lintels and frames of the middle windows behind the fire escape are washed into flat grey bars and lose the carved hoods the photo shows."
+          }
+        ],
+        "first": "A believable old tenement with a fire escape, stone window frames and a stoop, though it is soft and smudged in places and the entrance looks like a flat glass shop door."
+      },
+      "35": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance does not sit on its recess. A pale frame strip runs down the left of the door, slivers of panelling stick out at its right, and brick texture covers the lower part of the door. The photo shows a clean dark double door."
+          },
+          {
+            "step": "builder",
+            "fault": "Recessed windows have slivers of frame or glass smeared on their reveals, so edges look doubled or skewed, most on the lower floors and right bays."
+          },
+          {
+            "step": "photo",
+            "fault": "The right edge is cut off in the photo. The last window column and the pilaster there are ragged and stepped."
+          },
+          {
+            "step": "builder",
+            "fault": "The base right of the stoop is bare dim brick with a gap in the fence, where the photo shows ornate iron railings and basement openings."
+          }
+        ],
+        "first": "A believable old brick tenement with good windows, lintels and stone ground floor, a plain grey stoop, and a somewhat patched doorway and window edges."
+      },
+      "36": {
+        "quality": 36,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The right entrance has no stoop. The doorway ends well above the ground over a patch of blank wall, and the fence runs across in front of it. The photo shows a matching entrance there, with its foot hidden by the car."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are dark recesses with pale glowing blotches and flat grey frames. The panelled glazed door seen at the left entrance in the photo is lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor below and between the two middle windows, and the right end where the car stood, are smeared with dark blotches and muddled brick."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are flat, uniform grey and white panes. The curtains, sashes, bedding and flower boxes in the photo are gone."
+          }
+        ],
+        "first": "An old brick tenement with a good upper front, but the right-hand door hangs above the ground with no steps, behind an unbroken fence."
+      }
+    },
+    "challenger": {
+      "32": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's own fire escape, its shadows and ladder are left smeared on the wall behind the modelled one, mostly around the lower balconies, above the doorway and lintel course, and beside the windows. They show as dark blotches and ghost streaks, worst from the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Both ground-floor windows are flat, grainy, pale or grey panes that look boarded or blank. The photo shows curtains, sashes, deep frames and potted plants on the left sill."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop, newel posts and railings are plain grey blocks and the fence is a thin picket set. The photo shows heavy turned newels, a stone balustrade and an ornate iron railing."
+          },
+          {
+            "step": "builder",
+            "fault": "The bracketed cornice is nearly flat, a printed band with little depth, where the photo shows deep projecting brackets."
+          }
+        ],
+        "first": "An old brownstone tenement with a fire escape, a stoop and a dark doorway with a white badge sign. It reads as a real building, but the wall is blotchy and smeared and the ground-floor windows look like flat panels."
+      },
+      "33": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Heavy smears and broken patches run over the right-hand windows and the wall beside them on the upper floors. Window hoods are bent or eaten away, and the panes hold mottled junk where the photo shows clean sashes and blinds."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat glass pane in a thin frame with murky smears. The photo shows a deep recess with a dark panelled door."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark ghost patches remain under the lowest balcony, above the door and along the base below the ground-floor windows, where the fire escape and railings were taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The speckled stoop, flat bar rails and straight picket fence stand in for the stone steps with ornate iron railings and newels."
+          }
+        ],
+        "first": "A believable old tenement with a fire escape and stoop, but with blotchy dark smears down the right side and around the entrance."
+      },
+      "35": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance does not sit on its recess. A pale frame strip runs down the left of the door, ladder-like slivers of panelling stick out at its right, and a patch of brick texture covers the lower right of the door. The photo shows a clean dark double door."
+          },
+          {
+            "step": "builder",
+            "fault": "Many recessed windows have slivers of frame or glass smeared on their reveals, so their edges look doubled or skewed from the road, most on the lower floors and the right bays."
+          },
+          {
+            "step": "photo",
+            "fault": "The right edge is cut off in the photo. The last window column and the pilaster there are ragged and stepped, with pieces that do not line up."
+          },
+          {
+            "step": "builder",
+            "fault": "The base right of the stoop is bare dim brick with a bright smudge, and there is a gap in the fence. The photo shows ornate iron railings and basement openings."
+          }
+        ],
+        "first": "A believable old brick tenement: rows of windows with stone lintels, a carved stone ground floor and a stoop. Up close, the doorway and some window edges look doubled and patched."
+      },
+      "36": {
+        "quality": 63,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is blurred and smudged, with a pale streak beside the right stoop and muddy patches under the middle windows where the car and railings were in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are dark holes with pale glowing blotches and plain grey frames. The glazed panelled door in the photo does not read."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are flat, uniform grey and white rectangles. The curtains, bedding and flower boxes in the photo are gone, so the front looks lifeless."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoops, black railings and fence are plain block shapes. The photo shows turned newel posts, curved banisters and ornate ironwork."
+          }
+        ],
+        "first": "A believable old brick tenement with two stoops and an iron fence, soft and smudged at the ground floor, with rather blank, pasted-in windows."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 58.6,
+      "dollars": 0.238,
+      "score": 53.9
+    },
+    "challenger": {
+      "quality": 60.9,
+      "dollars": 0.238,
+      "score": 56.1
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
