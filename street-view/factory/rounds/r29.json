@@ -1,0 +1,52 @@
+{
+  "round": "r29",
+  "block": 1545,
+  "street": "East 83 Street",
+  "buildings": [
+    {
+      "lot": 36,
+      "address": "328 East 83 Street",
+      "photos": [
+        "nynyma_rec0040_1_01545_0036",
+        "nynyma_rec0040_1_01545_0036a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 35,
+      "address": "330 East 83 Street",
+      "photos": [
+        "nynyma_rec0040_1_01545_0035",
+        "nynyma_rec0040_1_01545_0035a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 33,
+      "address": "334 East 83 Street",
+      "photos": [
+        "nynyma_rec0040_1_01545_0033",
+        "nynyma_rec0040_1_01545_0033a"
+      ],
+      "record": "today's record: built 1920, front 7.6 m, lot 7.6 m, 5 floors"
+    },
+    {
+      "lot": 32,
+      "address": "336 East 83 Street",
+      "photos": [
+        "nynyma_rec0040_1_01545_0032",
+        "nynyma_rec0040_1_01545_0032a"
+      ],
+      "record": "today's record: built 1920, front 7.6 m, lot 7.6 m, 5 floors"
+    }
+  ],
+  "change": {
+    "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+    "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+    "by": "owner's idea, built by the lead"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
