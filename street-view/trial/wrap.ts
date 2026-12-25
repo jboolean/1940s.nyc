@@ -20,11 +20,14 @@ import {
 import { fillHoles, heal, spread } from './heal.ts';
 import type { Kit } from './page.ts';
 import { rays } from './rays.ts';
+import { grainOf, type Material } from './textures.ts';
 
 /** Hints on a part. None is needed. */
 export type Look = {
   /** Grey, 0 to 255, of a part that no photo shows, nor one like it. */
   tint?: number;
+  /** What it is made of, where no photo shows it. */
+  of?: Material;
   /** The part is the same on both sides of this x. */
   twin?: number;
   /** The photos show something else at its place: do not ask them. */
@@ -955,7 +958,7 @@ export const wrap = (
   };
   const fill = fillHoles(cloth, LARGE, random);
   charts.forEach((chart, i) => {
-    const { tint } = lookOf(chart);
+    const { tint, of } = lookOf(chart);
     const near = (
       byPart.get(chart.part) ??
       likeOf(chart.part).flatMap(({ part, move }) =>
@@ -974,7 +977,7 @@ export const wrap = (
     const isLikeWall =
       !isWall || ofWall.some(({ way }) => way.dot(chart.way) > 0.9);
     const tone =
-      near.length && !(isOther && tint !== undefined)
+      near.length && !((isOther || of) && tint !== undefined)
         ? (at: number) => toneAt(near, chart.spots, chart.normals, at)
         : tint !== undefined
           ? () => tint * lit(chart.way.y)
@@ -985,7 +988,8 @@ export const wrap = (
                 chart.normals,
                 at
               ) * (isLikeWall ? 1 : 0.92);
-    if (known[i]! < count(chart.cover)) fill(chart, tone, isWall);
+    if (known[i]! < count(chart.cover))
+      fill(chart, tone, isWall, of && grainOf(of));
   });
 
   const height = pack(charts);

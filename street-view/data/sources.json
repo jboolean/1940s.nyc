@@ -75,7 +75,7 @@
     "id": "poly-haven",
     "name": "Poly Haven surfaces and skies",
     "status": "used",
-    "usedFor": "Brick, stone, stucco, asphalt, stone block, skies. Each file, with author and license, is in data/materials.json",
+    "usedFor": "Brick, stone, stucco, asphalt, stone block, skies. Each file, with author and license, is in data/materials.json. Grain of stone, iron, wood and brick on parts that no photo shows: data/textures.json",
     "page": "https://polyhaven.com",
     "fetch": "https://dl.polyhaven.org/file/ph-assets/",
     "step": "10",

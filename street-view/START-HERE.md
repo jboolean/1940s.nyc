@@ -32,7 +32,7 @@ All work is on the branch `claude/admiring-margulis-109993-u5ur45`. It is not in
 
 1. Check out that branch, use Node 24, and run `npm install` and `npx playwright install chromium` in this folder. Python 3 needs Pillow.
 2. Choose a folder for the store, outside the repository, and set `STREET_VIEW_STORE` to it. Set `STREET_VIEW_VIEWS` to a folder for pictures of models. There is nothing to ask the owner for.
-3. Fill the store. For blocks 59, 289, 621 and 622 run step 2 (photos) and step 3 (maps), then step 10 (surfaces) once. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
+3. Fill the store. For blocks 59, 289, 621 and 622 run step 2 (photos) and step 3 (maps), then step 10 (surfaces) once. Run `node factory/textures.ts` once: no model can be drawn without it. For block 1049 step 2 is enough. Each machine downloads a photo once and keeps it.
 4. Bake the models, which are not in git: `node trial/bake.ts <name>` for each name in the `houses.json` files.
 5. Check: `npm test`, `node src/check-scene.ts 621`, `node src/check-houses.ts 621`, then `npm start`.
 

@@ -1,0 +1,9 @@
+{
+  "brownstone": { "from": "grey_plaster", "metres": 1.6, "contrast": 0.1 },
+  "granite": { "from": "rough_concrete", "metres": 0.9, "contrast": 0.1 },
+  "limestone": { "from": "concrete_wall_006", "metres": 2.4, "contrast": 0.07 },
+  "brick": { "from": "brick_wall_10", "metres": 1.35, "contrast": 0.17 },
+  "iron": { "from": "rust_coarse_01", "metres": 1.4, "contrast": 0.09 },
+  "wood": { "from": "wood_table_001", "metres": 1.2, "contrast": 0.05 },
+  "planks": { "from": "brown_planks_03", "metres": 1.4, "contrast": 0.13 }
+}

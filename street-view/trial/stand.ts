@@ -21,6 +21,7 @@ import {
   type Photo,
   projected,
 } from './projector.ts';
+import { loadTextures } from './textures.ts';
 
 export type Kit = {
   /** The same for a thing before the house, which the house has masked. */
@@ -68,6 +69,7 @@ const withLevels = async (texture: Texture, [low, high]: [number, number]) => {
 
 export const stand = async (name: string, renderer: WebGLRenderer) => {
   const { photos, build } = (await import(`./${name}/model.ts`)) as Model;
+  await loadTextures();
   const scene = new Scene();
   scene.background = new Color('#c9ced4');
   scene.add(...lights());

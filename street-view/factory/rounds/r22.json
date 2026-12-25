@@ -1,0 +1,48 @@
+{
+  "round": "r22",
+  "block": 926,
+  "street": "1 Avenue",
+  "buildings": [
+    {
+      "lot": 35,
+      "address": "347 1 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_00926_0035"
+      ],
+      "record": "today's record: built 1910, front 10.4 m, lot 10.4 m, 5 floors"
+    },
+    {
+      "lot": 37,
+      "address": "349 1 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_00926_0037"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 38,
+      "address": "353 1 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_00926_0038"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 39,
+      "address": "355 1 Avenue",
+      "photos": [
+        "nynyma_rec0040_1_00926_0039"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+    "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+    "by": "lead, from the records of rounds 17 and 18"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}

@@ -378,7 +378,13 @@ export const fillHoles = (wall: Cloth, large: number, random: () => number) => {
     }
   };
 
-  return (face: Face, tone: (at: number) => number, isWall: boolean) => {
+  return (
+    face: Face,
+    tone: (at: number) => number,
+    isWall: boolean,
+    /** The named material's own, in metres, in place of the wall's. */
+    own?: (x: number, y: number) => number
+  ) => {
     const { width, height, density, cover, known, grey } = face;
     const size = width * height;
     if (!known.some(Boolean)) {
@@ -410,17 +416,21 @@ export const fillHoles = (wall: Cloth, large: number, random: () => number) => {
         if (!isIn) return;
         if ((i % width) % step || Math.floor(i / width) % step) return;
         [sheet.grey[i], sheet.known[i]] = [tone(i), 1];
-        if (isWall) sheet.grey[i]! += weather(i % width, Math.floor(i / width));
+        if (isWall && !own)
+          sheet.grey[i]! += weather(i % width, Math.floor(i / width));
       });
       if (!sheet.known.some(Boolean)) {
         const first = cover.findIndex(Boolean);
         [sheet.grey[first], sheet.known[first]] = [tone(first), 1];
       }
       heal(sheet, new Float32Array(size), cover);
-      const grain = isWall ? woven(face, cover) : null;
+      const grain = isWall && !own ? woven(face, cover) : null;
       cover.forEach((isIn, i) => {
         if (!isIn) return;
-        grey[i] = sheet.grey[i]! + (grain ? grain[i]! : film());
+        grey[i] = own
+          ? sheet.grey[i]! *
+            own((i % width) / density, Math.floor(i / width) / density)
+          : sheet.grey[i]! + (grain ? grain[i]! : film());
         known[i] = 1;
       });
       return;

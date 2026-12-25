@@ -24,6 +24,13 @@ const server = await createServer({
     {
       name: 'photos',
       configureServer({ middlewares }) {
+        middlewares.use('/texture', (request, response) => {
+          const file = path.basename(request.url ?? '');
+          readFile(path.join(STORE_DIR, 'textures', file)).then(
+            (data) => response.end(data),
+            () => response.writeHead(404).end()
+          );
+        });
         middlewares.use('/photo', (request, response) => {
           const file = path.basename(request.url ?? '').split('?')[0]!;
           readFile(path.join(STORE_DIR, 'photos/full', file)).then(

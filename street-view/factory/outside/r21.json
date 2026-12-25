@@ -1,0 +1,123 @@
+{
+  "cold": {
+    "designs": [
+      {
+        "name": "1. Standing points: a real Street View, painted from the photos",
+        "how": "Google Street View is not a 3D world. It is a row of round pictures, and you hop from one to the next. This design builds exactly that.\n1. Take a whole stretch of street as the unit, not one lot. I saw why in your pictures: the dark brick building in 1009-12 is in all four photos of that row, and 79 Mulberry is in 199-23, 199-22 and 199-21. The photographer walked down the street and his pictures overlap.\n2. Work out where he stood for each photo, from the building outlines, floor counts and overlaps.\n3. Make a rough grey model of the street from city records: boxes with the right widths and heights, never shown to visitors. Where today's building is newer than 1940, the old maps and the photo give the box.\n4. Choose a standing point about every 15 m along the roadway. Lay the real photos over the grey model as seen from there. An image model then paints the full round picture: it keeps what the photos show, removes the sign board, and fills in what is hidden.\n5. Carry what is already painted over to the next point, so that only new parts are invented.\n6. Score it by holding back one photo, looking from the spot where it was taken, and asking a vision model to pick the right building from ten neighbours and count its floors and windows. Failures are repainted.",
+        "visitorSees": "A photographic street all around, with cars, awnings, people and sky, in the look of the 1940 photos. You look around freely and move in steps of about 15 m, as in Street View. You cannot walk up to a door or between two points.",
+        "dollarsForManhattan": "About $10,000 to $31,000 at hired prices. All prices and the street length are my estimates, to be checked.\n- Points: about 700 km of streets / 15 m = about 47,000.\n- Images: 47,000 x 3 per point x 1.35 for repaints = about 190,000.\n- Painting: 190,000 x $0.04 to $0.15 = $7,600 to $28,500.\n- Reading photos and finding camera spots: 70,000 x $0.02 = $1,400.\n- Checking: 190,000 x $0.005 = $950.\nThat is roughly $14 to $44 per km, so you can stop at any point and still have finished streets. With a free image model on rented cards at perhaps $0.01 per image, the total would be about $4,300. Storage: 47,000 x 4 MB = about 190 GB, a few dollars a month.",
+        "weakPoint": "The image model may change a building between two points: a window more, a different shop sign. That would break both the feeling of a real place and the likeness. Test: paint 8 points in a row on Mulberry Street in front of numbers 79 to 87, with 199-21 held back. That is about 24 images, under $15 even with several tries. The idea is wrong if more than 1 building in 5 changes its floors, windows or sign between neighbouring points, or cannot be matched to the held-back photo."
+      },
+      {
+        "name": "2. The photos themselves, hung on the true outlines",
+        "how": "Nothing is painted by an image model. The visitor sees only real 1940 pictures, placed where they belong.\n1. Find where the photographer stood, as in design 1.\n2. Build plain walls from the city's outlines and heights, corrected by the old maps.\n3. Project each photo from its own standpoint onto those walls, like a slide projector. One photo can cover several buildings and a side wall: 1009-11 shows both the front and the long side of the brick building.\n4. Where several photos show the same piece of wall, take the sharpest and least blocked one. 199-23 is blurred and has a punched hole, but 199-22 shows part of the same front sharply.\n5. Leave plain grey whatever no photo shows.\n6. Score it by the share of wall covered by a real, unblocked photo, and by how well overlapping photos agree on window edges.",
+        "visitorSees": "Free walking through a street made of real photographs. From the photographer's side of the street it is very convincing. From other angles, fire escapes and cornices lie flat, parked cars are smeared across shop fronts, and there are grey gaps. It feels like an archive you can walk into, not a complete city.",
+        "dollarsForManhattan": "About $2,000, the cheapest of the three. Prices are my estimates.\n- Reading each photo for building corners, floors and things in the way, three passes: 70,000 x $0.02 = $1,400.\n- Rented computers for camera spots and projection: 70,000 x about $0.01 = $700.\n- Files: 70,000 fronts x about 300 KB = 21 GB, under a dollar a month to store.",
+        "weakPoint": "The walker is closest to the ground floor, which is where the photos are worst. In 199-20 a car hides most of the shop at number 87. Sharpness is also short. In the copies I was given, the front of 85 Mulberry is about 350 dots wide for a lot I assume to be 25 feet, or about 46 dots per metre. A normal screen needs about 64 per metre from 15 m away and about 190 from 5 m. So it holds from across the street and blurs up close, unless larger scans exist. Test: hang the four Mulberry photos on plain boxes and walk past. The idea is wrong if the street looks broken from the middle of the road, or if less than half of the ground floors is usable."
+      },
+      {
+        "name": "3. Read and rebuild: every building as a written description",
+        "how": "The photo is treated as evidence and never shown in the street.\n1. A vision model reads each building from all the photos it appears in and writes a short description: floors, windows per floor, arched or flat tops, brick tone, cornice shape, fire escape type and position, awnings, shop names.\n2. A shared kit of about 300 well-made parts is built once: windows, cornices, fire escapes, shop fronts, stoops, cars, lamps.\n3. The browser puts each building together from its description, on the city's true outline.\n4. A computer draws the result from the photographer's spot. The model compares it with the photo, lists the differences and corrects the description.\n5. When many buildings fail for the same reason, a part is missing from the kit. It is added once and all of them improve.\n6. Score it by the share of facts that match a second, independent reading, and by picking the right photo from ten neighbours.",
+        "visitorSees": "A clean, sharp, complete city with free walking right up to the doors, real depth in fire escapes and cornices, and any light or weather. Number 79 Mulberry has its grocery sign and its fire escape in the right place. But the stains, the laundry and the woman leaning out of the window in 199-20 are gone. It looks like a very good model.",
+        "dollarsForManhattan": "About $9,000. Prices are my estimates.\n- One reading: 3,000 tokens in at $3 per million + 2,000 out at $15 per million = about $0.04.\n- One reading and two rounds of correction: 3 x $0.04 = $0.12, x 70,000 = $8,400.\n- Kit: 300 parts x $2 = $600.\n- Files: 70,000 x 2 KB = 140 MB for all Manhattan, plus the kit. It is by far the lightest to load and the easiest to extend to the whole city.",
+        "weakPoint": "It leans towards Mario Kart, which you said you do not want. The score can also mislead: every window can be counted correctly and the street can still feel dead. Test: rebuild 79 to 87 Mulberry with a small kit and show it to five people next to the photos. The idea is wrong if they match the buildings but call it a game, or if they cannot tell 81 and 83 from the tenements around them."
+      }
+    ],
+    "first": "Try design 1 first. You asked for Street View, and Street View is a row of pictures, not a 3D world. Making a full 3D city is a habit that is easy to fall into, and nothing you said requires it. Design 1 is the only one of the three that aims straight at 'feels like the real place' and also fills the gaps. It is also the dearest at hired prices, so the small test on Mulberry Street comes before any larger spending.\n\nThe risk is limited, because designs 1 and 2 share their first half: finding where the photographer stood and putting up plain walls. If the painted buildings change from point to point, that work carries over to design 2. If free walking matters more to you than photographic feeling, design 3 is the right one.\n\nIn all three, the unit should be the stretch of street, not the lot. The eight pictures show the same buildings again and again, and working lot by lot would throw that away.\n\nBeware of one measure: likeness to the photo, dot by dot. It would reward copying the parked truck and the blur in 199-23. The better question is whether someone who knows the photo can find the building in the street, and whether it is still the same building one step further on.\n\nThree questions only you can answer:\n1. Is moving in steps of about 15 m, as in Street View, good enough, or must one walk freely? If it must be free, design 1 is out.\n2. May the city stay black and white? It would be truer to the photos, and no colours would have to be invented.\n3. What is the most you would pay for Manhattan? At $4,000 only the rented-card version of design 1 comes close, and its price is the least certain of my estimates."
+  },
+  "rightAsItIs": [
+    "The painted street views I put first are out. The owner tried them: 4 of 15 and 7 of 13 buildings were wrong, together 11 of 28, or 39%. My own limit was 1 in 5.",
+    "Laying the real photo on a real shape is right. In the pictures, 137 West 56 Street and its brick neighbour are recognizable at once and have the feeling of the time.",
+    "Working on a row of neighbours, straightening the front first, and drawing new streets at random are right.",
+    "An inspector who is trained on the owner's grades and does not know which version is which is right. What he looks at, and what is done with his grade, is what I question below."
+  ],
+  "assumptions": [
+    {
+      "assumption": "Nobody wrote down that the visitor stands on the sidewalk, close to the wall. The inspector lets that view count most.",
+      "kind": "habit",
+      "evidence": "Partly the owner's wish: things that stick out must be judged from the sidewalk. But the owner also decided on stepping from point to point by default, and nobody has said where those points are. Google's car drives in the road. My sum: a screen needs about 107 dots per metre of wall from 9 m away and about 320 from 3 m. The copy of 85 Mulberry I was given has about 46, if the lot is 25 feet wide. So the photo is about 2 times too coarse from the road and 7 times too coarse from the sidewalk.",
+      "ifWrong": "The factory spends its effort on the one view the photos can serve least, and is marked down for blur that nobody can repair."
+    },
+    {
+      "assumption": "The contests show which way of working is better.",
+      "kind": "habit",
+      "evidence": "Mostly not. I took the quality of both versions in the 17 rounds that have figures. They differ by 4.4 points on average. The champion against itself differs by 5 on four houses. Of the three changes taken over, rounds 4 and 13 led by 4.9 and 6.7 points on one street face. Today's rule asks for 10. Only round 19, with 11.9, would pass.",
+      "ifWrong": "Most rounds pay for two versions and learn little. A real gain of 2 points would need about 100 houses per version, about $54 at $0.27 a house."
+    },
+    {
+      "assumption": "The instructions hold the grade down, so better instructions will raise it.",
+      "kind": "habit",
+      "evidence": "There was a gain early on: the champion's quality averaged about 46 up to round 13 and about 55 after it, though on other streets. Since then it has not risen: 57.8 on average in rounds 14 to 17, 52.1 in rounds 18 to 21. From street to street the champion runs from 35.8 to 61.8, far more than the two versions differ on one street. In the pictures both versions of a house look nearly alike. At 81 and 83 Mulberry both put made-up dark panels where the car and the goods stood.",
+      "ifWrong": "The photo sets the limit, and further contests about wording cannot lift it. The test of limits in decisions.md would show this, but it is still listed as next to build."
+    },
+    {
+      "assumption": "Every house needs an agent to model it.",
+      "kind": "habit",
+      "evidence": "The factory's own blind test says otherwise. Plain boxes wearing the photo got 60 on three flat fronts, where the finished models had 51. On houses with stoops the boxes got 22 against 57. This became a rule in the builder's text, but every house still goes to a builder. The price did not clearly fall: $0.23, $0.33 and $0.28 in rounds 19 to 21. Three flat fronts are a small sample.",
+      "ifWrong": "On flat fronts, money is spent to make the house no better, or worse."
+    },
+    {
+      "assumption": "In the real run each lot is built once and kept, whatever comes out.",
+      "kind": "habit",
+      "evidence": "Nothing I was shown says what happens to a house that would get 20. The inspector works only for the contest.",
+      "ifWrong": "With an average near 55 there will be many broken houses among 70,000, and nobody will know which. A visitor remembers those."
+    },
+    {
+      "assumption": "One dollar is worth 20 points, and the average minus the price is the goal.",
+      "kind": "habit",
+      "evidence": "I found no reason for the 20. Saving $0.10 a house is $7,000 for Manhattan but only 2 points, less than the 4 that count as clear after six faces. The change to the Write tool saved $0.05 to $0.07 a house in three rounds, about $4,000 for Manhattan, and is still undecided.",
+      "ifWrong": "The score cannot see savings of thousands of dollars, and the average hides the broken houses."
+    },
+    {
+      "assumption": "The climb needs no finish line.",
+      "kind": "habit",
+      "evidence": "The README says it goes on until the owner finds it good enough for a neighborhood. No grade is named for that.",
+      "ifWrong": "The factory can go on improving test pieces without ever building a neighborhood."
+    },
+    {
+      "assumption": "The way of working can be run 70,000 times in a bearable time.",
+      "kind": "habit",
+      "evidence": "I saw dollars everywhere and hours nowhere. The builder's text says one look takes one to four minutes and waits its turn. If looks run one at a time, two looks a house make 2,300 to 9,300 hours, or 97 to 389 days without a break. More machines would shorten this.",
+      "ifWrong": "The dollars fit and the calendar does not."
+    },
+    {
+      "assumption": "An image model may be used for hopeless fronts only.",
+      "kind": "owner",
+      "evidence": "The one row built both ways gave 58.8 with cleaned photos and 56 without, which is within the inspector's wobble. On the two straight photos it gained 7 and 10 points. On the two steep ones it lost 6 and gained nothing. The $7,000 in the notes is for the whole city. At 1 cent each, Manhattan is about $700.",
+      "ifWrong": "The rule would keep the tool from the straight photos, where it seems to help, and save it for the steep ones, where it did not."
+    }
+  ],
+  "proposals": [
+    {
+      "name": "1. Put the visitor in the road, where Google's car drives",
+      "instead": "Today a model is made to survive a close look from the sidewalk. Instead, first fix the points where a visitor can stand: a line along the roadway, about 9 m from the fronts, looking freely in all directions. Build and grade for those points only. The surveyor picks the photo that serves them best. The sidewalk becomes an extra for houses whose photo can bear it.",
+      "why": "The owner already chose stepping from point to point, so where the points lie is ours to set. In the road the visitor is nearer to where the photographer stood, so the photo slides less over the shape and its coarseness shows about 3 times less than from 3 m. Later, cars parked at the curb could hide the same patches of wall that they hid in 1940. That last part is a guess, since there are no accepted cars yet.",
+      "test": "Take 24 finished models from the last rounds. With street.ts, stand them in rows and take pictures from the road at 9 m, every 10 m, looking ahead and to both sides. Let the inspector grade those pictures and the present sidewalk pictures separately: 24 x 2 x about $0.05. A kinder view gives a higher number by itself, so the number is not enough: the owner steps through two of the rows and says whether it feels like Street View and whether the sidewalk is missed.",
+      "wrongIf": "The road grades are less than 10 points higher, or the same faults still come first, or the owner says that walking on the sidewalk is part of the wish.",
+      "testDollars": 2.4
+    },
+    {
+      "name": "2. A plain box for every house, a builder only where something sticks out",
+      "instead": "Today every house goes through foreman, surveyor and builder. Instead, a program makes a box from the surveyor's four corners and lays the photo on it, with no builder. The foreman, who sees the photo anyway, sends only houses with a stoop, bay, fire escape, awning, deep entrance or covered ground floor on to a builder.",
+      "why": "It turns the factory's best finding, 60 against 51 on flat fronts, into a step that is left out instead of a sentence in a text. It also gives a whole neighborhood to walk through early. The sum rests on two guesses: foreman and surveyor cost $0.07 of the present $0.28, and half the houses are flat enough. Then Manhattan costs 70,000 x $0.07 + 35,000 x $0.21 = about $12,250 instead of $19,600, at list price.",
+      "test": "Take 24 houses from past rounds whose corners are already marked. Ask the foreman first which ones can stay a box, and write that down. Make all 24 boxes by program. Let the inspector grade box and finished model of each without knowing which is which: 48 x about $0.05.",
+      "wrongIf": "The box comes within 3 points of the finished model, or beats it, on fewer than 1 house in 4. Or the foreman's choice is wrong for more than 1 house in 5, because then nobody can tell beforehand where the builder is needed.",
+      "testDollars": 2.4
+    },
+    {
+      "name": "3. A pass mark for every house, instead of an average for the way of working",
+      "instead": "Today the inspector compares two versions and the average less the price decides. Instead, he stands at the end of the line and grades every house against a pass mark set by the owner. A house that passes goes into the street. One that fails is built once more, from another photo if there is one. If it fails again it stays a plain block and goes on a list with its cause. The factory's score becomes dollars per house that passes, and the share that passes.",
+      "why": "A visitor does not see an average. He sees the broken house in the row. This score has a finish line, shows savings in plain dollars, and sorts the failures by cause, so the next improvement goes where the most houses fail. Grading all of Manhattan would add about 70,000 x $0.05 = $3,500.",
+      "test": "The material exists: in rounds 14 to 21 each of 32 houses was built twice. Let the inspector grade all 64 models afresh, so that a lucky old grade does not count. With 55 as a trial pass mark, count how many houses fail in the champion's version and how many of those pass in the other. This also tells whether the builder or the photo is to blame.",
+      "wrongIf": "Of the houses that fail, fewer than 1 in 3 pass in their other version. Then the photo sets the limit, building again is wasted money, and the effort belongs in the photos.",
+      "testDollars": 3.2
+    }
+  ],
+  "questionsForOwner": [
+    "Where should a visitor stand: in the road like Google's car, or must the sidewalk right in front of the house be as good?",
+    "Which grade is good enough to show a neighborhood to the public? Please point to one or two finished houses that just pass and one that just fails.",
+    "If a house cannot be made good from its photos, what may stand there: a plain block, a front partly made up and marked as such, or something else?",
+    "Cleaning the photos of Manhattan with the cheap image model would cost about $700 in cash, not $7,000, and less if only straight photos are cleaned. It helped on two straight photos and not on two steep ones. May it be tried on straight photos, with the made-up parts marked?",
+    "The notes say commercial use of the tax photos may need a contract with the Municipal Archives. Should that be asked now, before thousands of dollars go into 70,000 houses?"
+  ]
+}
