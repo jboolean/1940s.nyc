@@ -351,16 +351,13 @@ const inGroups = <T>(items: T[], size: number) =>
 const nameOf = (round: Round, version: Version, lot: number) =>
   `${round.round}${version === 'champion' ? 'a' : 'b'}-${round.block}-${lot}`;
 
-/** One version of the factory builds the street face. */
-const buildFace = async (round: Round, version: Version, budget: number) => {
-  const roles = version;
-  const plan = Plan.parse(
-    await readJson(path.join(HERE, version, 'plan.json'))
-  );
-  const batch = `${round.round}-${version}`;
-  const results = round.results[version];
-  const nameFor = ({ lot }: Building) => nameOf(round, version, lot);
-  const fail = (lot: number, step: string, error: unknown) => {
+const planOf = async (version: Version) =>
+  Plan.parse(await readJson(path.join(HERE, version, 'plan.json')));
+
+/** Notes that a building got no model, and at which step. */
+const failIn =
+  (results: Record<string, Result>) =>
+  (lot: number, step: string, error: unknown) => {
     if (error instanceof Error && !(error instanceof Poor)) throw error;
     results[lot] = {
       quality: 0,
@@ -369,8 +366,24 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
       ],
     };
   };
+
+type Wanted = { building: Building; order: Order };
+
+/** One version's foreman and surveyor: which buildings can be built, and how. */
+const surveyFace = async (
+  round: Round,
+  version: Version,
+  budget: number,
+  isShared = false
+): Promise<Wanted[]> => {
+  const roles = version;
+  const plan = await planOf(version);
+  const batch = `${round.round}-${version}`;
+  const results = round.results[version];
+  const nameFor = ({ lot }: Building) => nameOf(round, version, lot);
+  const fail = failIn(results);
   const todo = round.buildings.filter(({ lot }) => !results[lot]);
-  if (todo.length === 0) return;
+  if (todo.length === 0 && !isShared) return [];
 
   let orders: Order[];
   try {
@@ -403,11 +416,11 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
     );
   } catch (error) {
     for (const { lot } of todo) fail(lot, 'foreman', error);
-    return;
+    return [];
   }
   const orderOf = (one: Building) =>
     orders.find(({ name }) => name === nameFor(one));
-  const wanted: { building: Building; order: Order }[] = [];
+  const wanted: Wanted[] = [];
   for (const building of round.buildings) {
     const order = orderOf(building);
     if (!order) fail(building.lot, 'foreman', 'gave no order for this lot');
@@ -416,7 +429,7 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
     else wanted.push({ building, order });
   }
 
-  const surveyed: typeof wanted = [];
+  const surveyed: Wanted[] = [];
   for (const [n, group] of inGroups(wanted, plan.together).entries()) {
     const job = `${batch}-survey-${n}`;
     try {
@@ -479,7 +492,89 @@ const buildFace = async (round: Round, version: Version, budget: number) => {
       for (const { building } of group) fail(building.lot, 'surveyor', error);
     }
   }
+  return surveyed;
+};
 
+/** Whether the two versions differ only in how they build. */
+const surveyAlike = async () => {
+  const [champion, challenger] = await Promise.all(
+    VERSIONS.map(async (version) => {
+      const { together, sides, foreman, surveyor } = await planOf(version);
+      const texts = await Promise.all(
+        ['foreman.md', 'surveyor.md'].map((file) =>
+          readFile(path.join(HERE, version, file), 'utf8')
+        )
+      );
+      return JSON.stringify([together, sides, foreman, surveyor, texts]);
+    })
+  );
+  return champion === challenger;
+};
+
+/**
+ * Hands the champion's survey to the challenger, at the same price. Else a
+ * slip of one surveyor decides a contest about building.
+ */
+const shareSurvey = async (
+  round: Round,
+  surveyed: Wanted[]
+): Promise<Wanted[]> => {
+  const flat = path.join(FACTORY, 'flat');
+  const files = await readdir(flat);
+  const { champion, challenger } = round.results;
+  for (const { lot } of round.buildings)
+    if (
+      !challenger[lot] &&
+      !surveyed.some(({ building }) => building.lot === lot)
+    )
+      challenger[lot] = structuredClone(champion[lot]!);
+  const theirs = await Promise.all(
+    surveyed.map(async ({ building, order }) => {
+      const name = nameOf(round, 'challenger', building.lot);
+      for (const file of files) {
+        const rest = file.slice(order.name.length);
+        if (!file.startsWith(order.name) || !/^(\+2)?[-.]/.test(rest)) continue;
+        await cp(path.join(flat, file), path.join(flat, name + rest));
+      }
+      return { building, order: { ...order, name } };
+    })
+  );
+  const ledger = path.join(FACTORY, 'ledger.jsonl');
+  const lines = (await readFile(ledger, 'utf8'))
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as Paid & { shared?: boolean });
+  const batch = `${round.round}-challenger`;
+  if (!lines.some((line) => line.batch === batch && line.shared)) {
+    const dollars = lines
+      .filter(
+        (line) =>
+          line.batch === `${round.round}-champion` &&
+          ['foreman', 'surveyor'].includes(line.role)
+      )
+      .reduce((sum, line) => sum + line.dollars, 0);
+    // Counted for the score, though it was paid once.
+    await appendFile(
+      ledger,
+      `${JSON.stringify({ batch, role: 'survey', dollars, shared: true })}\n`
+    );
+  }
+  return theirs;
+};
+
+/** One version's builder makes the models. */
+const buildFace = async (
+  round: Round,
+  version: Version,
+  budget: number,
+  all: Wanted[]
+) => {
+  const roles = version;
+  const plan = await planOf(version);
+  const batch = `${round.round}-${version}`;
+  const results = round.results[version];
+  const fail = failIn(results);
+  const surveyed = all.filter(({ building }) => !results[building.lot]);
   for (const [n, group] of inGroups(surveyed, plan.together).entries()) {
     const job = `${batch}-build-${n}`;
     const isScratch = group.some(({ order }) => !order.example);
@@ -953,8 +1048,22 @@ const climbOnce = async () => {
 
   if (!round.outcome) {
     const each = (Number(values.money) - FOR_LEARNING) / 2;
+    const shared = (await surveyAlike())
+      ? await surveyFace(round, 'champion', each, true)
+      : null;
     const ends = await Promise.allSettled(
-      VERSIONS.map((version) => buildFace(round, version, each))
+      VERSIONS.map(async (version) =>
+        buildFace(
+          round,
+          version,
+          each,
+          !shared
+            ? await surveyFace(round, version, each)
+            : version === 'champion'
+              ? shared
+              : await shareSurvey(round, shared)
+        )
+      )
     );
     await save();
     for (const end of ends) if (end.status === 'rejected') throw end.reason;

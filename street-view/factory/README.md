@@ -66,3 +66,7 @@ One round is a small sample, so a lucky win is possible. A bad champion loses to
 Programs are their tools: `flat.sh` straightens a front to a ruler in metres and solves the camera; `look.sh` takes pictures of a model. `survey.py` and `job.py` write the jobs, `hire.ts` starts one agent and books its cost in `ledger.jsonl` in the store. Only `climb.ts` calls these.
 
 To put a way of working in the challenger that needs a new program, add a setting to `plan.json` (and to `Plan` in `climb.ts`) that is off in the champion.
+
+## A fair contest
+
+When the two versions differ only in how they build, one foreman and one surveyor work for both, and both pay for it in the score (`shared` in the ledger: paid once, counted twice). In round 16 the challenger lost a house because its surveyor cut off the front door, though the contest was about window glass.
