@@ -79,7 +79,7 @@ text{fill:var(--soft);font-size:13px}.value{fill:var(--ink);font-weight:600}
 <div class="key"><span><i style="background:var(--a)"></i>Champion</span><span><i style="background:var(--b)"></i>Challenger</span></div>
 <figure><svg id="scores" role="img" aria-label="Score of champion and challenger by round; the table below has all values"></svg><div id="tip" hidden></div></figure>
 <h2>Points gained since the first version</h2>
-<p class="soft">Each time a challenger takes over, its lead in that contest is added. This is the hill, and luck in a round can make it look a little steeper than it is.</p>
+<p class="soft">Each time a challenger takes over, its lead in that contest is added. Luck counts in the winner's favor, so this line climbs too steeply: the scores above have risen much less.</p>
 <figure><svg id="gain" role="img" aria-label="Points gained by round"></svg></figure>
 <h2>What was tried</h2>
 <div class="scroll"><table><thead><tr><th>Round</th><th>Street</th><th>Champion</th><th>Challenger</th><th>Result</th><th>What the challenger changed</th></tr></thead><tbody></tbody></table></div>
