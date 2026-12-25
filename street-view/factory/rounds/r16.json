@@ -1,0 +1,48 @@
+{
+  "round": "r16",
+  "block": 1405,
+  "street": "East 71 Street",
+  "buildings": [
+    {
+      "lot": 63,
+      "address": "124 East 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01405_0063"
+      ],
+      "record": "today's record: built 1879, front 5.1 m, lot 5.1 m, 4 floors"
+    },
+    {
+      "lot": 62,
+      "address": "126 East 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01405_0062"
+      ],
+      "record": "today's record: built 1896, front 5.2 m, lot 5.2 m, 4 floors"
+    },
+    {
+      "lot": 61,
+      "address": "130 East 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01405_0061"
+      ],
+      "record": "today's record: built 1896, front 4.9 m, lot 4.9 m, 4 floors"
+    },
+    {
+      "lot": 60,
+      "address": "132 East 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01405_0060"
+      ],
+      "record": "today's record: built 1885, front 6.7 m, lot 6.7 m, 6 floors"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose points at street level for the same thing: glass and doors are drawn as flat grey panels although the photo shows them. Rule 3 of builder.md causes it, because it names only `sash`, which takes nothing from the photo. I turn the rule round. Glass and doors wear the photo at their own depth. Hidden ones borrow a clear window or door from the same front. `sash` is left for what neither can give. No contest has tried this. The relief contest asked for more solids and the stoop contest dressed steps in borrowed stone; neither touched glass. Only rule 3 changes.",
+    "expect": "Quality up by about 3 to 5 points, most on shopfronts and on fronts seen fairly straight, less on very steep or blurred photos. Cost the same or slightly lower, since fewer bars and panes are written. The main risk is a strip of wall or jamb on a pane whose depth or opening is off. The rule says how to cure that, and the first look shows it. A house with a bad camera, like lot 7, will gain little.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
