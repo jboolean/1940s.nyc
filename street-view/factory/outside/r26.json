@@ -94,7 +94,8 @@
       "why": "The plain wall already beat the finished model on flat fronts, and the inspector's own rule is that the worst thing sets the grade, so money should go there.\n\nSums, with guessed token prices:\n- Draft: about $0.012 a house, so $840 for Manhattan, or $1,680 if everything is done twice.\n- Looking: about $0.01 a house, $700.\n- Builders for 40% of the houses at $0.24: $6,720.\n- Total: about $9,100, against $16,700 now. With builders for 20% it is about $5,700.\n\nA complete, plain Manhattan would also exist early and get better where it is worst.",
       "test": "Draw two new random rows, eight houses. Build them with the champion and with the draft way, using the stoops, fences and fire escapes already in the library. Let the inspector grade both blind, and count how many drafts needed a builder. Show the owner both rows as streets.",
       "wrongIf": "The draft way comes out more than 5 points lower in quality, or more than half of the houses still need a builder. In the second case the saving is gone.",
-      "testDollars": 5
+      "testDollars": 5,
+      "result": "Tried on 25 December in a cheaper form, on the 12 houses of rounds 26 to 28: a program hung the photo on plain walls, without ready pieces such as stoops, and the inspector graded draft and built house together, not knowing which was which. Drafts 32 on average, built houses 61. One draft was as good as the built house (408 East 50 Street, 76 against 77) and one better (24 West 133 Street, 43 against 25, both bad). So 10 of 12 still need a builder, far more than the half at which the proposal calls itself wrong: Manhattan's houses have stoops and fire escapes. Not tried: whether a program can set stoops and fire escapes by itself. That alone could bring the drafts up, and is an idea for a contest."
     },
     {
       "name": "Make and grade a piece of street, not a house",

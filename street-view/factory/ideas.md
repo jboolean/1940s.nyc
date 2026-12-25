@@ -17,3 +17,5 @@ For the teacher: take one up when it promises the most points. Only what makes t
 
 - **Houses behind a yard** (round 24, Marble Hill Avenue): the porch house of number 39 stands on a wall and a planted slope, several metres behind the sidewalk. The model puts its front at the sidewalk's edge, since nobody records how far back a front stands. The photo shows it, and the street needs it.
 - **What a tree covers** (round 24): branches of bare trees in front of a wall stay on the wall as dark smears, in both versions, on both numbers 39 and 43-45.
+
+- **Stoops and fire escapes set by a program** (test of 25 December): plain walls wearing the photo got 32 where built houses got 61, nearly always for a missing stoop or fire escape. If the surveyor gave their place and size, a program could set them, and the builder would only do the rest.
