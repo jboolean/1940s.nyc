@@ -130,5 +130,11 @@
     "street": "79-81 Saint Nicholas Place",
     "is": "Six-floor wide brick apartments, no stoop, arched entry, gabled parapet, central fire escape",
     "file": "trial/r17b-2069-8/model.ts"
+  },
+  {
+    "name": "r18a-947-36",
+    "street": "426 East 16 Street",
+    "is": "Five-floor brick tenement, two storefronts, central door, no stoop, fire escape, cornice",
+    "file": "trial/r18a-947-36/model.ts"
   }
 ]

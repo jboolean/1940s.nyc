@@ -42,7 +42,207 @@
     "by": "lead, from the records of round 17"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "36": {
+        "quality": 62,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is dark, grainy and smeared. The entrance is a murky black recess with no readable door, and the pilasters and panels around it are muddled, though the photo shows a panelled double door."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark blotches, streaks and warped lintels on the second and third floor wall, where the photo's fire escapes, ladder and lamp post are left painted on the brick behind the modelled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper windows are flat made-up panes, with blank grey upper sashes and black lower ones, and lose the photo's sash bars."
+          },
+          {
+            "step": "builder",
+            "fault": "The plumber's window has a smeared patch at its right edge and a stray repeated letter at its left, where the lamp post and the person were taken out."
+          }
+        ],
+        "first": "An old brick tenement with fire escapes over a plumber's shop with a readable window sign. It is grainy and dark at street level."
+      },
+      "37": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The fire escape is in the wrong place and too narrow. It hangs over the two middle window bays, while the photo shows wide balconies spanning the three left bays, with the stairs running across them."
+          },
+          {
+            "step": "builder",
+            "fault": "All windows, including the four ground-floor ones, are replaced by identical flat grey sashes. The curtains, bars and frames in the photo are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "Lintels are inconsistent: several are dark floating smudges or flat arcs, and on the right bay they are smeared photo pieces that differ from the rest."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark photo blotches remain beside the door and on the ground-floor wall, the number 424 appears doubled, and the doorway is a blank black opening."
+          }
+        ],
+        "first": "A plain, clean tenement with identical made-up windows and a narrow fire escape, more like a game model than a photographed front."
+      },
+      "38": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Windows on all floors, worst on the ground floor, are replaced by flat, identical grey frames with plain dark and light panes. The photo shows curtains, sashes and deep surrounds, so they look pasted on."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smears of the photographed fire escape, brackets and ladder remain on the wall beside and under the modelled one, above all left of the door and around the second-floor lintels."
+          },
+          {
+            "step": "builder",
+            "fault": "Second- and third-floor arched lintels are torn and doubled, with ragged black patches that do not meet the window frames."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a plain dark recess with a flat grey frame, and the panelled door and transom in the photo are lost."
+          }
+        ],
+        "first": "A real old tenement with fire escape and a readable rental sign, but the windows look like flat drawn inserts and the wall around them is smudged with dark ghosts."
+      },
+      "39": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Shop-window lettering is broken and overlapped at the start of each sign, so 'DOOLEY' cannot be read cleanly, though the photo shows it clearly."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are plain dark recesses with grey side slabs and little door detail."
+          },
+          {
+            "step": "builder",
+            "fault": "Ghost smears of the photo's fire escape, ladder and pipes stay on the brick and window heads of the second floor, behind the modelled ironwork. The lintels there look warped and doubled."
+          },
+          {
+            "step": "builder",
+            "fault": "Lower shopfront and piers are muddy, with smeared white patches where the men were removed in the right window and dark broken strips along the base."
+          }
+        ],
+        "first": "A dark old brick tenement with fire escapes and a shopfront with glossy windows and a slightly broken sign."
+      }
+    },
+    "challenger": {
+      "36": {
+        "quality": 53,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is made up: a blank grey panel left of the door and a flat grey slot right of it, where the photo shows dark doorway woodwork and a shop window with a white column."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark blotches, streaks and broken lintels on the second and third floor wall, where the fire escapes, ladder and lamp post from the photo remain on the brick."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop windows carry repeated pieces: the white paper sign appears twice in the right window, and stray letters and copied goods show at the edges of the plumber's window."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor and brick are grainy, high in contrast and blurred close by."
+          }
+        ],
+        "first": "An old brick tenement with fire escapes and a plumber's shop, but the middle of the ground floor has blank grey slabs around a dark door."
+      },
+      "37": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape, its shadows and stairs are still painted on the wall behind the modelled one, as dark streaks and blotches above and beside the second- and third-floor windows and over the ground floor. They read as double images and grime."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper-floor windows are flat grey and black panes with no sash detail or curtains, though the photo shows bright, clear double-hung windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The arched stone lintels are flat smears from the photo, bent and broken where the fire escape was painted over them, especially on the lower floors."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance at 424 is a blank black slot in a grey frame, with no door detail, and the sign or lamp beside it is a flat dark smudge."
+          }
+        ],
+        "first": "An old tenement with a fire escape, but the wall around it is stained with dark, smeared ghost shapes, and the upper windows are flat grey panes."
+      },
+      "38": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The sign at the second floor repeats its top lines three times and loses 'FURNISHED / UNFURNISHED'. It is plainly broken and is the most readable thing on the front."
+          },
+          {
+            "step": "builder",
+            "fault": "The photographed stair, rails and brackets stay smeared on the wall and windows behind the modelled fire escape, giving doubled stairs and muddled second- and third-floor windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Second-floor lintels and window edges are ragged and doubled, with slices of photo sliding off the openings."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is an empty dark box with a flat grey jamb, and the door shown in the photo is lost."
+          }
+        ],
+        "first": "The rental sign on the fire escape is stuttered, with '2 ROOM APTS' printed three times over."
+      },
+      "39": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Shop-window signs at eye level are doubled and offset ('DOLEYDOOLEY ELECTRIC', and a second overlapping copy on the right window), where the photo reads 'DOOLEY ELECTRIC CO.' once on each."
+          },
+          {
+            "step": "builder",
+            "fault": "Both doorways are blank dark recesses with plain grey reveals. The photo shows door frames and detail, partly hidden by the man at the left door."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper windows are flat, pale made-up panes with little of the photo's sashes, curtains and muntins, so they look pasted on."
+          },
+          {
+            "step": "builder",
+            "fault": "Ghosts of the photo's fire escape and ladder remain smeared on the brick behind the modelled ones, above the shopfront. There are also blurred patches in the right window where people were removed."
+          }
+        ],
+        "first": "A dark old brick tenement with fire escapes and two shop windows whose lettering is printed twice and jumbled."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 56.5,
+      "dollars": 0.251,
+      "score": 51.5
+    },
+    "challenger": {
+      "quality": 51,
+      "dollars": 0.183,
+      "score": 47.3
+    }
+  },
+  "outcome": "champion",
+  "isDone": true
 }
