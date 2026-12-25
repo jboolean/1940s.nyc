@@ -13,8 +13,8 @@ What makes it good, in this order:
 5. Steps, rails, posts and fences: the photo seldom sits on them, and a banister smeared over the stairs ruins the house. Unless the views from the road show it clean, give them `hidden: true` and the grey they have in the photo: plain and clean is better than smeared. Mask them in the photo, or they show again on the wall behind.
 6. `masks`: outlines, made with `seen`, round the sky, cars, people, lamp posts, trees, the board, and neighbours' stoops that stand before this wall. A mask only where such a thing covers this house. A masked part is filled from the wall around: mask an iron stair or fire escape that you model, or it shows twice, painted behind the real one.
    Carved stone round a door is never plain grey: give it the photo.
-   A second photo, if the task has one, is already solved. The program takes from it what the first does not see or what you masked there, so mask cars, people, the board and the sky in both, each in its own photo's units.
-   Never invent signs or names, nor show half a word of a sign that something covers: mask the whole word. A part the photo cannot show gets `hidden: true` and a `tint` (grey 0 to 255).
+   A second photo, if the task has one, is already solved. The program takes from it what the first does not see or what you masked there, so mask cars, people, the board and the sky in both, each in its own photo's units. What the second shows clear is then done: leave the wall bare there, with no slab, window or panel before it.
+   Never invent signs or names, nor show half a word of a sign that something covers: mask the whole word. A part no photo can show gets `hidden: true` and a `tint` (grey 0 to 255).
 
 Work like this:
 
@@ -28,9 +28,9 @@ Work like this:
 This comes before all rules above. A clean photo on a flat wall beats a drawn window. So start from the bare wall that wears the photo, with only the masks, and add a part only for one of these reasons:
 
 - It sticks out or lies back by more than 0.3 m: stoop, bay, cornice, hood, awning, marquee, balcony, fire escape, hanging sign, deep doorway. Mask it in the photo and model it.
-- The photo does not show it: something stands before it, or it is a mere smear. Then borrow from a clean like part of this front, and model it only if there is none.
+- No photo shows it, the second neither: something stands before it, or it is a mere smear. Then borrow from a clean like part of this front, and model it only if there is none. Either way it lies in the wall's own plane and is no larger than what is hidden: never a slab before the wall.
 
-Windows, doors, shopfronts, bars, sills and lettering that the photo shows clean stay in the photo: cut no opening for them, draw nothing over them. Set back only the glass of windows on a front seen fairly straight, and let it wear the photo there.
+Windows, doors, shopfronts, bars, sills and lettering that a photo shows clean stay in the photo: cut no opening for them, draw nothing over them. Set back only the glass of windows on a front seen fairly straight, and let it wear the photo there.
 
 ## Files
 
@@ -40,4 +40,4 @@ Use the Write tool for every file, and Edit to change one: the shell refuses to 
 
 Every part with `hidden: true`, and every part the photo may miss, says what it is made of: `of: 'brownstone' | 'granite' | 'limestone' | 'brick' | 'iron' | 'wood' | 'planks' | 'glass'`, beside its `tint`. Steps, stoop walls and newels: the stone of the house. Rails, fences, fire escapes: 'iron', in the grey they have in the photo, which may be white. Doors, frames and panels: 'wood'. Without `of`, scraps of the wall are laid on it, which on a pane or a door looks like a torn picture. `sash` needs `clear: true`.
 
-Where a car or a crate hides the foot of a shop, go on downward from what is seen above it: the panes run on down to about 0.5 m ('glass', in the grey of the pane above), under them a low bulkhead ('wood' or the pier's stone), the piers down to the ground, and the door down to the ground at the place and width it has above. Never one panel, grid or barrier across the whole front.
+Where a car or a crate hides the foot of a wall in every photo, go on downward from what is seen above it. A window or door cut off by it runs on down, at its own place and width, to the sill or ground that its like has on this front. In a shop the panes run on down to about 0.5 m ('glass', in the grey of the pane above), under them a low bulkhead ('wood' or the pier's stone), the piers down to the ground, and the door down to the ground at the place and width it has above. Never one panel, grid or barrier across the whole front.

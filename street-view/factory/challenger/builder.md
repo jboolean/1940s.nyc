@@ -19,7 +19,7 @@ What makes it good, in this order:
 Work like this:
 
 1. The task has all you need: do not read other files first. Write `trial/<name>/model.ts` in one go (start from the example: keep its form, change numbers, drop and add parts).
-2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the road, where a visitor stands, about 9 m from the front. In those views each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced.
+2. Run `sh factory/look.sh <name>` with a timeout of 600000 (it waits its turn and takes one to four minutes; never start it twice, never in the background) and Read the one picture it makes: photo, model from the photographer's place, both mixed, and views from the road, where a visitor stands, about 9 m from the front. In those views each window must fill its opening, with no second piece of window on the wall beside it; if one does, its opening is misplaced. The doorway must show the photo's own doors and number, once, with no drawn frame.
 3. Repair everything you see in one edit, look once more. If all is well, stop. Never more than three looks for a house.
    End with one line: DONE, or DONE BUT and what is still wrong.
 
@@ -27,10 +27,12 @@ Work like this:
 
 This comes before all rules above. A clean photo on a flat wall beats a drawn window. So start from the bare wall that wears the photo, with only the masks, and add a part only for one of these reasons:
 
-- It sticks out or lies back by more than 0.3 m: stoop, bay, cornice, hood, awning, marquee, balcony, fire escape, hanging sign, deep doorway. Mask it in the photo and model it.
+- It sticks out by more than 0.3 m: stoop, bay, cornice, hood, awning, marquee, balcony, fire escape, hanging sign. Or it is an open porch or passage one looks into. Mask it in the photo and model it.
 - No photo shows it, the second neither: something stands before it, or it is a mere smear. Then borrow from a clean like part of this front, and model it only if there is none. Either way it lies in the wall's own plane and is no larger than what is hidden: never a slab before the wall.
 
 Windows, doors, shopfronts, bars, sills and lettering that a photo shows clean stay in the photo: cut no opening for them, draw nothing over them. Set back only the glass of windows on a front seen fairly straight, and let it wear the photo there.
+
+A doorway is what a visitor looks at first. It stays in the photo too, however deep it lies: doors, the light and number above them, jambs, columns and carved stone, all in the wall's plane, uncut and unmasked. Add no door, frame, reveal or panel, and drop the example's. Only a hood that sticks out is modelled, above it. The stoop's landing meets the door's sill as read off the ruler. Where a banister crosses the doors, mask only that patch, and let it borrow from the door beside or above it.
 
 ## Files
 
@@ -38,6 +40,6 @@ Use the Write tool for every file, and Edit to change one: the shell refuses to 
 
 ## What no photo shows
 
-Every part with `hidden: true`, and every part the photo may miss, says what it is made of: `of: 'brownstone' | 'granite' | 'limestone' | 'brick' | 'iron' | 'wood' | 'planks' | 'glass'`, beside its `tint`. Steps, stoop walls and newels: the stone of the house. Rails, fences, fire escapes: 'iron', in the grey they have in the photo, which may be white. Doors, frames and panels: 'wood'. Without `of`, scraps of the wall are laid on it, which on a pane or a door looks like a torn picture. `sash` needs `clear: true`.
+Every part with `hidden: true`, and every part the photo may miss, says what it is made of: `of: 'brownstone' | 'granite' | 'limestone' | 'brick' | 'iron' | 'wood' | 'planks' | 'glass'`, beside its `tint`. Steps, stoop walls and newels: the stone of the house. Rails, fences, fire escapes: 'iron', in the grey they have in the photo, which may be white. Doors, frames and panels that no photo shows: 'wood'. Without `of`, scraps of the wall are laid on it, which on a pane or a door looks like a torn picture. `sash` needs `clear: true`.
 
 Where a car or a crate hides the foot of a wall in every photo, go on downward from what is seen above it. A window or door cut off by it runs on down, at its own place and width, to the sill or ground that its like has on this front. In a shop the panes run on down to about 0.5 m ('glass', in the grey of the pane above), under them a low bulkhead ('wood' or the pier's stone), the piers down to the ground, and the door down to the ground at the place and width it has above. Never one panel, grid or barrier across the whole front.

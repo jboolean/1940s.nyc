@@ -42,7 +42,189 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "37": {
+        "quality": 0,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "Wrong house: A front straddling two houses: the right-hand bay and door of 110, plus the two parlour windows and two of the three upper bays of 112. Most of it is 112. The wanted house is the two-bay front around door 110, shifted left of this outline (the one model 2 outlines)."
+          }
+        ],
+        "first": "The wrong house"
+      },
+      "38": {
+        "quality": 0,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "Wrong house: Mostly the house to the right of the wanted one. The outline takes the wanted house's door column plus two window columns of the columned-entrance house, and leaves out the wanted house's left window column. The correct front is the two-window one just left, from the pedimented window at x≈440 through the door at x≈540."
+          }
+        ],
+        "first": "The wrong house"
+      },
+      "136": {
+        "quality": 62,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The doorway at the head of the stoop is a flat, hazy grey smear with a white spot at its foot. The photo shows recessed double doors with glazing and notices between round columns."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement is a plain flat band with two dark barred rectangles pasted on. It meets the photo front in a hard straight line, and a scrap of carved panel is cut off at the right."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is soft and hazy, and the upper windows are glaring and ragged, so the sashes and stone detail are muddled from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The door columns, hood and window surrounds are painted flat with no depth, so from the sides the entrance reads as a picture on a wall."
+          }
+        ],
+        "first": "A believable brownstone with a tall stoop up to a central door, windows with hoods and a fence. The doorway is a pale, washed-out blur."
+      },
+      "137": {
+        "quality": 0,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "Wrong house: The front under the pointer, left of 110: it takes in the door left of 110's and part of 110. The wanted 112 is outside the outline, further right, at the front behind the lamp post (right of 110)."
+          }
+        ],
+        "first": "The wrong house"
+      }
+    },
+    "challenger": {
+      "37": {
+        "quality": 18,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The outlined front straddles two houses. It takes a window bay of the neighbour to the left plus only the door bay of No. 110, and drops No. 110's two window bays to the right of the door. The result has two bays where the house has three."
+          },
+          {
+            "step": "surveyor",
+            "fault": "Because of the wrong cut, the two halves do not belong together. A broad empty wall runs up the middle, and the door surround and hoods are sliced at the right edge."
+          },
+          {
+            "step": "builder",
+            "fault": "The wall below the ground-floor window is a smeared, blotchy patch with a bright spot where the stoop and placard were in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is a flat, pale, muddled panel with the number 110 printed twice. The photo shows dark double doors under a single 110."
+          }
+        ],
+        "first": "A narrow two-window house with a stoop, a wide blank strip between the windows and the trim cut off at the edges. It is not the front of No. 110."
+      },
+      "38": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower wall left of the stoop, below the parlour window, is a blotchy grey smear fading into bare wall down to the ground. The photo shows a carved panel under the sill, a planter and basement stonework."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is a washed, blurred patch with a pale frame and no clear doors. The photo shows a dark panelled double door with a number above it."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop and fence are plain modelled shapes, without the carved newels and ornate railing in the photo. The stair's lower balusters look uneven."
+          },
+          {
+            "step": "builder",
+            "fault": "The front is washed pale and soft, and the cornice is only painted flat at the top, so it has little depth from the road."
+          }
+        ],
+        "first": "A pale brownstone with good window hoods upstairs, but a smudged, blank lower wall behind the fence and a hazy doorway beside a plain grey stoop."
+      },
+      "136": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance at the top of the stoop is a flat, smeared panel in a thin pale frame. The photo shows a deep doorway with double doors, a notice and columns either side under a heavy hood."
+          },
+          {
+            "step": "photo",
+            "fault": "The window panes are blotchy white and grey with ragged shapes, and the sashes look like stains from close up. This comes from glare and haze in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the front, behind the fence, is a dark smeared wall with no basement window or door, and the stone base is not modelled."
+          },
+          {
+            "step": "builder",
+            "fault": "The window hoods, sills, door columns and cornice are almost all flat paint and muddy, so the carved brownstone of the photo barely reads, above all at the parlour floor."
+          }
+        ],
+        "first": "A narrow old rowhouse with a clean stoop and iron fence. The front is dark and mottled, the windows have blotchy white patches, and the doorway is an empty flat panel."
+      },
+      "137": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is muddled. The photo's double doors, transom with '112' and flanking columns are flattened and blurred behind a plain grey frame, so the doorway at the top of the stoop looks like a pasted pane."
+          },
+          {
+            "step": "photo",
+            "fault": "The whole front is soft, grainy and low in contrast. The carved lintels, sill ornament and top cornice turn to mush, especially from the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground-floor wall below the parlour windows is nearly blank, with only a small bright smear at lower left where the photo shows a basement opening and window boxes behind the truck."
+          },
+          {
+            "step": "builder",
+            "fault": "The top cornice has no projection and fades into a pale, flat band, while the photo shows a bracketed, panelled cornice."
+          }
+        ],
+        "first": "A dark brownstone with three rows of lintelled windows, a tall stoop with balusters and an iron fence. It reads as a real old house."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 37.3,
+      "dollars": 0.192,
+      "score": 33.4
+    },
+    "challenger": {
+      "quality": 46.5,
+      "dollars": 0.163,
+      "score": 43.2
+    }
+  },
+  "outcome": "challenger",
+  "causes": {
+    "photo": "Minor to middling. All four are oblique, hazy and grainy. The haze is worst at the top of the front, so after the greys are stretched the cornice of 110 goes white and that of 112 goes pale. The ragged white panes of 108 are glare in the photo itself. But the doors of 110, 112 and 114, with their numbers, are readable on the straightened fronts, so the photo does not explain the ruined entrances.",
+    "choice of photo": "Mostly right. 112 was built from the photo taken for 110. It shows the front large and sharp, but the film edge cuts off the right end of the cornice and a truck hides the foot. No other choice would clearly have been better from what I can see.",
+    "corners": "The inspector gives 110 only 18 because the outline is said to straddle two houses. The pictures speak against that. 110 and 114 are twins, each with one window beside the door and pediments on the second floor. The two window bays to the right of 110's door are the left bays of 112, whose own outline holds three bays and ends at the door numbered 112. The pointer stands under the outlined front, and the door inside it bears 110. The outline looks right and the verdict wrong. Small real fault: the top line lies up to half a metre under the true top, so the crown is lost or wears sky.",
+    "order": "The foreman wrote 'three windows wide' for all four, but 110 and 114 have two bays. The builder followed the photo, so the models did not suffer. If the inspector sees the order, it may have caused the 18; I cannot tell from here.",
+    "example": "b621-47 was the nearest in kind, but it has an arched door set deep in a frame, and all four houses carry a drawn door in a thin pale frame, much like one another. They also share one stoop with ball-topped newels and one fence, which the photos do not show. The library now holds 114 West 71 Street, which is nearer but has the same weak doorway, so the fault would be copied on.",
+    "instructions": "The main cause I can change. 'The photo first' lists 'deep doorway' among the things to mask in the photo and model, and a later line makes doors and frames 'wood'. So the builder removes a doorway the photo shows and puts a blurred panel in a pale frame there. All four houses are marked down for it, and it stands at the head of the stoop where a visitor looks first. On 110 the number even appears twice.",
+    "parts": "door(h) is one particular arched doorway and invites copying. A door set back in an oblique photo shows its jamb and part of the wall instead of its leaves unless the depth is exact. Left in the wall's plane it shows what the straightened picture shows. No program is missing for this.",
+    "model": "Sonnet at low effort followed the text it was given; the same doorway on all four points to the rule, not to carelessness. A stronger builder has never been tried and could be worth a contest, but it would first obey the same wrong rule at a higher price.",
+    "looks": "Enough looks are allowed, but the step that says what to check speaks only of windows. Nobody is told to compare the doorway with the photo, so the doubled 110 and the pale frames passed.",
+    "steps": "Nothing checks a verdict of 'wrong house' before it costs about 40 points. That is the largest loss of the round, but it lies with the inspector, whose text is not among these files. It also blurs the contest, since such a verdict can fall on either version."
+  },
+  "beyond": [
+    "A second opinion on every verdict of 'wrong house' or 'two houses in one outline'. A separate checker gets the outlines of all neighbours drawn on one photo, with the board and the door numbers, and answers only whether the outlines overlap, leave a gap or miss a door. It would gain more than my challenger because one such verdict moves a street face of four by about 10 points, which decides contests by accident. It needs no new building to test: inspect the finished models of this round and a few earlier ones again with and without the checker, and have the owner or lead settle each case where they differ. 110 West 71 Street is the first case.",
+    "Take the haze out before the greys are stretched. A program measures how the wall's darkest greys grow paler from the foot to the top of the straightened front and subtracts that slope, so the cornice and top floor get the same black as the parlour floor. The tops of 110 and 112 fade to white or pale grey here, and oblique photos against the sky should often do the same. One round shows it at almost no cost: the same models, wrapped with and without the correction, judged side by side.",
+    "Let a program set the stoop, fence and cornice. The surveyor, who already has the ruler, also gives a few numbers: left and right edge of the stoop, sill height, number of steps, kind of rail, newel shape, and the height and depth of the cornice. The program places them from a small set of parts and masks their outline in the photo by itself, so the builder only repairs. All four houses here wear the same borrowed stoop with ball-topped newels, though the photos show others. One round on a row of stoops, with the program's parts against the builder's, would show both the quality and the money saved.",
+    "Try a stronger builder once, since no contest has ever varied the model: 'opus' at low effort instead of 'sonnet', everything else equal. If the builder's share of the price doubles, it must win back a few points of quality to pay for itself. One street face would show whether faults that were seen and left, such as smears under the parlour window, disappear."
+  ],
+  "isDone": true
 }

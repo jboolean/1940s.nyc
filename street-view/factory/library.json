@@ -214,5 +214,11 @@
     "street": "249 East Houston Street",
     "is": "Four-floor brick house, high left stoop, basement, arched top windows, bracketed cornice",
     "file": "trial/r32b-355-51/model.ts"
+  },
+  {
+    "name": "r34b-1142-38",
+    "street": "114 West 71 Street",
+    "is": "Narrow brownstone, two windows wide, four floors over basement, high right stoop, cornice",
+    "file": "trial/r34b-1142-38/model.ts"
   }
 ]
