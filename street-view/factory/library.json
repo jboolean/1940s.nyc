@@ -268,5 +268,17 @@
     "street": "858 9 Avenue",
     "is": "Five-floor brick, two-storey glazed shopfront, four windows, no stoop, bracketed cornice",
     "file": "trial/r43a-1046-63/model.ts"
+  },
+  {
+    "name": "r44a-728-41",
+    "street": "404 West 31 Street",
+    "is": "Four-floor brick tenement, mansard with two dormers, front fire escape, no stoop",
+    "file": "trial/r44a-728-41/model.ts"
+  },
+  {
+    "name": "r44a-728-53",
+    "street": "428 West 31 Street",
+    "is": "One-floor long brick warehouse, high barred windows, garage door, stepped flat roof",
+    "file": "trial/r44a-728-53/model.ts"
   }
 ]

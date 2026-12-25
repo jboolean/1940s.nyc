@@ -1,0 +1,241 @@
+{
+  "round": "r44",
+  "block": 728,
+  "street": "West 31 Street",
+  "buildings": [
+    {
+      "lot": 40,
+      "address": "402 West 31 Street",
+      "photos": [
+        "nynyma_rec0040_1_00728_0040",
+        "nynyma_rec0040_1_00728_0040a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 41,
+      "address": "404 West 31 Street",
+      "photos": [
+        "nynyma_rec0040_1_00728_0041"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 42,
+      "address": "406-426 West 31 Street",
+      "photos": [
+        "nynyma_rec0040_1_00728_0042"
+      ],
+      "record": "today's record: built 1914, front 76.2 m, lot 89.9 m, 16 floors"
+    },
+    {
+      "lot": 53,
+      "address": "428 West 31 Street",
+      "photos": [
+        "nynyma_rec0040_1_00728_0053"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose their first points in the same zone: the lowest metre and what stands before it. The wall behind the fence is smeared by the fill of one wide mask. The stoops lack their cheek blocks and rails, and the ironwork is a stock pattern or an invented one. Rule 5 of builder.md causes this, because it asks for plain grey parts and a mask, and nothing more. I rewrite that one rule. What stands before the foot is built as this photo shows it. The strip of wall behind it is not left to the fill but wears the clean wall and doors straight above it, through the existing `borrow` and in the wall's own plane. One sentence in the check after a look goes with it. The relief contest (rounds 6 and 7) asked a weaker builder for more solids all over the front. The borrowed stone contest (rounds 14 and 15) dressed projecting steps, where the borrowed place slides with depth. Here the borrowing lies in the wall's plane, where nothing slides, and the new shapes are limited to the stoop and ironwork the owner has asked for.",
+    "expect": "Quality up by about 3 to 5 points on street faces with area fences, stoops or iron balconies, and little change on shops that open on the sidewalk. The price should rise by one or two cents a house for the extra parts, so the net gain is about 2 to 4 points and may need several faces to prove. The main risk is a borrowed strip that catches a lintel or window sill. The rule limits the source to the clean stretch, and the first look should show a miss.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "40": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The right end of the Coca-Cola sign and the shop front is broken: smeared white side panels, a jagged edge at the sign, and a dark strip beside the shop where the front does not meet the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The foot of the left shop bay, where the car stood, is a flat dark slab, and the right white shutter has a torn, blotchy patch near its bottom."
+          },
+          {
+            "step": "builder",
+            "fault": "Faint remains of the photographed fire escapes and smudges stay on the wall and windows behind the modelled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The ladder is a heavy, ruler-straight black frame running down the middle over the narrow windows, much bolder than the thin ladder in the photo."
+          }
+        ],
+        "first": "The same kind of believable brick tenement, with shop signs, doors and fire escapes that stand out crisply. The ragged right end of the shop and the black patch at lower left show."
+      },
+      "41": {
+        "quality": 70,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bottoms of the doors, mostly the two on the right, are muddy, pale and patched with repeated shapes where the man, crates and boards were taken out. The photo shows plain dark doors there."
+          },
+          {
+            "step": "builder",
+            "fault": "The boarded panel between the middle and right doors is a flat pale slab with a hard lower edge and drawn-on seams. It stands out at eye level more than it does in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smudges and ghosts of the photographed fire escape remain on the brick under the lower balconies and by the right-hand windows, behind the modelled iron."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor and the right edge of the brickwork are soft and blotchy from the street."
+          }
+        ],
+        "first": "A real old brick walk-up with a mansard, two dormers and a standing fire escape. The windows and doors are in their places from straight ahead and from both sides."
+      },
+      "42": {
+        "quality": 51,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is made up: the same tall windows as upstairs and one small generic doorway. The photo shows a dark, open base with wide bays and an entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The front is a uniform speckled stone texture with repeated windows. The paired bays read weakly, and the photo's character and tones are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The end wall has a large arc-shaped patch of striped noise over its lower half and is washed out above. The photo shows brick with light bands and a painted sign."
+          }
+        ],
+        "first": "A long pale block with an even grid of small dark windows and a plain ground floor. It is a believable but monotonous, computer-made warehouse."
+      },
+      "53": {
+        "quality": 66,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The big opening at the left is a made-up, flat, regular grid running down to the ground. The photo shows a wide multi-pane window or door there, its lower part hidden by the truck, with a different pane pattern and a deep frame. It is the largest thing near eye level and looks pasted on."
+          },
+          {
+            "step": "photo",
+            "fault": "The wall is washed out and blurred on the left half, and soft along the ground where the truck was taken out. The brick fades to near white, and the viaduct's shadow remains as a dark band with nothing above to cast it."
+          },
+          {
+            "step": "builder",
+            "fault": "The white door at the right is a blank pale slab, with no handle, frame or depth that reads from the road. The photo shows a handle and a reveal."
+          },
+          {
+            "step": "builder",
+            "fault": "The lamp or fixture above the middle window, clear in the photo at about 20 to 22 on the grid, is missing."
+          }
+        ],
+        "first": "A long, low brick warehouse wall with barred windows, a big gridded door at the left and a plain white door at the right. It reads as a real, if plain, building."
+      }
+    },
+    "challenger": {
+      "40": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The Coca-Cola sign and cornice end at the right are patched and broken: the side panels of the sign are washed into white, smeared pieces that stick out unevenly over the shop front. The photo shows a clean sign reading Restaurant, Coca-Cola, Sandwich Shop."
+          },
+          {
+            "step": "builder",
+            "fault": "Ghosts of the photo's fire escapes and ladders stay smeared on the wall and on the third- to fifth-floor windows behind the modelled ones, as blurred light and dark blotches next to the middle windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The foot of the left shop bay, where the parked car stood, is a flat black slab under the white shutters."
+          },
+          {
+            "step": "builder",
+            "fault": "The man in the doorway and the car removal leave the base of the shop and entrance slightly muddled, with the lower sign and step under the shop window ragged."
+          }
+        ],
+        "first": "A believable old brick tenement with fire escapes, a Coca-Cola and Salada Tea shop and two dark doors. The ground floor reads well, though the fire escapes look flat and dark and the shop sign is ragged."
+      },
+      "41": {
+        "quality": 62,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Three made-up pale slabs stand along the ground floor under and beside the left window, where the cart and barrels were. They have hard edges and do not meet the brick and stone around them."
+          },
+          {
+            "step": "builder",
+            "fault": "The two right-hand doorways are near-black, with repeated strips and a hard vertical seam. The photo shows panelled doors, frames and a column between them."
+          },
+          {
+            "step": "builder",
+            "fault": "The boarded panel between the doors is a blotchy pale slab made of stacked patches."
+          },
+          {
+            "step": "builder",
+            "fault": "Smudges and hazy patches lie over the brick and the right-hand second-floor window and under the fire-escape balconies, left over from the photographed iron."
+          }
+        ],
+        "first": "A real old brick walk-up with a fire escape, but the ground floor has pale rectangular patches under the left window and very black doors on the right."
+      },
+      "42": {
+        "quality": 54,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is made up: identical wide dark windows and a generic four-pane door repeat along the street. The photo shows deep dark openings, loading bays and an entrance with its own shapes, though blurred."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole front is one speckled pale stone texture with flat grey panes and none of the photo's surface, multi-pane sash or tonal variety, so it reads as plain and synthetic from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The end wall is washed out to near white. The photo shows dark brick with light bands and a painted sign above the neighbours, which is barely legible in the model, and the lower part is blank."
+          }
+        ],
+        "first": "A very long, clean, pale stone loft block with rows of paired windows. It is believable as an old warehouse but looks like a computer drawing, with a flat, repeated ground floor."
+      },
+      "53": {
+        "quality": 58,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "White round specks from the damaged negative are left on the wall and are thickest on the white door and the right end near eye level. They read as paint splashes or holes."
+          },
+          {
+            "step": "builder",
+            "fault": "The big opening at the left is a flat, uniform grey grid running to the ground, made up and lifeless. The photo shows a framed multi-pane window or door behind the truck."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are flat dark grids with little of the photo's glass and light. The middle one under the viaduct nearly vanishes into the wall."
+          },
+          {
+            "step": "photo",
+            "fault": "The wall is washed out on the left and blurred or patched near the ground where the truck stood, with a visible rectangular patch below the left window."
+          }
+        ],
+        "first": "A long, pale brick wall with white blotches over it, a flat gridded door at the left and barred windows."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 53.3,
+      "dollars": 0.369,
+      "score": 45.9
+    },
+    "challenger": {
+      "quality": 54.7,
+      "dollars": 0.409,
+      "score": 46.5
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
