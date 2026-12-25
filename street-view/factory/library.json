@@ -178,5 +178,11 @@
     "street": "408 West 37 Street",
     "is": "Five-floor stone tenement, high central stoop, front fire escape, sunburst pediment cornice",
     "file": "trial/r26a-734-41/model.ts"
+  },
+  {
+    "name": "r27b-1361-46",
+    "street": "408 East 50 Street",
+    "is": "Five-floor brownstone rowhouse, no stoop, arched ground door, rooftop studio windows, flat roof",
+    "file": "trial/r27b-1361-46/model.ts"
   }
 ]

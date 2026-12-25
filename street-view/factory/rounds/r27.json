@@ -1,0 +1,236 @@
+{
+  "round": "r27",
+  "block": 1361,
+  "street": "East 50 Street",
+  "buildings": [
+    {
+      "lot": 49,
+      "address": "400-404 East 50 Street",
+      "photos": [
+        "nynyma_rec0040_1_01361_0049"
+      ],
+      "record": "today's record: built 1930, front 18.3 m, lot 18.3 m, 6 floors"
+    },
+    {
+      "lot": 47,
+      "address": "406 East 50 Street",
+      "photos": [
+        "nynyma_rec0040_1_01361_0047"
+      ],
+      "record": "today's record: built 1910, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 46,
+      "address": "408 East 50 Street",
+      "photos": [
+        "nynyma_rec0040_1_01361_0046"
+      ],
+      "record": "today's record: built 1900, front 6.1 m, lot 6.1 m, 5 floors"
+    },
+    {
+      "lot": 45,
+      "address": "410 East 50 Street",
+      "photos": [
+        "nynyma_rec0040_1_01361_0045"
+      ],
+      "record": "today's record: built 1910, front 6.1 m, lot 6.1 m, 4 floors"
+    }
+  ],
+  "change": {
+    "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+    "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+    "by": "owner's idea, built by the lead"
+  },
+  "results": {
+    "champion": {
+      "45": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A leftover piece of the car's fender and hood is painted on the wall and pavement below the right barred window, as a bright white blob at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The railings at the door are reduced to a few bare posts and a short fragment on a small block, standing apart. The photo shows full iron fences on both sides of the entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The trash can and a strip of sidewalk are painted flat onto the front wall between the basement windows."
+          }
+        ],
+        "first": "A good old brownstone front, but a white ragged shape, a piece of the parked car, is stuck at the bottom right corner."
+      },
+      "46": {
+        "quality": 77,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Thin black posts stand before the ground floor beside the door like loose sticks. The photo shows an areaway rail post and a small board there, which do not read as such in the model."
+          },
+          {
+            "step": "builder",
+            "fault": "A black sliver runs up the right edge of the ground floor, a dark ragged strip where the photo shows wall next to the neighbour's stoop and ash can."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is pale, hazy and soft, mostly high up, and the top studio windows are washed out."
+          }
+        ],
+        "first": "A believable tall stone townhouse: rusticated base, arched windows, arched door and barred basement windows all sit where they should from the front and both sides."
+      },
+      "47": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop has fat black balusters, thick glossy rails and big ball-topped posts that dominate the ground floor. The photo shows light, open, scrolled iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "A blurred pale smudge covers the bottom of the right parlour window and the wall below it, where the man's hat was. The window is cut off and has no sill, and the rustication vanishes."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement wall, where the man stood, is made-up blocky stone that does not match the banded rustication above. The basement windows are flat, pasted-on bar panels."
+          },
+          {
+            "step": "builder",
+            "fault": "The arched entrance is murky, with a blurred patch at the stair head and no clear door."
+          }
+        ],
+        "first": "A tall old brownstone with good windows, a heavy black balustrade stoop that looks like a toy, and a pale smeared patch beside it under the right parlour window."
+      },
+      "49": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Three made-up windows at ground level, left of centre, are flat, clean and pale grey with white edges. They look like stickers beside the grainy photo windows next to them. The truck hid this stretch in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is muddy where the truck, signal and people stood: a dark blotch under the lowest fire escape balcony, a smeared white patch at the band course, and blurred wall and shopfront at the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance at the far left is a smeared black hole with debris from the street stuck at its foot, and the awning is a flat dark slab. The photo shows a doorway and a rounded canopy."
+          },
+          {
+            "step": "photo",
+            "fault": "The brick and windows are grainy and streaked in the side views and close up, with soft window frames."
+          }
+        ],
+        "first": "An old brick apartment house with a crisp fire escape, but the ground floor is a smeared wall with three flat, bright windows stuck on it."
+      }
+    },
+    "challenger": {
+      "45": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Smudged, smeared patch along the foot of the ground floor, between and below the two barred windows, where the car and trash can were removed. The right-hand window's bottom fades into the blur."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway railings are thin flat black panels beside the door that look stuck on. The photo shows deeper iron fences with rails running out to the sidewalk."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround and basement openings are flat, with almost no depth. The photo shows a projecting stone frame and a recessed doorway."
+          }
+        ],
+        "first": "A believable old brownstone front: rusticated floor, arched windows, door and barred basement windows all in place from straight ahead and from both sides."
+      },
+      "46": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "By the door, dark slabs or a fence panel jut out toward the road. From straight in front they look like loose black boards partly covering the wall beside the door. The photo shows only a thin post and a small board."
+          },
+          {
+            "step": "builder",
+            "fault": "The heads of the third-floor windows (and faintly the arched ones) are broken into jagged raised pieces that do not meet the photo's smooth curved lintels."
+          },
+          {
+            "step": "builder",
+            "fault": "A black sliver runs up the right edge of the ground floor, where the photo shows wall."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is pale and soft, mostly high up, and the top studio windows are washed out."
+          }
+        ],
+        "first": "A believable stone townhouse, but dark flat panels stick out from the ground floor beside the door."
+      },
+      "47": {
+        "quality": 62,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is flat grey blocks with thin straight stick railings and square posts. Its side walls are banded in vertical stripes. The photo shows ornate scrolled iron railings and turned iron newels."
+          },
+          {
+            "step": "builder",
+            "fault": "The two basement openings are flat dark arched panels with painted stripes, with no frame or depth, and read as stickers. The photo shows a framed, barred basement window."
+          },
+          {
+            "step": "photo",
+            "fault": "The basement and lower right wall, where the man stood, is made-up blank stone. The rustication bands stop abruptly below the parlour windows, and the second parlour window has lost its sill."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a dim, muddy opening with pale ghost shapes, so the door hardly reads."
+          }
+        ],
+        "first": "A tall old brownstone with good windows and an arched door, behind a plain grey stoop with thin stick railings, over a bare basement wall."
+      },
+      "49": {
+        "quality": 41,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The windows behind the fire escape are missing on the lower floors, leaving blank smeared brick down the middle of the front. The photo shows a pair of windows at every floor there."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor left of centre has three flat dark windows with crude crossbars and an extra white band that stops short and does not meet the photo's band course."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance canopy is a thin black arch floating on the wall, apart from the door. It reads as a broken piece."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smudges and blur remain where the truck and signal stood, around the middle ground floor and the doorway at the left."
+          }
+        ],
+        "first": "A fire escape hanging over blank brick, above a muddy ground floor with dark stuck-on windows and a broken-looking black arch."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 61.9,
+      "dollars": 0.149,
+      "score": 58.9
+    },
+    "challenger": {
+      "quality": 59.5,
+      "dollars": 0.146,
+      "score": 56.6
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
