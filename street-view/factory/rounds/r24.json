@@ -42,7 +42,207 @@
     "by": "lead, from the records of rounds 17 and 18"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "510": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop's sloped copings are flat, pure white slabs, much brighter and heavier than anything else. The steps are bare grey stripes, while the photo shows worn brick steps and weathered stone copings."
+          },
+          {
+            "step": "builder",
+            "fault": "Right of the garage, from the ground to the top of the doors, the patch over the bush and rock wall is a blocky, repeated brick collage with visible rectangles that do not match the courses around it."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The front's left edge is cut too tight. The door arch touches the corner and the lantern left of the door, clear in the photo, is missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground left of the garage, beside the stoop, is muddy patched texture. The small door under the stoop is mostly lost or only glimpsed from the side."
+          }
+        ],
+        "first": "A convincing brick house with sharp windows, arches and garage doors, with a big stoop whose stark white side slabs jump out in front."
+      },
+      "511": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower half of the garage doors, at eye level, is a made-up flat grey grid of rectangles outlined like brick joints. The photo shows white panelled wooden doors with strap hinges, partly behind a bush."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop's steps are flat grey slabs and the banisters pure white blank bars, while the photo shows brick-edged steps."
+          },
+          {
+            "step": "builder",
+            "fault": "The right end of the ground floor is a blurred, muddled patch of brick where the neighbour's stoop was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The small basement door under the stoop is squeezed against the stair side and hardly visible from the road."
+          }
+        ],
+        "first": "A good brick front whose garage door has its lower half replaced by a flat grey grid that looks like a drawing"
+      },
+      "512": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The street tree in the photo is printed flat on the front as dark branching streaks and blotches, worst on the light stucco bays at left and right and under the fire escape. These are not on the building."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are uniform modelled sashes with flat pale or mottled panes and bright glare, set over the photo. The photo shows dark glass with curtains and deeper surrounds."
+          },
+          {
+            "step": "builder",
+            "fault": "The hedges are long flat-topped dark slabs standing in front of the base, like low walls or benches. The photo shows low clipped shrubs."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat grey two-panel door in a shallow arch, and a plain dark box stands at the right corner where the photo shows a small basement opening."
+          }
+        ],
+        "first": "A tall old apartment house with a rough stone base, brick above, an arched door and a fire escape. It reads as real, but dark tree shadows are blotched across the front and the windows look pasted on, pale and flat."
+      },
+      "515": {
+        "quality": 44,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The porch cornice and roof edges are patched from smeared pieces that do not meet. They jut out as ragged slabs at the right end and over the gables, where the photo shows a clean continuous porch roof."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch is a flat dark band with plain white posts, and only a short, blurred strip of doors and stone shows behind. The photo shows round columns, tall windows and rusticated stone."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the basement wall is a made-up siding tile repeated in blocks, with visible seams and rectangular patches around the arches. It cuts off the arched grilles. The photo shows even clapboard with whole arches behind a fence."
+          },
+          {
+            "step": "builder",
+            "fault": "A blank grey pier and block stand at eye level at the right bay and beside the stair, where the photo has clapboard and a small grilled window."
+          }
+        ],
+        "first": "A gabled porch house whose porch and roof edges look pieced together, with stark white posts, a dark band, and a repeated strip of siding along the bottom."
+      }
+    },
+    "challenger": {
+      "510": {
+        "quality": 69,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop's copings are blank, bright white bars and the steps are flat grey stripes. The photo shows brick steps and weathered stone."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop's side wall has white blotches and smeared shrub along its base, seen clearly from the right. These come from the photo's plants and litter laid onto the brick."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower right corner beside the garage is a patched block of mismatched brick and dark rectangles where the bush and rock wall were removed."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The front's left edge is cut too tight. The door arch runs into the corner and the left lantern shown in the photo is missing."
+          }
+        ],
+        "first": "A believable old brick house with crisp windows and garage, fronted by a stoop with glaring white slabs."
+      },
+      "511": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop's steps are flat grey slabs and the banisters pure white blank bars, while the photo shows brick-edged steps. It reads as added on, though it is clean."
+          },
+          {
+            "step": "builder",
+            "fault": "Pieces of arched brick and pale half-moons are pasted on the foot of both stoop piers, where the photo shows plain low brickwork behind shrubs."
+          },
+          {
+            "step": "builder",
+            "fault": "The right end of the ground floor, beside the garage, is a blurred, muddled patch of brick where the neighbour's stoop was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The small basement door under the stoop is squeezed against the stair side and barely seen from the road. The photo shows a clear glazed door there."
+          }
+        ],
+        "first": "A believable narrow brick house with sharp windows, arches, a garage door and a tall stoop with bright white banisters"
+      },
+      "512": {
+        "quality": 64,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The photo's tree is printed on the front as dark streaks and blotches, over the left and right stucco bays and the wall around the fire escape. A whole bare tree is also painted on the left side wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The windows are uniform modelled sashes with flat pale panes that stand apart from the grainy wall. The photo shows dark glass and curtains."
+          },
+          {
+            "step": "builder",
+            "fault": "The hedges are smeared flat onto the foot of the wall as black blurred bands with no depth."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat black pair of panels within a smeared brick-like recess, not a deep arched doorway."
+          }
+        ],
+        "first": "The same stone-based apartment house with its fire escape, believable from the road, but with tree shadows smeared over the front and side and pale pasted-looking windows."
+      },
+      "515": {
+        "quality": 47,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The porch is badly built. From the road its ceiling and shadow read as a flat dark slab, and the columns are plain white posts. The doors and stone wall behind are only a short, blurred strip. The photo shows a deep porch with round columns, tall windows and rusticated stone."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch roof and the projecting right bay do not meet the house. Thin slabs and loose columns stick out at the right end, and blank grey blocks stand at eye level beside the stair. The photo shows one continuous roofed porch with a clapboarded corner bay."
+          },
+          {
+            "step": "builder",
+            "fault": "The bare tree and the places where it was partly removed are smeared over the upper floor, gables and porch cornice, leaving dark branches and pale blurred streaks across the windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron fence and shrubs are painted flat onto the basement wall, hiding the bottom of the arched grilles. In the photo the fence stands well in front of the wall."
+          }
+        ],
+        "first": "A big old porch house with gables and turret, but the porch is a wide flat dark band with stark white stick columns, and its roof juts out as thin slabs past the house."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 47.2,
+      "dollars": 0.308,
+      "score": 41.1
+    },
+    "challenger": {
+      "quality": 51,
+      "dollars": 0.279,
+      "score": 45.4
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

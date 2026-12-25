@@ -148,5 +148,11 @@
     "street": "139 West 56 Street",
     "is": "Four-floor brick, arched carriage doorway between two arched doors, no stoop, flat roof",
     "file": "trial/r20a-1009-12/model.ts"
+  },
+  {
+    "name": "r24a-2215-510",
+    "street": "49 Marble Hill Avenue",
+    "is": "Three-floor brick house, ground garage, high side stoop, flat stepped parapet",
+    "file": "trial/r24a-2215-510/model.ts"
   }
 ]
