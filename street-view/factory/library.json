@@ -136,5 +136,17 @@
     "street": "426 East 16 Street",
     "is": "Five-floor brick tenement, two storefronts, central door, no stoop, fire escape, cornice",
     "file": "trial/r18a-947-36/model.ts"
+  },
+  {
+    "name": "r20a-1009-13",
+    "street": "137 West 56 Street",
+    "is": "Three-floor painted brick, central garage bay, awninged side door, flat roof, hanging sign",
+    "file": "trial/r20a-1009-13/model.ts"
+  },
+  {
+    "name": "r20a-1009-12",
+    "street": "139 West 56 Street",
+    "is": "Four-floor brick, arched carriage doorway between two arched doors, no stoop, flat roof",
+    "file": "trial/r20a-1009-12/model.ts"
   }
 ]

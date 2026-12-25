@@ -42,7 +42,191 @@
     "by": "lead, from the records of rounds 17 and 18"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "10": {
+        "quality": 47,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The front is cut off at the right. The photo shows the same stucco wall, band and parapet running on well past the small door to the brick neighbour, about a quarter to a third of the whole width. The model ends there, slicing the right doorway's cornice and the gable's right shoulder, and puts a dark blank wall in its place."
+          },
+          {
+            "step": "builder",
+            "fault": "Rooftop tank and hood come out as pale blocks, and from the right a white box hangs out over the roof with no believable support."
+          },
+          {
+            "step": "builder",
+            "fault": "The garage opening and doorways have flat grey reveals, a smooth band unlike the stained stucco, and the dark doors are murky and grainy close by."
+          }
+        ],
+        "first": "A handsome old stucco front with a carved arched doorway and a scalloped gable, but it stops abruptly just past the small door, followed by a blank dark side wall."
+      },
+      "11": {
+        "quality": 34,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The front is cut off at the left. The photo shows the same wall and bands running on to the curved parapet, carved arched entrance and second door, all missing here."
+          },
+          {
+            "step": "builder",
+            "fault": "The roof duct is a plain, straight, slanting slab on thin posts. It does not have the rounded end and body seen in the photo and looks like a stray beam."
+          },
+          {
+            "step": "builder",
+            "fault": "The side walls are flat dark grey slabs that contrast harshly with the pale front from either side."
+          }
+        ],
+        "first": "A bare, stained concrete box with one dark door, and a long pale beam perched at a slant on the roof."
+      },
+      "12": {
+        "quality": 75,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The lower left side wall is a smooth, smudged grey patch with a curved edge where the low neighbour stood in the photo. It meets the brick above abruptly and shows when walking up from the left."
+          },
+          {
+            "step": "builder",
+            "fault": "The head of the wide central arch is ragged: the recessed door and the stone arch from the photo do not quite meet, leaving slivers and jagged edges under the keystone."
+          },
+          {
+            "step": "builder",
+            "fault": "The brick band courses, the pilaster strip and the sills are painted flat on the wall, so the ground floor has little relief when seen at an angle."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is soft and grainy close by, and the lettering on the sign beside the right door cannot be read."
+          }
+        ],
+        "first": "A believable old brick firehouse-like front with three arched doorways, stone trim and windows in their places, standing alone with a plain side wall."
+      },
+      "13": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The awning over the left door is a flat, glaring white block. The photo shows a grey sloped canvas awning with shaded sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging sign's back face, seen from the right, is blank black over blank white, with no Packard or parking lettering."
+          },
+          {
+            "step": "builder",
+            "fault": "Left door, right door and upper windows have plain pale reveal strips like added white frames. At the left door a broad blank slab hides part of the door."
+          },
+          {
+            "step": "builder",
+            "fault": "Parking 50¢ board and the wall behind it: a ghost line of lettering runs along the board's top, and a dark remnant of the sign stays on the wall above the garage opening."
+          }
+        ],
+        "first": "A believable old garage front with readable signs and windows in place. Close by, the awning is a stark white box, and pale frames stick out around the door and windows."
+      }
+    },
+    "challenger": {
+      "10": {
+        "quality": 45,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The front is cut off at the right. The stucco wall, band and parapet continue in the photo to the brick neighbour, but the model ends at the small door, cutting its cornice and the gable's shoulder, and shows a blank dark side wall instead."
+          },
+          {
+            "step": "builder",
+            "fault": "From the right, a large white slab floats out above the roof on a dark block. The photo shows a low rounded tank and wall set back behind the parapet."
+          },
+          {
+            "step": "builder",
+            "fault": "Garage and door reveals are flat grey strips that stand apart from the stained stucco, and the dark doors are grainy and murky."
+          }
+        ],
+        "first": "A carved old stucco front that looks real close by but is chopped off beside the small door, with a big white block jutting over the roof from the right."
+      },
+      "11": {
+        "quality": 36,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The front is cut off at the left. In the photo the same wall and its two bands run on to the curved parapet, carved arched entrance and second door, which look to be part of this building. All of that is missing, leaving only the plainest end."
+          },
+          {
+            "step": "builder",
+            "fault": "The side walls, including the left one where the front should continue, are flat dark grey slabs that stand out against the pale front when walking past."
+          },
+          {
+            "step": "builder",
+            "fault": "The roof gear is crude: the duct is a stark white block, and the braced steel frame in the photo is reduced to a thick black stick."
+          }
+        ],
+        "first": "A small, bare, stained concrete box with one dark double door, standing alone, with a white duct and black post on the roof."
+      },
+      "12": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "In the left arched entrance a plain near-black panel covers the left third of the doorway from the pavement to the arch. It hides part of the panelled door and its curtained glass, which the photo shows whole."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower left side wall is a smooth, smudged grey patch with a curved edge where the low neighbour stood, meeting the brick above abruptly."
+          },
+          {
+            "step": "builder",
+            "fault": "The stone blocks at the springing of the central arch and the arch head stick out or break apart from the recessed door, leaving uneven edges."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is soft and grainy close by, and the sign lettering cannot be read."
+          }
+        ],
+        "first": "A good old brick front, but a flat black slab stands in the left doorway and covers part of the door."
+      },
+      "13": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The hanging sign's back face, seen walking from the right, is a blank black board over a blank white strip. A two-sided street sign should carry the Packard and Parking 50¢ lettering on both sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Left door under the awning: a plain pale slab stands in front of the door's left side and reads as a stray panel, covering part of the door and house number that the photo shows."
+          },
+          {
+            "step": "builder",
+            "fault": "The top of the hanging sign is a thick, smeared whitish wedge, and its thin iron bracket is mostly lost. The photo shows a dark hood and slender rod."
+          },
+          {
+            "step": "builder",
+            "fault": "Wall above the right side of the garage arch, under the hanging sign: a dark rectangular remnant of the sign and a tonal band are left on the wall."
+          }
+        ],
+        "first": "A real old garage front with bright brick, windows and readable Packard signs, sitting well on the building. Close by, the hanging sign and the left doorway look a bit pieced together."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 56,
+      "dollars": 0.33,
+      "score": 49.4
+    },
+    "challenger": {
+      "quality": 50.3,
+      "dollars": 0.285,
+      "score": 44.6
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
