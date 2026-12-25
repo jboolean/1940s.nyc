@@ -42,7 +42,131 @@
     "by": "lead, from the records of rounds 17 and 18"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "35": {
+        "quality": 29,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The awning has a stretched dark wedge and streaks painted over its right half, and its edge breaks into mismatched flat pieces near the stoop, so it looks ripped and pasted together."
+          },
+          {
+            "step": "builder",
+            "fault": "The wall right of the awning, behind the stoop, is a washed-out smear of the awning and street, with no door or shopfront."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfront below the awning is a dark, muddy smear in pieces that do not meet, including a separate block with a fragment of the FRUITS lettering."
+          },
+          {
+            "step": "photo",
+            "fault": "The upper floors and the cornice over the shop are blurred and streaked close by, from the steeply angled photo."
+          }
+        ],
+        "first": "The ground floor looks torn and patched: an awning with a dark streaked shape smeared across it, running into a smeared wall beside the stoop."
+      },
+      "37": {
+        "quality": null,
+        "faults": []
+      },
+      "38": {
+        "quality": null,
+        "faults": []
+      },
+      "39": {
+        "quality": 27,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Both shop windows are filled with the same blurred smear of dark shapes, a pale blob and crossed bars, repeated side by side. The photo shows a recessed entrance, display windows and posters."
+          },
+          {
+            "step": "builder",
+            "fault": "A plain grey slab stands on the sidewalk across the left window and reads as a stray block, not the railing, barrels and low cellar front in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop cornice and posts carry stretched photo, including slanted fire-escape and awning fragments, so the band over the shop looks like torn, shiny patchwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The awning is a flat, featureless grey plank floating over the windows, while the photo shows a sagging cloth awning with rods."
+          }
+        ],
+        "first": "A shopfront smeared with blurry, streaked photo, with a bare grey block sitting on the sidewalk in front of it"
+      }
+    },
+    "challenger": {
+      "35": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The shop window under the awning is a dark, vertically streaked smear with no glazing, door, goods or people's place. The photo shows an open fruit store with stands and a doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The piers and wall beside the shop and around the stoop door are blotchy black-and-white smears that read as stains, not as masonry or storefront."
+          },
+          {
+            "step": "builder",
+            "fault": "The awning is a blank grey slab. The photo shows a striped, sagging cloth awning lettered FRUITS."
+          },
+          {
+            "step": "photo",
+            "fault": "The upper brickwork and the cornice over the ground floor are blurred and streaked when seen close by, from the steeply angled and stretched photo."
+          }
+        ],
+        "first": "A handsome old brick front with rows of windows, over a dead ground floor: a flat grey awning above a dark, streaked smear of a shopfront."
+      },
+      "37": {
+        "quality": null,
+        "faults": []
+      },
+      "38": {
+        "quality": null,
+        "faults": []
+      },
+      "39": {
+        "quality": 41,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The shop windows hold a blurred, streaked stretch of photo with a large pale blob in the middle. No door, displays or posters can be made out, though the photo shows an entrance and display windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop frame, piers, cornice and awning are plain made-up grey, losing the carved cornice and cloth awning of the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The railing is a thin, sparse fence standing out on the sidewalk, and the barrels and cellar front behind it are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The brick upper front is very dark with a streaked texture, flatter than the photo, and the carved window hoods are reduced to plain pale blocks."
+          }
+        ],
+        "first": "A tidy old tenement with fire escapes, but its shop is three dark panes with a murky pale smudge and no sign of a store"
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 46.3,
+      "dollars": 0.281,
+      "score": 40.7
+    },
+    "challenger": {
+      "quality": 49,
+      "dollars": 0.231,
+      "score": 44.4
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }
