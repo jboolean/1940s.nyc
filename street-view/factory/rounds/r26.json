@@ -42,7 +42,207 @@
     "by": "owner's idea, built by the lead"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "38": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The projecting Carpenter Shop and SIGNS boards are blank grey panels from the road, most clearly from the right and straight in front. The photo shows lettering on both."
+          },
+          {
+            "step": "photo",
+            "fault": "The lower right, below the SIGNS window, is a blurred, muddy patch where the parked car was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "Grey cloudy smudges lie on the shop cornice and brick behind the hanging signs, where the photo's signs were painted out."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block with flat bar rails leading into a black rectangular hole. The photo shows ornate iron railings and newel posts."
+          }
+        ],
+        "first": "A real old brick tenement with a readable shopfront, but blank grey boards stick out on poles over the ground floor, above a flat grey stoop."
+      },
+      "39": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance stoop is only two plain dark posts and a slab. The photo shows carved iron newels, railings and steps in front of the open door."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is one flat sheet. The projecting show window on the right and the shopfront depth are only painted on, so they look flat from the sides."
+          },
+          {
+            "step": "photo",
+            "fault": "White scratches and blotches lie across the second-floor wall and windows, between the first three bays."
+          },
+          {
+            "step": "builder",
+            "fault": "The barber pole with its globe at the lower left is pressed flat on the shopfront, and the wall below it, where the car stood, is made-up and smudged brick."
+          }
+        ],
+        "first": "A believable old brick walk-up with a readable barber shop and painter's sign, with two plain dark posts standing at the doorway."
+      },
+      "40": {
+        "quality": 49,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Left third of the shopfront: a vertical band of smeared brick and dark patch runs over the window, transom and frame, cutting off the bar window and its lettering. The photo shows a full window behind a ladder and lamp post."
+          },
+          {
+            "step": "builder",
+            "fault": "Across the ground floor, doubled and offset frames stand beside the central doors, right window and entrance to no. 408, so the shopfront looks patched from pieces."
+          },
+          {
+            "step": "builder",
+            "fault": "Right shop window and transom: a ghost of the drop ladder and a patch run down over the glass and frame."
+          },
+          {
+            "step": "builder",
+            "fault": "Second floor: flat grey blocks sit over the window heads in place of the carved stone lintels, with ghost ladder marks above and smudges on the left."
+          }
+        ],
+        "first": "A tenement with fire escapes whose shopfront is muddled, with streaks and pieces that do not line up, especially on the left."
+      },
+      "41": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement wall on both sides of the stoop is a blurred, blank grey slab. The photo shows a base with basement windows and openings behind the ironwork, at the right especially."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is flat, pale grey blocks with plain cheek walls, and the fence is a straight row of pickets. The photo has carved newel posts and ornate iron railings."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smears from the photographed fire escape and its shadows stay on the wall around the modelled one, above the door and between the middle windows. A bar from the photo's pipe rail also crosses the lower doorway."
+          },
+          {
+            "step": "photo",
+            "fault": "White specks and scratches sit on the ground-floor wall and the right window, and the doorway is a flat black hole."
+          }
+        ],
+        "first": "A believable old brownstone walk-up with fire escapes and well-placed windows, over a very plain grey stoop and a muddy, blank base."
+      }
+    },
+    "challenger": {
+      "38": {
+        "quality": 61,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The New York Electric Motor Repair sign left of the stoop is smeared and partly wiped out, reading like 'Mc  P Repair'. The lower sign under it is a washed-out blur behind the fence. Both are readable in the photo."
+          },
+          {
+            "step": "photo",
+            "fault": "The lower right, below the SIGNS window, is a blurred, muddy patch where the parked car was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block of steps with flat bar rails that stands apart from the dark doorway. The photo shows iron railings with newel posts and a stair set at an angle beside a second rail."
+          },
+          {
+            "step": "builder",
+            "fault": "The side views show the ground floor of the side wall, and the right-hand party wall, as dull, featureless grey slabs next to the detailed front."
+          }
+        ],
+        "first": "A real old brick tenement with shop signs and good windows, but the ground floor is murky: a flat grey stair climbs to a dark door, and the lower right is a dim smear."
+      },
+      "39": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The right end of the 'Jos. Stare Painter & Decorator' sign is overlaid with a mismatched piece, which breaks and doubles the lettering. The photo shows a clean, complete sign."
+          },
+          {
+            "step": "builder",
+            "fault": "At the lower left the barber pole and globe are erased into a blurred smear, and the poster prices '15' and '25' are cut to '5' and '5'."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance stoop is only two plain dark posts and a slab, without the carved newels, railings and steps in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "Where the painters were removed from the first and fourth top-floor windows, flat dark slabs replace the sills and the windows do not match their neighbours."
+          }
+        ],
+        "first": "A believable old brick front, but the barber's posters and the painter's sign are visibly garbled at eye level."
+      },
+      "40": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Top left of the shopfront, where the ladder and awning stood: an offset piece of window and frame is laid over the transom and does not meet its surroundings. The photo shows a dark transom with an awning bar."
+          },
+          {
+            "step": "builder",
+            "fault": "Right transom of the shopfront, under the fire escape drop ladder: a blotch of brick-like patch covers part of the window and frame, and a faint ladder is painted on the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark smudges on the brick at the left edge of the second floor, and ghost marks of the removed ladder and fire escape around the second-floor windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Fire escapes are thin and plain: the stair treads are a flat dark bar, and the railing pattern and stair handrails of the photo are largely lost."
+          }
+        ],
+        "first": "A believable old tenement with fire escapes and a readable shopfront and bar window; the upper left of the shopfront looks pasted on."
+      },
+      "41": {
+        "quality": 48,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A hard black strip with ragged, jutting pieces runs the full width at the ground-floor sill line, at eye level. The photo has a continuous stone water table there."
+          },
+          {
+            "step": "builder",
+            "fault": "Leftovers of the boy, the pipe rail and the stoop ornaments are smeared over the bottom of the doorway and the wall behind the top steps, so the entrance looks broken."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall is a dark, muddy blur with a ghost ladder-like shape at the right. The stoop is a dim block with steps that hardly read, and the carved newels are lost."
+          },
+          {
+            "step": "builder",
+            "fault": "The photographed fire escape and its shadows remain smeared on the wall behind the modelled one, especially around the door head and second floor."
+          }
+        ],
+        "first": "The old front reads well above, but a broken black band runs across it just above the stoop, with scraps of photo at the foot of the door."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 61.8,
+      "dollars": 0.156,
+      "score": 58.6
+    },
+    "challenger": {
+      "quality": 57.8,
+      "dollars": 0.143,
+      "score": 54.9
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

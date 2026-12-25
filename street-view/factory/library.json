@@ -166,5 +166,17 @@
     "street": "17 East 75 Street",
     "is": "Pale stone townhouse, five floors plus dormered mansard, iron balconies, no stoop",
     "file": "trial/r25b-1390-13/model.ts"
+  },
+  {
+    "name": "r26b-734-38",
+    "street": "402 West 37 Street",
+    "is": "Five-floor brick, raised storefronts, central-door stoop, bracketed cornice, hanging signs, no fire-escape",
+    "file": "trial/r26b-734-38/model.ts"
+  },
+  {
+    "name": "r26a-734-41",
+    "street": "408 West 37 Street",
+    "is": "Five-floor stone tenement, high central stoop, front fire escape, sunburst pediment cornice",
+    "file": "trial/r26a-734-41/model.ts"
   }
 ]
