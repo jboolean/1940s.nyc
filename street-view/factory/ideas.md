@@ -19,3 +19,5 @@ For the teacher: take one up when it promises the most points. Only what makes t
 - **What a tree covers** (round 24): branches of bare trees in front of a wall stay on the wall as dark smears, in both versions, on both numbers 39 and 43-45.
 
 - **Stoops and fire escapes set by a program** (test of 25 December): plain walls wearing the photo got 32 where built houses got 61, nearly always for a missing stoop or fire escape. If the surveyor gave their place and size, a program could set them, and the builder would only do the rest.
+
+- **One tone for a row** (round 31, seen when four finished houses stood in their own street): 530 to 536 East 87 Street are equally dark in the photos, but one model is much paler than its neighbours, since each front's greys are stretched for itself. Two outsiders and the teacher named it too.
