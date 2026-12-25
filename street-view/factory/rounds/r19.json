@@ -42,7 +42,207 @@
     "by": "lead, from the outsider's test"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "1": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor: added flat grey frames and posts around both shop windows and the door cut across the photo and look pasted on. The door's upper panes are smeared and the doorway is partly a flat black slot. The photo shows a wooden shopfront with a panelled door."
+          },
+          {
+            "step": "photo",
+            "fault": "Shopfront, awning and first upper floor are coarse, noisy and high in contrast, with fire-escape and tree shadows baked onto the awning and wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper front windows are replaced by flat, blank two-tone panes, some doubled or misaligned with the photo behind, especially behind the lowest balcony."
+          },
+          {
+            "step": "builder",
+            "fault": "Side street wall at ground level has a pale ghost shape and blurred smudges where people and cars were removed, and its doors and shopfronts are flat and murky."
+          }
+        ],
+        "first": "An old corner tenement with fire escapes, awning and small-paned shop windows, but the shopfront looks grainy and harsh, with grey bars framing the windows and door."
+      },
+      "2": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor: added pale frames and strips at the doors and shop windows do not sit on the photo's openings. With bright streaks smeared along them, the entrance and laundry front look patched together."
+          },
+          {
+            "step": "builder",
+            "fault": "Second-floor windows, and others above, are covered by flat blank grey panels, where the photo shows sashes, blinds and curtains."
+          },
+          {
+            "step": "builder",
+            "fault": "The laundry sign is wiped to a plain grey band, and the top line of the radio sign is garbled to 'EAST-ONE' instead of 'EAST-END'."
+          },
+          {
+            "step": "builder",
+            "fault": "Harsh blotchy contrast over the brick, with the painted fire escape and shadows doubled behind the modelled one, muddles the whole front."
+          }
+        ],
+        "first": "A harsh, streaked front with metallic-looking bars round the doors and blank grey windows."
+      },
+      "3": {
+        "quality": 30,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Second-floor left window, just above the sign: flat dark rectangles and offset squares of photo sit over and beside it. The photo shows an ordinary sash window under a striped awning."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground floor: made-up glossy posts and door frames stand across a blurred photo. The awning's front flap, 'YORK AVE. PACKING CO.', is missing from the awning and smeared onto the shopfront behind it."
+          },
+          {
+            "step": "builder",
+            "fault": "Shop sign: the P of 'PORK' is lost, leaving 'ORK', and 'BEEF' is garbled by leftover ladder streaks into something like 'IIBEEF'."
+          },
+          {
+            "step": "builder",
+            "fault": "Around the second-floor windows and the fire escape, the photo's painted shadows and ghost ironwork smear the wall and do not line up with the modelled balcony and windows."
+          }
+        ],
+        "first": "A striped awning and butcher's sign under fire escapes, but the second-floor left window is broken into dark blocks and stray squares, and the shopfront has bare metal bars over a smeared picture."
+      },
+      "4": {
+        "quality": 55,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left end of the sign band reads 'EATS' a second time beside 'MEATS', and the hanging sign is a box smeared with white and grey blocks, where the photo has 'CHOICE MEATS' behind a white board."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper windows are replaced by identical flat grey sashes. The curtains, shades, window guards and plants in the photo are gone, so the front looks computer-made."
+          },
+          {
+            "step": "builder",
+            "fault": "Photo pieces in the shopfront do not sit in the modelled frames: the hanging cloth appears doubled in the door, the left window is a harsh glare of smeared placards, and frames cut across the picture."
+          },
+          {
+            "step": "builder",
+            "fault": "Part of the parked car remains printed in the lower right shop window."
+          }
+        ],
+        "first": "A believable old front with a modelled shop and awning, but the shop signs and windows look patched and glaring, and the upper windows are blank grey panes."
+      }
+    },
+    "challenger": {
+      "1": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor, right of the door: a tall grey smear from the removed lamp post runs from the awning to the pavement and wipes out the frame and part of the doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "First upper floor behind the fire escape: a blurred patch and washed-out wall where the traffic light was, with a leftover wheel ornament from the pole on the wall and flat made-up windows."
+          },
+          {
+            "step": "builder",
+            "fault": "Side street wall at ground level has a pale ghost figure and smeared dark patches where people and cars were removed."
+          },
+          {
+            "step": "photo",
+            "fault": "The shopfront is soft and grainy, and the ladder and shadows are painted flat onto the front and awning."
+          }
+        ],
+        "first": "An old corner tenement with a readable small-paned shopfront, brick base and wooden door, but a grey blurred column runs down the front just right of the door."
+      },
+      "2": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor, house door and laundry door: removing the people left blurred pale columns and mismatched rectangular patches that break the doors and pilaster. A dark figure remains by the radio shop window."
+          },
+          {
+            "step": "builder",
+            "fault": "Fire escape: flat pale modelled ladders, stairs and balcony stand over the photo's own painted fire escape and shadows, so it looks doubled and smeared, especially from the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "Second-floor windows behind the fire escape have flat blank grey slabs over their upper parts, where the photo shows sashes."
+          },
+          {
+            "step": "builder",
+            "fault": "The laundry sign and the wall above the entrance are washed into a blur and crossed by the ladders."
+          }
+        ],
+        "first": "An old tenement with a readable Radio Service shopfront and a fire escape, but the street level is smudged where people stood."
+      },
+      "3": {
+        "quality": 49,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Shop sign: the P of 'PORK' is covered by a white blob (the hanging round sign flattened onto it), so it reads 'ORK'."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground floor under the awning is a flat, blurred, dark picture with no real doorway depth. The awning flap lettering 'YORK AVE. PACKING CO.' is an unreadable smear."
+          },
+          {
+            "step": "builder",
+            "fault": "Second floor left: the small awning is a raised slab with hard edges, and the hanging sign and old balcony are smeared flat onto the wall below it."
+          },
+          {
+            "step": "builder",
+            "fault": "Painted ghosts of the fire escape and its shadows remain on the wall behind the modelled ironwork, muddling the second-floor windows."
+          }
+        ],
+        "first": "A butcher's shop with a big striped awning and fire escapes, readable but with a muddy, dark, smeared ground floor and 'ORK' where the sign should say 'PORK'."
+      },
+      "4": {
+        "quality": 61,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left shopfront is a washed-out, muddled smear at eye level, with the remains of the removed man and a half-erased baby carriage at its foot. The photo's window and placards there are barely legible."
+          },
+          {
+            "step": "builder",
+            "fault": "The left end of the sign band is broken: 'CHOICE' is lost in a white and grey blotch and reads as 'NMEATS'. The hanging white board has become a thin post and a pale patch."
+          },
+          {
+            "step": "builder",
+            "fault": "The shopfronts and doorways are a flat photo with no recess or depth, so the dark entries and the bottle window look painted on close by."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is soft and grainy, with deep black openings around the middle door and under the awning."
+          }
+        ],
+        "first": "A real old brownstone-front tenement with readable MEATS and WINFIELD DAIRY signs and an awning, but the ground floor is blurred and smeared, especially at the left."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 45,
+      "dollars": 0.262,
+      "score": 39.8
+    },
+    "challenger": {
+      "quality": 56.3,
+      "dollars": 0.229,
+      "score": 51.7
+    }
+  },
+  "outcome": "challenger",
+  "isDone": true
 }

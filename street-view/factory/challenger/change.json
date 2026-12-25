@@ -1,5 +1,5 @@
 {
-  "why": "Photo first, shape only where it sticks out. In a blind test on 25 December plain boxes that only wear the photo scored 60 on three flat fronts, where the finished models had 51: the builder had replaced good photographed windows, doors and railings with drawn ones. Before houses with stoops the same boxes scored 22 against 57. So the shape belongs to what sticks out, and the flat wall belongs to the photo. The builder first asks of each part whether the photo shows it clean and whether it stands out by more than 0.3 m; only then does it model anything.",
-  "expect": "Quality up on flat fronts and shops by 5 points or more, no loss on houses with stoops, and a lower price, since far fewer parts are written.",
-  "by": "lead, from the outsider's test"
+  "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+  "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+  "by": "lead, from the records of rounds 17 and 18"
 }
