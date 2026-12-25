@@ -29,7 +29,6 @@ export const photos: Photo[] = [
       [seen(160, 610), seen(330, 560), seen(385, 580), seen(385, 650), seen(160, 690)],
       [seen(155, 805), seen(380, 780), seen(380, 865), seen(155, 885)],
       [seen(145, 1010), seen(380, 995), seen(385, 1080), seen(145, 1090)],
-      [seen(210, 970), seen(283, 970), seen(283, 1068), seen(210, 1068)],
       // The board.
       [seen(0, 1315), seen(540, 1345), seen(540, 1500), seen(0, 1500)],
     ],
