@@ -280,5 +280,11 @@
     "street": "428 West 31 Street",
     "is": "One-floor long brick warehouse, high barred windows, garage door, stepped flat roof",
     "file": "trial/r44a-728-53/model.ts"
+  },
+  {
+    "name": "r45a-538-7",
+    "street": "55-57 West 3 Street",
+    "is": "Eight-floor corner loft, rusticated stone base, brick above, side fire escape, no stoop",
+    "file": "trial/r45a-538-7/model.ts"
   }
 ]

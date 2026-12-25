@@ -1,0 +1,252 @@
+{
+  "round": "r45",
+  "block": 538,
+  "street": "West 3 Street",
+  "buildings": [
+    {
+      "lot": 5,
+      "address": "51 West 3 Street",
+      "photos": [
+        "nynyma_rec0040_1_00538_0005",
+        "nynyma_rec0040_1_00538_0005a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 6,
+      "address": "53 West 3 Street",
+      "photos": [
+        "nynyma_rec0040_1_00538_0006",
+        "nynyma_rec0040_1_00538_0006a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 7,
+      "address": "55-57 West 3 Street",
+      "photos": [
+        "nynyma_rec0040_1_00538_0007",
+        "nynyma_rec0040_1_00538_0007a"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 24,
+      "address": "67 West 3 Street",
+      "photos": [
+        "nynyma_rec0040_1_00538_0024",
+        "nynyma_rec0040_1_00538_0024a"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "All four houses lose their first points in the same zone: the lowest metre and what stands before it. The wall behind the fence is smeared by the fill of one wide mask. The stoops lack their cheek blocks and rails, and the ironwork is a stock pattern or an invented one. Rule 5 of builder.md causes this, because it asks for plain grey parts and a mask, and nothing more. I rewrite that one rule. What stands before the foot is built as this photo shows it. The strip of wall behind it is not left to the fill but wears the clean wall and doors straight above it, through the existing `borrow` and in the wall's own plane. One sentence in the check after a look goes with it. The relief contest (rounds 6 and 7) asked a weaker builder for more solids all over the front. The borrowed stone contest (rounds 14 and 15) dressed projecting steps, where the borrowed place slides with depth. Here the borrowing lies in the wall's plane, where nothing slides, and the new shapes are limited to the stoop and ironwork the owner has asked for.",
+    "expect": "Quality up by about 3 to 5 points on street faces with area fences, stoops or iron balconies, and little change on shops that open on the sidewalk. The price should rise by one or two cents a house for the extra parts, so the net gain is about 2 to 4 points and may need several faces to prove. The main risk is a borrowed strip that catches a lintel or window sill. The rule limits the source to the clean stretch, and the first look should show a miss.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "5": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor: a blank modern four-pane window is pasted in the middle, with no storefront frame or entrance that matches the photo. The doorway on the left is only a dark smear, and the fire-escape ladder runs across the glass."
+          },
+          {
+            "step": "photo",
+            "fault": "The lower storeys are very dark, blurred and muddy, so the brick, piers and cornices can hardly be read from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "Second-floor windows are flat bright grey panels that look like holes to the sky. They do not read as glazing with sash and frames."
+          },
+          {
+            "step": "builder",
+            "fault": "The right-hand wall is a blank slab, although the photo shows only this front beside the adjoining building. The narrow front also reads as a free-standing tower with smeared edge piers."
+          }
+        ],
+        "first": "A dark, narrow front with a fire escape, and at street level a flat, made-up four-pane window stuck on a black smeared wall."
+      },
+      "6": {
+        "quality": 59,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is dark and blurred. The doorway and shop frame are lost in black, and the window holds smeared white patches, though the lettering and sign still read."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's fire escape and shadows are smeared onto the upper brick, especially the dark blotches down the left side, doubling the modelled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a dim block with thin rails pushed against a smeared patch of photo. The entrance does not read as a door at the head of the steps, as it does in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The cornice over the shop is a featureless dark beam, and the base below the window is another blank slab. The upper windows are flat, plain panes without the photo's curtains or moulded hoods."
+          }
+        ],
+        "first": "An old brick walk-up with a fire escape and an electric company's shopfront, dark and muddy low down, with a flat black band across the middle."
+      },
+      "7": {
+        "quality": 65,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A flat black band runs along the foot of every pier at street level, like a painted skirting. The photo shows the rusticated stone courses carrying down to a low base behind the cars."
+          },
+          {
+            "step": "builder",
+            "fault": "The three ground-floor openings are filled with nearly the same dark, murky panel, copied from one bay. They read as blank shutters, and the right one has a mismatched strip across its top."
+          },
+          {
+            "step": "builder",
+            "fault": "On the side street wall, seen from the left, the ground floor near the far end is flat black and grey blocks with no stone or door detail. The photo shows stone piers and openings there."
+          },
+          {
+            "step": "photo",
+            "fault": "White scratches cross the fourth floor and white blotches sit on the left corner pier and second floor."
+          }
+        ],
+        "first": "A real old stone and brick corner loft with three big dark doorways and framed windows above; it holds up from the road, though the ground floor is dim and soft."
+      },
+      "24": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is broken: only three or four low steps are modelled, and above them the photo's stair and rails are smeared flat up to the door. The photo shows a full flight with railings rising to the double door."
+          },
+          {
+            "step": "builder",
+            "fault": "A dark blurred blotch runs down the middle of the front from the top floor to the entrance, where the photo shows even brick."
+          },
+          {
+            "step": "builder",
+            "fault": "The base is made up: flat dark boards under the shops, a plain grey slab at left with a pale stray ledge above it."
+          },
+          {
+            "step": "builder",
+            "fault": "The right shopfront is washed out and muddy, its frame barely reading, and it does not meet cleanly with its cornice and base."
+          }
+        ],
+        "first": "An old brick house whose entrance is a smeared dark ramp above a few stub steps, with a sooty stain down the middle of the front."
+      }
+    },
+    "challenger": {
+      "5": {
+        "quality": 28,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Ground floor: the photo is smeared flat over the whole entrance, including the fire escape and reflections painted on the wall. It shows a pale blurred patch in the middle, with no door or shop window, above a plain black block."
+          },
+          {
+            "step": "photo",
+            "fault": "The lower front is very dark and blurred, so the brick, piers and lintels dissolve into mush."
+          },
+          {
+            "step": "builder",
+            "fault": "The lowest fire-escape balcony and ladder are missing or only painted, leaving a ladder that fades into the smear."
+          },
+          {
+            "step": "builder",
+            "fault": "Second-floor windows are flat grey panels with banded tones that do not look like real glass or sash."
+          }
+        ],
+        "first": "A dark, narrow front with a fire escape, and at eye level a big washed-out smear like a ghost where the entrance and ground floor should be."
+      },
+      "6": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The ground floor is dark and blurred. The doorway, shop frame and transom merge into one black mass, and the shop window holds smeared white patches. Only the lettering and the hanging sign read clearly."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's own fire escape, its shadows and the neighbour's edge are smeared onto the wall. This shows as dark blotches and streaks on the left brick of both upper floors and as a slanted smear across the band above the shop, doubling the modelled stair."
+          },
+          {
+            "step": "builder",
+            "fault": "The upper windows are flat modelled sashes with plain grey or white panes and heavy block lintels. They lose the curtains, frames and moulded hoods that the photo shows."
+          },
+          {
+            "step": "builder",
+            "fault": "A blank dark slab stands for the base under the shop window, where the photo had cars. The stoop is plain and sits out in front, loosely joined to a doorway that is barely legible."
+          }
+        ],
+        "first": "An old three-storey walk-up with a fire escape over a dark shop reading D & D Electric Company. It is believable, but the ground floor is murky and the brick is blotched."
+      },
+      "7": {
+        "quality": 56,
+        "scratch": true,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Visible rectangular patches where the cars were removed: a flat grey block on the pier between the middle and right doors, a mottled smudge at the foot of the left pier, and a right door panel that is offset from its opening. The stone courses do not meet."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is flat, with the doorways and second-floor windows painted on without depth. The base is blurred and streaked, especially seen from the left."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape on the side wall stands off as a thin, stray lattice at the far left edge when seen from the road."
+          },
+          {
+            "step": "photo",
+            "fault": "White scratches cross the fourth floor and white blotches mark the left pier and second floor."
+          }
+        ],
+        "first": "The same old corner loft, but the ground floor looks smeared and patched, with dim doorways that run into the pavement."
+      },
+      "24": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A dark blurred blotch runs from the top floor down to the doorway between the third and fourth windows, and takes in the door's sides. The photo shows even brick there behind the thin fire escape."
+          },
+          {
+            "step": "builder",
+            "fault": "The base under the shopfronts is made up: flat dark panels and plank strips where the photo has shop bases hidden partly by cars. They read as blank boards at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance door is blurred and muddy, and a diagonal wire from the photo is painted across the doorway and the wall up to the shop."
+          },
+          {
+            "step": "builder",
+            "fault": "The window sashes are redrawn as uniform flat grids, bright or plain grey, which look pasted on and lose the blinds and curtains in the photo."
+          }
+        ],
+        "first": "A believable old brick row house with shopfronts, but a dark sooty smear runs down the middle of the front beside the door."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 52.6,
+      "dollars": 0.373,
+      "score": 45.1
+    },
+    "challenger": {
+      "quality": 53.6,
+      "dollars": 0.408,
+      "score": 45.4
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
