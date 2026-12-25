@@ -42,7 +42,207 @@
     "by": "teacher"
   },
   "results": {
-    "champion": {},
-    "challenger": {}
-  }
+    "champion": {
+      "60": {
+        "quality": 65,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Glass of the second-floor triple window and the two ground-floor windows is a flat bright-and-grey fill. The curtains and small panes in the photo are gone, and only a few upright bars remain."
+          },
+          {
+            "step": "builder",
+            "fault": "The left ground-floor door is a made-up flat dark slab with six plain rectangles, pasted over the photo's panelled door."
+          },
+          {
+            "step": "builder",
+            "fault": "The second-floor railing stands out as a deep balcony on two struts and hides much of the triple window. The photo shows a shallow railing close to the glass."
+          },
+          {
+            "step": "builder",
+            "fault": "The left side wall that shows in the photo is plain texture, without the stone bands that carry round the corner."
+          }
+        ],
+        "first": "A tidy, believable brick townhouse, but the big windows and ground-floor windows look like empty flat panes with a grey band across them, and the front door is a flat dark slab."
+      },
+      "61": {
+        "quality": 38,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The left column of windows, from the ground floor up, is replaced by flat two-tone grey panes in black frames. The photo shows curtained windows there with sashes, partly visible beside the neighbour. The ground-floor one is at eye level and plainly fake."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement wall below the ground-floor windows is blank, smeared texture with no basement opening."
+          },
+          {
+            "step": "builder",
+            "fault": "The doorway is muddled, with a pale fragment with a ghost digit at its left edge behind the stair rail, a leftover of the stoop ornament."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain grey, and the carved stone newel shown in the photo is missing."
+          }
+        ],
+        "first": "The left-hand windows are flat grey blank panels stuck on the front, unlike the curtained windows beside them."
+      },
+      "62": {
+        "quality": 67,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Below the two barred windows the basement is a smeared, washed-out blank wall, with a leftover piece of the photo's right-hand railing painted across it under the right window. The photo shows a second stoop rail and a low wall there."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block with simple rails. The carved stone side walls and sweeping balustrade in the photo are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The door surround and hood are muddled: the brackets are broken into flat patches with a black blot at the left bracket, and the hood does not sit cleanly on the doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The top cornice is nearly flat and cut short at the right corner, where the photo shows a deep projecting cornice on brackets."
+          }
+        ],
+        "first": "A narrow old brick and stone townhouse with crisp windows, barred ground-floor windows and a plain grey stoop up to a dark door."
+      },
+      "63": {
+        "quality": 65,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "photo",
+            "fault": "The bare street tree is printed flat over the first-floor windows, the wall and the upper windows, which shows clearly close by."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is soft and muddy. The basement wall and doorway are dim, the round window by the stoop is lost, and the railings in front are reduced to two bare posts."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block with thin rails. It hides or replaces the stonework and ironwork the photo shows, and its head sits awkwardly across the arched door."
+          },
+          {
+            "step": "surveyor",
+            "fault": "The right edge of the front slices through the wide window at the third level, leaving only part of it on the house."
+          }
+        ],
+        "first": "A believable old brownstone with tall parlour windows, an arched door and a plain grey stoop with an iron rail."
+      }
+    },
+    "challenger": {
+      "60": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Glass in the second-floor triple window and the ground-floor windows shows a flat grey horizon band and thin pale bars instead of the curtained panes in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The two supports under the second-floor railing are detached dark blocks below the stone band that hold nothing up."
+          },
+          {
+            "step": "photo",
+            "fault": "The arched entrance at the right is a murky, smeared dark opening, with a bit of the street tree printed on the wall beside it."
+          },
+          {
+            "step": "builder",
+            "fault": "The left side wall that shows in the photo is plain texture, without the stone bands that carry round the corner."
+          }
+        ],
+        "first": "A believable old brick townhouse with its stone trim, panelled door and many-paned windows in place, though the glass looks hollow and the arched entrance is a dark smudge."
+      },
+      "61": {
+        "quality": 71,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement wall below the ground-floor windows is a made-up, repeated stone texture with no basement window or areaway, and it meets the photo in a hard straight seam. The car hid this part in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain grey with flat parapets and thin rails. The carved stone newel at the top, seen in the photo, is missing and only a pale smudge is left beside the door."
+          },
+          {
+            "step": "builder",
+            "fault": "The left edge of the ground and upper floors is stretched and smeared where the neighbouring building's projection hid the front."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground-floor stone and doorway are soft and muddy close by, and the door is a dim, blurred opening."
+          }
+        ],
+        "first": "A believable old stone and brick townhouse with its windows, carved bands and number 130 in place, over a plain stoop and a smeary, blank base."
+      },
+      "62": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is oversized and juts far out as a heavy grey mass, with thick rails that stop short and textured upper steps. The photo shows a more compact stoop with carved stone side walls."
+          },
+          {
+            "step": "builder",
+            "fault": "Ground-floor windows and door have added frames that miss the photo: grey bars and edges are offset from the painted grilles and openings, giving doubled outlines, also on the second-floor windows."
+          },
+          {
+            "step": "builder",
+            "fault": "The bottom of the doorway has a pale smeared patch, left from the photo's stoop wall and rail, so the door does not read as a door."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement right of the stoop is a blank, mottled grey slab with no opening or rail."
+          }
+        ],
+        "first": "A narrow old townhouse behind a very long, big plain grey stoop, with a blank grey basement wall beside it and a muddy doorway."
+      },
+      "63": {
+        "quality": 27,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "surveyor",
+            "fault": "The front is cut too narrow on the right. The arched entrance door, its stoop and the window column above it, all in the photo, are left out, so the house is the wrong width and has no way in."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement storey at eye level is a flat grey slab with a made-up door and slit. The photo shows a basement doorway with its surround, a round window and iron railings there, partly behind the car."
+          },
+          {
+            "step": "builder",
+            "fault": "The photo's texture stops in a hard straight line below the first-floor sill, cutting through the planter and door head, so the front reads as two pieces that do not meet."
+          },
+          {
+            "step": "photo",
+            "fault": "The bare street tree is printed flat across the tall first-floor windows and wall."
+          }
+        ],
+        "first": "A narrow slice of a house with a blank grey slab for its whole ground floor, two dark slots in it, and no front entrance or stoop."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 58.8,
+      "dollars": 0.191,
+      "score": 54.9
+    },
+    "challenger": {
+      "quality": 56.8,
+      "dollars": 0.152,
+      "score": 53.7
+    }
+  },
+  "outcome": "again",
+  "isDone": true
 }

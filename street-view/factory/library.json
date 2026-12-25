@@ -106,5 +106,17 @@
     "street": "81 Maiden Lane",
     "is": "Five-floor white cast-iron commercial, four arched bays, dark arcaded storefront, bracketed cornices",
     "file": "trial/r15a-68-10/model.ts"
+  },
+  {
+    "name": "r16b-1405-60",
+    "street": "132 East 71 Street",
+    "is": "Five-floor brick house, no stoop, two doors, iron balconies, flat railed roof",
+    "file": "trial/r16b-1405-60/model.ts"
+  },
+  {
+    "name": "r16a-1405-62",
+    "street": "126 East 71 Street",
+    "is": "Five-floor light masonry rowhouse, low stoop, rusticated base, garlanded frieze, cornice",
+    "file": "trial/r16a-1405-62/model.ts"
   }
 ]
