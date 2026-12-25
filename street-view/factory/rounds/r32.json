@@ -1,0 +1,244 @@
+{
+  "round": "r32",
+  "block": 355,
+  "street": "East Houston Street",
+  "buildings": [
+    {
+      "lot": 49,
+      "address": "245-247 East Houston Street",
+      "photos": [
+        "nynyma_rec0040_1_00355_0049"
+      ],
+      "record": "today's record: built 1900, front 5.7 m, lot 11.4 m, 5 floors"
+    },
+    {
+      "lot": 51,
+      "address": "249 East Houston Street",
+      "photos": [
+        "nynyma_rec0040_1_00355_0051"
+      ],
+      "record": "today's record: built 1900, front 5.8 m, lot 5.7 m, 3 floors"
+    },
+    {
+      "lot": 52,
+      "address": "251 East Houston Street",
+      "photos": [
+        "nynyma_rec0040_1_00355_0052"
+      ],
+      "record": "today's record: built 1900, front 5.7 m, lot 5.7 m, 3 floors"
+    },
+    {
+      "lot": 53,
+      "address": "253 East Houston Street",
+      "photos": [
+        "nynyma_rec0040_1_00355_0053"
+      ],
+      "record": "today's record: built 1920, front 6.7 m, lot 6.7 m, 3 floors"
+    }
+  ],
+  "change": {
+    "why": "The worst house loses its ground floor to a parked car, although a neighbour's photo shows that ground floor clear. Hidden ground floors have set the grade in many earlier rounds too. Lot 39 suggests the cure: where a man stood, the model shows a real window. I cannot see whether the surveyor left out the second photo for lot 38 or the builder built over it, so one rule goes to both hands: what one photo hides is taken from another photo before anything is made up. The surveyor must name what hides the wall, look for that very spot in every other photo, and may accept a steeper view for it. The builder leaves such a spot to the second photo and puts nothing before it. Only what no photo shows is borrowed or modelled, in the wall's own plane and no larger than the gap. No contest has yet changed the surveyor's text. The last contest improved the material of invented parts; this one makes fewer of them necessary.",
+    "expect": "About 8 to 15 points more on a house whose foot is hidden in one photo and clear in another, and nothing on houses that stand free. Over a street face I expect 3 to 5 points of quality, more where many cars are parked. Cost may rise by one or two cents a house for extra surveyor runs, partly repaid by fewer invented parts. The main risk is a second photo marked carelessly, which would show as a doubled or shifted window; the check of the yellow edges stays in place against that.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "49": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A broad vertical smear runs from the ground up through the third floor at the right, where the lamppost and blade sign stood in the photo. It wipes out windows, brick and part of the shopfront and sign band."
+          },
+          {
+            "step": "builder",
+            "fault": "The blade sign and the 'MONUMENTS' box are plain grey slabs from the left and front, though the photo shows large lettering. The sign is the building's main feature."
+          },
+          {
+            "step": "builder",
+            "fault": "The whole front is very dark and muddy, much darker than the photo, so the brick and ground floor are hard to read from the road."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower left shop window and wall, where the parked car was removed, and the area under the fire escape are blurred patches. Parts of the escape are also left painted on the wall."
+          }
+        ],
+        "first": "A dark, murky corner building with a readable shop sign, door and fire escape, but with large grey smudges over the right side and a blank slab sticking out."
+      },
+      "51": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is a plain grey block of steps with thin straight black rails. The photo shows stone steps with ornate curled iron railings and a turned newel post."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is muddled. A flat grey frame is laid around the doorway, and the door and transom are smeared and murky where the stair meets them. The photo shows a clear panelled door, a half-open dark leaf and a numbered transom."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement front is flat. The areaway railings and the iron gate are painted on the wall, and the patch where the walking person and number board were removed is muddy around the basement door."
+          },
+          {
+            "step": "builder",
+            "fault": "The door hood and the storey cornice with its brackets, which project strongly in the photo, read as nearly flat print when passed from the side."
+          }
+        ],
+        "first": "A believable old brick rowhouse with a readable dentist's sign, crisp windows and lintels, and a plain dark stoop up to an open door."
+      },
+      "52": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The basement below the three arched windows is a blurred, streaked smear. The IRON WORKS sign, clearly readable in the photo, is gone entirely."
+          },
+          {
+            "step": "builder",
+            "fault": "A blank grey box stands at the lower right and cuts off the painted railing, leaving a scrap of ironwork floating above it. The photo shows a stoop with an ornate rail there."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance arch has a smeared, deep reveal that covers part of the door, and the photo's brickwork and door run onto the steps' top."
+          },
+          {
+            "step": "builder",
+            "fault": "The three arched ground-floor windows have doubled, glassy frames that do not quite sit on the photographed frames, with a streaked band along their sills."
+          }
+        ],
+        "first": "A believable upper front above a plain stoop, but the basement is a black and white smear, with a blank grey box at the lower right."
+      },
+      "53": {
+        "quality": 35,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The bay window on the second floor is a plain grey made-up shape with flat gradient panes. The photo shows dark wood frames, a moulded cornice, reflections and the LOFT sign."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop sign band is broken: 'FORSYTH MONUMENT WORKS' is mostly gone, leaving fragments of letters and the Hebrew over a smeared dark patch."
+          },
+          {
+            "step": "builder",
+            "fault": "The hanging MONUMENTS sign is a thick box that reads only from the left. From straight ahead and from the right it is a smeared or blank slab sticking out."
+          },
+          {
+            "step": "builder",
+            "fault": "The recessed entrance at the left of the shop is a flat grey-brown plank flush with the front, with no door or depth."
+          }
+        ],
+        "first": "A big flat grey bay of blank panes and bars fills the middle of the house, like a placeholder, above a smeared, half-lost shop sign."
+      }
+    },
+    "challenger": {
+      "49": {
+        "quality": 34,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor has a wide dark smear down its middle and base where the lamppost, people and foreground objects were. The shop window lettering is cut through, the sign band stops at '& DUBIN' with a blurred patch beside it, and the monuments on the pavement are a muddle."
+          },
+          {
+            "step": "builder",
+            "fault": "The projecting 'MONUMENTS' box and the tall 'STEINBERG & DUBIN' blade sign are blank grey slabs from the left and straight in front. The photo shows bold white lettering on both."
+          },
+          {
+            "step": "builder",
+            "fault": "The left side wall is a large blank dark slab seen from the left. It stands where the photo shows the adjoining three-storey part with windows, a fire escape and the shop sign, so that half of the frontage is missing."
+          }
+        ],
+        "first": "A narrow old brick tenement with good upper windows, but a ground floor smeared into grey blotches and a big blank grey slab hanging off its side."
+      },
+      "51": {
+        "quality": 66,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop has massive dark stone balustrades, square piers and ball finials that were made up. The photo shows light, open iron railings with one slim newel. The bulky mass draws the eye and hides part of the entrance and basement."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is muddled. A flat grey frame is pasted around the doorway, and the door is murky and smeared at its foot behind the stair."
+          },
+          {
+            "step": "builder",
+            "fault": "The basement front is flat, with the areaway railings and gate painted on the wall and a muddy patch where the person and number board were removed."
+          },
+          {
+            "step": "builder",
+            "fault": "The door hood and the storey cornice, which project strongly in the photo, read as nearly flat print from the side."
+          }
+        ],
+        "first": "A good old brick front with a dentist's sign, but a heavy, near-black stoop with fat balusters and ball posts stands out in front of the door."
+      },
+      "52": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "At the lower right, the photo's stoop, steps, newel and iron railing are painted flat on the wall. From the road it reads as a stair smeared onto the front."
+          },
+          {
+            "step": "builder",
+            "fault": "A blank grey upright slab stands in front of the basement, where the photo has the man. It cuts through the IRON WORKS sign and hides the basement entrance."
+          },
+          {
+            "step": "builder",
+            "fault": "The arched entrance has a smeared, curved reveal that covers the right side of the door, and there is a blurred patch at the threshold. The photo shows a clean arch with a door half open."
+          },
+          {
+            "step": "builder",
+            "fault": "The new stoop is a dark, flat block with ball-topped posts. It stands apart from the front and does not match the thin iron railings in the photo."
+          }
+        ],
+        "first": "A nice old brick and marble front with a heavy stone stoop, but the bottom is muddled: a flat photo of a stair on the right wall and a grey slab standing in the middle of the basement."
+      },
+      "53": {
+        "quality": 42,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The sign band over the shop has lost 'FORSYTH MONUMENT WORKS'. It is a smeared grey patchwork with only the Hebrew at the right, and it does not meet the bay above cleanly."
+          },
+          {
+            "step": "builder",
+            "fault": "The projecting MONUMENTS sign is a box with streaked, stretched photo on its top and side. From straight ahead and from the right it is a blank broken slab, readable only from the left."
+          },
+          {
+            "step": "builder",
+            "fault": "The LOFT sign is printed flat on the bay glass and appears twice, one copy below the other, seen from the front."
+          },
+          {
+            "step": "builder",
+            "fault": "At the entrance and along the base, pieces do not meet: the doorway has hard cut edges and a gap strip, and the dark stall riser is stepped and patched."
+          }
+        ],
+        "first": "A real old shopfront with a bay window and the photo's detail, but the middle band over the shop is a muddle and a smeared block juts out at the left."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 47.8,
+      "dollars": 0.183,
+      "score": 44.1
+    },
+    "challenger": {
+      "quality": 45.3,
+      "dollars": 0.163,
+      "score": 42
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}

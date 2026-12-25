@@ -208,5 +208,11 @@
     "street": "110 West 69 Street",
     "is": "Ten-floor brick apartments, four windows wide, stone base, central door, no stoop",
     "file": "trial/r30b-1140-37/model.ts"
+  },
+  {
+    "name": "r32b-355-51",
+    "street": "249 East Houston Street",
+    "is": "Four-floor brick house, high left stoop, basement, arched top windows, bracketed cornice",
+    "file": "trial/r32b-355-51/model.ts"
   }
 ]
