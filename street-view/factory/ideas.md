@@ -21,3 +21,5 @@ For the teacher: take one up when it promises the most points. Only what makes t
 - **Stoops and fire escapes set by a program** (test of 25 December): plain walls wearing the photo got 32 where built houses got 61, nearly always for a missing stoop or fire escape. If the surveyor gave their place and size, a program could set them, and the builder would only do the rest.
 
 - **One tone for a row** (round 31, seen when four finished houses stood in their own street): 530 to 536 East 87 Street are equally dark in the photos, but one model is much paler than its neighbours, since each front's greys are stretched for itself. Two outsiders and the teacher named it too.
+
+- **Check the outlines before building** (round 34): three of the champion's houses on West 71 Street were built from outlines that ran across two houses. The checker saw it, but only after they were paid for. In rounds 13 to 36 that was 3 of 188 houses, so a contest cannot show a gain; in a run over Manhattan it would be about 1,100 houses, and the check belongs there: a "no" sends the outline back to the surveyor.
