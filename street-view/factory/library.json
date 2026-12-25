@@ -226,5 +226,11 @@
     "street": "260 Henry Street",
     "is": "Two-floor brick Federal house, basement, high right stoop, pitched roof, two dormers",
     "file": "trial/r35b-268-55/model.ts"
+  },
+  {
+    "name": "r36a-973-32",
+    "street": "266 Avenue B",
+    "is": "Five-floor wide brick tenement, projecting arched entrance, storefronts, fire escape, flat roof",
+    "file": "trial/r36a-973-32/model.ts"
   }
 ]

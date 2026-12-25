@@ -1,0 +1,249 @@
+{
+  "round": "r36",
+  "block": 973,
+  "street": "Avenue B",
+  "buildings": [
+    {
+      "lot": 26,
+      "address": "254 Avenue B",
+      "photos": [
+        "nynyma_rec0040_1_00973_0026"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 27,
+      "address": "256 Avenue B",
+      "photos": [
+        "nynyma_rec0040_1_00973_0027"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 28,
+      "address": "258 Avenue B",
+      "photos": [
+        "nynyma_rec0040_1_00973_0028"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 32,
+      "address": "266 Avenue B",
+      "photos": [
+        "nynyma_rec0040_1_00973_0032a",
+        "nynyma_rec0040_1_00973_0032b"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "The doorway is at fault on all four houses and is named first or second on three. The photos show doors, number and surround, but builder.md orders a deep doorway to be masked and modelled, so a clean photograph is replaced by a smeared panel in a pale frame. I take the doorway out of that list. It stays in the photo, uncut and in the wall's plane, however deep it lies. Only a hood that sticks out is modelled, and the landing meets the sill read off the ruler. The check after each look now includes the doorway. This carries on the photo-first rule that won round 19 by 12 points. It differs from the lost contests of rounds 16 and 17, which put photo-wearing panes and doors at their own depth, where a small error shows the jamb; here nothing is set back.",
+    "expect": "Quality up by about 3 to 6 points on street faces with stoops and framed entrances, and little change on shops, whose doors mostly stay in the photo already. Cost the same or slightly lower, since frames, reveals and door panels are no longer written. The main risk is that a very deep doorway looks flat from the side. The 18 for 110 looks like a misjudgement, so this round's average understates the champion, and the next round may rise for both versions without any change.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "26": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The coffee shop window is a loose slab, offset from the sign band above and the base below. Its edges step out past the building, with a doubled strip of sill and price cards under it. In the photo it is one neat projecting shopfront."
+          },
+          {
+            "step": "builder",
+            "fault": "A blurred grey vertical band runs beside the entrance door, smearing the Coca-Cola sign and the door frame."
+          },
+          {
+            "step": "builder",
+            "fault": "A large grey smear stands in the market front where the man was taken out."
+          },
+          {
+            "step": "builder",
+            "fault": "The sign cornice has broken, jagged ends, especially at the left corner, and does not line up with the shopfronts below, although LUNCH ROOM reads partly."
+          }
+        ],
+        "first": "A brick tenement whose ground floor looks pasted together: the coffee shop is a separate panel that juts out and does not meet the wall or sign around it."
+      },
+      "27": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Remains of the stoop railings and newel post from the photo are painted flat on the door and on the wall to its right, behind the modelled steps. They read as ghost objects at eye level."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is bare grey blocks with no handrails, only two posts. The photo shows iron railings on both sides of the steps."
+          },
+          {
+            "step": "builder",
+            "fault": "Dark blotches and a smeared strip run down the right edge of the ground floor and beside the door head, where the photo has the fire escape ladder, its shadow and the neighbour's edge."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway ironwork is a few thin plain bars with a wide gap. The photo shows an ornate cast-iron fence and a basement opening, and the model has no basement opening."
+          }
+        ],
+        "first": "A believable old brick tenement with a fire escape, whose windows and lintels sit well. At the door, smeared ironwork and a dark smudge on the right catch the eye."
+      },
+      "28": {
+        "quality": 65,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Loose dark posts and fence pieces stand in front of the building, including a lone post left of the shoe shop and a gate-like frame before the entrance. They do not read as the iron railings in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The middle entrance is a muddy dark patch with a thin rectangular frame over it. It has no believable doorway, depth or steps."
+          },
+          {
+            "step": "builder",
+            "fault": "Blurred smudges on the second-floor wall and pediments behind the fire escape, between the third and fourth window bays, where the photo shows brick and a window head."
+          },
+          {
+            "step": "builder",
+            "fault": "Shopfronts, awnings and signs are flat on the wall and look pasted on when seen from the sides."
+          }
+        ],
+        "first": "The same kind of old brick tenement with readable shop signs, but with dark posts standing about in front and a muddy, dark middle of the ground floor."
+      },
+      "32": {
+        "quality": 60,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right of the entrance porch, the wall and shopfront are a smeared, muddy strip with a break in the shop cornice. The ladder's painted shadow and ghost lie over it. The photo shows a continuous storefront with a small sign and a bin there."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance porch reads as a pasted box. Its arch is a flat black cut-out with a dark bar across it, and it has no depth. Its edges do not meet the wall and steps cleanly. The photo shows a deep arched doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "A leftover piece of the photographed fire escape is painted on the wall under the lowest modelled platform, left of the stair, so it shows doubled."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is in deep shadow and blurs and stretches from the side, especially the right-hand shop windows."
+          }
+        ],
+        "first": "A real old brick tenement with a fire escape and a readable auto repair sign. The ground floor is dark and muddy, and the entrance stands out as a separate box with a flat black arch."
+      }
+    },
+    "challenger": {
+      "26": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A large grey smear stands in the market front, right of the door, from the pavement to about head height, where the man was taken out. The crates and window around it break off into the blur."
+          },
+          {
+            "step": "builder",
+            "fault": "The LUNCH ROOM sign above the coffee shop is garbled and nearly unreadable from straight in front and from the right. It is clear in the photo."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is soft and stretched, mostly in the side views. The door, Coca-Cola sign and awning edges run into one another, and the awnings are thin, ragged slabs."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape is thin flat black bars and solid stair strips. It loses the deep gratings and the lower ladder's weight seen in the photo."
+          }
+        ],
+        "first": "A real old brick corner tenement with a fire escape and a lively lunch room and market below, but with a grey blur in front of the market and a muddled sign band."
+      },
+      "27": {
+        "quality": 74,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The areaway ironwork is thin plain bars with a wide gap. The photo shows an ornate cast-iron fence and a basement opening, and the model has no basement opening."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower door and the wall right of it are soft and muddy, with faint traces of the photo's railings and a dark smudge behind the modelled steps."
+          },
+          {
+            "step": "builder",
+            "fault": "Fire escape and ladder shadows and dark patches stay painted on the wall around the first balcony and at the right edge, partly doubling the modelled ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain grey blocks with simple single rails, where the photo shows stone steps with ornate iron railings and newels."
+          }
+        ],
+        "first": "A believable old brick tenement with a fire escape, stoop with handrails and a proper doorway. The windows and brick sit well from straight in front and from both sides."
+      },
+      "28": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The middle entrance, between the shoe shop door and the tailor, is a flat dark smear painted on the wall, with no real recess or steps, and it slides visibly from the sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The railings and newels at the sidewalk are crude dark posts and short bits of fence that stand loose in front of the wall. The photo shows ornamental iron railings with shaped newels around the entry."
+          },
+          {
+            "step": "builder",
+            "fault": "The shop awnings, hanging signs and projecting shop windows are mostly flat on the wall, so the ground floor looks like a pasted picture from left and right."
+          },
+          {
+            "step": "builder",
+            "fault": "The fire escape is thin flat dark metal, and its stairs are plain sawtooth strips. It is much lighter in detail than the one in the photo."
+          }
+        ],
+        "first": "An old brick tenement with a fire escape and two readable shopfronts, Shoe Rebuilder and Tailor, sitting well on the front; the ground floor is dark and flat in the middle."
+      },
+      "32": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right of the entrance porch, a wide vertical band from the pavement to the second floor is blurred smear. The right shop cornice stops short and the wall there has lost its brick and shopfront detail. The photo shows a sharp storefront edge, a sign and a bin."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a box stuck on the front with a plain, flat, near-black arched slab for a doorway. The photo shows a deep, open arch."
+          },
+          {
+            "step": "builder",
+            "fault": "The steps are broken up: the porch steps sit offset from the porch, and there is a gap between them and the right-hand step, where the porch side hangs over bare ground."
+          },
+          {
+            "step": "photo",
+            "fault": "The ground floor is very dark and stretches from the side, so the right-hand shopfronts are muddy."
+          }
+        ],
+        "first": "A believable old brick front with a fire escape and a shop sign. At the entrance there is a dark box with a blank black door and a smeared strip beside it."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 58.6,
+      "dollars": 0.169,
+      "score": 55.3
+    },
+    "challenger": {
+      "quality": 62.9,
+      "dollars": 0.171,
+      "score": 59.5
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
