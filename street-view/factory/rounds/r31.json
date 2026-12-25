@@ -1,0 +1,258 @@
+{
+  "round": "r31",
+  "block": 1583,
+  "street": "East 87 Street",
+  "buildings": [
+    {
+      "lot": 39,
+      "address": "530 East 87 Street",
+      "photos": [
+        "nynyma_rec0040_1_01583_0039"
+      ],
+      "record": "today's record: built 1899, front 5.6 m, lot 5.6 m, 3 floors"
+    },
+    {
+      "lot": 138,
+      "address": "532 East 87 Street",
+      "photos": [
+        "nynyma_rec0040_1_01583_0138"
+      ],
+      "record": "today's record: built 1899, front 5.6 m, lot 5.6 m, 3 floors"
+    },
+    {
+      "lot": 38,
+      "address": "534 East 87 Street",
+      "photos": [
+        "nynyma_rec0040_1_01583_0038"
+      ],
+      "record": "today's record: built 1899, front 5.6 m, lot 5.6 m, 3 floors"
+    },
+    {
+      "lot": 37,
+      "address": "536 East 87 Street",
+      "photos": [
+        "nynyma_rec0040_1_01583_0037"
+      ],
+      "record": "today's record: built 1899, front 5.6 m, lot 5.6 m, 3 floors"
+    }
+  ],
+  "change": {
+    "why": "What no photo shows gets a real material. Until now the program laid scraps of the wall's stone on every hidden pane, door and panel (the owner: 'weird artifacts in the windows', 'it looks like part of the image got corrupted'), steps were bare grey, and where a car hid the foot of a shop the builder put a dark barrier there (81 and 83 Mulberry Street, both versions, 29 to 46 points). Now the builder, who has the photo before it, names the material (`of`), as the owner proposed: 'you should generate a library of textures to use on the elements that are missing the photographs, like these stairs and the banisters'. And a hidden foot of a shop goes on downward from what is seen above it.",
+    "expect": "Up by 5 to 10 points on shops behind parked cars and on houses with stoops.",
+    "by": "owner's idea, built by the lead"
+  },
+  "results": {
+    "champion": {
+      "37": {
+        "quality": 70,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A blank dark rectangle is pasted over the left basement window, behind the fence. The photo shows a window with blinds and a grille there, partly hidden by the stair."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is plain flat grey with simplified rails and ball-topped posts. The photo has ornate newels with finials and turned balusters."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron fence at the right is a detached flat panel that runs past the building's edge. The photo's stone posts and carved balustrade are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The stair's side wall and the ground beside the basement show a patchy, smeared texture where the photo's stair was removed."
+          }
+        ],
+        "first": "A believable brownstone with a clean, readable stoop leading to a carved arched doorway, and sharp windows with flower boxes."
+      },
+      "38": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A plain dark slab lies across the bottom of the two right basement windows. It reads as a black block, not an areaway wall or fence. The photo has a parked car there."
+          },
+          {
+            "step": "builder",
+            "fault": "The hidden lower parts of the two basement windows are made up, with a striped curtain band repeated at top and bottom and a muddled grille, so the two look copied and odd."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark and grainy, and the basement door on the left is a murky opening with little detail."
+          }
+        ],
+        "first": "A believable old brownstone with its windows, lintels and sills in place from straight in front and from both sides. At the foot on the right there is a flat dark box."
+      },
+      "39": {
+        "quality": 56,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right-hand ground-floor door: a bright rectangular piece sits beside its lower half, with edges that do not meet the door. The photo shows a dark lower door with glass only in the upper four panes."
+          },
+          {
+            "step": "builder",
+            "fault": "Left entrance: a pale frame and glass-like leaf are laid over the doorway, with a lighter curtain-like patch low down. The photo shows a plain dark recessed opening."
+          },
+          {
+            "step": "builder",
+            "fault": "Areaway railings are reduced to two short stubs that read as solid black slabs, the left one standing across the left doorway. The photo shows open iron picket fences."
+          },
+          {
+            "step": "builder",
+            "fault": "Base of the front, where the walking man was removed and along the sidewalk line: a pale smeared strip below the middle window."
+          }
+        ],
+        "first": "A believable old brownstone with sharp windows and lintels, but the right-hand door at eye level has a bright slice of glass down its lower right side and looks broken."
+      },
+      "138": {
+        "quality": 50,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The doorway at bottom left has a piece of another picture in it: a pale vertical strip with bars and white blobs beside the dark opening, inside a raised grey frame. The photo shows a plain dark open doorway."
+          },
+          {
+            "step": "builder",
+            "fault": "The areaway fence is a short black slab at the right corner, seen almost edge on and nearly lost. The photo shows an iron railing standing in front of the right basement window."
+          },
+          {
+            "step": "builder",
+            "fault": "The base of the front has a broken grey ledge that covers only part of the width and stops abruptly under the right window, with a pale sliver beside it."
+          },
+          {
+            "step": "builder",
+            "fault": "The front is bleached and grainy with blotchy patches and doubled window edges. The photo shows even, dark brownstone."
+          }
+        ],
+        "first": "A believable old rowhouse, but the front door is visibly wrong: a bright strip of window-like picture fills the right half of the doorway."
+      }
+    },
+    "challenger": {
+      "37": {
+        "quality": 57,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The stoop is one near-black, mottled mass. The treads hardly read, and the sides are tall solid walls. The photo shows light-edged steps, pale handrails and open balusters."
+          },
+          {
+            "step": "builder",
+            "fault": "The stoop is too wide and bulky and skewed to the left. It reaches well past the front's left edge, and its single ball-topped newel stands alone with no matching right post, where the photo shows newels on both sides."
+          },
+          {
+            "step": "builder",
+            "fault": "The iron fence at the right is a flat panel standing off to the side, past the building's edge. The photo's stone posts with finials and the carved balustrade are missing."
+          },
+          {
+            "step": "builder",
+            "fault": "The top cornice and upper storey are cut from the near view, and the side walls of the doorway and the window lintels are flat photo with little depth. This shows from the sides."
+          }
+        ],
+        "first": "A tall brownstone with good windows and a carved arched door, but a dark, shapeless mass of a stoop climbs to it and swallows the lower left of the front."
+      },
+      "38": {
+        "quality": 52,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A tall flat grey slab covers the lower two thirds of the two right basement windows and the wall around them, up to about eye level. The photo has a car there, with barred windows continuing behind it."
+          },
+          {
+            "step": "builder",
+            "fault": "Two dark striped rectangles on the slab look pasted on as fake gates. They do not line up with or continue the windows above, which are left as short cut-off strips."
+          },
+          {
+            "step": "photo",
+            "fault": "The front is dark and grainy, and the basement door on the left is murky."
+          }
+        ],
+        "first": "A good brownstone above, but a flat grey screen with two striped panels covers most of the ground floor on the right."
+      },
+      "39": {
+        "quality": 72,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Areaway fences stand as flat, detached panels, the left one broad and squarely across the left doorway. The photo shows railings running around the areaway, at an angle to the front."
+          },
+          {
+            "step": "builder",
+            "fault": "Pale smudge on the wall and base between the middle window and the right door, where the walking man was taken out."
+          },
+          {
+            "step": "photo",
+            "fault": "Left entrance is a nearly black hole with little to see, and the ground floor is dim and soft."
+          },
+          {
+            "step": "builder",
+            "fault": "The sills, lintels and the panels under the parlour windows are largely flat or doubled in places when seen close, so the trim looks printed on."
+          }
+        ],
+        "first": "A believable brownstone front with windows, lintels and doors in place, behind two black iron fences that stand a little oddly on their own."
+      },
+      "138": {
+        "quality": 68,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The iron fence at bottom right is a flat black panel standing apart from the front and covering part of the right barred window. In the photo it is a railed areaway enclosure that runs out from the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The front is bleached to a pale, grainy grey with blotchy patches, such as the lighter block above the door. The photo shows an even, dark brownstone."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor and first-floor windows are soft, and their frames are doubled or smeared, most on the left first-floor window and its surround."
+          },
+          {
+            "step": "builder",
+            "fault": "The bracketed cornice is flat, painted on the top of the front with no projection. The photo shows a deep cornice."
+          }
+        ],
+        "first": "A narrow old rowhouse with three bays, lintels and sills in their places, a dark doorway and two barred windows. It reads as real from all three sides, though pale and grainy."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 60.2,
+      "dollars": 0.249,
+      "score": 55.2
+    },
+    "challenger": {
+      "quality": 62,
+      "dollars": 0.238,
+      "score": 57.2
+    }
+  },
+  "outcome": "challenger",
+  "causes": {
+    "photo": "Dark and grainy, but good enough: the upper floors of all four houses read well. What costs points is what stands in front. A parked car covers the foot of lot 38 (52), and a man stands before the middle window of lot 39. Lot 138 has few bright spots, so stretching its greys makes it paler and grainier than its neighbours. That costs a few points on one house.",
+    "choice of photo": "The largest cause on the worst house. Lot 38 was built from its own photo, where the car hides the lower right. The photo of lot 37 shows the same front about as wide, with the door and both barred basement windows clear of any car, though its right edge is close to the frame. That view did not reach the model. Step 5 of surveyor.md asks for a second photo only in general, warns against steep ones and offers an easy way out.",
+    "corners": "Good on all four. The yellow edges lie on the party lines, sills run level, and the mixed pictures line up. The widths agree with each other. Nothing to gain here.",
+    "order": "The foreman's orders are lost, so I cannot judge them in full. All four are the right houses, with believable widths and floor counts. No fault points to the order.",
+    "example": "The library has near relatives for all four: brownstones with and without a stoop. On lot 37 the stoop looks like the stock one from Perry Street: too heavy, too dark, and without the pale handrails of the photo. This is the second largest cause, but it touches one house of four here.",
+    "instructions": "The second cause on lot 38. The rule for a hidden foot speaks only of shops, and the photo-first rule lets the builder model whatever 'the photo' does not show, without asking whether another photo does. The result is a grey slab with two striped panels in front of the wall. The fences on 37, 138 and 39 are flat panels standing free, because nothing says that a railing returns to the wall.",
+    "parts": "`fence` makes one straight run parallel to the front, at z 4.05 unless told otherwise, with no returns, which explains the detached panels. The filling from a second photo seems to work: on lot 39 the man is gone and a real window stands there, with only a pale smudge left. That house scored best, 72.",
+    "model": "Sonnet at low effort reads windows and cornices well enough here. More effort would raise the price of every house and would not show the builder a wall that the chosen photo hides.",
+    "looks": "The slab on lot 38 is plain in every road view, so a look could have caught it. But the builder had been told to make up what is hidden, and probably took it for a proper answer. More looks would not cure that.",
+    "steps": "Nobody has the firm duty to ask, for each hidden spot, whether another photo of the row sees past the obstacle. The row's photos overlap, so most fronts appear in two or more. The inspector notices the hole only when the house is paid for."
+  },
+  "beyond": [
+    "A program that merges all photos of a row before anyone builds. The surveyor marks each front in every photo that shows it, a program straightens them all to the same ruler, evens their greys, and takes each patch of wall from the photos that agree with each other. Cars, people and boards stand before a different piece of wall in each photo, so they drop out without masks. The builder gets one clean front and a map of what no photo saw. It would gain more than my challenger because it does not hang on a builder drawing masks well or on only one second photo. One round shows it: same texts and same builder on a street with parked cars, with the merged front against the present first and second photo, comparing the marks for the ground floor.",
+    "Stoops and railings set by a program from marks in the photo. The surveyor marks the foot and head of the stoop, its two edges, the newels, and the corners of each area railing, and says whether the sides are open balusters, iron or solid. The program solves their place and depth from the known camera, sets steps, handrails that touch their bars, posts on both sides and railings that return to the wall, and takes separate greys for treads, stone and handrail from the photo. In this round it would address the dark mass on lot 37 and the free-standing fence panels on three of four houses, and the owner's lowest grades are for stoops. One round on a street of high stoops, with the builder forbidden to touch these parts, would show it.",
+    "One tone for the whole row instead of one for each front. Levels are now stretched front by front, so a dark house without bright windows comes out bleached beside its neighbours, as lot 138 did. A program would compare the same piece of wall in overlapping photos, bring the photos to a common scale, stretch the row once, and limit the stretch where the film is grainy. It costs no model money and helps every house at once. One round shows it by rendering the same finished models both ways and letting the inspector judge the pairs, without building anything twice.",
+    "A check between surveyor and builder by a cheap model that sees only the straightened fronts and the other photos of the row. It answers three questions: is it the right house, do the edges lie on the party lines, and is a spot hidden here that another photo shows clear. A no sends the house back to the surveyor once. It would catch wrong houses and missed second photos before the expensive step. One round shows it if at least one house is sent back and ends better than its twin in the other version."
+  ],
+  "isDone": true
+}
