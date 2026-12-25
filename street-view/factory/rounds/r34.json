@@ -1,0 +1,48 @@
+{
+  "round": "r34",
+  "block": 1142,
+  "street": "West 71 Street",
+  "buildings": [
+    {
+      "lot": 136,
+      "address": "108 West 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01142_0136"
+      ],
+      "record": "today's record: built 1884, front 6.1 m, lot 6.1 m, 4 floors"
+    },
+    {
+      "lot": 37,
+      "address": "110 West 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01142_0037"
+      ],
+      "record": "today's record: built 1884, front 5.5 m, lot 5.5 m, 4 floors"
+    },
+    {
+      "lot": 137,
+      "address": "112 West 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01142_0137"
+      ],
+      "record": "today's record: built 1884, front 5.5 m, lot 5.5 m, 4 floors"
+    },
+    {
+      "lot": 38,
+      "address": "114 West 71 Street",
+      "photos": [
+        "nynyma_rec0040_1_01142_0038"
+      ],
+      "record": "today's record: built 1884, front 5.8 m, lot 5.8 m, 4 floors"
+    }
+  ],
+  "change": {
+    "why": "The worst house loses its ground floor to a parked car, although a neighbour's photo shows that ground floor clear. Hidden ground floors have set the grade in many earlier rounds too. Lot 39 suggests the cure: where a man stood, the model shows a real window. I cannot see whether the surveyor left out the second photo for lot 38 or the builder built over it, so one rule goes to both hands: what one photo hides is taken from another photo before anything is made up. The surveyor must name what hides the wall, look for that very spot in every other photo, and may accept a steeper view for it. The builder leaves such a spot to the second photo and puts nothing before it. Only what no photo shows is borrowed or modelled, in the wall's own plane and no larger than the gap. No contest has yet changed the surveyor's text. The last contest improved the material of invented parts; this one makes fewer of them necessary.",
+    "expect": "About 8 to 15 points more on a house whose foot is hidden in one photo and clear in another, and nothing on houses that stand free. Over a street face I expect 3 to 5 points of quality, more where many cars are parked. Cost may rise by one or two cents a house for extra surveyor runs, partly repaid by fewer invented parts. The main risk is a second photo marked carelessly, which would show as a doubled or shifted window; the check of the yellow edges stays in place against that.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
