@@ -1,0 +1,48 @@
+{
+  "round": "r20",
+  "block": 1009,
+  "street": "West 56 Street",
+  "buildings": [
+    {
+      "lot": 13,
+      "address": "137 West 56 Street",
+      "photos": [
+        "nynyma_rec0040_1_01009_0013"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 12,
+      "address": "139 West 56 Street",
+      "photos": [
+        "nynyma_rec0040_1_01009_0012"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 11,
+      "address": "141 West 56 Street",
+      "photos": [
+        "nynyma_rec0040_1_01009_0011"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 10,
+      "address": "143 West 56 Street",
+      "photos": [
+        "nynyma_rec0040_1_01009_0010"
+      ],
+      "record": "no record of the building of 1940"
+    }
+  ],
+  "change": {
+    "why": "Write files with the Write tool, not through the shell (second try). 59 of 69 builders sent their models through the shell, which refused them; 38% of all they wrote was thrown away. In round 18 the change saved 37% of the builder's price, but the row came out 5.5 points lower, about as much as luck does on one street face.",
+    "expect": "About a quarter cheaper on large houses, with the same quality or better.",
+    "by": "lead, from the records of rounds 17 and 18"
+  },
+  "results": {
+    "champion": {},
+    "challenger": {}
+  }
+}
