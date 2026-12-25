@@ -1,0 +1,249 @@
+{
+  "round": "r33",
+  "block": 1389,
+  "street": "East 74 Street",
+  "buildings": [
+    {
+      "lot": 30,
+      "address": "47 East 74 Street",
+      "photos": [
+        "nynyma_rec0040_1_01389_0030"
+      ],
+      "record": "no record of the building of 1940"
+    },
+    {
+      "lot": 31,
+      "address": "49 East 74 Street",
+      "photos": [
+        "nynyma_rec0040_1_01389_0031"
+      ],
+      "record": "today's record: built 1898, front 6.1 m, lot 6.1 m, 5 floors"
+    },
+    {
+      "lot": 32,
+      "address": "51 East 74 Street",
+      "photos": [
+        "nynyma_rec0040_1_01389_0032"
+      ],
+      "record": "today's record: built 1898, front 5.8 m, lot 5.8 m, 5 floors"
+    },
+    {
+      "lot": 132,
+      "address": "53 East 74 Street",
+      "photos": [
+        "nynyma_rec0040_1_01389_0132",
+        "nynyma_rec0040_1_01389_0132a"
+      ],
+      "record": "today's record: built 1898, front 5.8 m, lot 5.8 m, 6 floors"
+    }
+  ],
+  "change": {
+    "why": "The worst house loses its ground floor to a parked car, although a neighbour's photo shows that ground floor clear. Hidden ground floors have set the grade in many earlier rounds too. Lot 39 suggests the cure: where a man stood, the model shows a real window. I cannot see whether the surveyor left out the second photo for lot 38 or the builder built over it, so one rule goes to both hands: what one photo hides is taken from another photo before anything is made up. The surveyor must name what hides the wall, look for that very spot in every other photo, and may accept a steeper view for it. The builder leaves such a spot to the second photo and puts nothing before it. Only what no photo shows is borrowed or modelled, in the wall's own plane and no larger than the gap. No contest has yet changed the surveyor's text. The last contest improved the material of invented parts; this one makes fewer of them necessary.",
+    "expect": "About 8 to 15 points more on a house whose foot is hidden in one photo and clear in another, and nothing on houses that stand free. Over a street face I expect 3 to 5 points of quality, more where many cars are parked. Cost may rise by one or two cents a house for extra surveyor runs, partly repaid by fewer invented parts. The main risk is a second photo marked carelessly, which would show as a doubled or shifted window; the check of the yellow edges stays in place against that.",
+    "by": "teacher"
+  },
+  "results": {
+    "champion": {
+      "30": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A plain grey box sticks out at the right end of the first-floor balcony, with a dark underside. It reads as a broken slab. The photo shows the balcony and cornice simply ending there against the neighbour."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor right of the porch is a made-up blank wall with ruled stripes. The photo shows rusticated stone with a grilled window and a further column there, so it does not meet the front around it."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is one flat, very dark rectangle filling the whole space between the columns. The photo shows a deep porch with inner columns, a doorway and ironwork."
+          },
+          {
+            "step": "builder",
+            "fault": "The pediment over the first-floor window is warped and jagged, with its carving sheared and pieces offset to the right."
+          }
+        ],
+        "first": "A tall stone townhouse with a good bay and balconies, but a huge flat black slab for a doorway, a blank striped wall to its right, and a grey box jutting from the first-floor balcony."
+      },
+      "31": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "Right of the entrance the ground floor is a blurred, mostly blank wall with two black rectangles and scraps of banding. The photo shows grilled windows and continuous rusticated stone there."
+          },
+          {
+            "step": "builder",
+            "fault": "The door is a flat, featureless dark panel with a plain frame, visibly pasted in between the columns."
+          },
+          {
+            "step": "builder",
+            "fault": "Seen from the side, the porch balcony and side balustrades do not meet: blocky offsets and grey slab faces show at the right corner."
+          },
+          {
+            "step": "builder",
+            "fault": "The foot of the wall left of the porch is a blurred smear with a false ledge shape where the car and lamp post were taken out."
+          }
+        ],
+        "first": "A believable old town house with a columned porch and a plain dark door, but the ground floor right of the door is bare and patchy."
+      },
+      "32": {
+        "quality": 58,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A plain grey box juts from the right end of the balcony at first-floor level, clear from straight in front and from the right. The photo shows the balustrade and cornice running on there."
+          },
+          {
+            "step": "builder",
+            "fault": "The ground floor is muddled where the cars were taken out: smeared patches at the lower left and a blurred, blank wall at the lower right beside the porch."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is a flat, made-up dark double door filling the space between the columns. The photo shows a deep shadowed porch with a third column behind."
+          },
+          {
+            "step": "builder",
+            "fault": "Upper windows are flat grey panes with heavy drawn frames. The photo's curtains and sashes are lost, so they look pasted on."
+          }
+        ],
+        "first": "A handsome tall stone and brick townhouse with a balustrade and columned porch, with a flat dark slab of a door at the entrance and a plain grey block sticking out beside the balcony."
+      },
+      "132": {
+        "quality": 39,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "A blank grey block juts from the right end of the first balcony at the most visible height, very plain from the right and from the front. The photo shows the balustrade and wall continuing there."
+          },
+          {
+            "step": "builder",
+            "fault": "The entrance is made up. A flat black door fills the space between two columns, and invented banded wall covers the right part of the porch. The photo shows a deep porch with a third column, a dark opening and a door to the right."
+          },
+          {
+            "step": "builder",
+            "fault": "The right side of the bay above is a broad blank, stretched wall with broken moulding lines. The photo shows an angled face with mouldings."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower left wall under the barred window is a flat smear with a hard slanted edge where the car was removed."
+          }
+        ],
+        "first": "A plain grey box stuck on the right end of the balcony, and below it a flat black double door beside a made-up striped wall."
+      }
+    },
+    "challenger": {
+      "30": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance is the photo smeared flat: the doorway, inner columns and steps melt into dark and grey streaks. The photo shows a deep porch with a clear door and columns."
+          },
+          {
+            "step": "builder",
+            "fault": "No stoop is modelled. The steps and the low balustrade are painted onto the wall and smeared, and the two columns stand on plain cubes on the ground."
+          },
+          {
+            "step": "builder",
+            "fault": "The right side of the bay, above the balcony, is a blank, grainy grey strip where the photo has a column, mouldings and a continuing cornice."
+          },
+          {
+            "step": "builder",
+            "fault": "The pediment and its carving over the first-floor window are sheared and muddled when seen from the road."
+          }
+        ],
+        "first": "A believable old stone front above, but the ground floor is a blurry smear behind two thin columns that stand on blocks, with no steps up to the door."
+      },
+      "31": {
+        "quality": 40,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The entrance and the ground floor to its right are smeared into vertical grey streaks where the car was removed. The photo shows a dark doorway, banded stone and small grilled windows there."
+          },
+          {
+            "step": "builder",
+            "fault": "A column and its ghost are painted on the wall behind the porch, beside the two modelled columns, so the porch reads as doubled and muddled with no real door."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch base is broken: two plain blocks stand under the thin columns while smeared, step-like bands and two bright dots from the car run across the foot of the wall."
+          },
+          {
+            "step": "builder",
+            "fault": "Seen from the side, the porch and balcony pieces do not meet the wall cleanly. At the right there are flat grey slabs and a jog in the balustrade that the photo does not show."
+          }
+        ],
+        "first": "A fine upper front over a smeared, ghostly ground floor: the entrance and the right side dissolve into grey streaks."
+      },
+      "32": {
+        "quality": 44,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The porch back wall has a blurred column and remains of the removed car painted on it, between the two modelled columns. The entrance reads as broken and melted."
+          },
+          {
+            "step": "builder",
+            "fault": "The lower left and right of the ground floor are streaked and smeared where the cars stood. The right part is a blank muddy wall, though the photo shows rusticated stone, a window and a column."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch columns stand on crude grey blocks, with no steps or bases."
+          },
+          {
+            "step": "builder",
+            "fault": "The balcony's right end and the brackets under it are broken into offset, doubled slices, seen especially from the right."
+          }
+        ],
+        "first": "A good old front above, but the ground floor is a smeared mess: a ghostly painted column and car-shaped smudges in the porch, and columns standing on grey blocks."
+      },
+      "132": {
+        "quality": 47,
+        "scratch": false,
+        "faults": [
+          {
+            "step": "builder",
+            "fault": "The ground floor is smeared where the car was taken out. The lower left wall and the doorways dissolve into grey blur, and the columns and doors behind the porch are painted flat and muddled. The photo shows a clear porch with columns, a dark opening and a door."
+          },
+          {
+            "step": "builder",
+            "fault": "The porch does not hold together in depth. The two columns stand forward on plain grey blocks, there is a gap and a grey slab under the balcony, and a third column is painted flat on the back wall."
+          },
+          {
+            "step": "builder",
+            "fault": "The right side of the bay is a broad blank, stretched wall, very obvious from the right. The photo shows a narrow angled face with mouldings."
+          },
+          {
+            "step": "builder",
+            "fault": "The pediment over the second-floor window is broken into offset pieces, and a thin white strip sticks out to its right across the blank wall."
+          }
+        ],
+        "first": "A tall, narrow old stone front with good windows, balustrade and pediment, over a smeared, murky porch with two columns standing on grey blocks."
+      }
+    }
+  },
+  "scores": {
+    "champion": {
+      "quality": 48.1,
+      "dollars": 0.171,
+      "score": 44.7
+    },
+    "challenger": {
+      "quality": 44.5,
+      "dollars": 0.166,
+      "score": 41.2
+    }
+  },
+  "outcome": "again",
+  "isDone": true
+}
